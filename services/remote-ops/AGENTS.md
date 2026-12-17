@@ -1,20 +1,20 @@
-# Agent rules for RemoteOps Gizlet service
+# RemoteOps Gizlet 服务协作规则
 
-Read [README.md](README.md) first. This repository's `services/remote-ops/` is a Gizlet OS `kind = "service"` project (`io.github.jark006.remote-ops`).
+请先阅读 [README.md](README.md)。本仓库的 `services/remote-ops/` 是 Gizlet OS 的 `kind = "service"` 项目（`io.github.jark006.remote-ops`）。
 
-## Commands
+## 命令
 
-- `./scripts/dev.sh test`: host config tests, cross build, package and package verification.
-- `./scripts/dev.sh package`: build `dist/*.gzl` for `aarch64-unknown-linux-gnu` / `lite`.
-- `./scripts/dev.sh build`: cross-compile `build/bin/`.
-- `./scripts/dev.sh run`: intentionally fails; a service has no screen.
+- `./scripts/dev.sh test`：运行主机配置测试、交叉编译、打包并校验包结构。
+- `./scripts/dev.sh package`：为 `aarch64-unknown-linux-gnu` / `lite` 构建 `dist/*.gzl`。
+- `./scripts/dev.sh build`：交叉编译到 `build/bin/`。
+- `./scripts/dev.sh run`：按设计会失败；服务没有屏幕。
 
-## Rules
+## 规则
 
-- Stack: C11 + raylib from Gizlet Runtime 1 for the settings program; static C wrapper for the service entry; the upstream RemoteOps agent binary lives in `vendor/`.
-- Keep compiler flags strict (`-Wall -Wextra -Wpedantic -Werror`).
-- Keep `gizlet.toml`, `scripts/pack.py` manifest output and `scripts/verify.py` in sync. Keep `gizlet.toml`'s `version` aligned with the upstream RemoteOps release (currently `2.0.1`); `scripts/build.sh` passes it to the settings program as `RO_VERSION`.
-- Keep all service state under `$GIZLET_STATE_DIR`; treat `$GIZLET_SERVICE_DIR` as read-only.
-- The service runs as a dedicated non-root UID without capabilities or `GIZLET_BROKER`; do not add root-only operations.
-- Settings screenshots use `LoadImageFromScreen` + `ExportImage` with an absolute path (`TakeScreenshot` writes relative to the read-only package folder). Do not add raylib `CloseWindow` back: runtime 1's raylib 6.0 raises SIGBUS (exit 135) in its DRM teardown; returning from `main` releases the DRM master.
-- Do not commit or push unless the user asks.
+- 技术栈：设置程序使用 C11 和 Gizlet Runtime 1 的 raylib；服务入口使用静态 C 包装程序；上游 RemoteOps Agent 二进制位于 `vendor/`。
+- 保持严格的编译器选项（`-Wall -Wextra -Wpedantic -Werror`）。
+- 保持 `gizlet.toml`、`scripts/pack.py` 生成的 manifest 与 `scripts/verify.py` 同步。`gizlet.toml` 的 `version` 要与上游 RemoteOps 版本保持一致（当前为 `2.0.1`）；`scripts/build.sh` 会将其作为 `RO_VERSION` 传给设置程序。
+- 所有服务状态存放在 `$GIZLET_STATE_DIR` 下；`$GIZLET_SERVICE_DIR` 视为只读。
+- 服务以专用非 root UID 运行，不具备 capabilities，也没有 `GIZLET_BROKER`；不要加入需要 root 权限的操作。
+- 设置程序截图使用 `LoadImageFromScreen` + `ExportImage` 并传入绝对路径（`TakeScreenshot` 会把文件写到只读包目录）。不要重新加入 raylib 的 `CloseWindow`：Runtime 1 的 raylib 6.0 在 DRM 清理阶段会触发 SIGBUS（退出码 135）；从 `main` 返回可由进程退出释放 DRM master。
+- 除非用户明确要求，否则不要提交或推送。
