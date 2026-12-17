@@ -1,0 +1,113 @@
+# RemoteOps Agent（Gizlet 服务）
+
+把 RemoteOps Agent 打包为 Gizlet OS 后台服务（`kind = "service"`，ID `io.github.jark006.remote-ops`）。安装后由 systemd 管理，开机自动启动，替代手工上传并在 `/tmp` 运行的临时 agent。
+
+- 包内入口：`bin/remote-ops-service`（静态 aarch64，读取配置后 `exec` 包内 `bin/remote-ops-agent`）
+- 设置程序：`bin/remote-ops-settings`（动态链接 Runtime 1 的 `libraylib.so.600`，640×480 全屏界面）
+- 运行时目录：`/opt/gizlet/services/io.github.jark006.remote-ops/`（系统布局，由 Gizlet OS 决定）
+- 配置文件：`$GIZLET_STATE_DIR/config`（root 侧为 `/run/gizlet/profile/services/io.github.jark006.remote-ops/config`，持久化在 profile 状态目录）
+
+## 构建与打包
+
+依赖：交叉编译器 `aarch64-linux-gnu-gcc`（Ubuntu 包 `gcc-aarch64-linux-gnu`）、Python 3.11+。
+
+```sh
+./scripts/dev.sh test      # 主机配置单测、交叉编译、打包 dist/*.gzl 并校验包结构
+./scripts/dev.sh package   # 生成 dist/io.github.jark006.remote-ops-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+./scripts/dev.sh build     # 只编译 build/bin/ 下的二进制
+```
+
+`./scripts/dev.sh run` 会报错退出：服务本身没有屏幕，需安装到掌机后从 Services 页面或 `gizlet start` 打开设置程序。
+
+## 安装到掌机
+
+```sh
+# 在掌机（ssh root@192.168.43.201）上：
+gizlet install /tmp/io.github.jark006.remote-ops-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+
+gizlet service list
+gizlet service status io.github.jark006.remote-ops
+gizlet service logs io.github.jark006.remote-ops
+ss -lntp | grep 8022
+```
+
+安装会立即启动服务，并把当前 profile 设为开机启动。更新同一 `.gzl` 会保留状态目录和开机设置。
+
+打开设置界面（设备端/SSH）：
+
+```sh
+gizlet start io.github.jark006.remote-ops
+# 或前台运行：gizlet run io.github.jark006.remote-ops
+```
+
+启动器 Services 页面中选择本服务也有 **Open settings**。
+
+## 设置程序操作
+
+- 方向键：移动选择；A（东键，遵循 `GIZLET_SWAP_AB`）：确认/输入；B（南键）：返回/取消；FN：由系统返回启动器
+- **启动/停止服务**：调用 `gizlet service start|stop`，保存后立刻刷新状态
+- **重启服务**：调用 `gizlet service restart`
+- **监听端口**：数字键盘编辑，范围 1024–65535（默认 8022，主机固定 `0.0.0.0`）
+- **连接密钥（PSK）**：屏幕键盘输入自定义密钥；留空保存即恢复使用 RemoteOps 内置默认 PSK
+- **退出设置**：返回启动器
+- 界面语言跟随 `GIZLET_LANG`（`zh-CN` 中文，其他为英文）；字体取自 `GIZLET_FONT_DIR` 的 `GizletSans-*.ttf`
+- 配置变更保存后，若服务正在运行会自动重启使其生效
+- 备注：A/B 分别对应 Linux `BTN_EAST`/`BTN_SOUTH`，与 `gizlet input resolve` 默认映射一致
+
+自动化测试参数（开发/验收用）：
+
+```sh
+remote-ops-settings --self-test
+remote-ops-settings --screenshot /tmp/settings.png
+remote-ops-settings --script "wait:8,down,a,shot:/tmp/edit.png,b,quit" --lang zh-CN
+```
+
+通过启动器验收（`gizlet start ID` 不传参数）：在 `$GIZLET_STATE_DIR/settings-test-script` 写入相同脚本内容的单行文本（属主设为服务用户），程序启动时读取并立即删除该文件，结束后在会话日志打印 `remote-ops-settings: script finished (...)`。脚本动作：`wait:N`、`up/down/left/right`、`a/b`、`shot:绝对路径`、`quit`。
+
+实现注意：
+
+- 设置程序截图不使用 raylib 的 `TakeScreenshot`（它把文件名拼接到只读包目录），而是 `LoadImageFromScreen` + `ExportImage(绝对路径)`。
+- 退出时不调用 raylib `CloseWindow`：在 Gizlet Runtime 1 的 raylib 6.0 DRM 后端中该调用会触发 SIGBUS（退出码 135）；直接返回 0 由进程退出释放 DRM master 与描述符，启动器可正常收回屏幕。
+
+## 配置格式
+
+`$GIZLET_STATE_DIR/config`（0600，`key=value`）：
+
+```ini
+listen=0.0.0.0:8022
+psk=
+```
+
+- `listen`：IPv4:port，端口 1024–65535；缺失或文件不存在时使用 `0.0.0.0:8022`
+- `psk`：空表示不传 `--psk`，使用 RemoteOps 内置默认密钥；非空表示传给 `remote-ops-agent --psk`
+- 非法配置会使服务回退默认值并在日志里输出警告
+
+## 权限与安全说明
+
+依据 Gizlet OS 服务模型，本服务以**专用非 root 用户**（UID 20000+）运行，没有声明内核 capabilities，也没有 `GIZLET_BROKER`：
+
+- 只做普通用户权限内的文件和命令操作；无法执行需要 root 的操作（如挂载、写系统目录、重启设备、读取 root-only 路径）
+- 监听 8022 属于非特权端口，无需额外 capability
+- RemoteOps 协议数据明文传输，`--psk` 仅验证握手；建议在设置中配置自定义 PSK
+- 如使用自定义端口，请在 client 端 `remote-ops-proxy --remote 192.168.43.201:<port>` 中使用相同端口
+
+## 第三方内容与来源
+
+- `vendor/remote-ops-agent-arm64-linux`：RemoteOps v2.0.1 的 `remote-ops-agent-arm64-linux`（静态 aarch64 ELF，MIT License，SHA-256 `16e483e91d5f37d2830d13633191e4748aa56add9ffcb07949e8e38310880029`），许可证见 `packaging/licenses/RemoteOps-MIT.txt`
+- `third_party/raylib/`：raylib 6.0 头文件（`raylib.h`）和官方 release 的 Linux ARM64 `libraylib.so.600`（仅用于链接；设备运行时由 Gizlet Runtime 1 提供同名库）；许可证见 `third_party/raylib/LICENSE`
+
+## 真机验证记录（2026-12-18，R36S / Gizlet OS v0.21.1）
+
+- `gizlet install` 成功替换了 `/tmp` 下的临时 agent：服务 `running`、`starts at boot: yes`、UID 20002、capabilities 无，进程为 `remote-ops-agent --listen 0.0.0.0:8022`，`ss` 确认监听 `0.0.0.0:8022`
+- RemoteOps `remote_probe`（192.168.43.201:8022）连接成功，agent 2.0.1、协议 v4
+- `gizlet start io.github.jark006.remote-ops` 交屏成功，设置程序退出码 0，启动器正常恢复；640×480 中文界面截图确认标题、状态、菜单、数字键盘与屏幕键盘渲染正常
+- 通过界面将监听端口 8022 改为 18022：配置写入 `config`，服务自动重启并改听 18022；再通过界面改回 8022 成功
+- 通过界面“停止服务 / 启动服务”确认状态切换、PID 更新与 toast 提示正常
+- 临时写入 `/data/device/settings/power.ini` 关闭空闲休眠以便联调，测试后已删除恢复默认；`/tmp/remote-ops` 临时目录已清理
+
+未覆盖：真机重启后的自启动实测、物理手柄按键输入（界面操作通过启动器脚本驱动）、自定义 PSK 保存后的 RemoteOps 握手、Store 上架安装。
+
+## 已知边界
+
+- 当前未准备 Store 上架所需图标、封面、截图、about 等元数据
+- 设置程序的自动化 hook 与跳过 `CloseWindow` 的行为仅用于开发/验收，如后续更换 Runtime 或 raylib 版本可重新评估

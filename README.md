@@ -1,0 +1,22 @@
+# Gizlet 应用与游戏开发工作区
+
+专门用于 Gizlet OS 应用、游戏与服务开发的独立工作区。旧 R36S 系统（DarkOSRE）的开发流程与代码保留在 `/home/jark006/r36s-workspace`，两者互不影响。
+
+## 开始开发前
+
+1. 阅读官方 Agent 开发说明：[Gizlet skill 指南](https://gizlet.cc/blog/skill-for-agents)
+2. 查阅本仓库整理的资料与索引：[docs/gizlet.md](docs/gizlet.md)
+3. 按官方要求从 [gizlet/skill](https://github.com/gizlet/skill) 读取 `skills/gizlet-dev/SKILL.md` 及同一提交下的参考文档与脚本。
+
+## 当前测试设备
+
+- 地址：`192.168.43.201`（SSH `root`，端口 22；RemoteOps 服务 `io.github.jark006.remote-ops` 监听 8022）
+- 系统：Gizlet OS v0.21.1（Debian 13 trixie，内核 7.1.2-gizlet-r36s，`aarch64-unknown-linux-gnu`、`tier: lite`）
+- 应用通过 `gizlet` CLI 安装与运行，设备上无编译器，需在主机交叉编译或按官方 skill 构建 `.gzl` 包。
+
+## 目录索引
+
+| 路径 | 内容 |
+| --- | --- |
+| [docs/gizlet.md](docs/gizlet.md) | 官方文章链接、skill / 仓库 / 文档索引、开发流程与运行环境约定 |
+| [services/remote-ops](services/remote-ops/README.md) | Gizlet 服务 `io.github.jark006.remote-ops`：RemoteOps Agent 后台服务与设置程序 |

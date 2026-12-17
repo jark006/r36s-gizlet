@@ -1,0 +1,24 @@
+id = "io.github.jark006.remote-ops"
+name = "RemoteOps Agent"
+version = "0.1.0"
+kind = "service"
+description = "Background RemoteOps agent for Gizlet OS: lets an authorized RemoteOps proxy inspect files, run commands and transfer files over TCP port 8022."
+subcategories = ["network"]
+color = "#1f6feb"
+license = "MIT"
+runtime = 1
+
+[names]
+zh-CN = "RemoteOps 代理"
+
+[descriptions]
+zh-CN = "Gizlet OS 后台 RemoteOps 代理：让已授权的 RemoteOps 代理通过 TCP 8022 端口查看文件、执行命令和传输文件。"
+
+[links]
+website = "https://github.com/jark006/RemoteOps"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/remote-ops-service"
+settings = "bin/remote-ops-settings"
