@@ -1,0 +1,22 @@
+id = "io.github.jark006.scrap-storm"
+name = "Scrap Storm"
+version = "0.1.2"
+kind = "app"
+category = "game"
+description = "Drive a magnet cart through a junkyard, shred robots with orbiting scrap blades, and face the Yard Warden in endless rounds."
+subcategories = ["action"]
+color = "#57f0c9"
+icon = "store/icon.png"
+license = "MIT"
+runtime = 1
+
+[names]
+zh-CN = "废铁磁暴"
+
+[descriptions]
+zh-CN = "驾驶磁铁小车在废车场旋转废铁刀片拆解来袭机器人，击败废场督公进入下一轮。无限轮回的俯视角动作游戏。"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/scrap-storm"

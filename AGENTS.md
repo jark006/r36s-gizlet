@@ -45,4 +45,4 @@
 
 ## 真机与本机环境
 
-优先通过 `192.168.43.201:8022` 的 RemoteOps 进行真机测试（首次使用先调用 `remote-ops.set_remote`），先做只读检查。服务以非 root 身份运行：状态存放在 `$GIZLET_STATE_DIR`，包目录视为只读，避免加入需要 root 权限的操作。RemoteOps 服务用户没有 DRM/Launcher 权限：可直接运行无窗口的自测/探针，应用画面与物理按键需通过 Launcher 安装运行后在真机验证。在 WSL ext4 中工作，额外 Python 依赖使用 `uv venv`；需要提权时交给开发者执行；访问 Windows 前先阅读 `~/.codex/windows-wsl.md`。
+优先通过 `192.168.43.201:8022` 的 RemoteOps 进行真机测试（首次使用先调用 `remote-ops.set_remote`），先做只读检查。服务以非 root 身份运行：状态存放在 `$GIZLET_STATE_DIR`，包目录视为只读，避免加入需要 root 权限的操作。RemoteOps 服务用户没有 DRM/Launcher 权限：可直接运行无窗口的自测/探针，应用画面与物理按键需通过 Launcher 安装运行后在真机验证。需要 root 或 Launcher 权限时，可用 `ssh root@192.168.43.201`（密码 `0`）登录掌机执行 `gizlet install/start/run` 等操作；该设备仅作不重要的玩具测试机，没有数据安全需求。在 WSL ext4 中工作，额外 Python 依赖使用 `uv venv`；需要提权时交给开发者执行；访问 Windows 前先阅读 `~/.codex/windows-wsl.md`。
