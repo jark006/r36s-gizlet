@@ -3,15 +3,16 @@
 把 RemoteOps Agent 打包为 Gizlet OS 后台服务（`kind = "service"`，ID `io.github.jark006.remote-ops`）。安装后由 systemd 管理，开机自动启动，替代手工上传并在 `/tmp` 运行的临时 agent。
 
 - 版本号与 RemoteOps 项目对齐（当前 `2.0.1`，见 `gizlet.toml`），由 `scripts/build.sh` 以 `RO_VERSION` 宏编入设置程序，在界面标题与使用说明页显示
-- 内置“使用说明”页面：引导用户在电脑上从 <https://github.com/jark006/RemoteOps> 安装对应架构的 RemoteOps Proxy，并给出连接本机的 `remote-ops-proxy --remote <device-ip>:<端口>` 命令
+- 内置“使用说明”页面：引导用户在电脑上从 <https://github.com/jark006/RemoteOps> 下载对应架构的 RemoteOps Proxy，并给出在 AI 客户端配置 stdio MCP 服务的 `command` / `args` 示例、`--remote` 可选与 `set_remote` 提示及自定义 PSK 说明
+- 源码全部使用 C++23 编写，按配置、输入、脚本、服务控制与设置界面拆分模块
 - 包内入口：`bin/remote-ops-service`（静态 aarch64，读取配置后 `exec` 包内 `bin/remote-ops-agent`）
-- 设置程序：`bin/remote-ops-settings`（动态链接 Runtime 1 的 `libraylib.so.600`，640×480 全屏界面）
+- 设置程序：`bin/remote-ops-settings`（动态链接 Runtime 1 的 `libraylib.so.600`，静态链接 C++ 运行库，640×480 全屏界面）
 - 运行时目录：`/opt/gizlet/services/io.github.jark006.remote-ops/`（系统布局，由 Gizlet OS 决定）
 - 配置文件：`$GIZLET_STATE_DIR/config`（root 侧为 `/run/gizlet/profile/services/io.github.jark006.remote-ops/config`，持久化在 profile 状态目录）
 
 ## 构建与打包
 
-依赖：交叉编译器 `aarch64-linux-gnu-gcc`（Ubuntu 包 `gcc-aarch64-linux-gnu`）、Python 3.11+。
+依赖：交叉编译器 `aarch64-linux-gnu-g++`（Ubuntu 包 `g++-aarch64-linux-gnu`）、Python 3.11+。
 
 ```sh
 ./scripts/dev.sh test      # 主机配置单测、交叉编译、打包 dist/*.gzl 并校验包结构
@@ -51,7 +52,7 @@ gizlet start io.github.jark006.remote-ops
 - **重启服务**：调用 `gizlet service restart`
 - **监听端口**：数字键盘编辑，范围 1024–65535（默认 8022，主机固定 `0.0.0.0`）
 - **连接密钥（PSK）**：屏幕键盘输入自定义密钥；留空保存即恢复使用 RemoteOps 内置默认 PSK
-- **使用说明**：显示在电脑上安装 RemoteOps Proxy 的仓库链接 <https://github.com/jark006/RemoteOps>、连接本机的示例命令与自定义 PSK 提示，按 A/B 返回
+- **使用说明**：显示 RemoteOps Proxy 的仓库链接 <https://github.com/jark006/RemoteOps>、AI 客户端 stdio MCP 服务的 `command` / `args` 配置示例、`--remote` 可选与 `set_remote` 提示及自定义 PSK 说明，按 A/B 返回
 - **退出设置**：返回启动器
 - 界面语言跟随 `GIZLET_LANG`（`zh-CN` 中文，其他为英文）；字体取自 `GIZLET_FONT_DIR` 的 `GizletSans-*.ttf`
 - 配置变更保存后，若服务正在运行会自动重启使其生效
@@ -69,6 +70,7 @@ remote-ops-settings --script "wait:8,down,a,shot:/tmp/edit.png,b,quit" --lang zh
 
 实现注意：
 
+- 界面字体按标题、正文、辅助文字分别以整数像素字号加载独立字体图集，并使用零/整数字距与整数坐标，避免 raylib 缩放造成笔画发糊
 - 设置程序截图不使用 raylib 的 `TakeScreenshot`（它把文件名拼接到只读包目录），而是 `LoadImageFromScreen` + `ExportImage(绝对路径)`。
 - 退出时不调用 raylib `CloseWindow`：在 Gizlet Runtime 1 的 raylib 6.0 DRM 后端中该调用会触发 SIGBUS（退出码 135）；直接返回 0 由进程退出释放 DRM master 与描述符，启动器可正常收回屏幕。
 
@@ -92,19 +94,26 @@ psk=
 - 只做普通用户权限内的文件和命令操作；无法执行需要 root 的操作（如挂载、写系统目录、重启设备、读取 root-only 路径）
 - 监听 8022 属于非特权端口，无需额外 capability
 - RemoteOps 协议数据明文传输，`--psk` 仅验证握手；建议在设置中配置自定义 PSK
-- 如使用自定义端口，请在 client 端 `remote-ops-proxy --remote 192.168.43.201:<port>` 中使用相同端口
+- 如使用自定义端口，请在电脑 AI 客户端的 RemoteOps MCP 中为 `--remote`（例如 `"--remote", "192.168.43.201:<port>"`）或 `set_remote` 使用相同端口；省略 `--remote` 时，由 AI 调用 `set_remote` 设置目标 IP 和端口
 
 ## 第三方内容与来源
 
 - `vendor/remote-ops-agent-arm64-linux`：RemoteOps v2.0.1 的 `remote-ops-agent-arm64-linux`（静态 aarch64 ELF，MIT License，SHA-256 `16e483e91d5f37d2830d13633191e4748aa56add9ffcb07949e8e38310880029`），许可证见 `packaging/licenses/RemoteOps-MIT.txt`
 - `third_party/raylib/`：raylib 6.0 头文件（`raylib.h`）和官方 release 的 Linux ARM64 `libraylib.so.600`（仅用于链接；设备运行时由 Gizlet Runtime 1 提供同名库）；许可证见 `third_party/raylib/LICENSE`
 
+## C++23 重写验证（2026-12-18）
+
+- `./scripts/dev.sh test` 通过：主机配置/脚本测试、交叉编译、打包和包结构校验
+- 在目标机临时执行确认：`remote-ops-service` 静态运行，能读取默认/自定义配置并向 agent 传递参数；`remote-ops-settings` 仅依赖 `libraylib.so.600`、`libm.so.6`、`libc.so.6` 和动态加载器，不依赖动态 `libstdc++`
+- 已通过 `gizlet install` 重新安装 `.gzl`：服务 `running`、开机启动开启；`gizlet start` 交屏运行设置程序并正常退出
+- 640×480 真机截图确认：主界面、使用说明与屏幕键盘字体渲染清晰，无重叠或溢出；使用说明页按 AI 客户端 stdio MCP 配置展示 `command: remote-ops-proxy` 与 `args: ["--remote", "<device-ip>:8022"]`，并注明 `--remote` 可选、省略后可由 AI 调用 `set_remote` 设置 IP/端口
+
 ## 真机验证记录（2026-12-18，R36S / Gizlet OS v0.21.1）
 
 - 0.1.0 首次安装成功替换了 `/tmp` 下的临时 agent：服务 `running`、`starts at boot: yes`、UID 20002、capabilities 无，进程为 `remote-ops-agent --listen 0.0.0.0:8022`，`ss` 确认监听 `0.0.0.0:8022`
 - 2.0.1 升级安装成功（保留原有 `config`、开机设置与运行状态）；`gizlet service list` 显示 `2.0.1 running enabled`
 - RemoteOps `remote_probe`（192.168.43.201:8022）连接成功，agent 2.0.1、协议 v4
-- `gizlet start io.github.jark006.remote-ops` 交屏成功，设置程序退出码 0，启动器正常恢复；640×480 中文界面截图确认主界面显示 `v2.0.1` 与六项菜单，“使用说明”页显示 <https://github.com/jark006/RemoteOps>、`remote-ops-proxy --remote <device-ip>:8022` 与 `--psk` 提示，A/B 返回并可从“退出设置”项退出
+- `gizlet start io.github.jark006.remote-ops` 交屏成功，设置程序退出码 0，启动器正常恢复；640×480 中文界面截图确认主界面显示 `v2.0.1` 与六项菜单，“使用说明”页显示 <https://github.com/jark006/RemoteOps>、stdio MCP 的 `command` / `args` 示例与自定义 `--psk` 提示，A/B 返回并可从“退出设置”项退出
 - 通过界面将监听端口 8022 改为 18022：配置写入 `config`，服务自动重启并改听 18022；再通过界面改回 8022 成功
 - 通过界面“停止服务 / 启动服务”确认状态切换、PID 更新与 toast 提示正常
 - 临时写入 `/data/device/settings/power.ini` 关闭空闲休眠以便联调，测试后已删除恢复默认；`/tmp/remote-ops` 与测试截图已清理

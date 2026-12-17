@@ -11,7 +11,7 @@
 
 ## 规则
 
-- 技术栈：设置程序使用 C11 和 Gizlet Runtime 1 的 raylib；服务入口使用静态 C 包装程序；上游 RemoteOps Agent 二进制位于 `vendor/`。
+- 技术栈：服务入口、配置、输入、脚本与设置程序全部使用 C++23；设置程序链接 Gizlet Runtime 1 的 raylib，并静态链接 C++ 运行库；服务入口为静态 C++23 二进制；上游 RemoteOps Agent 二进制位于 `vendor/`。
 - 保持严格的编译器选项（`-Wall -Wextra -Wpedantic -Werror`）。
 - 保持 `gizlet.toml`、`scripts/pack.py` 生成的 manifest 与 `scripts/verify.py` 同步。`gizlet.toml` 的 `version` 要与上游 RemoteOps 版本保持一致（当前为 `2.0.1`）；`scripts/build.sh` 会将其作为 `RO_VERSION` 传给设置程序。
 - 所有服务状态存放在 `$GIZLET_STATE_DIR` 下；`$GIZLET_SERVICE_DIR` 视为只读。

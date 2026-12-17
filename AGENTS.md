@@ -17,7 +17,7 @@
 
 ## 构建、测试与开发命令
 
-在目标项目目录中执行命令。`services/remote-ops/` 依赖 `aarch64-linux-gnu-gcc` 和 Python 3.11+：
+在目标项目目录中执行命令。`services/remote-ops/` 依赖 `aarch64-linux-gnu-g++` 和 Python 3.11+：
 
 - `./scripts/dev.sh test`：运行主机测试、Shell 语法检查、交叉编译、打包并校验包结构。
 - `./scripts/dev.sh build`：编译到 `build/bin/`。
@@ -26,13 +26,13 @@
 
 ## 代码风格与命名约定
 
-- C 代码使用 C11、4 空格缩进、大括号另起一行、`snake_case` 命名，服务内部符号使用 `ro_` 前缀；保持 `-Wall -Wextra -Wpedantic -Werror`。
+- C++ 代码使用 C++23、4 空格缩进、大括号另起一行；类型使用 `PascalCase`，函数和变量使用 `snake_case`，常量使用 `k` 前缀，服务内部代码位于 `remote_ops` 命名空间；保持 `-Wall -Wextra -Wpedantic -Werror`。
 - 脚本使用 POSIX `sh` 和 `set -eu`；Python 使用 3.11+ 标准库及 `snake_case`。
 - 保持 `gizlet.toml`、打包脚本与校验脚本同步；包装上游项目时，版本号与上游发布保持一致。
 
 ## 测试指南
 
-每个项目保留可直接运行的测试。`remote-ops` 的 C 测试位于 `tests/`，按 `<area>_test.c` 命名（如 `config_test.c`）；`./scripts/dev.sh test` 会编译测试并校验 manifest、权限、ELF 格式和 `CHECKSUMS`。新增行为应补充测试，当前未设置覆盖率门槛。UI、输入、音频、存档及服务生命周期变更应在真机上验证；不要把主机测试当作真机验证。
+每个项目保留可直接运行的测试。`remote-ops` 的 C++ 测试位于 `tests/`，按 `<area>_test.cpp` 命名（如 `config_test.cpp`）；`./scripts/dev.sh test` 会编译测试并校验 manifest、权限、ELF 格式和 `CHECKSUMS`。新增行为应补充测试，当前未设置覆盖率门槛。UI、输入、音频、存档及服务生命周期变更应在真机上验证；不要把主机测试当作真机验证。
 
 ## 提交与 Pull Request 指南
 

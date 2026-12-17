@@ -1,5 +1,5 @@
 #!/bin/sh
-# Host unit tests, cross build, package and package verification.
+# 主机单元测试、交叉编译、打包并校验包结构。
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
@@ -9,9 +9,13 @@ for script in scripts/*.sh; do
 done
 
 mkdir -p build
-cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -Isrc \
-    -o build/host-config-test tests/config_test.c src/config.c
+cxx=${CXX:-g++}
+"$cxx" -std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -Isrc \
+    -o build/host-config-test tests/config_test.cpp src/config.cpp
 ./build/host-config-test
+"$cxx" -std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -Isrc \
+    -o build/host-script-test tests/script_test.cpp src/script.cpp
+./build/host-script-test
 
 ./scripts/package.sh
 python3 scripts/verify.py
