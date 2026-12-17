@@ -96,6 +96,23 @@ psk=
 - RemoteOps 协议数据明文传输，`--psk` 仅验证握手；建议在设置中配置自定义 PSK
 - 如使用自定义端口，请在电脑 AI 客户端的 RemoteOps MCP 中为 `--remote`（例如 `"--remote", "192.168.43.201:<port>"`）或 `set_remote` 使用相同端口；省略 `--remote` 时，由 AI 调用 `set_remote` 设置目标 IP 和端口
 
+## 临时以 root 运行（仅本次开机）
+
+Gizlet 服务本身无法获得 root。需要临时以 root 运行 Agent 时（例如排查 root-only 文件、挂载或重启操作），在掌机上以 root 执行 `scripts/root-agent.sh`：它会停止 Gizlet 管理的非 root 服务，并用 `systemd-run` 启动 root 瞬态单元 `remote-ops-root`，复用当前 profile 的 `config`（`listen` / `psk`）。脚本只影响本次开机，重启后瞬态单元消失，Gizlet 服务按原有开机设置恢复非 root 运行。
+
+```sh
+# 在电脑侧通过 root SSH 直接执行（密码 0）：
+ssh root@192.168.43.201 'sh -s -- start' < scripts/root-agent.sh
+ssh root@192.168.43.201 'sh -s -- status' < scripts/root-agent.sh
+ssh root@192.168.43.201 'sh -s -- stop' < scripts/root-agent.sh
+```
+
+- `start`：停止 `gizlet-service-io.github.jark006.remote-ops.service`，启动 root 瞬态单元；若原服务未运行则不会在 `stop` 时自动拉起
+- `stop`：停止 `remote-ops-root`；若 `start` 前 Gizlet 服务在运行，则重新启动它恢复非 root 运行
+- `status`：显示 root 瞬态单元、Gizlet 服务与 `remote-ops-agent` 监听状态
+- 脚本通过 `/proc`、`systemctl` 和 `ss` 操作，需在掌机上以 root 执行；修改配置仍建议用设置程序或编辑 profile 下的 `config`
+- 安全提示：root Agent 可通过局域网执行任意 root 命令，请务必设置自定义 PSK，并在调试结束后立即执行 `stop` 或重启掌机
+
 ## 第三方内容与来源
 
 - `vendor/remote-ops-agent-arm64-linux`：RemoteOps v2.0.1 的 `remote-ops-agent-arm64-linux`（静态 aarch64 ELF，MIT License，SHA-256 `16e483e91d5f37d2830d13633191e4748aa56add9ffcb07949e8e38310880029`），许可证见 `packaging/licenses/RemoteOps-MIT.txt`
