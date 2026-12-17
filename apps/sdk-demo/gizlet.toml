@@ -1,0 +1,21 @@
+id = "io.github.jark006.gizlet-sdk-demo"
+name = "Gizlet SDK Demo"
+version = "0.1.0"
+kind = "app"
+category = "game"
+description = "A small 3D demo that showcases the Gizlet SDK: input mapping, menus, Gizlet Sans, 3D rendering, audio and save files."
+subcategories = ["casual"]
+color = "#1f6feb"
+license = "MIT"
+runtime = 1
+
+[names]
+zh-CN = "Gizlet SDK 示例"
+
+[descriptions]
+zh-CN = "展示 Gizlet SDK 输入映射、菜单、共享字体、3D 渲染、音频与存档的小型示例游戏。"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/sdk-demo"

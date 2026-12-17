@@ -19,4 +19,14 @@
 | 路径 | 内容 |
 | --- | --- |
 | [docs/gizlet.md](docs/gizlet.md) | 官方文章链接、skill / 仓库 / 文档索引、开发流程与运行环境约定 |
+| [sdk/](sdk/README.md) | C++23 + raylib 6 + 官方 device-input 的 Gizlet 共享基础组件：输入、2D/3D、字体、菜单、音频、存档与主循环 |
+| [apps/sdk-demo](apps/sdk-demo/README.md) | 使用 SDK 的 3D 示例应用，同时作为新应用/游戏的项目起点模板 |
 | [services/remote-ops](services/remote-ops/README.md) | Gizlet 服务 `io.github.jark006.remote-ops`：RemoteOps Agent 后台服务与设置程序 |
+
+## 快速开始
+
+```sh
+(cd sdk && ./scripts/test.sh)                  # SDK 主机测试 + aarch64 交叉编译检查
+(cd apps/sdk-demo && ./scripts/dev.sh test)    # 示例自测、打包与 .gzl 校验
+(cd apps/sdk-demo && ./scripts/dev.sh run)     # 桌面运行示例（需要显示环境）
+```
