@@ -155,6 +155,9 @@ int main(int argc, char **argv)
                     break;
                 case gizlet::MenuCommand::Exit:
                     return true;
+                case gizlet::MenuCommand::Settings:
+                case gizlet::MenuCommand::About:
+                    break;
                 }
             }
 

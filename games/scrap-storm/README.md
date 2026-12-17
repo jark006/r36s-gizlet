@@ -26,7 +26,9 @@ Gizlet OS 俯视角动作游戏，由旧工作区 `r36s-workspace/games/scrap-st
 
 升级时战斗暂停，从随机出现的零件中选一件。刀口和转子提高绕车武器的输出，线圈和电容强化拾取与磁暴，履带和底盘提供移速与耐久。部件受损时有机会选到应急维修。冲撞机在冲锋前会标出方向，炮台机会提前瞄准。督公轮流向前方和四周开火，耐久减半后加快攻击。
 
-最高分保存在 `$GIZLET_SAVE_DIR/scrap-storm.sav`（12 字节高分记录，签名 `SCRP`）。固定帧、自动游玩和调试场景沿用 SDK 的存档隔离。
+最高分保存在 `$GIZLET_SAVE_DIR/scrap-storm.sav`（12 字节高分记录，签名 `SCRP`）。标题与暂停菜单的「设置」可分别调节背景音乐与常规音效音量（0–100%，10% 一档，支持方向键或左摇杆切换与调节），保存于 `$GIZLET_SAVE_DIR/scrap-storm.cfg`。标题菜单的「关于」页展示游戏简介与仓库地址 `https://github.com/jark006/r36s-gizlet`。固定帧、自动游玩和调试场景沿用 SDK 的存档隔离。
+
+游戏播放原创循环背景音乐；督公入场后切换到循环的督公音乐，击败督公进入下一轮时回到背景音乐。磁暴、击毁、拾取、改装、补给、护盾、受伤、通关、结算、突进车冲刺以及炮台、督公扇形弹幕、督公环形弹幕均有独立音效，督公两种弹幕的颜色与音效各不相同。
 
 ## 命令
 
@@ -48,11 +50,11 @@ GIZLET_SDK_FRAMES=8 GIZLET_SDK_DEBUG_STATE=boss GIZLET_SDK_AUDIO=0 \
 GIZLET_SDK_SCREENSHOT=$PWD/build/boss.png ./build/host/scrap-storm
 ```
 
-调试场景支持 `title`、`help`、`play`、`pause`、`upgrade`、`boss`、`over`、`round`、`supply`、`edge`、`last-blade` 和 `wide-orbit`。`GIZLET_SDK_AUTOPLAY=1` 自动游玩，`GIZLET_SDK_FRAMES=N` 固定帧数退出，`GIZLET_SDK_FIXED_DELTA_MS=N` 固定步长，`GIZLET_SDK_AUDIO=0` 关闭音频，`GIZLET_SDK_SCREENSHOT=path.png` 保存最后一帧截图，`GIZLET_SDK_WINDOW=WxH` 设置桌面窗口尺寸，`GIZLET_SCRAP_STORM_MUSIC=path` 覆盖背景音乐路径。不指定场景时，自动游玩与调试输出沿用原版汇总行。
+调试场景支持 `title`、`help`、`settings`、`about`、`play`、`pause`、`upgrade`、`boss`、`over`、`round`、`supply`、`edge`、`last-blade` 和 `wide-orbit`。`GIZLET_SDK_AUTOPLAY=1` 自动游玩，`GIZLET_SDK_FRAMES=N` 固定帧数退出，`GIZLET_SDK_FIXED_DELTA_MS=N` 固定步长，`GIZLET_SDK_AUDIO=0` 关闭音频，`GIZLET_SDK_SCREENSHOT=path.png` 保存最后一帧截图，`GIZLET_SDK_WINDOW=WxH` 设置桌面窗口尺寸，`GIZLET_SCRAP_STORM_MUSIC=path` 与 `GIZLET_SCRAP_STORM_BOSS_MUSIC=path` 分别覆盖背景音乐和督公音乐路径。不指定场景时，自动游玩与调试输出沿用原版汇总行并追加 `boss_music` 加载状态。
 
 程序自测涵盖连续击败两次督公、相机边界、补给、保底刀片、扩轨器和致命伤害判定。
 
-战场、磁车、机器人和特效均由游戏代码绘制。背景音乐是项目合成的原创循环，音效由 SDK 实时合成。重新生成音乐可运行 `python3 tools/gen_assets.py`；512×512 全出血图标位于 `store/icon.png`（由 `python3 store/gen_icon.py` 生成，并打入 `.gzl` 与 manifest）。
+战场、磁车、机器人和特效均由游戏代码绘制。循环背景音乐、督公音乐与全部音效都是项目合成的原创素材（`assets/music.wav`、`assets/boss.wav`、`assets/sfx_*.wav`），运行时可独立调节音乐与音效音量。重新生成全部音频可运行 `python3 tools/gen_assets.py`；512×512 全出血图标位于 `store/icon.png`（由 `python3 store/gen_icon.py` 生成，并打入 `.gzl` 与 manifest）。
 
 ## 与旧版 R36S 的差异
 
@@ -63,7 +65,9 @@ GIZLET_SDK_SCREENSHOT=$PWD/build/boss.png ./build/host/scrap-storm
 
 ## 验收记录
 
-- 主机：`./scripts/dev.sh test` 通过（`--self-test` 全部用例、aarch64 交叉编译、`.gzl` 打包与 manifest/ELF/CHECKSUMS 校验）；桌面生成全部 12 个调试场景截图，另验证 1024×768 窗口缩放与自动游玩输出（`audio=1 music=1`）。标题页选项、开局/敌群提示横幅、补给计时徽章与磁车改装选项卡片统一使用 `scene.cpp` 中的 `box_text_y` / `text_*_in_box` / `stacked_text_in_box`（基于 `Gfx::text_bounds` 字形墨迹）在矩形内垂直居中。
+- 主机：`./scripts/dev.sh test` 通过（`--self-test` 全部用例、aarch64 交叉编译、`.gzl` 打包与 manifest/ELF/CHECKSUMS 校验）；桌面生成全部 14 个调试场景截图，另验证 1024×768 窗口缩放与自动游玩输出（`audio=1 music=1`）。标题页选项、开局/敌群提示横幅、补给计时徽章与磁车改装选项卡片统一使用 `scene.cpp` 中的 `box_text_y` / `text_*_in_box` / `stacked_text_in_box`（基于 `Gfx::text_bounds` 字形墨迹）在矩形内垂直居中。
+- 主机（0.1.3 音频与设置）：`sdk/scripts/test.sh` 与 `./scripts/dev.sh test` 通过（含设置面板、音量调节/解析、关于页、突进车冲刺、炮台与督公两种弹幕事件自测）；桌面 640×480 生成全部 14 个调试场景截图（含 `settings`、`about`）确认标题五项、设置滑块、关于页与仓库地址、暂停六项及督公弹幕配色；音频开启运行输出 `audio=1 music=1 boss_music=1` 且无素材加载报错。
 - 真机（192.168.43.201，Gizlet OS v0.21.1，Runtime 1，aarch64）：通过 root SSH 用 `gizlet install` 安装 0.1.1（manifest 含 `"icon": "icon.png"`，Launcher 成功加载图标）；`gizlet start io.github.jark006.scrap-storm` 交屏运行后由 Launcher 恢复。通过临时探针包在真实 DRM/OpenGL ES 环境生成标题、战斗、暂停、改装、督公、结算、说明、补给、扩轨等 640×480 截图，确认中文渲染与画布正常。
 - 真机输入与存档：通过 `/dev/uinput` 虚拟手柄走真实 evdev 路径，验证 A 开始游戏、方向键移动、A 释放磁暴、Start 暂停/恢复、Start+Select 退出（进程退出码 0）。挂机游玩至结算写入 12 字节高分存档 `scrap-storm.sav`（`SCRP`、版本 1、分数 `0x0a`）；升级重装 0.1.1 前后存档哈希一致。音频设备与背景音乐初始化无报错。
+- 真机（0.1.3 音频与设置）：通过 root SSH 安装 0.1.3 并用 `gizlet start` 交屏运行，自测通过；运行时打开 `/dev/snd/pcmC0D0p`，会话日志无音频素材加载错误。通过 `/dev/uinput` 虚拟手柄的十字键与左摇杆（`ABS_X`/`ABS_Y`）在标题页进入「设置」，验证摇杆上下切换音量项、左右调节数值，最终 `music=90`、`sfx=70` 写入 `$GIZLET_SAVE_DIR/scrap-storm.cfg`，且 Start+Select 正常退出（测试后已清理临时设置文件）。外放听感（循环衔接、督公音乐切换与各音效响度）仍需现场通过实体扬声器试听确认。
 - 待现场确认：实体按键手感与外放听感（当前通过虚拟手柄与远程日志验证）。

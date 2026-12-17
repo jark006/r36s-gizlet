@@ -58,7 +58,7 @@ aarch64 目标需额外定义 `-DGIZLET_DEVICE_BUILD=1`、使用 `aarch64-linux-
 | `input.hpp` | 输入 | `InputDevice` 包装官方 device-input；`Button`（A 右/B 下/X 上/Y 左）、`Action`、`InputSample`、震动/LED 能力、A/B 标签 |
 | `display.hpp` | 窗口与帧 | raylib 窗口/帧边界、DPI、隐藏状态、截图；设备构建跳过 `CloseWindow` |
 | `gfx.hpp` | 2D 图形与字体 | 固定画布（默认 640×480）自动缩放留边；矩形/旋转矩形/圆/线/纹理/离屏目标；Gizlet Sans 文本与图标；`text_width`/`text_bounds` 文本测量 |
-| `menu.hpp` | 通用游戏菜单 | `GameMenu` 标题/暂停/结算状态机与确认弹窗；`draw_game_menu`/`draw_game_fps` 自适应布局与中英文文案 |
+| `menu.hpp` | 通用游戏菜单 | `GameMenu` 标题/暂停/结算状态机与确认弹窗，可选“设置”条目（`set_settings_enabled` 后返回 `MenuCommand::Settings`）；`draw_game_menu`/`draw_game_fps` 自适应布局与中英文文案 |
 | `game_loop.hpp` | 主循环 | `GameLoop` 管理 BeginDrawing/EndDrawing、输入轮询、固定步长、自动帧数与截图、退出组合键 |
 | `save.hpp` | 存档 | `GIZLET_SAVE_DIR` 路径、原子写入、文本与高分记录 |
 | `audio.hpp` | 音频 | 音效/流式音乐 RAII、合成音调与噪声、`run_music` 查找背景音乐 |

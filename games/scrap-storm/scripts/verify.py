@@ -79,8 +79,21 @@ def check_package(package: Path) -> None:
         mode = (zf.getinfo(entry).external_attr >> 16) & 0o777
         if not mode & 0o111:
             fail(f"{entry} is not executable ({mode:o})")
-        if "assets/music.wav" not in names:
-            fail("missing assets/music.wav")
+        required_assets = {
+            "assets/music.wav", "assets/boss.wav",
+            "assets/sfx_pulse.wav", "assets/sfx_kill.wav", "assets/sfx_pickup.wav",
+            "assets/sfx_upgrade.wav", "assets/sfx_supply.wav", "assets/sfx_blocked.wav",
+            "assets/sfx_hit.wav", "assets/sfx_round.wav", "assets/sfx_over.wav",
+            "assets/sfx_sentry_fire.wav", "assets/sfx_ram_rush.wav",
+            "assets/sfx_boss_fan.wav", "assets/sfx_boss_ring.wav",
+        }
+        missing = sorted(required_assets - set(names))
+        if missing:
+            fail(f"missing assets: {missing}")
+        for asset in sorted(required_assets):
+            data = zf.read(asset)
+            if len(data) < 44 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+                fail(f"{asset} is not a RIFF/WAVE file")
         if toml.get("icon"):
             if "icon.png" not in names:
                 fail("missing icon.png")

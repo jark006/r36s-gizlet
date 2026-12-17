@@ -62,6 +62,9 @@ def main() -> int:
     music = ROOT / "assets" / "music.wav"
     if music.is_file():
         shutil.copyfile(music, stage / "assets" / "music.wav")
+    for wav in sorted((ROOT / "assets").glob("*.wav")):
+        if wav.name != "music.wav":
+            shutil.copyfile(wav, stage / "assets" / wav.name)
 
     icon = toml.get("icon")
     if icon:

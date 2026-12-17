@@ -276,6 +276,12 @@ TEST(game_menu_state_machine)
     menu.update(gizlet::GameScreen::Title, device.input(), 0.016f);
     CHECK(menu.dialog() == gizlet::MenuDialog::None);
     device.apply_sample(sample_with(0, 0));
+    menu.show_help();
+    device.apply_sample(sample_with(gizlet::button_bit(gizlet::Button::A)));
+    CHECK(menu.update(gizlet::GameScreen::Title, device.input(), 0.016f) ==
+          gizlet::MenuCommand::None);
+    CHECK(menu.dialog() == gizlet::MenuDialog::None);
+    device.apply_sample(sample_with(0, 0));
 
     // 暂停页 B 继续，Start 也继续。
     menu = gizlet::GameMenu{};
@@ -305,6 +311,34 @@ TEST(game_menu_state_machine)
     device.apply_sample(sample_with(gizlet::button_bit(gizlet::Button::A)));
     CHECK(menu.update(gizlet::GameScreen::Pause, device.input(), 0.016f) ==
           gizlet::MenuCommand::Exit);
+
+    // 启用设置条目后，标题页第三项返回 Settings 命令。
+    menu = gizlet::GameMenu{};
+    menu.set_settings_enabled(true);
+    CHECK(menu.settings_enabled());
+    for (int i = 0; i < 2; ++i) {
+        device.apply_sample(sample_with(gizlet::button_bit(gizlet::Button::Down)));
+        menu.update(gizlet::GameScreen::Title, device.input(), 0.5f);
+        device.apply_sample(sample_with(0, 0));
+    }
+    device.apply_sample(sample_with(gizlet::button_bit(gizlet::Button::A)));
+    CHECK(menu.update(gizlet::GameScreen::Title, device.input(), 0.016f) ==
+          gizlet::MenuCommand::Settings);
+    device.apply_sample(sample_with(0, 0));
+
+    // 同时启用设置与关于时，标题页依次为开始、帮助、设置、关于、退出。
+    menu = gizlet::GameMenu{};
+    menu.set_settings_enabled(true);
+    menu.set_about_enabled(true);
+    for (int i = 0; i < 3; ++i) {
+        device.apply_sample(sample_with(gizlet::button_bit(gizlet::Button::Down)));
+        menu.update(gizlet::GameScreen::Title, device.input(), 0.5f);
+        device.apply_sample(sample_with(0, 0));
+    }
+    device.apply_sample(sample_with(gizlet::button_bit(gizlet::Button::A)));
+    CHECK(menu.update(gizlet::GameScreen::Title, device.input(), 0.016f) ==
+          gizlet::MenuCommand::About);
+    device.apply_sample(sample_with(0, 0));
 }
 
 TEST(icon_map_and_utf8)

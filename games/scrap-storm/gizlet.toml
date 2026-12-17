@@ -1,6 +1,6 @@
 id = "io.github.jark006.scrap-storm"
 name = "Scrap Storm"
-version = "0.1.2"
+version = "0.1.3"
 kind = "app"
 category = "game"
 description = "Drive a magnet cart through a junkyard, shred robots with orbiting scrap blades, and face the Yard Warden in endless rounds."

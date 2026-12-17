@@ -16,6 +16,8 @@ enum class Choice {
     Start,
     Resume,
     Help,
+    Settings,
+    About,
     Restart,
     Title,
     Exit,
@@ -23,11 +25,16 @@ enum class Choice {
     Accept
 };
 
-std::span<const Choice> rows(GameScreen screen, MenuDialog dialog)
+std::span<const Choice> rows(GameScreen screen, MenuDialog dialog, bool settings_enabled,
+                             bool about_enabled)
 {
     using enum Choice;
     static constexpr std::array<Choice, 3> title{Start, Help, Exit};
+    static constexpr std::array<Choice, 4> title_settings{Start, Help, Settings, Exit};
+    static constexpr std::array<Choice, 4> title_about{Start, Help, About, Exit};
+    static constexpr std::array<Choice, 5> title_all{Start, Help, Settings, About, Exit};
     static constexpr std::array<Choice, 5> pause{Resume, Restart, Help, Title, Exit};
+    static constexpr std::array<Choice, 6> pause_settings{Resume, Restart, Help, Settings, Title, Exit};
     static constexpr std::array<Choice, 3> over{Start, Title, Exit};
     static constexpr std::array<Choice, 1> back{Back};
     static constexpr std::array<Choice, 2> confirm{Back, Accept};
@@ -39,8 +46,20 @@ std::span<const Choice> rows(GameScreen screen, MenuDialog dialog)
     case MenuDialog::None: break;
     }
     switch (screen) {
-    case GameScreen::Title: return title;
-    case GameScreen::Pause: return pause;
+    case GameScreen::Title:
+        if (settings_enabled && about_enabled) {
+            return title_all;
+        }
+        if (settings_enabled) {
+            return title_settings;
+        }
+        if (about_enabled) {
+            return title_about;
+        }
+        return title;
+    case GameScreen::Pause:
+        return settings_enabled ? std::span<const Choice>{pause_settings}
+                                : std::span<const Choice>{pause};
     case GameScreen::Over: return over;
     case GameScreen::Play: return {};
     }
@@ -54,6 +73,8 @@ const char *choice_label(Choice choice, MenuDialog dialog, bool chinese)
     case Start: return chinese ? "开始游戏" : "Start Game";
     case Resume: return chinese ? "继续游戏" : "Resume";
     case Help: return chinese ? "操作说明" : "How to Play";
+    case Settings: return chinese ? "设置" : "Settings";
+    case About: return chinese ? "关于" : "About";
     case Restart: return chinese ? "重新开始" : "Restart";
     case Title: return chinese ? "返回主菜单" : "Main Menu";
     case Exit: return chinese ? "退出游戏" : "Quit Game";
@@ -160,7 +181,7 @@ MenuCommand GameMenu::update(GameScreen screen, const Input &input, float delta)
         return MenuCommand::Resume;
     }
 
-    const auto choices = rows(screen, dialog_);
+    const auto choices = rows(screen, dialog_, settings_enabled_, about_enabled_);
     move(input.move_y, delta, choices.size());
     if (!action_pressed(input, Action::Confirm) || choices.empty()) {
         return MenuCommand::None;
@@ -169,6 +190,8 @@ MenuCommand GameMenu::update(GameScreen screen, const Input &input, float delta)
     case Choice::Start: return MenuCommand::Start;
     case Choice::Resume: return MenuCommand::Resume;
     case Choice::Help: open(MenuDialog::Help); break;
+    case Choice::Settings: return MenuCommand::Settings;
+    case Choice::About: return MenuCommand::About;
     case Choice::Restart: open(MenuDialog::Restart); break;
     case Choice::Title:
         if (screen != GameScreen::Pause) {
@@ -199,7 +222,7 @@ MenuCommand GameMenu::update(GameScreen screen, const Input &input, float delta)
 void draw_game_menu(Gfx &gfx, GameScreen screen, const GameMenu &menu, const MenuCopy &copy,
                     Color accent, std::string_view summary)
 {
-    const auto choices = rows(screen, menu.dialog());
+    const auto choices = rows(screen, menu.dialog(), menu.settings_enabled(), menu.about_enabled());
     if (choices.empty()) {
         return;
     }
@@ -245,38 +268,62 @@ void draw_game_menu(Gfx &gfx, GameScreen screen, const GameMenu &menu, const Men
     case MenuDialog::None: break;
     }
 
+    const bool help = menu.dialog() == MenuDialog::Help;
+    const std::string hint = hint_text(screen, menu.dialog(), chinese);
+    float panel_x = X(84.0f);
+    float panel_y = Y(49.0f);
+    float panel_w = S(472.0f);
+    float panel_h = S(371.0f);
+    const float hint_y = help ? 173.0f + static_cast<float>(copy.help.size()) * 32.0f + 15.0f
+                              : 383.0f;
+    if (help) {
+        const auto width_of = [&](std::string_view text, float scale,
+                                  FontWeight weight = FontWeight::Regular) {
+            const TextBounds bounds = gfx.text_bounds(scale * s, text, weight);
+            return bounds.right - bounds.left;
+        };
+        float content_w = width_of(heading, 2.08f, FontWeight::Bold);
+        content_w = std::max(content_w, width_of(detail, 1.0f));
+        for (const auto &line : copy.help) {
+            content_w = std::max(content_w, width_of(line, 1.0f));
+        }
+        content_w = std::max(content_w, width_of(hint, 0.92f));
+        panel_w = std::clamp(content_w + S(88.0f), S(300.0f), std::min(S(560.0f), width - S(24.0f)));
+        panel_x = (width - panel_w) * 0.5f;
+        panel_h = S(hint_y + 37.0f - 49.0f);
+    }
     gfx.rect(0.0f, 0.0f, width, height, Color{1, 2, 4, 161});
-    gfx.rect(X(84.0f), Y(49.0f), S(472.0f), S(371.0f), kPanel);
-    gfx.rect(X(84.0f), Y(49.0f), S(472.0f), S(3.0f), accent);
+    gfx.rect(panel_x, panel_y, panel_w, panel_h, kPanel);
+    gfx.rect(panel_x, panel_y, panel_w, S(3.0f), accent);
     gfx.text_centered(X(320.0f), Y(66.0f), 2.08f * s, kText, heading, FontWeight::Bold);
     gfx.text_centered(X(320.0f), Y(124.0f), 1.0f * s, kMuted, detail);
-    const bool help = menu.dialog() == MenuDialog::Help;
     if (help) {
         for (std::size_t index = 0; index < copy.help.size(); ++index) {
             gfx.text_centered(X(320.0f), Y(173.0f + static_cast<float>(index) * 32.0f), 1.0f * s,
                               kText, copy.help[index]);
         }
     }
-    const float first =
-        help ? 330.0f : 166.0f + (5.0f - static_cast<float>(choices.size())) * 19.0f;
-    for (std::size_t index = 0; index < choices.size(); ++index) {
-        const float y = first + static_cast<float>(index) * 39.0f;
-        const bool selected = menu.selected() == index;
-        gfx.rect(X(128.0f), Y(y), S(384.0f), S(34.0f), kRow);
-        if (selected) {
-            gfx.rect(X(128.0f), Y(y), S(384.0f), S(34.0f), fade(accent, 0.24f));
-            gfx.rect(X(128.0f), Y(y), S(4.0f), S(34.0f), accent);
+    const float first = 166.0f + (5.0f - static_cast<float>(choices.size())) * 19.0f;
+    const float spacing = choices.size() > 5 ? 35.0f : 39.0f;
+    if (!help) {
+        for (std::size_t index = 0; index < choices.size(); ++index) {
+            const float y = first + static_cast<float>(index) * spacing;
+            const bool selected = menu.selected() == index;
+            gfx.rect(X(128.0f), Y(y), S(384.0f), S(34.0f), kRow);
+            if (selected) {
+                gfx.rect(X(128.0f), Y(y), S(384.0f), S(34.0f), fade(accent, 0.24f));
+                gfx.rect(X(128.0f), Y(y), S(4.0f), S(34.0f), accent);
+            }
+            const std::string_view label = choice_label(choices[index], menu.dialog(), chinese);
+            const FontWeight weight = selected ? FontWeight::Bold : FontWeight::Regular;
+            const float label_scale = 1.0f * s;
+            const TextBounds bounds = gfx.text_bounds(label_scale, label, weight);
+            const float box_center = Y(y) + S(34.0f) * 0.5f;
+            const float label_y = box_center - (bounds.top + bounds.bottom) * 0.5f;
+            gfx.text_centered(X(320.0f), label_y, label_scale, selected ? kText : kMuted, label, weight);
         }
-        const std::string_view label = choice_label(choices[index], menu.dialog(), chinese);
-        const FontWeight weight = selected ? FontWeight::Bold : FontWeight::Regular;
-        const float label_scale = 1.0f * s;
-        const TextBounds bounds = gfx.text_bounds(label_scale, label, weight);
-        const float box_center = Y(y) + S(34.0f) * 0.5f;
-        const float label_y = box_center - (bounds.top + bounds.bottom) * 0.5f;
-        gfx.text_centered(X(320.0f), label_y, label_scale, selected ? kText : kMuted, label, weight);
     }
-    const std::string hint = hint_text(screen, menu.dialog(), chinese);
-    gfx.text_centered(X(320.0f), Y(383.0f), 0.92f * s, kMuted, hint);
+    gfx.text_centered(X(320.0f), Y(hint_y), 0.92f * s, kMuted, hint);
 }
 
 void draw_game_fps(Gfx &gfx, const Clock &clock, Color accent)

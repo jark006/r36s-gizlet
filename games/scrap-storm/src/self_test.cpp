@@ -388,6 +388,150 @@ bool endless_rounds()
                  "a second transition restores blades up to the unlocked capacity and reverses again");
 }
 
+bool settings_and_shots()
+{
+    Game game;
+    Input down;
+    down.move_y = 1.0f;
+    update(game, down, frame, false);
+    update(game, {}, frame, false);
+    update(game, down, frame, false);
+    if (!check(game.menu.selected() == 2 && !game.settings_open, "title menu exposes settings")) {
+        return false;
+    }
+    update(game, press(Action::Confirm), frame, false);
+    if (!check(game.settings_open && game.settings_selected == 0 &&
+               game.settings.music == 70 && game.settings.sfx == 80,
+               "confirming settings opens the volume panel")) {
+        return false;
+    }
+    const auto louder = update(game, press(Action::Right), frame, false);
+    if (!check(louder.settings_changed && !louder.sfx_preview &&
+               game.settings.music == 80 && game.settings.sfx == 80,
+               "right adjusts background music volume")) {
+        return false;
+    }
+    update(game, press(Action::Down), frame, false);
+    const auto quieter = update(game, press(Action::Left), frame, false);
+    if (!check(quieter.settings_changed && quieter.sfx_preview &&
+               game.settings_selected == 1 && game.settings.music == 80 &&
+               game.settings.sfx == 70, "down and left adjust sound effect volume with preview")) {
+        return false;
+    }
+    update(game, {}, frame, false);
+
+    Input stick_left;
+    stick_left.move_x = -0.9f;
+    const auto stick_volume = update(game, stick_left, frame, false);
+    if (!check(stick_volume.settings_changed && stick_volume.sfx_preview &&
+               game.settings.sfx == 60, "left stick adjusts the selected volume")) {
+        return false;
+    }
+    update(game, {}, frame, false);
+    Input stick_up;
+    stick_up.move_y = -0.9f;
+    update(game, stick_up, frame, false);
+    const int selected_after_up = game.settings_selected;
+    update(game, {}, frame, false);
+    Input stick_down;
+    stick_down.move_y = 0.9f;
+    update(game, stick_down, frame, false);
+    if (!check(selected_after_up == 0 && game.settings_selected == 1,
+               "left stick switches the volume row")) {
+        return false;
+    }
+    update(game, {}, frame, false);
+    update(game, press(Action::Right), frame, false);
+    update(game, press(Action::Back), frame, false);
+    update(game, {}, frame, false);
+    update(game, down, frame, false);
+    update(game, {}, frame, false);
+    update(game, press(Action::Confirm), frame, false);
+    if (!check(game.about_open && !game.settings_open && game.menu.selected() == 3,
+               "title menu exposes the about page")) {
+        return false;
+    }
+    update(game, press(Action::Back), frame, false);
+    start_run(game, 5);
+    if (!check(!game.about_open && !game.settings_open && game.screen == GameScreen::Play &&
+               game.settings.music == 80 && game.settings.sfx == 70,
+               "closing settings and about keeps volumes and starting a run preserves them")) {
+        return false;
+    }
+
+    const auto text = format_settings(Settings{35, 55});
+    const Settings parsed = parse_settings(text);
+    const Settings clamped = parse_settings("music=150\nsfx=-5\nunknown=3\r\n");
+    const Settings defaults = parse_settings("");
+    if (!check(parsed.music == 35 && parsed.sfx == 55 && clamped.music == 100 &&
+               clamped.sfx == 0 && defaults.music == 70 && defaults.sfx == 80,
+               "settings text round-trips and clamps invalid values")) {
+        return false;
+    }
+
+    game = Game{};
+    start_run(game, 37);
+    game.spawn_in = 30;
+    game.enemies.clear();
+    game.bolts.clear();
+    Enemy sentry = enemy(EnemyType::Sentry, game.player + Vec{120, 0}, 9);
+    sentry.windup = 0.001f;
+    sentry.charge = {1, 0};
+    game.enemies.push_back(sentry);
+    const auto shot = update(game, {}, frame, false);
+    if (!check(shot.sentry_shots == 1 && shot.boss_fan_shots == 0 && shot.boss_ring_shots == 0 &&
+               game.bolts.size() == 1 && game.bolts.front().kind == BoltKind::Sentry,
+               "sentries report their own firing sound event")) {
+        return false;
+    }
+
+    start_run(game, 37);
+    game.spawn_in = 30;
+    game.enemies.clear();
+    game.bolts.clear();
+    Enemy ram = enemy(EnemyType::Ram, game.player + Vec{120, 0}, 9);
+    ram.windup = 0.001f;
+    ram.charge = {1, 0};
+    game.enemies.push_back(ram);
+    const auto rush = update(game, {}, frame, false);
+    if (!check(rush.ram_rushes == 1 && game.enemies.front().rush > 0 && game.bolts.empty(),
+               "ram dash start reports its own sound event")) {
+        return false;
+    }
+
+    start_run(game, 37);
+    game.spawn_in = 30;
+    game.enemies.clear();
+    game.bolts.clear();
+    Enemy boss = enemy(EnemyType::Boss, game.player + Vec{150, 0}, 100);
+    boss.windup = 0.001f;
+    boss.charge = {1, 0};
+    boss.alternate = false;
+    game.enemies.push_back(boss);
+    const auto fan = update(game, {}, frame, false);
+    if (!check(fan.boss_fan_shots == 5 && fan.boss_ring_shots == 0 && game.bolts.size() == 5 &&
+               std::ranges::all_of(game.bolts, [](const Bolt &bolt) {
+                   return bolt.kind == BoltKind::BossFan;
+               }), "boss fan pattern reports its own firing sound event")) {
+        return false;
+    }
+
+    start_run(game, 37);
+    game.spawn_in = 30;
+    game.enemies.clear();
+    game.bolts.clear();
+    boss = enemy(EnemyType::Boss, game.player + Vec{150, 0}, 100);
+    boss.windup = 0.001f;
+    boss.charge = {1, 0};
+    boss.alternate = true;
+    game.enemies.push_back(boss);
+    const auto ring = update(game, {}, frame, false);
+    return check(ring.boss_ring_shots == 10 && ring.boss_fan_shots == 0 && game.bolts.size() == 10 &&
+                 std::ranges::all_of(game.bolts, [](const Bolt &bolt) {
+                     return bolt.kind == BoltKind::BossRing;
+                 }), "boss radial pattern reports a different firing sound event");
+}
+
 bool camera_and_movement()
 {
     Game game;
@@ -429,7 +573,8 @@ bool autoplay_round()
 int self_test()
 {
     const bool passed = menu_and_combat() & damage_and_supplies() & wide_orbit_supply() & last_blade() &
-                        endless_rounds() & camera_and_movement() & autoplay_round();
+                        endless_rounds() & settings_and_shots() & camera_and_movement() &
+                        autoplay_round();
     if (passed) {
         std::puts("scrap-storm self-test OK");
     }

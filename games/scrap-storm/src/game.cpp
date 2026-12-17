@@ -1,6 +1,7 @@
 #include "game.hpp"
 
 #include <algorithm>
+#include <charconv>
 #include <cmath>
 #include <utility>
 
@@ -166,14 +167,24 @@ void arrivals(Game &game, Events &events)
         (0.86f + 0.28f * fraction(game.rng));
 }
 
-void fire(Game &game, Vec origin, float angle, float speed)
+void spawn_bolt(Game &game, Vec origin, float angle, float speed, BoltKind kind)
 {
     if (game.bolts.size() < bolt_limit) {
-        game.bolts.push_back({origin, dir(angle) * speed});
+        game.bolts.push_back({origin, dir(angle) * speed, 2.8f, kind});
     }
 }
 
-Vec enemy_motion(Game &game, Enemy &enemy, Vec target)
+void fire(Game &game, Events &events, Vec origin, float angle, float speed, BoltKind kind)
+{
+    spawn_bolt(game, origin, angle, speed, kind);
+    switch (kind) {
+    case BoltKind::Sentry: ++events.sentry_shots; break;
+    case BoltKind::BossFan: ++events.boss_fan_shots; break;
+    case BoltKind::BossRing: ++events.boss_ring_shots; break;
+    }
+}
+
+Vec enemy_motion(Game &game, Enemy &enemy, Vec target, Events &events)
 {
     const auto &spec = enemy_specs[index(enemy.type)];
     const bool enraged = enemy.health <= enemy.max_health / 2;
@@ -185,9 +196,11 @@ Vec enemy_motion(Game &game, Enemy &enemy, Vec target)
         switch (enemy.type) {
         case EnemyType::Ram:
             enemy.rush = 0.46f;
+            ++events.ram_rushes;
             break;
         case EnemyType::Sentry:
-            fire(game, enemy.p, std::atan2(enemy.charge.y, enemy.charge.x), 159);
+            fire(game, events, enemy.p, std::atan2(enemy.charge.y, enemy.charge.x), 159,
+                 BoltKind::Sentry);
             enemy.action = 2.35f;
             break;
         case EnemyType::Boss: {
@@ -195,11 +208,12 @@ Vec enemy_motion(Game &game, Enemy &enemy, Vec target)
             if (enemy.alternate) {
                 const float turn = enraged ? 0.18f : 0.0f;
                 for (int i = 0; i < 10; ++i) {
-                    fire(game, enemy.p, aim + turn + i * tau / 10, 134);
+                    fire(game, events, enemy.p, aim + turn + i * tau / 10, 134,
+                         BoltKind::BossRing);
                 }
             } else {
                 for (int i = -2; i <= 2; ++i) {
-                    fire(game, enemy.p, aim + i * 0.19f, 192);
+                    fire(game, events, enemy.p, aim + i * 0.19f, 192, BoltKind::BossFan);
                 }
             }
             enemy.alternate = !enemy.alternate;
@@ -248,7 +262,7 @@ Vec enemy_motion(Game &game, Enemy &enemy, Vec target)
     return enemy.direction * spec.speed;
 }
 
-void move_enemies(Game &game)
+void move_enemies(Game &game, Events &events)
 {
     const float pace = 1 + std::min(0.16f, 0.045f * difficulty(game));
     // Resolve gently so a pack can crowd the cart without overlapping into one sprite.
@@ -279,7 +293,7 @@ void move_enemies(Game &game)
             push = push - separation;
             other.p = other.p + separation;
         }
-        const Vec velocity = enemy_motion(game, enemy, game.player - enemy.p);
+        const Vec velocity = enemy_motion(game, enemy, game.player - enemy.p, events);
         enemy.p = enemy.p + velocity * (step * pace) + push;
         enemy.p = in_yard(enemy.p, spec.radius * 0.70f);
     }
@@ -634,6 +648,65 @@ void upgrade(Game &game, Events &events)
     }
 }
 
+constexpr int settings_step = 10;
+
+void adjust_setting(Game &game, int direction, Events &events)
+{
+    int &value = game.settings_selected == 0 ? game.settings.music : game.settings.sfx;
+    const int next = std::clamp(value + direction * settings_step, 0, 100);
+    if (next != value) {
+        value = next;
+        events.settings_changed = true;
+        events.sfx_preview = game.settings_selected == 1;
+    }
+}
+
+void update_settings(Game &game, const gizlet::Input &input, float delta, Events &events)
+{
+    if (gizlet::action_pressed(input, Action::Back) ||
+        gizlet::action_pressed(input, Action::Confirm)) {
+        game.settings_open = false;
+        game.settings_axis_x = 0;
+        game.settings_axis_y = 0;
+        game.settings_repeat = 0;
+        return;
+    }
+    int vertical = (input.move_y > 0.55f) - (input.move_y < -0.55f);
+    if (vertical == 0 && gizlet::action_pressed(input, Action::Down)) {
+        vertical = 1;
+    } else if (vertical == 0 && gizlet::action_pressed(input, Action::Up)) {
+        vertical = -1;
+    }
+    if (vertical == 0) {
+        game.settings_axis_y = 0;
+    } else if (vertical != game.settings_axis_y) {
+        game.settings_selected = (game.settings_selected + 1) % 2;
+        game.settings_axis_y = vertical;
+    }
+    int horizontal = (input.move_x > 0.55f) - (input.move_x < -0.55f);
+    if (horizontal == 0 && gizlet::action_pressed(input, Action::Right)) {
+        horizontal = 1;
+    } else if (horizontal == 0 && gizlet::action_pressed(input, Action::Left)) {
+        horizontal = -1;
+    }
+    if (horizontal == 0) {
+        game.settings_axis_x = 0;
+        game.settings_repeat = 0;
+        return;
+    }
+    if (horizontal != game.settings_axis_x) {
+        game.settings_axis_x = horizontal;
+        game.settings_repeat = 0.38f;
+        adjust_setting(game, horizontal, events);
+    } else {
+        game.settings_repeat -= delta;
+        if (game.settings_repeat <= 0) {
+            game.settings_repeat = 0.10f;
+            adjust_setting(game, horizontal, events);
+        }
+    }
+}
+
 void update_choice(Game &game, const gizlet::Input &input, float delta, bool autoplay, Events &events)
 {
     if (autoplay) {
@@ -755,7 +828,7 @@ void tick(Game &game, Controls controls, Events &events)
     game.recoil = game.recoil * (1 - 10 * step);
 
     arrivals(game, events);
-    move_enemies(game);
+    move_enemies(game, events);
     update_supplies(game, events);
     const float rotation = 2.92f * (1 + 0.18f * game.ranks[index(Upgrade::Rotor)]) * step;
     const float orbit_rotation = game.blades_clockwise ? rotation : -rotation;
@@ -812,6 +885,7 @@ void start_run(Game &game, std::uint32_t seed)
     Game next;
     next.screen = GameScreen::Play;
     next.best = game.best;
+    next.settings = game.settings;
     next.rng = seed == 0 ? 1 : seed;
     // Choose the opening direction without advancing the spawn and supply sequence.
     auto direction_seed = next.rng;
@@ -830,7 +904,20 @@ void start_run(Game &game, std::uint32_t seed)
 Events update(Game &game, const gizlet::Input &input, float delta, bool autoplay)
 {
     Events events{};
+    if (game.about_open) {
+        if (gizlet::action_pressed(input, Action::Back) ||
+            gizlet::action_pressed(input, Action::Confirm)) {
+            game.about_open = false;
+        }
+        return events;
+    }
+    if (game.settings_open) {
+        update_settings(game, input, delta, events);
+        return events;
+    }
     if (game.screen != GameScreen::Play) {
+        game.menu.set_settings_enabled(true);
+        game.menu.set_about_enabled(true);
         MenuCommand command = game.menu.update(game.screen, input, delta);
         if (autoplay && game.screen == GameScreen::Title && command == MenuCommand::None) {
             if ((game.demo_time += delta) >= 0.55f) {
@@ -842,6 +929,16 @@ Events update(Game &game, const gizlet::Input &input, float delta, bool autoplay
         case MenuCommand::Resume: game.screen = GameScreen::Play; game.menu = {}; break;
         case MenuCommand::Title: game.screen = GameScreen::Title; game.menu = {}; break;
         case MenuCommand::Exit: game.quit = true; break;
+        case MenuCommand::Settings:
+            game.settings_open = true;
+            game.settings_selected = 0;
+            game.settings_axis_x = 0;
+            game.settings_axis_y = 0;
+            game.settings_repeat = 0;
+            break;
+        case MenuCommand::About:
+            game.about_open = true;
+            break;
         case MenuCommand::None: break;
         }
         return events;
@@ -880,6 +977,18 @@ bool debug_state(Game &game, std::string_view state)
     }
     if (state == "help") {
         game.menu.show_help();
+        return true;
+    }
+    if (state == "settings") {
+        game.settings_open = true;
+        game.settings_selected = 0;
+        game.settings_axis_x = 0;
+        game.settings_axis_y = 0;
+        game.settings_repeat = 0;
+        return true;
+    }
+    if (state == "about") {
+        game.about_open = true;
         return true;
     }
     if (state != "play" && state != "pause" && state != "upgrade" && state != "boss" &&
@@ -937,7 +1046,8 @@ bool debug_state(Game &game, std::string_view state)
         game.enemies.back().charge = game.enemies.back().direction;
         game.enemies.back().windup = 0.46f;
         for (int i = 0; i < 6; ++i) {
-            fire(game, center + Vec{130.0f - i * 16, -8.0f + i * 18}, 2.6f, 132);
+            spawn_bolt(game, center + Vec{130.0f - i * 16, -8.0f + i * 18}, 2.6f, 132,
+                       BoltKind::BossFan);
         }
         game.pulse_origin = game.player;
         game.pulse_effect = 0.28f;
@@ -967,6 +1077,46 @@ bool debug_state(Game &game, std::string_view state)
         finish(game, events);
     }
     return true;
+}
+
+std::string format_settings(const Settings &settings)
+{
+    return "music=" + std::to_string(std::clamp(settings.music, 0, 100)) + "\n" +
+           "sfx=" + std::to_string(std::clamp(settings.sfx, 0, 100)) + "\n";
+}
+
+Settings parse_settings(std::string_view text)
+{
+    Settings settings;
+    while (!text.empty()) {
+        const auto line_end = text.find('\n');
+        const std::string_view line = text.substr(0, line_end);
+        text = line_end == std::string_view::npos ? std::string_view{} : text.substr(line_end + 1);
+        const auto equals = line.find('=');
+        if (equals == std::string_view::npos) {
+            continue;
+        }
+        const std::string_view key = line.substr(0, equals);
+        std::string_view value = line.substr(equals + 1);
+        while (!value.empty() && (value.back() == '\r' || value.back() == ' ')) {
+            value.remove_suffix(1);
+        }
+        while (!value.empty() && value.front() == ' ') {
+            value.remove_prefix(1);
+        }
+        int parsed{};
+        const auto result = std::from_chars(value.data(), value.data() + value.size(), parsed);
+        if (result.ec != std::errc{} || result.ptr != value.data() + value.size()) {
+            continue;
+        }
+        const int clamped = std::clamp(parsed, 0, 100);
+        if (key == "music") {
+            settings.music = clamped;
+        } else if (key == "sfx") {
+            settings.sfx = clamped;
+        }
+    }
+    return settings;
 }
 
 } // namespace scrap

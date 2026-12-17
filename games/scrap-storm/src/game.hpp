@@ -6,6 +6,7 @@
 #include <array>
 #include <cstdint>
 #include <optional>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -99,15 +100,28 @@ struct Enemy {
     float orbit_guard{};
     bool alternate{};
 };
-struct Bolt { Vec p, velocity; float life{2.8f}; };
+enum class BoltKind { Sentry, BossFan, BossRing };
+struct Bolt { Vec p, velocity; float life{2.8f}; BoltKind kind{BoltKind::Sentry}; };
 struct Salvage { Vec p; int value; };
 struct Spark { Vec p, velocity; float life; bool blue; };
 struct SupplyDrop { Vec p; Supply type; float life; };
 struct Boost { float life{}, fire_in{}, trace{}; Vec from{}, to{}; };
 
+struct Settings {
+    int music{70};
+    int sfx{80};
+};
+
 struct Game {
     gizlet::GameScreen screen{gizlet::GameScreen::Title};
     gizlet::GameMenu menu;
+    Settings settings;
+    bool settings_open{};
+    int settings_selected{};
+    int settings_axis_x{};
+    int settings_axis_y{};
+    float settings_repeat{};
+    bool about_open{};
     bool quit{};
     bool choosing{};
     bool selection_ready{};
@@ -165,6 +179,10 @@ struct Game {
 struct Events {
     int kills{};
     int pickups{};
+    int sentry_shots{};
+    int boss_fan_shots{};
+    int boss_ring_shots{};
+    int ram_rushes{};
     bool pulse{};
     bool hit{};
     bool upgrade{};
@@ -173,6 +191,8 @@ struct Events {
     bool supplied{};
     bool blocked{};
     bool ended{};
+    bool settings_changed{};
+    bool sfx_preview{};
 };
 
 template<typename Enum> constexpr std::size_t index(Enum value)
@@ -229,6 +249,8 @@ Events update(Game &game, const gizlet::Input &input, float delta, bool autoplay
 bool debug_state(Game &game, std::string_view state);
 int self_test();
 void render(const Game &game, gizlet::Gfx &gfx, const gizlet::Clock &clock, bool autoplay);
+std::string format_settings(const Settings &settings);
+Settings parse_settings(std::string_view text);
 
 } // namespace scrap
 

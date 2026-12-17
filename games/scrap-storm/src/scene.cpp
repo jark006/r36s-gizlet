@@ -409,8 +409,10 @@ void draw_fight(const Game &game, Gfx &gfx, Vec origin)
             continue;
         }
         const float a = std::atan2(bolt.velocity.y, bolt.velocity.x);
-        tile(gfx, bolt.p, 16, 8, a, alpha(red, 0.31f));
-        tile(gfx, bolt.p, 10, 4, a, red);
+        const Color bolt_color = bolt.kind == BoltKind::BossFan ? orange :
+            bolt.kind == BoltKind::BossRing ? violet : red;
+        tile(gfx, bolt.p, 16, 8, a, alpha(bolt_color, 0.31f));
+        tile(gfx, bolt.p, 10, 4, a, bolt_color);
         tile(gfx, bolt.p + polar(a, 2), 4, 2, a, text);
     }
     if (game.pulse_effect > 0) {
@@ -616,12 +618,12 @@ void draw_title(const Game &game, Gfx &gfx)
     chevrons(gfx, 43, 72, 12, gold);
     gfx.text(40, 84, 2.75f, text, "废铁磁暴");
     gfx.text(45, 148, 1.05f, muted, "收废铁，改磁车，迎战督公。");
-    constexpr std::array entries{"开始游戏", "操作说明", "退出游戏"};
-    constexpr float row_height = 37.0f;
-    constexpr float label_scale = 1.16f;
+    constexpr std::array entries{"开始游戏", "操作说明", "设置", "关于", "退出游戏"};
+    constexpr float row_height = 32.0f;
+    constexpr float label_scale = 1.08f;
     constexpr float key_scale = 1.0f;
     for (std::size_t i = 0; i < entries.size(); ++i) {
-        const float y = 205 + static_cast<float>(i) * 48;
+        const float y = 182 + static_cast<float>(i) * 35;
         const bool selected = i == game.menu.selected();
         gfx.rect(44, y, 218, row_height, selected ? unit_color(0.13f, 0.26f, 0.26f) : ink);
         gfx.rect(44, y, 4, row_height, selected ? mint : steel);
@@ -632,9 +634,59 @@ void draw_title(const Game &game, Gfx &gfx)
     }
     char label[48];
     std::snprintf(label, sizeof(label), "最高分 %d", game.best);
-    gfx.text(45, 368, 1, gold, label);
+    gfx.text(45, 370, 1, gold, label);
     gfx.text(45, 438, 0.95f, muted, "上下选择    A 确认    B 退出");
     chevrons(gfx, 529, 409, 8, alpha(gold, 0.7f));
+}
+
+void draw_settings(const Game &game, Gfx &gfx)
+{
+    gfx.rect(0, 0, width, height, alpha(ink, 0.82f));
+    gfx.rect(104, 84, 432, 312, panel);
+    gfx.rect(104, 84, 432, 3, mint);
+    gfx.text_centered(320, 100, 1.85f, text, "设置");
+    constexpr std::array names{"背景音乐", "常规音效"};
+    for (std::size_t i = 0; i < names.size(); ++i) {
+        const bool selected = game.settings_selected == static_cast<int>(i);
+        const int value = i == 0 ? game.settings.music : game.settings.sfx;
+        const float y = 160.0f + static_cast<float>(i) * 88.0f;
+        gfx.rect(126, y, 388, 72, selected ? unit_color(0.12f, 0.23f, 0.23f) : ink);
+        gfx.rect(126, y, 3, 72, selected ? mint : steel);
+        text_left_in_box(gfx, 144, y + 8, 28, 1.14f, selected ? mint : text, names[i]);
+        char label[16];
+        std::snprintf(label, sizeof(label), "%d%%", value);
+        text_right_in_box(gfx, 496, y + 8, 28, 1.08f, selected ? mint : text, label);
+        gfx.rect(144, y + 46, 352, 8, steel);
+        gfx.rect(144, y + 46, 352.0f * static_cast<float>(value) / 100.0f, 8,
+                 selected ? mint : alpha(mint, 0.62f));
+        if (value > 0) {
+            gfx.rect(144 + 352.0f * static_cast<float>(value) / 100.0f - 2, y + 42, 4, 16,
+                     selected ? text : muted);
+        }
+    }
+    gfx.text_centered(320, 356, 0.95f, muted, "上下选择   左右调节    A 或 B 返回");
+}
+
+void draw_about(Gfx &gfx)
+{
+    gfx.rect(0, 0, width, height, alpha(ink, 0.82f));
+    gfx.rect(104, 84, 432, 312, panel);
+    gfx.rect(104, 84, 432, 3, mint);
+    gfx.text_centered(320, 98, 2.0f, text, "关于");
+    constexpr std::array lines{
+        "驾驶磁铁小车在废车场旋转废铁刀片，",
+        "拆解来袭机器人，拾取废铁改装车辆，",
+        "每轮 3 分 30 秒迎战废场督公。",
+    };
+    for (std::size_t i = 0; i < lines.size(); ++i) {
+        text_centered_in_box(gfx, 104, 148.0f + static_cast<float>(i) * 28.0f, 432, 28, 1.2f,
+                             text, lines[i]);
+    }
+    gfx.rect(154, 252, 332, 1, steel);
+    text_centered_in_box(gfx, 104, 264, 432, 30, 1.2f, muted, "GitHub");
+    text_centered_in_box(gfx, 104, 302, 432, 30, 1.2f, mint,
+                         "https://github.com/jark006/r36s-gizlet");
+    gfx.text_centered(320, 354, 1.2f, muted, "A 或 B 返回");
 }
 
 void draw_menu(const Game &game, Gfx &gfx)
@@ -674,6 +726,12 @@ void render(const Game &game, Gfx &gfx, const gizlet::Clock &clock, bool autopla
     } else if (game.screen != GameScreen::Play &&
                (game.screen != GameScreen::Title || game.menu.dialog() != gizlet::MenuDialog::None)) {
         draw_menu(game, gfx);
+    }
+    if (game.settings_open) {
+        draw_settings(game, gfx);
+    }
+    if (game.about_open) {
+        draw_about(gfx);
     }
     gfx.end();
 }
