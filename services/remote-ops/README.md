@@ -2,6 +2,8 @@
 
 把 RemoteOps Agent 打包为 Gizlet OS 后台服务（`kind = "service"`，ID `io.github.jark006.remote-ops`）。安装后由 systemd 管理，开机自动启动，替代手工上传并在 `/tmp` 运行的临时 agent。
 
+- 版本号与 RemoteOps 项目对齐（当前 `2.0.1`，见 `gizlet.toml`），由 `scripts/build.sh` 以 `RO_VERSION` 宏编入设置程序，在界面标题与使用说明页显示
+- 内置“使用说明”页面：引导用户在电脑上从 <https://github.com/jark006/RemoteOps> 安装对应架构的 RemoteOps Proxy，并给出连接本机的 `remote-ops-proxy --remote <device-ip>:<端口>` 命令
 - 包内入口：`bin/remote-ops-service`（静态 aarch64，读取配置后 `exec` 包内 `bin/remote-ops-agent`）
 - 设置程序：`bin/remote-ops-settings`（动态链接 Runtime 1 的 `libraylib.so.600`，640×480 全屏界面）
 - 运行时目录：`/opt/gizlet/services/io.github.jark006.remote-ops/`（系统布局，由 Gizlet OS 决定）
@@ -13,7 +15,7 @@
 
 ```sh
 ./scripts/dev.sh test      # 主机配置单测、交叉编译、打包 dist/*.gzl 并校验包结构
-./scripts/dev.sh package   # 生成 dist/io.github.jark006.remote-ops-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+./scripts/dev.sh package   # 生成 dist/io.github.jark006.remote-ops-2.0.1-aarch64-unknown-linux-gnu-lite.gzl
 ./scripts/dev.sh build     # 只编译 build/bin/ 下的二进制
 ```
 
@@ -23,7 +25,7 @@
 
 ```sh
 # 在掌机（ssh root@192.168.43.201）上：
-gizlet install /tmp/io.github.jark006.remote-ops-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+gizlet install /tmp/io.github.jark006.remote-ops-2.0.1-aarch64-unknown-linux-gnu-lite.gzl
 
 gizlet service list
 gizlet service status io.github.jark006.remote-ops
@@ -49,6 +51,7 @@ gizlet start io.github.jark006.remote-ops
 - **重启服务**：调用 `gizlet service restart`
 - **监听端口**：数字键盘编辑，范围 1024–65535（默认 8022，主机固定 `0.0.0.0`）
 - **连接密钥（PSK）**：屏幕键盘输入自定义密钥；留空保存即恢复使用 RemoteOps 内置默认 PSK
+- **使用说明**：显示在电脑上安装 RemoteOps Proxy 的仓库链接 <https://github.com/jark006/RemoteOps>、连接本机的示例命令与自定义 PSK 提示，按 A/B 返回
 - **退出设置**：返回启动器
 - 界面语言跟随 `GIZLET_LANG`（`zh-CN` 中文，其他为英文）；字体取自 `GIZLET_FONT_DIR` 的 `GizletSans-*.ttf`
 - 配置变更保存后，若服务正在运行会自动重启使其生效
@@ -98,12 +101,13 @@ psk=
 
 ## 真机验证记录（2026-12-18，R36S / Gizlet OS v0.21.1）
 
-- `gizlet install` 成功替换了 `/tmp` 下的临时 agent：服务 `running`、`starts at boot: yes`、UID 20002、capabilities 无，进程为 `remote-ops-agent --listen 0.0.0.0:8022`，`ss` 确认监听 `0.0.0.0:8022`
+- 0.1.0 首次安装成功替换了 `/tmp` 下的临时 agent：服务 `running`、`starts at boot: yes`、UID 20002、capabilities 无，进程为 `remote-ops-agent --listen 0.0.0.0:8022`，`ss` 确认监听 `0.0.0.0:8022`
+- 2.0.1 升级安装成功（保留原有 `config`、开机设置与运行状态）；`gizlet service list` 显示 `2.0.1 running enabled`
 - RemoteOps `remote_probe`（192.168.43.201:8022）连接成功，agent 2.0.1、协议 v4
-- `gizlet start io.github.jark006.remote-ops` 交屏成功，设置程序退出码 0，启动器正常恢复；640×480 中文界面截图确认标题、状态、菜单、数字键盘与屏幕键盘渲染正常
+- `gizlet start io.github.jark006.remote-ops` 交屏成功，设置程序退出码 0，启动器正常恢复；640×480 中文界面截图确认主界面显示 `v2.0.1` 与六项菜单，“使用说明”页显示 <https://github.com/jark006/RemoteOps>、`remote-ops-proxy --remote <device-ip>:8022` 与 `--psk` 提示，A/B 返回并可从“退出设置”项退出
 - 通过界面将监听端口 8022 改为 18022：配置写入 `config`，服务自动重启并改听 18022；再通过界面改回 8022 成功
 - 通过界面“停止服务 / 启动服务”确认状态切换、PID 更新与 toast 提示正常
-- 临时写入 `/data/device/settings/power.ini` 关闭空闲休眠以便联调，测试后已删除恢复默认；`/tmp/remote-ops` 临时目录已清理
+- 临时写入 `/data/device/settings/power.ini` 关闭空闲休眠以便联调，测试后已删除恢复默认；`/tmp/remote-ops` 与测试截图已清理
 
 未覆盖：真机重启后的自启动实测、物理手柄按键输入（界面操作通过启动器脚本驱动）、自定义 PSK 保存后的 RemoteOps 握手、Store 上架安装。
 

@@ -11,6 +11,9 @@
 #include <unistd.h>
 
 #define DEFAULT_SERVICE_ID "io.github.jark006.remote-ops"
+#ifndef RO_VERSION
+#define RO_VERSION "dev"
+#endif
 
 enum { LANG_EN = 0, LANG_ZH = 1 };
 
@@ -28,8 +31,17 @@ enum StrId {
     S_PSK,
     S_PSK_DEFAULT,
     S_PSK_CUSTOM,
+    S_GUIDE,
     S_EXIT,
     S_HINT_MAIN,
+    S_HINT_GUIDE,
+    S_GUIDE_TITLE,
+    S_GUIDE_STEP1,
+    S_GUIDE_URL,
+    S_GUIDE_STEP2,
+    S_GUIDE_IP_HINT,
+    S_GUIDE_STEP3,
+    S_GUIDE_STEP4,
     S_HINT_EDIT,
     S_EDIT_PORT,
     S_EDIT_PSK,
@@ -64,8 +76,17 @@ static const char *const kStr[S_COUNT][2] = {
     [S_PSK] = {"Connection key", "连接密钥"},
     [S_PSK_DEFAULT] = {"Default (built-in)", "默认（内置）"},
     [S_PSK_CUSTOM] = {"Custom", "自定义"},
+    [S_GUIDE] = {"Setup guide", "使用说明"},
     [S_EXIT] = {"Exit settings", "退出设置"},
     [S_HINT_MAIN] = {"D-pad Select  A Confirm  B Back", "方向键 选择  A 确认  B 返回"},
+    [S_HINT_GUIDE] = {"B Back", "B 返回"},
+    [S_GUIDE_TITLE] = {"Connect a RemoteOps proxy", "连接 RemoteOps 代理"},
+    [S_GUIDE_STEP1] = {"1. Install the matching RemoteOps Proxy on your computer:", "1. 在电脑上安装对应系统的 RemoteOps Proxy："},
+    [S_GUIDE_URL] = {"https://github.com/jark006/RemoteOps", "https://github.com/jark006/RemoteOps"},
+    [S_GUIDE_STEP2] = {"2. Start the proxy and connect to this device:", "2. 启动代理并连接本机："},
+    [S_GUIDE_IP_HINT] = {"(replace <device-ip> with this handheld's IP)", "（将 <device-ip> 替换为掌机 IP，端口同上）"},
+    [S_GUIDE_STEP3] = {"3. Add --psk to the proxy if a custom connection key is set.", "3. 如设置了自定义连接密钥，在代理参数中追加 --psk。"},
+    [S_GUIDE_STEP4] = {"4. Control this handheld through the proxy's MCP tools.", "4. 通过代理的 MCP 工具访问和操作掌机。"},
     [S_HINT_EDIT] = {"D-pad Move  A Enter  B Cancel", "方向键 移动  A 输入  B 取消"},
     [S_EDIT_PORT] = {"Edit listen port", "编辑监听端口"},
     [S_EDIT_PSK] = {"Edit connection key", "编辑连接密钥"},
@@ -110,7 +131,7 @@ enum Key {
     K_B,
 };
 
-enum Mode { MODE_MAIN, MODE_KEYBOARD };
+enum Mode { MODE_MAIN, MODE_KEYBOARD, MODE_GUIDE };
 enum KbMode { KB_PORT, KB_PSK };
 enum ToastKind { TOAST_NONE, TOAST_OK, TOAST_ERR };
 enum ActKind { ACT_WAIT, ACT_UP, ACT_DOWN, ACT_LEFT, ACT_RIGHT, ACT_A, ACT_B, ACT_SHOT, ACT_QUIT };
@@ -407,6 +428,9 @@ static void activate_main(struct App *a)
         open_keyboard(a, KB_PSK);
         break;
     case 4:
+        a->mode = MODE_GUIDE;
+        break;
+    case 5:
     default:
         a->exit_requested = 1;
         break;
@@ -418,10 +442,10 @@ static void handle_key(struct App *a, int key)
     if (a->mode == MODE_MAIN) {
         switch (key) {
         case K_UP:
-            a->focus = (a->focus + 4) % 5;
+            a->focus = (a->focus + 5) % 6;
             break;
         case K_DOWN:
-            a->focus = (a->focus + 1) % 5;
+            a->focus = (a->focus + 1) % 6;
             break;
         case K_A:
             activate_main(a);
@@ -431,6 +455,12 @@ static void handle_key(struct App *a, int key)
             break;
         default:
             break;
+        }
+        return;
+    }
+    if (a->mode == MODE_GUIDE) {
+        if (key == K_A || key == K_B) {
+            a->mode = MODE_MAIN;
         }
         return;
     }
@@ -743,7 +773,9 @@ static void draw_main(struct App *a, float s)
 
     ClearBackground(bg);
     draw_text_c(a->font_title, tr(a->zh, S_TITLE), margin, 18.0f * s, title, 1.0f, text);
-    draw_text_right(a->font_body, tr(a->zh, S_SUBTITLE), (float)W - margin, 26.0f * s, small, 0.5f, dim);
+    char subtitle[128];
+    snprintf(subtitle, sizeof(subtitle), "%s  v%s", tr(a->zh, S_SUBTITLE), RO_VERSION);
+    draw_text_right(a->font_body, subtitle, (float)W - margin, 26.0f * s, small, 0.5f, dim);
 
     float panel_y = 64.0f * s;
     float panel_h = 60.0f * s;
@@ -765,20 +797,21 @@ static void draw_main(struct App *a, float s)
     snprintf(listen_text, sizeof(listen_text), "0.0.0.0:%d", port > 0 ? port : RO_DEFAULT_PORT);
     draw_text_right(a->font_body, listen_text, (float)W - margin - 14.0f * s, panel_y + 8.0f * s, small, 0.5f, dim);
 
-    const char *labels[5];
+    const char *labels[6];
     char port_value[16];
     snprintf(port_value, sizeof(port_value), "%d", port > 0 ? port : RO_DEFAULT_PORT);
-    const char *values[5] = {NULL, NULL, port_value, a->cfg.psk[0] != '\0' ? tr(a->zh, S_PSK_CUSTOM) : tr(a->zh, S_PSK_DEFAULT), NULL};
+    const char *values[6] = {NULL, NULL, port_value, a->cfg.psk[0] != '\0' ? tr(a->zh, S_PSK_CUSTOM) : tr(a->zh, S_PSK_DEFAULT), NULL, NULL};
     labels[0] = a->running ? tr(a->zh, S_STOP) : tr(a->zh, S_START);
     labels[1] = tr(a->zh, S_RESTART);
     labels[2] = tr(a->zh, S_PORT);
     labels[3] = tr(a->zh, S_PSK);
-    labels[4] = tr(a->zh, S_EXIT);
+    labels[4] = tr(a->zh, S_GUIDE);
+    labels[5] = tr(a->zh, S_EXIT);
 
-    float row_y = panel_y + panel_h + 14.0f * s;
-    float row_h = 42.0f * s;
-    float row_gap = 5.0f * s;
-    for (int i = 0; i < 5; i++) {
+    float row_y = panel_y + panel_h + 10.0f * s;
+    float row_h = 38.0f * s;
+    float row_gap = 4.0f * s;
+    for (int i = 0; i < 6; i++) {
         Rectangle rec = {margin, row_y, (float)W - 2.0f * margin, row_h};
         int selected = a->focus == i;
         DrawRectangleRounded(rec, 0.2f, 8, selected ? accent : panel);
@@ -786,9 +819,9 @@ static void draw_main(struct App *a, float s)
             DrawRectangleRoundedLinesEx(rec, 0.2f, 8, 1.0f, border);
         }
         Color label_color = selected ? white : text;
-        draw_text_c(a->font_body, labels[i], margin + 16.0f * s, row_y + 10.0f * s, body, 0.5f, label_color);
+        draw_text_c(a->font_body, labels[i], margin + 16.0f * s, row_y + 9.0f * s, body, 0.5f, label_color);
         if (values[i] != NULL) {
-            draw_text_right(a->font_body, values[i], (float)W - margin - 16.0f * s, row_y + 11.0f * s, small + 1.0f * s, 0.5f,
+            draw_text_right(a->font_body, values[i], (float)W - margin - 16.0f * s, row_y + 10.0f * s, small + 1.0f * s, 0.5f,
                             selected ? white : dim);
         }
         row_y += row_h + row_gap;
@@ -799,6 +832,65 @@ static void draw_main(struct App *a, float s)
         draw_text_centered(a->font_body, a->toast, (float)W * 0.5f, (float)H - 56.0f * s, small + 1.0f * s, 0.5f, tc);
     }
     draw_text_centered(a->font_body, tr(a->zh, S_HINT_MAIN), (float)W * 0.5f, (float)H - 28.0f * s, small, 0.5f, dim);
+}
+
+static void draw_guide(struct App *a, float s)
+{
+    int W = GetScreenWidth();
+    int H = GetScreenHeight();
+    const Color bg = {13, 17, 23, 255};
+    const Color panel = {22, 27, 34, 255};
+    const Color border = {48, 54, 61, 255};
+    const Color text = {230, 237, 243, 255};
+    const Color dim = {139, 148, 158, 255};
+    const Color link = {88, 166, 255, 255};
+    float margin = 24.0f * s;
+    float small = 15.0f * s;
+    float body = 18.0f * s;
+    ClearBackground(bg);
+    draw_text_c(a->font_title, tr(a->zh, S_GUIDE), margin, 18.0f * s, 26.0f * s, 1.0f, text);
+    char version[32];
+    snprintf(version, sizeof(version), "v%s", RO_VERSION);
+    draw_text_right(a->font_body, version, (float)W - margin, 26.0f * s, small, 0.5f, dim);
+
+    Rectangle content = {margin, 64.0f * s, (float)W - 2.0f * margin, 344.0f * s};
+    DrawRectangleRounded(content, 0.05f, 8, panel);
+    DrawRectangleRoundedLinesEx(content, 0.05f, 8, 1.0f, border);
+
+    float x = margin + 16.0f * s;
+    float y = 78.0f * s;
+    float line_h = 24.0f * s;
+    draw_text_c(a->font_title, tr(a->zh, S_GUIDE_TITLE), x, y, 22.0f * s, 0.5f, text);
+    y += 40.0f * s;
+    draw_text_c(a->font_body, tr(a->zh, S_GUIDE_STEP1), x, y, body, 0.4f, text);
+    y += line_h + 4.0f * s;
+
+    const char *url = tr(a->zh, S_GUIDE_URL);
+    float url_w = text_width(a->font_body, url, body, 0.4f);
+    Rectangle url_rec = {x - 6.0f * s, y - 4.0f * s, url_w + 12.0f * s, 26.0f * s};
+    DrawRectangleRounded(url_rec, 0.2f, 6, bg);
+    DrawRectangleRoundedLinesEx(url_rec, 0.2f, 6, 1.0f, border);
+    draw_text_c(a->font_body, url, x, y, body, 0.4f, link);
+    y += line_h + 14.0f * s;
+
+    draw_text_c(a->font_body, tr(a->zh, S_GUIDE_STEP2), x, y, body, 0.4f, text);
+    y += line_h;
+    char command[128];
+    int port = ro_config_get_port(&a->cfg);
+    if (port <= 0) {
+        port = RO_DEFAULT_PORT;
+    }
+    snprintf(command, sizeof(command), "remote-ops-proxy --remote <device-ip>:%d", port);
+    draw_text_c(a->font_body, command, x + 12.0f * s, y, body - 1.0f * s, 0.4f, link);
+    y += line_h - 2.0f * s;
+    draw_text_c(a->font_body, tr(a->zh, S_GUIDE_IP_HINT), x + 12.0f * s, y, small - 1.0f * s, 0.4f, dim);
+    y += line_h + 10.0f * s;
+
+    draw_text_c(a->font_body, tr(a->zh, S_GUIDE_STEP3), x, y, body, 0.4f, text);
+    y += line_h + 4.0f * s;
+    draw_text_c(a->font_body, tr(a->zh, S_GUIDE_STEP4), x, y, body, 0.4f, text);
+
+    draw_text_centered(a->font_body, tr(a->zh, S_HINT_GUIDE), (float)W * 0.5f, (float)H - 28.0f * s, small, 0.5f, dim);
 }
 
 static void draw_keyboard(struct App *a, float s)
@@ -1039,6 +1131,8 @@ int main(int argc, char **argv)
         BeginDrawing();
         if (app.mode == MODE_MAIN) {
             draw_main(&app, s);
+        } else if (app.mode == MODE_GUIDE) {
+            draw_guide(&app, s);
         } else {
             draw_keyboard(&app, s);
         }
