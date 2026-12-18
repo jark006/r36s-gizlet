@@ -2,6 +2,8 @@
 
 Gizlet OS 俯视角动作游戏，由旧工作区 `r36s-workspace/games/scrap-storm` 移植而来，复用本工作区 [`sdk/`](../../sdk/README.md)（raylib 6、官方 `device-input`、Gizlet Sans、菜单、音频、存档与主循环）。
 
+本作是 C++23 + raylib 6 + Gizlet `device-input` 原生游戏，当前不提供 `wasm32-unknown-emscripten` 浏览器包，仅分发 Gizlet OS 的 `aarch64-unknown-linux-gnu` / `lite` 包。
+
 在废车场里驾驶磁铁小车，靠旋转的废铁刀片拆解来袭的机器人。战场长宽各扩为两倍，镜头以原有比例跟随磁车，贴近围栏时停在边界。
 
 每局第一轮的刀片随机顺时针或逆时针旋转。每轮到 3 分 30 秒时，「废场督公」入场。击败督公后进入下一轮，刀片反向旋转，分数、废铁和改装保留，各部件恢复最多 2 点。新一轮敌人的外形和编队会变化，耐久、装甲和攻击伤害都会提高。
@@ -39,6 +41,8 @@ cd games/scrap-storm
 ./scripts/dev.sh test         # 自测、交叉编译、打包并校验 .gzl
 ./scripts/dev.sh package      # 仅生成 aarch64-unknown-linux-gnu / lite 的 dist/*.gzl
 ./scripts/dev.sh run --self-test
+./store/capture_screenshots.sh # 重拍商店截图 store/screenshots/*.png（1024×768）
+python3 store/gen_cover.py     # 重新生成 1920×1080 商店封面（需要 Pillow）
 ```
 
 需要先准备主机工具链与 SDK 依赖（见 [sdk/README.md](../../sdk/README.md)）。默认在相对路径 `../../sdk` 查找 SDK，可用 `GIZLET_SDK_DIR` 覆盖。
@@ -54,7 +58,15 @@ GIZLET_SDK_SCREENSHOT=$PWD/build/boss.png ./build/host/scrap-storm
 
 程序自测涵盖连续击败两次督公、相机边界、补给、保底刀片、扩轨器和致命伤害判定。
 
-战场、磁车、机器人和特效均由游戏代码绘制。循环背景音乐、督公音乐与全部音效都是项目合成的原创素材（`assets/music.wav`、`assets/boss.wav`、`assets/sfx_*.wav`），运行时可独立调节音乐与音效音量。重新生成全部音频可运行 `python3 tools/gen_assets.py`；512×512 全出血图标位于 `store/icon.png`（由 `python3 store/gen_icon.py` 生成，并打入 `.gzl` 与 manifest）。
+战场、磁车、机器人和特效均由游戏代码绘制。循环背景音乐、督公音乐与全部音效都是项目合成的原创素材（`assets/music.wav`、`assets/boss.wav`、`assets/sfx_*.wav`），运行时可独立调节音乐与音效音量。重新生成全部音频可运行 `python3 tools/gen_assets.py`；512×512 全出血图标位于 `store/icon.png`（由 `python3 store/gen_icon.py` 生成，并打入 `.gzl` 与 manifest）。商店页另配 `store/cover.png`（1920×1080）、5 张 1024×768 实机截图、双语 `about` 与 `controls`；素材来源与许可见 `ASSETS.md`，重新生成方式见 `store/README.md`。
+
+## 发布
+
+本项目采用本机 hosted 路线发布到 Gizlet Store：
+
+- `gizlet.toml`：`hosted = "gizlet.io/jark006/scrap-storm"`
+- 分享与安装页：<https://gizlet.io/jark006/scrap-storm>
+- 更新流程：`./scripts/dev.sh package` 后用官方 `gizlet-publish.py upload` 上传，确认构建就绪后用 `stable --tag TAG` 切换正式通道；当前指针以 `status` 为准。
 
 ## 与旧版 R36S 的差异
 
@@ -67,6 +79,8 @@ GIZLET_SDK_SCREENSHOT=$PWD/build/boss.png ./build/host/scrap-storm
 
 - 主机：`./scripts/dev.sh test` 通过（`--self-test` 全部用例、aarch64 交叉编译、`.gzl` 打包与 manifest/ELF/CHECKSUMS 校验）；桌面生成全部 14 个调试场景截图，另验证 1024×768 窗口缩放与自动游玩输出（`audio=1 music=1`）。标题页选项、开局/敌群提示横幅、补给计时徽章与磁车改装选项卡片统一使用 `scene.cpp` 中的 `box_text_y` / `text_*_in_box` / `stacked_text_in_box`（基于 `Gfx::text_bounds` 字形墨迹）在矩形内垂直居中。
 - 主机（0.1.3 音频与设置）：`sdk/scripts/test.sh` 与 `./scripts/dev.sh test` 通过（含设置面板、音量调节/解析、关于页、突进车冲刺、炮台与督公两种弹幕事件自测）；桌面 640×480 生成全部 14 个调试场景截图（含 `settings`、`about`）确认标题五项、设置滑块、关于页与仓库地址、暂停六项及督公弹幕配色；音频开启运行输出 `audio=1 music=1 boss_music=1` 且无素材加载报错。
+- 主机（Store 上架素材）：`store/icon.png` 512×512、`store/cover.png` 1920×1080、`store/screenshots/` 5 张 1024×768 实机截图均已按实际显示尺寸检查；`./scripts/dev.sh test` 通过，打包后官方 `check-project.py` 仅剩发布路线与两条非阻断提示（未提供 web 包、无 PR 打包工作流），商店页字段、素材、双语说明与按键说明均通过检查。
+- 发布（2026-12-18）：通过本机 hosted 路线创建 `gizlet.io/jark006/scrap-storm`；构建 `#1`（`v0.1.3-dev.1`）上传并通过商店校验，已切为 stable；stable `/install` 返回 `aarch64-unknown-linux-gnu` / `lite` 包与空 `runtimes[]`，封面、图标与 5 张截图资源均为 HTTP 200。商店审核已通过，并已在掌机上通过商店下载、安装和运行。
 - 真机（192.168.43.201，Gizlet OS v0.21.1，Runtime 1，aarch64）：通过 root SSH 用 `gizlet install` 安装 0.1.1（manifest 含 `"icon": "icon.png"`，Launcher 成功加载图标）；`gizlet start io.github.jark006.scrap-storm` 交屏运行后由 Launcher 恢复。通过临时探针包在真实 DRM/OpenGL ES 环境生成标题、战斗、暂停、改装、督公、结算、说明、补给、扩轨等 640×480 截图，确认中文渲染与画布正常。
 - 真机输入与存档：通过 `/dev/uinput` 虚拟手柄走真实 evdev 路径，验证 A 开始游戏、方向键移动、A 释放磁暴、Start 暂停/恢复、Start+Select 退出（进程退出码 0）。挂机游玩至结算写入 12 字节高分存档 `scrap-storm.sav`（`SCRP`、版本 1、分数 `0x0a`）；升级重装 0.1.1 前后存档哈希一致。音频设备与背景音乐初始化无报错。
 - 真机（0.1.3 音频与设置）：通过 root SSH 安装 0.1.3 并用 `gizlet start` 交屏运行，自测通过；运行时打开 `/dev/snd/pcmC0D0p`，会话日志无音频素材加载错误。通过 `/dev/uinput` 虚拟手柄的十字键与左摇杆（`ABS_X`/`ABS_Y`）在标题页进入「设置」，验证摇杆上下切换音量项、左右调节数值，最终 `music=90`、`sfx=70` 写入 `$GIZLET_SAVE_DIR/scrap-storm.cfg`，且 Start+Select 正常退出（测试后已清理临时设置文件）。外放听感（循环衔接、督公音乐切换与各音效响度）仍需现场通过实体扬声器试听确认。

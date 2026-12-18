@@ -1,12 +1,21 @@
 id = "io.github.jark006.scrap-storm"
 name = "Scrap Storm"
 version = "0.1.3"
+hosted = "gizlet.io/jark006/scrap-storm"
 kind = "app"
 category = "game"
-description = "Drive a magnet cart through a junkyard, shred robots with orbiting scrap blades, and face the Yard Warden in endless rounds."
+description = "Drive a magnet cart through a junkyard, pull in scrap, and shred waves of robots with orbiting blades—then outlast the Yard Warden and spin up a harder round."
 subcategories = ["action"]
 color = "#57f0c9"
 icon = "store/icon.png"
+cover = "store/cover.png"
+screenshots = [
+    "store/screenshots/01-battle.png",
+    "store/screenshots/02-boss.png",
+    "store/screenshots/03-upgrade.png",
+    "store/screenshots/04-round.png",
+    "store/screenshots/05-title.png",
+]
 license = "MIT"
 runtime = 1
 
@@ -14,7 +23,36 @@ runtime = 1
 zh-CN = "废铁磁暴"
 
 [descriptions]
-zh-CN = "驾驶磁铁小车在废车场旋转废铁刀片拆解来袭机器人，击败废场督公进入下一轮。无限轮回的俯视角动作游戏。"
+zh-CN = "驾驶磁铁小车在废车场吸废铁、转刀片，拆解一波波来袭机器人。击败废场督公后进入更难的一轮，把废铁风暴越滚越大。"
+
+[about]
+en = "store/about.en.md"
+zh-CN = "store/about.zh-CN.md"
+
+[[controls]]
+button = "dpad"
+action = "Move and navigate menus"
+actions = { zh-CN = "移动磁车、选择菜单" }
+
+[[controls]]
+button = "a"
+action = "Release the magnetic pulse and confirm"
+actions = { zh-CN = "释放磁暴、确认" }
+
+[[controls]]
+button = "b"
+action = "Back"
+actions = { zh-CN = "返回" }
+
+[[controls]]
+button = "start"
+action = "Pause and resume"
+actions = { zh-CN = "暂停、继续" }
+
+[[controls]]
+button = "select"
+action = "Hold with Start to quit"
+actions = { zh-CN = "与 Start 同时按退出" }
 
 [[packages]]
 target = "aarch64-unknown-linux-gnu"
