@@ -55,7 +55,7 @@ def check_package(package: Path) -> None:
                 fail(f"{path} is not executable ({mode:o})")
         if manifest["entry"] not in names:
             fail("missing entry")
-        for name in ("bin/remote-ops-service", "bin/remote-ops-settings", "bin/remote-ops-agent"):
+        for name in ("bin/remote-ops-service", "bin/remote-ops-settings", "bin/remote-ops-agent", "bin/remote-ops-install"):
             data = zf.read(name)
             if data[:4] != b"\x7fELF" or int.from_bytes(data[18:20], "little") != 183:
                 fail(f"{name} is not an aarch64 ELF")

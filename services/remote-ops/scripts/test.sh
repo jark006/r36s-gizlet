@@ -16,6 +16,9 @@ cxx=${CXX:-g++}
 "$cxx" -std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -Isrc \
     -o build/host-script-test tests/script_test.cpp src/script.cpp
 ./build/host-script-test
+"$cxx" -std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -Isrc \
+    -o build/host-install-ctl src/install_ctl.cpp
+python3 tests/install_ctl_test.py ./build/host-install-ctl
 
 ./scripts/package.sh
 python3 scripts/verify.py

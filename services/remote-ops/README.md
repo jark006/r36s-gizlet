@@ -6,6 +6,7 @@
 - 内置“使用说明”页面：引导用户在电脑上从 <https://github.com/jark006/RemoteOps> 下载对应架构的 RemoteOps Proxy，并给出在 AI 客户端配置 stdio MCP 服务的 `command` / `args` 示例、`--remote` 可选与 `set_remote` 提示及自定义 PSK 说明
 - 源码全部使用 C++23 编写，按配置、输入、脚本、服务控制与设置界面拆分模块
 - 包内入口：`bin/remote-ops-service`（静态 aarch64，读取配置后 `exec` 包内 `bin/remote-ops-agent`）
+- 包内辅助命令：`bin/remote-ops-install`（静态 aarch64），把本地 `.gzl` 或 Store 链接转交给配套 App `io.github.jark006.remote-ops-installer`，经掌机屏幕确认后完成安装
 - 设置程序：`bin/remote-ops-settings`（动态链接 Runtime 1 的 `libraylib.so.600`，静态链接 C++ 运行库，640×480 全屏界面）
 - 运行时目录：`/opt/gizlet/services/io.github.jark006.remote-ops/`（系统布局，由 Gizlet OS 决定）
 - 配置文件：`$GIZLET_STATE_DIR/config`（root 侧为 `/run/gizlet/profile/services/io.github.jark006.remote-ops/config`，持久化在 profile 状态目录）
@@ -15,10 +16,12 @@
 依赖：交叉编译器 `aarch64-linux-gnu-g++`（Ubuntu 包 `g++-aarch64-linux-gnu`）、Python 3.11+。
 
 ```sh
-./scripts/dev.sh test      # 主机配置单测、交叉编译、打包 dist/*.gzl 并校验包结构
+./scripts/dev.sh test      # 主机配置/脚本/install 辅助命令测试、交叉编译、打包 dist/*.gzl 并校验包结构
 ./scripts/dev.sh package   # 生成 dist/io.github.jark006.remote-ops-2.0.1-aarch64-unknown-linux-gnu-lite.gzl
 ./scripts/dev.sh build     # 只编译 build/bin/ 下的二进制
 ```
+
+`./scripts/dev.sh test` 还会用 `tests/install_ctl_test.py` 针对本机假安装器服务验证 `remote-ops-install` 的 HTTP 请求、响应和错误退出码。
 
 `./scripts/dev.sh run` 会报错退出：服务本身没有屏幕，需安装到掌机后从 Services 页面或 `gizlet start` 打开设置程序。
 
@@ -87,12 +90,37 @@ psk=
 - `psk`：空表示不传 `--psk`，使用 RemoteOps 内置默认密钥；非空表示传给 `remote-ops-agent --psk`
 - 非法配置会使服务回退默认值并在日志里输出警告
 
+## 远程安装游戏与应用（配套 App）
+
+Gizlet OS 不允许服务声明 `permissions`，服务也没有 `GIZLET_BROKER` / `GIZLET_HOST_SOCK`；服务的 `capabilities` 仅允许三个网络内核能力，不能用于安装软件包。因此安装由配套 App [`apps/remote-ops-installer`](../../apps/remote-ops-installer/README.md)（ID `io.github.jark006.remote-ops-installer`，`kind = "app"`，`permissions = ["packages.manage"]`）完成：
+
+1. 安装配套 App 的 `.gzl` 包。
+2. 在启动器里对本 App 按 Y 打开详情，开启 **管理软件包** 权限。
+3. 启动本应用并保持前台（监听 `127.0.0.1:18023`；按 B 退出）。
+4. 通过 RemoteOps 执行包内辅助命令：
+
+   ```sh
+   # 通过 RemoteOps exec 在掌机上执行；本地 .gzl 需服务用户可读
+   # 可先用 RemoteOps upload_file 上传到 $GIZLET_STATE_DIR/ 再执行
+   # 包目录不在 PATH 中，需用 $GIZLET_SERVICE_DIR 或完整路径
+   "$GIZLET_SERVICE_DIR/bin/remote-ops-install" --status
+   "$GIZLET_SERVICE_DIR/bin/remote-ops-install" /path/to/game.gzl
+   "$GIZLET_SERVICE_DIR/bin/remote-ops-install" --store gizlet.io/<owner>/<slug> [--dev]
+   ```
+
+- 本地 `.gzl` 由 App 暂存到 `/home/remote-ops-installer/` 并调用 `gizlet host pkg install ... --json`；仅支持游戏/应用（`kind = "app"`），服务与 runtime 会被 OS 拒绝。
+- `--store` 调用 `gizlet store install LINK [--dev]`，确认后加入 Store 下载队列异步安装；仅支持 Store 应用，不支持服务。
+- 每次安装都会在屏幕顶部弹出确认条：按随机方向键序列再按 A 确认，B 或 Home 取消。无 `/dev/gizlet-osd` 确认条时，本地 host 安装会失败。
+- `remote-ops-install` 默认端口 18023，可用 `--port` 或 `REMOTE_OPS_INSTALLER_PORT` 修改；连接失败时会提示先在掌机打开远程安装器 App。
+- App 必须由用户手动启动并保持前台，不能像服务一样常驻后台；安装需要有人在掌机上确认。
+
 ## 权限与安全说明
 
 依据 Gizlet OS 服务模型，本服务以**专用非 root 用户**（UID 20000+）运行，没有声明内核 capabilities，也没有 `GIZLET_BROKER`：
 
 - 只做普通用户权限内的文件和命令操作；无法执行需要 root 的操作（如挂载、写系统目录、重启设备、读取 root-only 路径）
 - 监听 8022 属于非特权端口，无需额外 capability
+- 服务不能声明 `permissions`，也不持有 `GIZLET_HOST_SOCK`；安装软件包只能走上面的配套 App（需要用户在 app 详情手动授予 `packages.manage` 并在每次安装时屏幕确认）
 - RemoteOps 协议数据明文传输，`--psk` 仅验证握手；建议在设置中配置自定义 PSK
 - 如使用自定义端口，请在电脑 AI 客户端的 RemoteOps MCP 中为 `--remote`（例如 `"--remote", "192.168.43.201:<port>"`）或 `set_remote` 使用相同端口；省略 `--remote` 时，由 AI 调用 `set_remote` 设置目标 IP 和端口
 
@@ -137,7 +165,13 @@ ssh root@192.168.43.201 'sh -s -- stop' < scripts/root-agent.sh
 
 未覆盖：真机重启后的自启动实测、物理手柄按键输入（界面操作通过启动器脚本驱动）、自定义 PSK 保存后的 RemoteOps 握手、Store 上架安装。
 
+## 远程安装实现验证（2026-12-18）
+
+- `./scripts/dev.sh test` 通过：主机配置/脚本测试、`tests/install_ctl_test.py`、aarch64 交叉编译、打包与包结构校验；新包包含 `bin/remote-ops-install`。
+- 真机安装更新后的服务包与配套 App `io.github.jark006.remote-ops-installer` 后，服务 `2.0.1` 正常运行且 8022 监听；服务用户通过 `remote-ops-install` 经安装器 App 的 `packages.manage` host API 和屏幕确认条成功安装测试应用（详见 [apps/remote-ops-installer/README.md](../../apps/remote-ops-installer/README.md) 的真机验证记录）。验证后已卸载测试应用并清理测试产物。
+- 未覆盖：真实 Store 链接的确认/下载队列、实体按键确认条、在启动器界面手动授予权限。
+
 ## 已知边界
 
-- 当前未准备 Store 上架所需图标、封面、截图、about 等元数据
+- 本项目仅用于本地调试，不计划发布到 Gizlet Store，因此不准备商店图标、封面、截图、about 等元数据与发布工作流
 - 设置程序的自动化 hook 与跳过 `CloseWindow` 的行为仅用于开发/验收，如后续更换 Runtime 或 raylib 版本可重新评估

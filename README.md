@@ -23,8 +23,9 @@
 | [docs/release.md](docs/release.md) | Gizlet Store 发布路线、商店素材、验收门槛、上传与发布后核对 |
 | [sdk/](sdk/README.md) | C++23 + raylib 6 + 官方 device-input 的 Gizlet 共享基础组件：输入、2D/3D、字体、菜单、音频、存档与主循环 |
 | [apps/sdk-demo](apps/sdk-demo/README.md) | 使用 SDK 的 3D 示例应用，同时作为新应用/游戏的项目起点模板 |
+| [apps/remote-ops-installer](apps/remote-ops-installer/README.md) | 配套 App `io.github.jark006.remote-ops-installer`：`packages.manage` 权限下的远程安装代理 |
 | [games/scrap-storm](games/scrap-storm/README.md) | Gizlet 游戏 `io.github.jark006.scrap-storm`：废铁磁暴（由旧 `r36s-workspace` 移植） |
-| [services/remote-ops](services/remote-ops/README.md) | Gizlet 服务 `io.github.jark006.remote-ops`：RemoteOps Agent 后台服务与设置程序 |
+| [services/remote-ops](services/remote-ops/README.md) | Gizlet 服务 `io.github.jark006.remote-ops`：RemoteOps Agent 后台服务、设置程序与 `remote-ops-install` 辅助命令 |
 
 ## 快速开始
 
@@ -32,4 +33,5 @@
 (cd sdk && ./scripts/test.sh)                  # SDK 主机测试 + aarch64 交叉编译检查
 (cd apps/sdk-demo && ./scripts/dev.sh test)    # 示例自测、打包与 .gzl 校验
 (cd apps/sdk-demo && ./scripts/dev.sh run)     # 桌面运行示例（需要显示环境）
+(cd apps/remote-ops-installer && ./scripts/dev.sh test)  # 配套安装器 App 测试与打包
 ```

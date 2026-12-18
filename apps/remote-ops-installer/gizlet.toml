@@ -1,0 +1,22 @@
+id = "io.github.jark006.remote-ops-installer"
+name = "RemoteOps Installer"
+version = "0.1.0"
+kind = "app"
+category = "app"
+subcategories = ["utility"]
+description = "Companion app for RemoteOps: installs .gzl games and Store apps on the handheld after on-screen confirmation."
+color = "#1f6feb"
+license = "MIT"
+runtime = 1
+permissions = ["packages.manage"]
+
+[names]
+zh-CN = "RemoteOps 安装器"
+
+[descriptions]
+zh-CN = "RemoteOps 配套安装器：通过 RemoteOps 远程提交本地 .gzl 游戏或商店链接，并在掌机屏幕上确认后安装。"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/remote-ops-installer"

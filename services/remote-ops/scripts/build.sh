@@ -42,4 +42,9 @@ $cxx $cxxflags -std=c++23 -Isrc -isystem third_party/raylib -DRO_VERSION="\"$ver
     -Wl,--allow-shlib-undefined
 
 cp "$root/vendor/remote-ops-agent-arm64-linux" "$out/bin/remote-ops-agent"
-chmod 0755 "$out/bin/remote-ops-service" "$out/bin/remote-ops-settings" "$out/bin/remote-ops-agent"
+# 远程安装辅助命令：把本地 .gzl 或商店链接转交给掌机上的 RemoteOps Installer App。
+# shellcheck disable=SC2086
+$cxx $cxxflags -std=c++23 -static -ffunction-sections -fdata-sections -Wl,--gc-sections \
+    -o "$out/bin/remote-ops-install" src/install_ctl.cpp
+chmod 0755 "$out/bin/remote-ops-service" "$out/bin/remote-ops-settings" "$out/bin/remote-ops-agent" \
+    "$out/bin/remote-ops-install"

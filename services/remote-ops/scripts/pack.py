@@ -61,7 +61,7 @@ def main() -> int:
     (stage / "bin").mkdir(parents=True)
     (stage / "licenses").mkdir(parents=True)
 
-    for name in ("remote-ops-service", "remote-ops-settings", "remote-ops-agent"):
+    for name in ("remote-ops-service", "remote-ops-settings", "remote-ops-agent", "remote-ops-install"):
         src = BUILD / "bin" / name
         if not src.is_file():
             print(f"pack.py: missing {src}; run scripts/build.sh first", file=sys.stderr)
