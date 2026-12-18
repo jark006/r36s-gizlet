@@ -39,6 +39,18 @@
 
 每个项目保留可直接运行的测试。`sdk/tests/` 包含纯逻辑与真实 raylib 渲染测试（`render_test` 需要显示环境，无显示时由测试脚本跳过）；`sdk-demo` 提供 `--self-test` 与 `dev.sh test`；`remote-ops` 的 C++ 测试位于 `tests/`，按 `<area>_test.cpp` 命名（如 `config_test.cpp`），`./scripts/dev.sh test` 会编译测试并校验 manifest、权限、ELF 格式和 `CHECKSUMS`。新增行为应补充测试，当前未设置覆盖率门槛。UI、输入、音频、存档及服务生命周期变更应在真机上验证；不要把主机测试当作真机验证。
 
+## Gizlet Store 发布约束
+
+任何游戏、应用或服务的首次上架与后续更新，都必须按 [docs/release.md](docs/release.md) 执行，并遵守以下硬约束：
+
+- 发布前先解析官方 `gizlet/skill` 默认分支的具体提交，从同一提交读取 `SKILL.md`、`references/` 与 `scripts/`；不得跨提交混用指南、模板和脚本。
+- 每个 Gizlet ID 只允许一条发布路线。本工作区默认采用本机 hosted（`gizlet.toml` 顶层 `hosted = "gizlet.io/<owner>/<slug>"`）；只有用户明确选择 GitHub Releases 时才使用 `store-ci.yml` / `store-channels.yml`。两条路线不得混用，绑定后不可切换；尚未选择时只向用户确认一次并记录。
+- `gizlet.toml` 的基础 `version` 必须是纯 SemVer（如 `0.1.3`），不得带 `-` 或 `+`。构建号 `-dev.N` 及包内 `manifest.json` / `CHECKSUMS` 由 `gizlet-publish.py upload` 预留并零拷贝更新，禁止手工修改包内版本；`stable` 仅在用户要求正式发布时切换。
+- 商店交付物必须完整：双语 `description(s)`、名称翻译（如适用）、512×512+ 全出血图标、16:9 封面、3–8 张 1024×768+ 真实截图、`color`、与实际按键一致的 `controls`，以及英文和简体中文 `about`。美术源文件和生成脚本放 `store/`，来源与许可记入 `ASSETS.md`；不能提供 Web 包时必须在项目 README 说明原因。服务与运行时按官方例外执行。
+- 上传前必须通过目标项目测试与打包，并用同一提交的 `check-project.py` 达到 0 error；非阻断 warning 必须有明确依据。不得提交 `build/`、`dist/`、发布 token、API key 或其他敏感信息。主机测试不能冒充真机验证。
+- 发布后必须用 `status`、release API、每个声明的 target/tier 及 dev/stable 的 `/install` API 和分享页核对 `ready`、版本、`runtimes[]`、可见性与中文商店素材，并把构建号、tag、stable、可见性、审核和真机结果写入项目 `README.md`。只有实际确认后，才能记录“审核通过”或“已在掌机商店下载安装运行”。
+- `login` 只走浏览器授权，绝不索要密码；WSL 无法调起浏览器时按 `~/.codex/windows-wsl.md` 使用 Windows PowerShell 7。除非用户明确要求，否则不要 commit 或 push。
+
 ## 提交与 Pull Request 指南
 
 提交主题使用简洁中文，例如 `对齐 RemoteOps 2.0.1 版本并添加使用说明页`，并保持每次提交聚焦。PR 说明应涵盖改动内容、验证命令、真机结果、关联 issue，以及涉及 UI 时的截图。
