@@ -1,6 +1,6 @@
 id = "io.github.jark006.remote-ops"
 name = "RemoteOps Agent"
-version = "2.0.1"
+version = "2.1.0"
 kind = "service"
 description = "Background RemoteOps agent for Gizlet OS: lets an authorized RemoteOps proxy inspect files, run commands and transfer files over TCP port 8022."
 subcategories = ["network"]

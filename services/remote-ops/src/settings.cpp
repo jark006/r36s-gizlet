@@ -138,7 +138,7 @@ constexpr std::array<LocalizedText, std::to_underlying(TextId::Count)> kTexts{{
     {"2. In your AI client, add a stdio MCP server:", "2. 在 AI 客户端添加 stdio MCP 服务："},
     {"(replace <device-ip> with the handheld IP; client starts proxy)", "（将 <device-ip> 替换为掌机 IP；客户端会自动启动 proxy）"},
     {"(optional: omit --remote; AI can call set_remote with the IP/port)", "（--remote 可选；省略后让 AI 调用 set_remote 设置 IP/端口）"},
-    {"3. Custom key: append \"--psk\", \"<key>\" to args.", "3. 自定义密钥：在 args 中追加 \"--psk\", \"<密钥>\"。"},
+    {"3. Custom key: AI calls set_remote with matching \"psk\".", "3. 自定义密钥：由 AI 调用 set_remote 传入相同 \"psk\"。"},
     {"4. Reload MCP; AI can then control this handheld.", "4. 保存并重新加载 MCP 服务，AI 即可操作掌机。"},
     {"D-pad Move  A Enter  B Cancel", "方向键 移动  A 输入  B 取消"},
     {"Edit listen port", "编辑监听端口"},
