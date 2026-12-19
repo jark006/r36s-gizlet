@@ -104,4 +104,5 @@ GIZLET_LANG=zh-CN ./scripts/dev.sh run --port 18025 --home /tmp/roi-home
 - 640×480 真机截图确认主界面显示正常，最近请求列表同时列出本次成功记录。
 - 验证答错确认序列时 OS 返回 `permission_denied` 并在 `/run/gizlet/confirm-locked/` 写入锁定，重启后清除，与 OS 规则一致。
 - 测试结束后卸载 `io.github.jark006.gizlet-sdk-demo`，清理服务状态目录内的临时工具/上传包及确认锁定目录。
-- 确认条读取、虚拟手柄应答与 root SSH 配合经验已整理到 [docs/device-testing.md](../../docs/device-testing.md)。
+- 连贯自动化回归：同一脚本通过 RemoteOps MCP stdio（`upload_file` 传输安装包、`process_start` 以服务用户发起安装）串联 root SSH 启动安装器、读取硬件 OSD 自动识别序列 `← → →` 并经虚拟手柄应答 A、校验安装结果与暂存清理后发送 B 自动退出；安装器进程退出、18023 端口关闭，启动器恢复。首次运行因识别脚本未按字形 bbox 裁剪 y 区间把 `↑` 判成 `↓` 触发 OS `permission_denied` 锁定，修正后清除测试机锁文件重跑通过。
+- 确认条读取、序列自动识别、虚拟手柄应答与 root SSH 配合经验已整理到 [docs/device-testing.md](../../docs/device-testing.md)。
