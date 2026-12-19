@@ -85,10 +85,11 @@ Gizlet OS 的官方 Agent 开发说明与相关仓库索引。以下内容整理
 - 存档：放在 `GIZLET_SAVE_DIR`。
 - 共享资产（同应用跨 profile 的公共下载）：`GIZLET_SHARED_DIR`。
 - 后台音频：`background = ["audio"]`。
+- 真机验证：硬件 OSD 安装确认条、虚拟手柄应答等经验见 [device-testing.md](device-testing.md)。
 
 ## 与本工作区的关系
 
-本工作区专门用于 Gizlet OS（掌机 192.168.43.201 当前运行 Gizlet OS v0.21.1）的应用与游戏开发，技术栈与流程以官方 Gizlet skill 为准。旧 R36S 系统的 C++23/SDL2/GLES 与 Ports 开发保留在独立仓库 `/home/jark006/r36s-workspace`，两个仓库互不影响。
+本工作区专门用于 Gizlet OS（掌机 192.168.43.201 当前运行 Gizlet OS v0.27.0）的应用与游戏开发，技术栈与流程以官方 Gizlet skill 为准。旧 R36S 系统的 C++23/SDL2/GLES 与 Ports 开发保留在独立仓库 `/home/jark006/r36s-workspace`，两个仓库互不影响。
 
 - [sdk/](../sdk/README.md)：对旧 `r36s-workspace/runtime` 的移植/重实现，基于 raylib 6.0 与官方 `device-input`，提供输入、2D/3D、Gizlet Sans 字体、菜单、音频、存档和主循环。
 - [apps/sdk-demo](../apps/sdk-demo/README.md)：使用 SDK 的 3D 示例应用，可复制作为新项目起点。

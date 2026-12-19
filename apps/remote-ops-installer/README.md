@@ -96,3 +96,12 @@ GIZLET_LANG=zh-CN ./scripts/dev.sh run --port 18025 --home /tmp/roi-home
 - 测试结束后卸载 `io.example.remote-ops-test` 并清理 `/tmp`、临时暂存文件与确认锁定目录；保留本 App 安装和测试用权限授予。
 
 未覆盖：在启动器界面中手动开关权限、实体按键应答确认条、真实 Store 链接的确认与下载队列、儿童模式、真机界面截图（界面排版仅在主机 640×480 截图验证）。
+
+## 真机复验（2026-12-20，Gizlet OS v0.27.0）
+
+- `gizlet start io.github.jark006.remote-ops-installer` 交屏后应用以 UID 20010 运行并监听 `127.0.0.1:18023`；RemoteOps MCP（服务用户 UID 20002）调用 `remote-ops-install --status` 返回空闲状态。
+- 把 `apps/sdk-demo` 的构建包 `io.github.jark006.gizlet-sdk-demo-0.1.0-aarch64-unknown-linux-gnu-lite.gzl` 放入服务状态目录后，以服务用户 UID 20002 通过 RemoteOps `exec` 执行 `remote-ops-install ./sdk-demo.gzl`：App 调用 `gizlet host pkg install ... --json` 弹出真实硬件 OSD 确认条（请求方“RemoteOps 安装器”、目标“Gizlet SDK 示例”、`v0.1.0 · 661 KB` 与随机方向序列），经 `/dev/uinput` 虚拟手柄应答 `↑ ↓ ↓ A` 后返回 `{"ok":true,"action":"install-local","exit_code":0,"message":"{\"id\":\"io.github.jark006.gizlet-sdk-demo\",\"version\":\"0.1.0\"}"}`；`gizlet list` 显示 `io.github.jark006.gizlet-sdk-demo 0.1.0`，`/home/remote-ops-installer/` 暂存文件已清理。
+- 640×480 真机截图确认主界面显示正常，最近请求列表同时列出本次成功记录。
+- 验证答错确认序列时 OS 返回 `permission_denied` 并在 `/run/gizlet/confirm-locked/` 写入锁定，重启后清除，与 OS 规则一致。
+- 测试结束后卸载 `io.github.jark006.gizlet-sdk-demo`，清理服务状态目录内的临时工具/上传包及确认锁定目录。
+- 确认条读取、虚拟手柄应答与 root SSH 配合经验已整理到 [docs/device-testing.md](../../docs/device-testing.md)。

@@ -12,7 +12,7 @@
 ## 当前测试设备
 
 - 地址：`192.168.43.201`（SSH `root`，端口 22；RemoteOps 服务 `io.github.jark006.remote-ops` 监听 8022）
-- 系统：Gizlet OS v0.21.1（Debian 13 trixie，内核 7.1.2-gizlet-r36s，`aarch64-unknown-linux-gnu`、`tier: lite`）
+- 系统：Gizlet OS v0.27.0（Debian 13 trixie，内核 7.1.2-gizlet-r36s，`aarch64-unknown-linux-gnu`、`tier: lite`）
 - 应用通过 `gizlet` CLI 安装与运行，设备上无编译器，需在主机交叉编译或按官方 skill 构建 `.gzl` 包。
 
 ## 目录索引
@@ -21,6 +21,7 @@
 | --- | --- |
 | [docs/gizlet.md](docs/gizlet.md) | 官方文章链接、skill / 仓库 / 文档索引、开发流程与运行环境约定 |
 | [docs/release.md](docs/release.md) | Gizlet Store 发布路线、商店素材、验收门槛、上传与发布后核对 |
+| [docs/device-testing.md](docs/device-testing.md) | 掌机真机验证经验：硬件 OSD 安装确认条、虚拟手柄应答与 root SSH 配合 |
 | [sdk/](sdk/README.md) | C++23 + raylib 6 + 官方 device-input 的 Gizlet 共享基础组件：输入、2D/3D、字体、菜单、音频、存档与主循环 |
 | [apps/sdk-demo](apps/sdk-demo/README.md) | 使用 SDK 的 3D 示例应用，同时作为新应用/游戏的项目起点模板 |
 | [apps/remote-ops-installer](apps/remote-ops-installer/README.md) | 配套 App `io.github.jark006.remote-ops-installer`：`packages.manage` 权限下的远程安装代理 |
