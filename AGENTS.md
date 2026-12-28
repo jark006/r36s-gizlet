@@ -52,6 +52,10 @@
 - 发布后必须用 `status`、release API、每个声明的 target/tier 及 dev/stable 的 `/install` API 和分享页核对 `ready`、版本、`runtimes[]`、可见性与中文商店素材，并把构建号、tag、stable、可见性、审核和真机结果写入项目 `README.md`。只有实际确认后，才能记录“审核通过”或“已在掌机商店下载安装运行”。
 - `login` 只走浏览器授权，绝不索要密码；WSL 无法调起浏览器时按 `~/.codex/windows-wsl.md` 使用 Windows PowerShell 7。除非用户明确要求，否则不要 commit 或 push。
 
+## 分支规则
+
+本仓库默认只使用 `main` 一个长期分支。其他分支只能为临时任务创建，任务完成（合入 `main`）后必须立即删除本地和远程分支，不得长期保留功能分支。
+
 ## 提交与 Pull Request 指南
 
 提交主题使用简洁中文，例如 `对齐 RemoteOps 2.0.1 版本并添加使用说明页`，并保持每次提交聚焦。PR 说明应涵盖改动内容、验证命令、真机结果、关联 issue，以及涉及 UI 时的截图。
