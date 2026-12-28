@@ -323,6 +323,21 @@ int main(int argc, char **argv)
         return 1;
     }
 
+    // 字形图集按字符串惰性光栅化，中途首次出现新字会卡顿一帧；启动时一次备齐。
+    constexpr std::string_view k_ui_glyphs =
+        "0123456789%:.+-/ ()ABCGHzabcdefghijklmnopqrstuvwxyz"
+        "，。、废铁磁暴机体武器装备最高分上下选择确认退出暂停继续设置背景音乐常规音效关于"
+        "驾驶磁铁小车在废车场旋转刀片拆解来袭机器人拾取废铁改装车辆每轮分秒迎战废场督公第等级得分"
+        "停用就绪自动演示拾荒机敌群增援围堵加剧大举进攻混合编队冲撞炮台合金刀口高速转子强磁线圈"
+        "快充电容增压轻型履带加厚底盘应急维修护盾僚机电弧扩轨器返回开始新游戏击败下一轮"
+        "片伤害转速吸取废铁的范围磁暴充能时间缩短移速机体上限修复级三个部件各";
+    for (const float scale : {0.5f, 0.77f, 0.82f, 0.86f, 0.87f, 0.88f, 0.92f, 0.95f, 1.0f,
+                              1.05f, 1.08f, 1.14f, 1.2f, 1.85f, 2.0f, 2.08f, 2.75f}) {
+        gfx.preload_text(k_ui_glyphs, scale, gizlet::FontWeight::Regular);
+    }
+    gfx.preload_text(k_ui_glyphs, 1.0f, gizlet::FontWeight::Bold);
+    gfx.preload_text(k_ui_glyphs, 2.08f, gizlet::FontWeight::Bold);
+
     gizlet::Audio audio;
     gizlet::Music music;
     gizlet::Music boss_music;
@@ -335,10 +350,27 @@ int main(int argc, char **argv)
     effects.set_music_gain(static_cast<float>(game.settings.music) / 100.0f);
     effects.set_sfx_gain(static_cast<float>(game.settings.sfx) / 100.0f);
 
+    struct FrameStats {
+        struct Spike { int frame; float elapsed; float render; };
+        int frames{};
+        int over_16{};
+        int over_33{};
+        double update_sum{};
+        double render_sum{};
+        double frame_sum{};
+        float update_max{};
+        float render_max{};
+        float frame_max{};
+        Spike spikes[8]{};
+        int spike_count{};
+    } stats{};
+
     gizlet::GameLoop loop(options, display);
     const auto result = loop.run([&](const gizlet::Input &input, const gizlet::Clock &clock,
                                      float delta) {
+        const auto frame_start = std::chrono::steady_clock::now();
         const auto events = scrap::update(game, input, delta, options.autoplay);
+        const auto update_end = std::chrono::steady_clock::now();
         if (events.settings_changed) {
             effects.set_music_gain(static_cast<float>(game.settings.music) / 100.0f);
             effects.set_sfx_gain(static_cast<float>(game.settings.sfx) / 100.0f);
@@ -362,8 +394,37 @@ int main(int argc, char **argv)
         if (audio_open) {
             audio.update();
         }
+        const auto frame_end = std::chrono::steady_clock::now();
+        const float update_ms = std::chrono::duration<float, std::milli>(update_end - frame_start).count();
+        const float render_ms = std::chrono::duration<float, std::milli>(frame_end - update_end).count();
+        const float frame_ms = std::chrono::duration<float, std::milli>(frame_end - frame_start).count();
+        ++stats.frames;
+        stats.update_sum += update_ms;
+        stats.render_sum += render_ms;
+        stats.frame_sum += frame_ms;
+        stats.update_max = std::max(stats.update_max, update_ms);
+        stats.render_max = std::max(stats.render_max, render_ms);
+        stats.frame_max = std::max(stats.frame_max, frame_ms);
+        stats.over_16 += frame_ms > 16.7f ? 1 : 0;
+        stats.over_33 += frame_ms > 33.0f ? 1 : 0;
+        if (frame_ms > 33.0f && stats.spike_count < 8) {
+            stats.spikes[stats.spike_count++] = {stats.frames, game.elapsed, render_ms};
+        }
         return game.quit;
     });
+    if (options.frames > 0 && stats.frames > 0) {
+        const float count = static_cast<float>(stats.frames);
+        std::printf("scrap-storm stats frames=%d update_avg=%.2f render_avg=%.2f frame_avg=%.2f "
+                    "update_max=%.2f render_max=%.2f frame_max=%.2f over16=%d over33=%d\n",
+                    stats.frames, stats.update_sum / count, stats.render_sum / count,
+                    stats.frame_sum / count, stats.update_max, stats.render_max, stats.frame_max,
+                    stats.over_16, stats.over_33);
+        for (int i = 0; i < stats.spike_count; ++i) {
+            std::printf("scrap-storm spike frame=%d elapsed=%.2f render=%.2f\n",
+                        stats.spikes[i].frame, stats.spikes[i].elapsed, stats.spikes[i].render);
+        }
+    }
+    scrap::free_render_cache();
     if (options.frames > 0 || options.autoplay) {
         std::printf("scrap-storm frames=%d round=%u time=%.2f wave=%d kills=%d scrap=%d level=%d "
                     "score=%d chassis=%.2f weapon=%.2f equipment=%.2f over=%d audio=%d music=%d "

@@ -249,6 +249,12 @@ Events update(Game &game, const gizlet::Input &input, float delta, bool autoplay
 bool debug_state(Game &game, std::string_view state);
 int self_test();
 void render(const Game &game, gizlet::Gfx &gfx, const gizlet::Clock &clock, bool autoplay);
+
+/* 启动时烘焙静态地面等缓存，避免开局首帧卡顿。 */
+void warm_render_cache(gizlet::Gfx &gfx);
+
+/* 进程结束前释放离屏缓存，避免在窗口关闭后卸载纹理。 */
+void free_render_cache();
 std::string format_settings(const Settings &settings);
 Settings parse_settings(std::string_view text);
 

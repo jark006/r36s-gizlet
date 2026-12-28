@@ -8,6 +8,10 @@
 namespace scrap {
 namespace {
 
+#ifndef SCRAP_STORM_VERSION
+#define SCRAP_STORM_VERSION "dev"
+#endif
+
 using Color = ::Color;
 using gizlet::GameScreen;
 using gizlet::Gfx;
@@ -141,15 +145,15 @@ bool visible(Vec origin, Vec p, float margin)
            p.y >= origin.y - margin && p.y <= origin.y + view_height + margin;
 }
 
-void floor(Gfx &gfx, Vec origin)
+void floor(Gfx &gfx, Vec origin, bool cull = true)
 {
     constexpr float tile_width = view_width / 10;
     constexpr float tile_height = view_height / 6;
     gfx.rect(left, top, right - left, bottom - top, deck);
-    const int first_col = std::max(0, static_cast<int>((origin.x - left - 5) / tile_width));
-    const int last_col = std::min(19, static_cast<int>((origin.x + view_width + 5 - left) / tile_width));
-    const int first_row = std::max(0, static_cast<int>((origin.y - top - 5) / tile_height));
-    const int last_row = std::min(11, static_cast<int>((origin.y + view_height + 5 - top) / tile_height));
+    const int first_col = cull ? std::max(0, static_cast<int>((origin.x - left - 5) / tile_width)) : 0;
+    const int last_col = cull ? std::min(19, static_cast<int>((origin.x + view_width + 5 - left) / tile_width)) : 19;
+    const int first_row = cull ? std::max(0, static_cast<int>((origin.y - top - 5) / tile_height)) : 0;
+    const int last_row = cull ? std::min(11, static_cast<int>((origin.y + view_height + 5 - top) / tile_height)) : 11;
     for (int row = first_row; row <= last_row; ++row) {
         for (int col = first_col; col <= last_col; ++col) {
             const float x = left + 1 + tile_width * col;
@@ -167,7 +171,7 @@ void floor(Gfx &gfx, Vec origin)
         }
     }
     const Color faded = alpha(muted, 0.13f);
-    if (visible(origin, center, 90)) {
+    if (!cull || visible(origin, center, 90)) {
         ring(gfx, center, 72, 1.5f, faded, 32);
         for (int i = 0; i < 8; ++i) {
             const float a = i * tau / 8;
@@ -177,7 +181,7 @@ void floor(Gfx &gfx, Vec origin)
     for (const float y : {top, bottom - 4}) {
         gfx.rect(left, y, right - left, 4, steel);
         for (float x = left + 20; x < right - 68; x += 118) {
-            if (visible(origin, {x, y}, 65)) {
+            if (!cull || visible(origin, {x, y}, 65)) {
                 chevrons(gfx, x, y + (y == top ? 8 : -4), 6, alpha(gold, 0.46f));
             }
         }
@@ -186,12 +190,34 @@ void floor(Gfx &gfx, Vec origin)
         gfx.rect(x, top, 4, bottom - top, steel);
         for (float y = top + 30; y < bottom - 18; y += 57) {
             const float edge = x == left ? x + 6 : x - 15;
-            if (visible(origin, {edge, y}, 10)) {
+            if (!cull || visible(origin, {edge, y}, 10)) {
                 gfx.rect(edge, y, 13, 3, faded);
                 gfx.rect(edge, y + 4, 8, 1, faded);
             }
         }
     }
+}
+
+/* 地面完全静态，首次绘制时烘焙进离屏纹理，之后每帧只画一张贴图。 */
+gizlet::RenderTargetPtr floor_cache;
+
+void ensure_floor_cache(Gfx &gfx)
+{
+    if (floor_cache != nullptr) {
+        return;
+    }
+    auto target = gizlet::create_render_target(static_cast<int>(right - left),
+                                               static_cast<int>(bottom - top), true);
+    if (target == nullptr || !target->valid()) {
+        return;
+    }
+    BeginTextureMode(target->handle);
+    ClearBackground(deck);
+    gfx.set_offset(-left, -top);
+    floor(gfx, center, false);
+    gfx.set_offset(0, 0);
+    EndTextureMode();
+    floor_cache = std::move(target);
 }
 
 void draw_cart(Gfx &gfx, Vec center_point, float angle, float size, float opacity)
@@ -383,10 +409,15 @@ void draw_supply(Gfx &gfx, const SupplyDrop &drop, float elapsed)
 
 void draw_fight(const Game &game, Gfx &gfx, Vec origin)
 {
+    ensure_floor_cache(gfx);
     const float shake = game.shake * 14;
     const Vec shift = Vec{left, top} - origin + polar(game.elapsed * 123, shake);
     gfx.set_offset(shift.x, shift.y);
-    floor(gfx, origin);
+    if (floor_cache != nullptr) {
+        gfx.draw_target(floor_cache.get(), left, top, right - left, bottom - top);
+    } else {
+        floor(gfx, origin);
+    }
     draw_salvage(gfx, game, origin);
     if (game.supply && visible(origin, game.supply->p, 30)) {
         draw_supply(gfx, *game.supply, game.elapsed);
@@ -673,6 +704,9 @@ void draw_about(Gfx &gfx)
     gfx.rect(104, 84, 432, 312, panel);
     gfx.rect(104, 84, 432, 3, mint);
     gfx.text_centered(320, 98, 2.0f, text, "关于");
+    char version[32];
+    std::snprintf(version, sizeof(version), "v%s", SCRAP_STORM_VERSION);
+    gfx.text_right(516, 102, 0.9f, muted, version);
     constexpr std::array lines{
         "驾驶磁铁小车在废车场旋转废铁刀片，",
         "拆解来袭机器人，拾取废铁改装车辆，",
@@ -710,6 +744,16 @@ void draw_menu(const Game &game, Gfx &gfx)
 }
 
 } // namespace
+
+void warm_render_cache(Gfx &gfx)
+{
+    ensure_floor_cache(gfx);
+}
+
+void free_render_cache()
+{
+    floor_cache.reset();
+}
 
 void render(const Game &game, Gfx &gfx, const gizlet::Clock &clock, bool autoplay)
 {
