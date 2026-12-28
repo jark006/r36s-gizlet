@@ -43,10 +43,11 @@
 
 任何游戏、应用或服务的首次上架与后续更新，都必须按 [docs/release.md](docs/release.md) 执行，并遵守以下硬约束：
 
-- 发布前先解析官方 `gizlet/skill` 默认分支的具体提交，从同一提交读取 `SKILL.md`、`references/` 与 `scripts/`；不得跨提交混用指南、模板和脚本。
+- 发布前先解析官方 `gizlet/skill` 默认分支的具体提交，从同一提交读取 `SKILL.md`、`references/`、`scripts/` 与 `assets/`；不得跨提交混用指南、模板和脚本。
 - 每个 Gizlet ID 只允许一条发布路线。本工作区默认采用本机 hosted（`gizlet.toml` 顶层 `hosted = "gizlet.io/<owner>/<slug>"`）；只有用户明确选择 GitHub Releases 时才使用 `store-ci.yml` / `store-channels.yml`。两条路线不得混用，绑定后不可切换；尚未选择时只向用户确认一次并记录。
 - `gizlet.toml` 的基础 `version` 必须是纯 SemVer（如 `0.1.3`），不得带 `-` 或 `+`。构建号 `-dev.N` 及包内 `manifest.json` / `CHECKSUMS` 由 `gizlet-publish.py upload` 预留并零拷贝更新，禁止手工修改包内版本；`stable` 仅在用户要求正式发布时切换。
-- 商店交付物必须完整：双语 `description(s)`、名称翻译（如适用）、512×512+ 全出血图标、16:9 封面、3–8 张 1024×768+ 真实截图、`color`、与实际按键一致的 `controls`，以及英文和简体中文 `about`。美术源文件和生成脚本放 `store/`，来源与许可记入 `ASSETS.md`；不能提供 Web 包时必须在项目 README 说明原因。服务与运行时按官方例外执行。
+- 商店交付物必须完整：双语 `description(s)`、名称翻译（如适用）、512×512+ 全出血图标、16:9 封面、3–8 张 1024×768+ 真实截图、`color`、官方 `subcategories`、与实际按键一致的 `controls`（含中文 `actions`），以及英文和简体中文 `about`；`permissions`/`background` 按需声明并同步进每个 manifest。美术源文件和生成脚本放 `store/`，来源与许可记入 `ASSETS.md`；不能提供 Web 包时必须在项目 README 说明原因（依赖共享 runner 的应用与 Store 安装器除外）。服务与运行时按官方例外执行。
+- 使用 `[[assets]]` 资源槽（Schema 4/5）时，可下载槽用 `pack-assets` 生成 `.gzla`，本地槽 `download = false` 绝不打包上传，`[[assets.detect]]` 必须用 `test-detect` 对真实样本验证；核对 `/install` 时带 `split=2`。
 - 上传前必须通过目标项目测试与打包，并用同一提交的 `check-project.py` 达到 0 error；非阻断 warning 必须有明确依据。不得提交 `build/`、`dist/`、发布 token、API key 或其他敏感信息。主机测试不能冒充真机验证。
 - 发布后必须用 `status`、release API、每个声明的 target/tier 及 dev/stable 的 `/install` API 和分享页核对 `ready`、版本、`runtimes[]`、可见性与中文商店素材，并把构建号、tag、stable、可见性、审核和真机结果写入项目 `README.md`。只有实际确认后，才能记录“审核通过”或“已在掌机商店下载安装运行”。
 - `login` 只走浏览器授权，绝不索要密码；WSL 无法调起浏览器时按 `~/.codex/windows-wsl.md` 使用 Windows PowerShell 7。除非用户明确要求，否则不要 commit 或 push。
