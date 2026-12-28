@@ -14,7 +14,7 @@ struct PlaceState { bool discovered{}, repaired{}, export_enabled{}; };
 struct State {
     std::uint64_t generation{};
     gizlet::Vec3 player{};
-    float facing{}, camera_yaw{}, camera_pitch{0.5f}, camera_distance{7.0f};
+    float facing{}, camera_yaw{}, camera_pitch{0.38f}, camera_distance{7.0f};
     float stamina{100}, stability{100}, game_seconds{};
     int last_safe{}, pinned_place{-1};
     Inventory inventory{};
@@ -41,6 +41,7 @@ class Game {
 public:
     Game();
     void new_game();
+    void suspend_input();
     Events update(const gizlet::Input &input, float delta);
     bool perform(Command command);
     bool valid_state(const State &candidate) const;
