@@ -170,6 +170,8 @@ int main()
 
 ## 第三方依赖与许可
 
+SDK 自有 `include/`、`src/`、`tests/`、`scripts/` 代码使用 [MIT](LICENSE)，版权 `2026 JARK006`；该许可不覆盖 `third_party/`，上游各自条款保持原样。此范围在能源岛 P06 许可整理中明确。
+
 - **raylib 6.0**：zlib 许可，见 `third_party/raylib/LICENSE`；主机测试库来自官方 `raylib-6.0_linux_amd64` 发布包。
 - **gizlet/device-input v2.1.0**（提交 `fa2b362`）：MIT，见 `third_party/device-input/LICENSE`。
 - 详见 `third_party/README.md`。

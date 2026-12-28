@@ -1,0 +1,26 @@
+id = "io.github.jark006.energy-island"
+name = "Energy Island: Returning Tides"
+version = "0.1.0"
+kind = "app"
+category = "game"
+subcategories = ["adventure", "simulation"]
+description = "Explore a quiet island, gather materials and restore its gardens, wind crossing and tidal gate. Give each place a reserve of its own, then reconnect the island with the people waiting beyond the sea."
+color = "#267F8B"
+license = "MIT"
+runtime = 1
+
+[names]
+zh-CN = "能源岛：回澜"
+
+[descriptions]
+zh-CN = "与巡路机一起探索失能海岛，采集制造、建设营地，按自己的顺序修复苗圃、风轮和潮闸，让岛屿恢复生机与联系。"
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/energy-island"
+
+[[packages]]
+target = "wasm32-unknown-emscripten"
+tier = "full"
+entry = "index.html"
