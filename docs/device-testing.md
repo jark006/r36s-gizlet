@@ -1,6 +1,6 @@
 # 真机验证经验
 
-当前测试设备：`192.168.43.201`，R36S/G80C，640×480，Gizlet OS v0.27.0（Debian 13 trixie，内核 `7.1.2-gizlet-r36s`）。只读检查优先走 RemoteOps（8022）；安装、启动 Launcher、读取 OSD 等需要 root/Launcher 权限的操作使用 `ssh root@192.168.43.201`（测试机密码 `0`）。
+当前测试设备：`192.168.43.201`，R36S/G80C，640×480，Gizlet OS v0.36.0（Debian 13 trixie，内核 `7.1.2-gizlet-r36s`）。只读检查优先走 RemoteOps（8022，现以 root 运行）；启动 Launcher、读取 OSD 等需要 Launcher 的操作使用 `ssh root@192.168.43.201`（测试机密码 `0`）。
 
 ## 安装确认条（硬件 OSD）
 
@@ -8,7 +8,7 @@ Gizlet OS 对 `gizlet host pkg install` / `gizlet store install` 强制显示顶
 
 - 确认条由 `/dev/gizlet-osd` 硬件 OSD 合成，**不会出现在主 DRM framebuffer 截图里**，普通 `drm-shot` 截不到。
 - 屏幕显示 3 个随机方向键（`↑` / `↓` / `←` / `→`），再按 `A` 确认；没有超时。按 `B` 或 `Home` 可安全取消且不会受罚。
-- 答错时 OS 返回 `permission_denied` JSON，并写入 `/run/gizlet/confirm-locked/<请求方 App ID>`，锁定该 App 直到下次重启。安装器 App 的 ID 是 `io.github.jark006.remote-ops-installer`。
+- 答错时 OS 返回 `permission_denied` JSON，并写入 `/run/gizlet/confirm-locked/<请求方 App ID>`，锁定该 App 直到下次重启。历史安装器 App（`io.github.jark006.remote-ops-installer`）已删除，现 RemoteOps root Agent 直接执行 `gizlet install` 不经过确认条。
 - 自动化测试仍须让真实 OS 弹出并完成确认条，不能绕过安装入口；可读取 OSD 获取当前序列后用虚拟手柄应答。
 - 读取 OSD：持有 `/dev/gizlet-osd` 的进程（通常是 `cli host pkg install ...`）独占设备，其他进程再次 open 会得到 `EBUSY`。root 可用 `pidfd_open` + `pidfd_getfd` 取得该进程的 osd fd 后 `mmap` 读取；直接读 `/proc/<pid>/mem` 会因映射带 `VM_IO | VM_PFNMAP` 而返回 `EIO`。映射大小为 `2 × 1,228,800` 字节（两帧 640×480 ARGB8888，stride 2560），确认条约位于顶部 `448×128` 区域。
 - 测试机为节省时间可用 root 删除锁文件后再试，不必每次重启；正式流程应等重启清除锁定。
@@ -33,9 +33,9 @@ Gizlet OS 对 `gizlet host pkg install` / `gizlet store install` 强制显示顶
 
 ## RemoteOps 与 root SSH 配合
 
-- RemoteOps 服务以 UID 20002 运行；其 `/tmp` 与 root SSH 的 `/tmp` 视图不同，需要双向共享的文件放在服务状态目录 `$GIZLET_STATE_DIR`。
+- RemoteOps root Agent 以 root 运行（`boot.ini` 入口启动的 `remote-ops-root` 瞬态 unit），与 root SSH 共用 `/tmp` 等视图；可直接执行 `gizlet install FILE.gzl` 安装本地包，无需唤起安装器 App 或屏幕确认。
+- 旧的配套安装器 App（`io.github.jark006.remote-ops-installer`）与 Gizlet 服务均已删除；下面的安装器自动化流程仅作硬件 OSD 确认条与虚拟手柄的经验保留。
 - 需要非交互 root SSH 时，用 `SSH_ASKPASS` + `SSH_ASKPASS_REQUIRE=force` 配合 `setsid -w`，结束后删除临时 askpass 脚本。
-- `~/.local/bin/remote-ops-proxy --remote <ip>:8022` 是标准 MCP stdio 服务，可用它以换行分隔的 JSON-RPC 在脚本中串联：`initialize` → `notifications/initialized` → `tools/call`（结果在 `result.content[0].text`，内容为 JSON 字符串）。常用工具：`upload_file` 把本地包传到 `$GIZLET_STATE_DIR`；`process_start` 以服务用户异步运行 `remote-ops-install` 并返回 `job_id`；`process_output` 轮询 `state` / `exit_code` / `stdout` 获取安装结果。
-- 完整自动化流程：RemoteOps `upload_file` 传输安装包 → root SSH 启动虚拟手柄和 `gizlet start io.github.jark006.remote-ops-installer` → RemoteOps `process_start` 发起 `remote-ops-install` → 读取 OSD 自动识别序列并经虚拟手柄发送方向键和 A → 校验 `process_output` 成功、`gizlet list` 显示目标版本且 `/home/remote-ops-installer/` 为空 → 发送 B，确认安装器进程退出、18023 端口关闭且启动器恢复。
-- `gizlet start` 交屏后会立即返回，实际安装器进程留在 `cli run io.github.jark006.remote-ops-installer` 子进程中；用 `remote-ops-install --status` 确认 18023 已就绪，再触发安装请求。
-- 测试结束后卸载临时安装的应用，清理服务状态目录中的上传包/临时工具、`/tmp` 下的测试文件、确认锁定目录与虚拟手柄进程，并保留服务原有的 `config`。
+- `~/.local/bin/remote-ops-proxy --remote <ip>:8022` 是标准 MCP stdio 服务，可用它以换行分隔的 JSON-RPC 在脚本中串联：`initialize` → `notifications/initialized` → `tools/call`（结果在 `result.content[0].text`，内容为 JSON 字符串）。常用工具：`upload_file` 传输本地包；`process_start` 异步运行命令并返回 `job_id`；`process_output` 轮询 `state` / `exit_code` / `stdout` 获取结果。
+- 历史安装器自动化流程（已废弃）：RemoteOps `upload_file` 传输安装包 → root SSH 启动虚拟手柄和 `gizlet start io.github.jark006.remote-ops-installer` → RemoteOps `process_start` 发起 `remote-ops-install` → 读取 OSD 自动识别序列并经虚拟手柄发送方向键和 A → 校验安装结果 → 发送 B 退出安装器。
+- 测试结束后卸载临时安装的应用，清理 `/tmp` 下的测试文件、确认锁定目录与虚拟手柄进程。
