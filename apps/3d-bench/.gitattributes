@@ -1,0 +1,4 @@
+# 上游许可证保留原始行尾空白。
+packaging/licenses/*.txt whitespace=-blank-at-eol
+# 生成的矢量图作为产物比较，绘图源码位于 tools/。
+validation/*.svg binary

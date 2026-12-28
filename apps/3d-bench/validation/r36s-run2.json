@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "screen": [640, 480],
+  "render": [640, 480],
+  "gpu": "Mali-G31 MC1 (Panfrost)",
+  "warmup_seconds": 2,
+  "sample_seconds": 5,
+  "requested_fps_cap": 0,
+  "requested_vsync": false,
+  "timing": "full frame including input, HUD and presentation; no glFinish",
+  "results": [
+    {"load": 1, "mode": "batched", "cubes": 64, "spheres": 8, "triangles": 5632, "draw_calls_3d": 3, "frames": 301, "seconds": 5.0139152, "fps": 60.032926, "one_percent_low_fps": 53.23905, "mean_ms": 16.657526, "p95_ms": 16.802897, "max_ms": 23.020312, "over_33ms_percent": 0},
+    {"load": 1, "mode": "individual", "cubes": 64, "spheres": 8, "triangles": 5632, "draw_calls_3d": 66, "frames": 301, "seconds": 5.0142069, "fps": 60.029433, "one_percent_low_fps": 57.946977, "mean_ms": 16.658495, "p95_ms": 16.814267, "max_ms": 17.576454, "over_33ms_percent": 0},
+    {"load": 2, "mode": "batched", "cubes": 256, "spheres": 16, "triangles": 10752, "draw_calls_3d": 3, "frames": 301, "seconds": 5.0138258, "fps": 60.033997, "one_percent_low_fps": 56.652007, "mean_ms": 16.657228, "p95_ms": 16.851882, "max_ms": 17.776834, "over_33ms_percent": 0},
+    {"load": 2, "mode": "individual", "cubes": 256, "spheres": 16, "triangles": 10752, "draw_calls_3d": 258, "frames": 301, "seconds": 5.0131507, "fps": 60.042081, "one_percent_low_fps": 58.004505, "mean_ms": 16.654986, "p95_ms": 16.785366, "max_ms": 17.786452, "over_33ms_percent": 0},
+    {"load": 3, "mode": "batched", "cubes": 1024, "spheres": 32, "triangles": 25600, "draw_calls_3d": 3, "frames": 301, "seconds": 5.0139365, "fps": 60.032671, "one_percent_low_fps": 58.007599, "mean_ms": 16.657596, "p95_ms": 16.808111, "max_ms": 17.53354, "over_33ms_percent": 0},
+    {"load": 3, "mode": "individual", "cubes": 1024, "spheres": 32, "triangles": 25600, "draw_calls_3d": 1026, "frames": 222, "seconds": 5.0146479, "fps": 44.270307, "one_percent_low_fps": 34.353189, "mean_ms": 22.588504, "p95_ms": 26.211336, "max_ms": 31.046103, "over_33ms_percent": 0},
+    {"load": 4, "mode": "batched", "cubes": 4096, "spheres": 64, "triangles": 73728, "draw_calls_3d": 3, "frames": 301, "seconds": 5.0140579, "fps": 60.031218, "one_percent_low_fps": 58.44049, "mean_ms": 16.658, "p95_ms": 16.813043, "max_ms": 17.591565, "over_33ms_percent": 0},
+    {"load": 4, "mode": "individual", "cubes": 4096, "spheres": 64, "triangles": 73728, "draw_calls_3d": 4098, "frames": 53, "seconds": 5.0154542, "fps": 10.567338, "one_percent_low_fps": 9.8259749, "mean_ms": 94.631211, "p95_ms": 99.975734, "max_ms": 101.77107, "over_33ms_percent": 100}
+  ]
+}

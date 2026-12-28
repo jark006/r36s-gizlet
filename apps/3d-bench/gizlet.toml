@@ -1,0 +1,66 @@
+id = "io.github.jark006.3d-bench"
+name = "3D Bench"
+version = "0.2.0"
+kind = "app"
+category = "app"
+description = "Measure batched 3D geometry limits with a fixed scene, or compare batched and individual object rendering."
+subcategories = ["utility"]
+color = "#42c8d6"
+license = "MIT"
+runtime = 1
+
+[names]
+zh-CN = "3D 性能测试"
+
+[descriptions]
+zh-CN = "固定彩色方块与球体场景测试合批几何极限，或对比合批与逐物体绘制，记录掌机帧率与帧耗时。"
+
+[[controls]]
+button = "a"
+action = "Run the benchmark again"
+actions = { zh-CN = "重新测试" }
+
+[[controls]]
+button = "b"
+action = "Cancel the benchmark or enter preview"
+actions = { zh-CN = "取消测试或进入预览" }
+
+[[controls]]
+button = "l"
+action = "Change scene load in preview"
+actions = { zh-CN = "预览时切换场景负载" }
+
+[[controls]]
+button = "r"
+action = "Change scene load in preview"
+actions = { zh-CN = "预览时切换场景负载" }
+
+[[controls]]
+button = "x"
+action = "Change rendering mode in preview"
+actions = { zh-CN = "预览时切换绘制模式" }
+
+[[controls]]
+button = "y"
+action = "Save a preview screenshot"
+actions = { zh-CN = "保存预览截图" }
+
+[[controls]]
+button = "dpad"
+action = "Adjust the preview camera"
+actions = { zh-CN = "预览时调整相机" }
+
+[[controls]]
+button = "start"
+action = "Hold with Select to exit"
+actions = { zh-CN = "与 Select 同时按住退出" }
+
+[[controls]]
+button = "select"
+action = "Hold with Start to exit"
+actions = { zh-CN = "与 Start 同时按住退出" }
+
+[[packages]]
+target = "aarch64-unknown-linux-gnu"
+tier = "lite"
+entry = "bin/3d-bench"

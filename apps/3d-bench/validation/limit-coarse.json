@@ -1,0 +1,20 @@
+{
+  "stop_reason": "memory_budget",
+  "schema": 1,
+  "profile": "batched-limit",
+  "screen": [640, 480],
+  "render": [640, 480],
+  "gpu": "Mali-G31 MC1 (Panfrost)",
+  "warmup_seconds": 2,
+  "sample_seconds": 5,
+  "requested_fps_cap": 0,
+  "requested_vsync": false,
+  "timing": "full frame including input, HUD and presentation; no glFinish",
+  "results": [
+    {"load": 4, "mode": "batched", "cubes": 4096, "spheres": 64, "triangles": 73728, "draw_calls_3d": 3, "frames": 301, "seconds": 5.0129249, "fps": 60.044786, "one_percent_low_fps": 59.30159, "mean_ms": 16.654235, "p95_ms": 16.807971, "max_ms": 16.886727, "over_33ms_percent": 0, "density": 1, "temperature_start_mc": 55909, "temperature_end_mc": 55454, "gpu_start_hz": 480000000, "gpu_end_hz": 480000000, "cpu_start_khz": 600000, "cpu_end_khz": 1296000, "mem_available_start_kb": 612412, "mem_available_end_kb": 625996},
+    {"load": 4, "mode": "batched", "cubes": 4096, "spheres": 64, "triangles": 122868, "draw_calls_3d": 3, "frames": 277, "seconds": 5.0124099, "fps": 55.262839, "one_percent_low_fps": 29.600832, "mean_ms": 18.095342, "p95_ms": 33.369752, "max_ms": 34.079128, "over_33ms_percent": 5.7761733, "density": 2, "temperature_start_mc": 56818, "temperature_end_mc": 57272, "gpu_start_hz": 480000000, "gpu_end_hz": 480000000, "cpu_start_khz": 600000, "cpu_end_khz": 600000, "mem_available_start_kb": 589832, "mem_available_end_kb": 600512},
+    {"load": 4, "mode": "batched", "cubes": 4096, "spheres": 64, "triangles": 221184, "draw_calls_3d": 3, "frames": 176, "seconds": 5.0136089, "fps": 35.104453, "one_percent_low_fps": 28.641654, "mean_ms": 28.486414, "p95_ms": 33.538129, "max_ms": 35.199764, "over_33ms_percent": 40.909091, "density": 4, "temperature_start_mc": 57727, "temperature_end_mc": 57727, "gpu_start_hz": 480000000, "gpu_end_hz": 480000000, "cpu_start_khz": 600000, "cpu_end_khz": 600000, "mem_available_start_kb": 537616, "mem_available_end_kb": 560000},
+    {"load": 4, "mode": "batched", "cubes": 4096, "spheres": 64, "triangles": 417804, "draw_calls_3d": 3, "frames": 106, "seconds": 5.0375028, "fps": 21.042172, "one_percent_low_fps": 19.90216, "mean_ms": 47.523612, "p95_ms": 50.167526, "max_ms": 50.249656, "over_33ms_percent": 87.735849, "density": 8, "temperature_start_mc": 57727, "temperature_end_mc": 57272, "gpu_start_hz": 480000000, "gpu_end_hz": 480000000, "cpu_start_khz": 1296000, "cpu_end_khz": 600000, "mem_available_start_kb": 463116, "mem_available_end_kb": 476616},
+    {"load": 4, "mode": "batched", "cubes": 4096, "spheres": 64, "triangles": 811008, "draw_calls_3d": 3, "frames": 64, "seconds": 5.0780603, "fps": 12.603238, "one_percent_low_fps": 6.0512798, "mean_ms": 79.344692, "p95_ms": 142.84866, "max_ms": 165.2543, "over_33ms_percent": 82.8125, "density": 16, "temperature_start_mc": 65000, "temperature_end_mc": 59090, "gpu_start_hz": 480000000, "gpu_end_hz": 480000000, "cpu_start_khz": 1296000, "cpu_end_khz": 1296000, "mem_available_start_kb": 311996, "mem_available_end_kb": 223536}
+  ]
+}

@@ -10,7 +10,7 @@
 
 - `sdk/`：C++23 + raylib 6 + 官方 `device-input` 的共享基础组件（输入、2D/3D、字体、菜单、音频、存档、主循环），供应用和游戏静态链接。
 - `services/<name>/`：后台服务（当前无）。
-- `apps/<name>/`：独立应用（当前有基于 SDK 的示例模板 `sdk-demo`）。
+- `apps/<name>/`：独立应用（当前有示例模板 `sdk-demo` 与掌机 3D 性能测试 `3d-bench`）。
 - `games/<name>/`：游戏。
 - `docs/`：共享的 Gizlet 参考资料与流程说明。
 
@@ -22,6 +22,7 @@
 
 - `sdk/scripts/test.sh`：SDK 主机单元/渲染测试与 aarch64 交叉编译；`sdk/scripts/build.sh host|aarch64` 只构建静态库。
 - `apps/sdk-demo/scripts/dev.sh {build|run|test|package}`：示例应用的桌面构建/运行、自测打包装校验与打包。
+- `apps/3d-bench/scripts/dev.sh {build|run|test|package}`：3D 性能测试的桌面运行、自测与打包；掌机性能以真机数据为准。
 
 ## 代码风格与命名约定
 
