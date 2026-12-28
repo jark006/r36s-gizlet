@@ -1,0 +1,26 @@
+{
+  "same_input_sources": true,
+  "rounds": 2,
+  "outputs_identical": true,
+  "outputs": {
+    "assets/fonts/fallback.otf": "3298f30f520fba4e30c869cfa815b9f87ded9bd27151206196a98877b89347da",
+    "assets/fonts/characters.txt": "eb420d28ea893624adb4d28d22735596f74e1966324056dd1277cae1707e516a",
+    "assets/fonts/font-report.json": "3c72a7055854f307160f69ea3423f82ac2d1b5c601476c98cd158460469f62c6"
+  },
+  "source_hashes": {
+    "src/content.cpp": "94964c307f62458def4b65d33b77d4f188226e7852f9affa68088e1a8c3248a0",
+    "src/content.hpp": "badb70563e518ed6d76ba074732696b4cebed8cd99495beb6ae250cded40eccf",
+    "src/game.cpp": "0b990b0a792e2c6a5867016d6569fb3d6270a3c7dcb6b672dfc4ef5225b0b1af",
+    "src/game.hpp": "0f640435159a466b037d594e3011d4dbc26c483f13e39ff6da1c368f30a0b1e0",
+    "src/main.cpp": "f5756a0ff5b77771f48a71ee36b0bf2cf8f5212cf2c65dc6187ab5dd8e3746b4",
+    "src/platform_web.cpp": "3530b1f8c5aad2715a9975cecd61acc93783aa8ef48590e43ba184fdfb132436",
+    "src/platform_web.hpp": "478b9d59123964aad59df30048af0027878307425f038744f0b7a117e20bb144",
+    "src/scene.cpp": "09621d7d6fa14bb29afaf22868622a48fe7fe1677abcc1a6d4e22036f6b8ad90",
+    "src/scene.hpp": "6acd3371cba7f81477ec5512e8317e4db2c63cc7111dde2ce7d3f81b425c7372",
+    "src/self_test.cpp": "38bff78edddc89c92324bdf563a74cda1479e7373b1b6b16b249e3a6f1c41d62"
+  },
+  "generator_sha256": "108d81c93fac0aef77b5b5336c3715213682f0e1a00e810d1af57beae533d9b3",
+  "head_created": 3850070400,
+  "head_modified": 3850070400,
+  "timestamp_utc": "2026-01-01T00:00:00Z"
+}

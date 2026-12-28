@@ -2,16 +2,16 @@
 
 代码、构建脚本及制作工具采用 MIT，版权 `2026 JARK006`。源代码中嵌入的剧情／对白仍是独立创作内容。
 
-原创岛屿、角色、设施、模型形状／色表、分件动画设计、音乐音符／合成参数、音效、剧情及双语文本由本项目创作，版权 `2026 JARK006（jark006）`，采用 [CC BY4.0](https://creativecommons.org/licenses/by/4.0/)。署名“能源岛：回澜 — JARK006”，分发保留来源、许可及修改说明。完整条款将在制作工具中固定并放入包内通知。
+原创岛屿、角色、设施、模型形状／色表、分件动画设计、音乐音符／合成参数、音效、剧情及双语文本由本项目创作，版权 `2026 JARK006（jark006）`，采用 [CC BY4.0](https://creativecommons.org/licenses/by/4.0/)。署名“能源岛：回澜 — JARK006”，分发保留来源、许可及修改说明。完整条款位于 `packaging/licenses/CC-BY-4.0.txt`，署名与范围在 `ORIGINAL-CONTENT.txt`。
 
 | 内容 | 源与运行时路径 | 当前状态 |
 | --- | --- | --- |
-| 地形、设施、角色与动画 | `src/content.*`、`src/scene.*` | 自有源制作中，CC BY4.0；逻辑／生成算法代码 MIT |
-| 剧情、对白与记录 | P02文档、`src/content.*` | 原创 CC BY4.0；双语集成中 |
-| 音乐与音效 | `tools/`、`assets/` | 原创 CC BY4.0，待导出与校验 |
-| 字体 fallback | Noto CJK SC 子集，`assets/fonts/` | OFL1.1，待固定源哈希、改名、导出与完整通知 |
+| 地形、设施、角色与动画 | `src/content.*`、`src/scene.*` | 自有形状／色表与输出CC BY4.0；生成算法代码MIT，已有真实主机渲染，静态几何校验进行中 |
+| 剧情、对白与记录 | P02文档、`src/content.*` | 原创CC BY4.0；双语规则／面板已集成，原始可选记录保持独立发现 |
+| 音乐与音效 | `tools/`、`assets/` | 原创CC BY4.0；10项WAV已导出，参数／峰值／循环边缘校验通过 |
+| 字体 fallback | Noto CJK SC 子集，`assets/fonts/` | OFL1.1；SC face2改名Energy Island Sans，固定源哈希，627～637字符按当前代码导出；完整通知与重复导出证据已归档 |
 | Gizlet Sans | Gizlet Runtime提供，原生优先使用 | 不复制运行时组合字体，不把所有组成统一改标OFL |
 | SDK | `../../sdk/` | 自有代码 MIT，第三方原许可；包内通知同步 |
-| raylib/device-input与运行库 | 固定上游／实际链接产物 | 原许可，待打包通知与链接核验 |
+| raylib/device-input与运行库 | 固定上游／实际链接产物 | 原许可；44项来源通知已收集，两个目标包链接／清单核验通过，最终候选重验中 |
 
-尚无商店素材、来源不明的外部美术或外部音乐。资源索引与最终包将在 P06/P11 按实际生成物补全，不把待制作内容写成已交付。
+商店图标与独立横向封面由 `store/gen_art.py` 生成（CC BY4.0）；真实截图另由运行中的游戏捕获。没有来源不明的外部美术或音乐。音频索引在 `assets/audio-report.json`，字体来源、字符和重复导出证据在 `assets/fonts/`，运行库来源在 `packaging/licenses/sources.json`。这些是P06产物，最终P11候选仍需重新核对。

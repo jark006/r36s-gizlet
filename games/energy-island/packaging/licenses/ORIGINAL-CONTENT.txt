@@ -1,0 +1,7 @@
+能源岛：回澜 — JARK006
+Copyright (c) 2026 JARK006
+
+原创地形、模型、动画、音乐、音效、剧情、对白与商店插画采用 CC BY 4.0。
+来源：本项目 tools/ 和 src/；分发时署名、保留许可并标明修改。
+https://creativecommons.org/licenses/by/4.0/
+源代码及生成器为 MIT，字体、SDK与运行库适用各自许可。

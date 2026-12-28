@@ -1,0 +1,106 @@
+{
+  "bpm": 72,
+  "seed": 36072,
+  "assets": {
+    "music-explore.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 26.666666666666668,
+      "peak": 0.293462,
+      "dc": 0.0,
+      "sha256": "7b54b96fa8060794d28c51f5e36517faf7c54cdb39609a73bfec14c7a28b1226",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "music-restored.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 26.666666666666668,
+      "peak": 0.339474,
+      "dc": 0.0,
+      "sha256": "1560f8f24ec1640f616ac23bc489f238547d86b067f8b2407ecfc55474382fc9",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sea.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 16.0,
+      "peak": 0.062399,
+      "dc": -0.000108,
+      "sha256": "2851b011982859b66d793d4b70bb85f9f9930fe1a0199a2fd6177fe6ffbf4897",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sfx-collect.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.3,
+      "peak": 0.318821,
+      "dc": -3e-05,
+      "sha256": "e6cb31b458e3db108bb5e3be5952de6b610db4c8d1f195e8e022c815676c0a48",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sfx-craft.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.48,
+      "peak": 0.251774,
+      "dc": -4.3e-05,
+      "sha256": "43a2ddaf0289d469c9d2110d89679267dd2cfa87a77b6fee871e2d9a0c844340",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sfx-repair.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 1.7,
+      "peak": 0.344974,
+      "dc": 1e-06,
+      "sha256": "7c80e4067cadb0c6dbd44709c3b2bdeb87d5dbc71b789110349db7e50b2bc2d6",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sfx-hurt.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.22,
+      "peak": 0.252279,
+      "dc": 0.000164,
+      "sha256": "f09bdb556da7bcb8689161c3bff23c6287a5a964a0d6f05272e6fb85d27a1e7c",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sfx-rescue.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 1.12,
+      "peak": 0.180665,
+      "dc": -1e-05,
+      "sha256": "1f430aa7b3f2f91518ea0df7b1e14a559cf0601e51043d5b8edc2f6f572569e4",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sfx-step.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.1,
+      "peak": 0.050816,
+      "dc": 0.000105,
+      "sha256": "b535af49b762ab08c30d8f9edad08ba236f753667a057143b6d50f8c35757213",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    },
+    "sfx-ui.wav": {
+      "rate": 44100,
+      "channels": 1,
+      "seconds": 0.1,
+      "peak": 0.15941,
+      "dc": -1.1e-05,
+      "sha256": "9d1a8025392d72a544781430594b5e247a591b8e57e0770ce7ddb2250993e115",
+      "license": "CC-BY-4.0",
+      "author": "JARK006"
+    }
+  }
+}

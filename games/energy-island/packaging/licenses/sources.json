@@ -1,0 +1,178 @@
+[
+  {
+    "file": "energy-island-MIT.txt",
+    "source": "/home/jark006/r36s-gizlet/games/energy-island/LICENSE"
+  },
+  {
+    "file": "gizlet-sdk-MIT.txt",
+    "source": "/home/jark006/r36s-gizlet/sdk/LICENSE"
+  },
+  {
+    "file": "raylib-zlib.txt",
+    "source": "/home/jark006/r36s-gizlet/sdk/third_party/raylib/LICENSE"
+  },
+  {
+    "file": "device-input-MIT.txt",
+    "source": "/home/jark006/r36s-gizlet/sdk/third_party/device-input/LICENSE"
+  },
+  {
+    "file": "libc-0.2.191-MIT.txt",
+    "source": "/home/jark006/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.191/LICENSE-MIT"
+  },
+  {
+    "file": "serde_json-1.0.154-MIT.txt",
+    "source": "/home/jark006/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/LICENSE-MIT"
+  },
+  {
+    "file": "itoa-1.0.19-MIT.txt",
+    "source": "/home/jark006/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.19/LICENSE-MIT"
+  },
+  {
+    "file": "memchr-2.8.3-MIT.txt",
+    "source": "/home/jark006/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/memchr-2.8.3/LICENSE-MIT"
+  },
+  {
+    "file": "memchr-2.8.3-COPYING.txt",
+    "source": "/home/jark006/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/memchr-2.8.3/COPYING"
+  },
+  {
+    "file": "serde_core-1.0.229-MIT.txt",
+    "source": "/home/jark006/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/LICENSE-MIT"
+  },
+  {
+    "file": "zmij-1.0.23-MIT.txt",
+    "source": "/home/jark006/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.23/LICENSE-MIT"
+  },
+  {
+    "file": "Rust-standard-library-copyright.html",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/COPYRIGHT-library.html"
+  },
+  {
+    "file": "Rust-Apache-2.0.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/Apache-2.0.txt"
+  },
+  {
+    "file": "Rust-BSD-2-Clause.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/BSD-2-Clause.txt"
+  },
+  {
+    "file": "Rust-CC-BY-SA-4.0.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/CC-BY-SA-4.0.txt"
+  },
+  {
+    "file": "Rust-GCC-exception-3.1.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/GCC-exception-3.1.txt"
+  },
+  {
+    "file": "Rust-GPL-2.0-only.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/GPL-2.0-only.txt"
+  },
+  {
+    "file": "Rust-GPL-3.0-or-later.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/GPL-3.0-or-later.txt"
+  },
+  {
+    "file": "Rust-ISC.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/ISC.txt"
+  },
+  {
+    "file": "Rust-LLVM-exception.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/LLVM-exception.txt"
+  },
+  {
+    "file": "Rust-MIT.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/MIT.txt"
+  },
+  {
+    "file": "Rust-NCSA.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/NCSA.txt"
+  },
+  {
+    "file": "Rust-OFL-1.1.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/OFL-1.1.txt"
+  },
+  {
+    "file": "Rust-Unicode-3.0.txt",
+    "source": "/home/jark006/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/share/doc/rust/licenses/Unicode-3.0.txt"
+  },
+  {
+    "file": "GCC-15-copyright-and-runtime-exception.txt",
+    "source": "/usr/share/doc/gcc-15-aarch64-linux-gnu/copyright"
+  },
+  {
+    "file": "GPL-3.0.txt",
+    "source": "/usr/share/common-licenses/GPL-3"
+  },
+  {
+    "file": "Noto-CJK-OFL-1.1.txt",
+    "source": "/usr/share/doc/fonts-noto-cjk/copyright + font name table"
+  },
+  {
+    "file": "Emscripten-license.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/emsdk/upstream/emscripten/LICENSE"
+  },
+  {
+    "file": "musl-COPYRIGHT.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/emsdk/upstream/emscripten/system/lib/libc/musl/COPYRIGHT"
+  },
+  {
+    "file": "Llvm-libcxx-LICENSE.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/emsdk/upstream/emscripten/system/lib/libcxx/LICENSE.TXT"
+  },
+  {
+    "file": "Llvm-libcxxabi-LICENSE.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/emsdk/upstream/emscripten/system/lib/libcxxabi/LICENSE.TXT"
+  },
+  {
+    "file": "Llvm-compiler-rt-LICENSE.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/emsdk/upstream/emscripten/system/lib/compiler-rt/LICENSE.TXT"
+  },
+  {
+    "file": "Llvm-libunwind-LICENSE.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/emsdk/upstream/emscripten/system/lib/libunwind/LICENSE.TXT"
+  },
+  {
+    "file": "GLFW-zlib.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/glfw/LICENSE.md"
+  },
+  {
+    "file": "Raylib-external-stb_image.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/stb_image.h license tail"
+  },
+  {
+    "file": "Raylib-external-stb_image_write.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/stb_image_write.h license tail"
+  },
+  {
+    "file": "Raylib-external-stb_truetype.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/stb_truetype.h license tail"
+  },
+  {
+    "file": "Raylib-external-stb_rect_pack.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/stb_rect_pack.h license tail"
+  },
+  {
+    "file": "Raylib-external-stb_perlin.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/stb_perlin.h license tail"
+  },
+  {
+    "file": "Raylib-external-stb_vorbis.c.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/stb_vorbis.c license tail"
+  },
+  {
+    "file": "Raylib-external-miniaudio.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/miniaudio.h license tail"
+  },
+  {
+    "file": "Raylib-external-dr_flac.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/dr_flac.h license tail"
+  },
+  {
+    "file": "Raylib-external-dr_mp3.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/dr_mp3.h license tail"
+  },
+  {
+    "file": "Raylib-external-dr_wav.h.txt",
+    "source": "/home/jark006/.cache/energy-island-tools/raylib/src/external/dr_wav.h license tail"
+  }
+]

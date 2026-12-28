@@ -189,3 +189,5 @@ P08 使用批次编号，例如 `B001`。每批分别记录设计、素材、关
 - P06-01：游戏工程、`src/content.hpp`／`game.hpp`、`p06/architecture.md` 与许可边界；`reviews/p06-contract.md` 独立通过，内容探针验证6地点／54节点／3自举类型／4记录。P06-02～06并行实现中，G06尚未通过。
 
 - P06-04.01／P06-05.01／P06-06.01：`game.cpp`／`self_test.cpp` 已完成核心规则、面板、稳定ID快照与故障保护。主Agent独立-Werror构建1264项断言0失败；`reviews/p06-rules.md` 独立复核及ASan/UBSan、固定种子故障探针通过。原生保存后端、完整渲染与设备仍单独验证。
+
+- P06-02.01／P06-03.01：原创音乐／音效、OFL字体、独立图标／横向封面与44项实际通知已导出。10项WAV峰值／DC／循环边缘和图像尺寸通过；固定字体时间戳后同源连续两次字体／字符／报告哈希完全一致，见 `games/energy-island/packaging/verification-fonts.md`。没有替代听感与物理屏幕检查。
