@@ -886,16 +886,16 @@ std::vector<std::string> Game::panel_lines() const
     case Panel::NewGame:
         return {tr("开始新游戏将替换当前进度", "A new game replaces current progress"), tr("保留进度，返回", "Keep progress and return"), tr("确认开始新游戏", "Confirm new game")};
     case Panel::Help:
-        return {tr("探索、修复，让岛恢复联系", "Explore and restore the island"), tr("左摇杆/方向键移动，右摇杆或L1/R1转镜头", "Move: left stick/d-pad. Look: right stick or L1/R1."), tr("A互动；B疾行/取消；X小跳", "A interact; B sprint/back; X hop."), tr("SELECT地图笔记；START暂停；Y安全返回", "SELECT journal; START pause; Y safe return."), tr("先采木料、石料、潮晶，在渡口制造零件", "Gather wood, stone and crystal. Craft at the landing."), tr("地方设施可任意顺序修复，之后修复中枢", "Repair local sources in any order, then restore the core."), tr("失误不丢材料；能源余量只影响可选便利", "Mistakes retain materials. Surplus powers optional comforts.")};
+        return {tr("探索、修复，让岛恢复联系", "Explore and restore the island"), tr("左摇杆/方向键移动，右摇杆或L1/R1转镜头", "Move: left stick/d-pad. Look: right stick or L1/R1."), tr("确认键互动；返回键疾行/取消；X小跳", "Confirm interacts; Back sprints/cancels; X hops."), tr("SELECT地图笔记；START暂停；Y安全返回", "SELECT journal; START pause; Y safe return."), tr("先采木料、石料、潮晶，在渡口制造零件", "Gather wood, stone and crystal. Craft at the landing."), tr("地方设施可任意顺序修复，之后修复中枢", "Repair local sources in any order, then restore the core."), tr("失误不丢材料；能源余量只影响可选便利", "Mistakes retain materials. Surplus powers optional comforts.")};
     case Panel::Craft:
-        lines = {tr("手动制造 · 本次产出", "Manual crafting · Batch yield"), std::string(item_name(Item::Brace, chinese)) + " ×" + std::to_string(crafted_quantity()) + tr("：木料2 + 石料1", ": wood 2 + stone 1"), std::string(item_name(Item::Wire, chinese)) + " ×" + std::to_string(crafted_quantity()) + tr("：潮晶2", ": crystal 2")};
+        lines = {tr("手动制造 · 本次产出", "Crafting · Batch yield"), std::string(item_name(Item::Brace, chinese)) + " ×" + std::to_string(crafted_quantity()), std::string(item_name(Item::Wire, chinese)) + " ×" + std::to_string(crafted_quantity())};
         if (selection == 0)
         {
             lines.push_back(tr("木料 ", "Wood ") + std::to_string(state.inventory[0]) + "/2");
             lines.push_back(tr("石料 ", "Stone ") + std::to_string(state.inventory[1]) + "/1");
         }
         else lines.push_back(tr("潮晶 ", "Crystal ") + std::to_string(state.inventory[2]) + "/2");
-        lines.push_back(tr("A确认一批；材料不足或满量整批拒绝", "A confirms one batch. Insufficient materials or full stacks reject the batch."));
+        lines.push_back(tr("确认制造一批；缺料或满量不扣料", "Confirm one batch; low stock/full stacks spend nothing."));
         break;
     case Panel::Facility:
     {
@@ -903,35 +903,50 @@ std::vector<std::string> Game::panel_lines() const
         lines.emplace_back(chinese ? places()[place].zh : places()[place].en);
         if (place == 0)
         {
-            lines.push_back(tr("手动制造支架与导线", "Craft braces and wire"));
-            lines.push_back(tr(state.shelter ? "棚屋：已建成" : "建棚屋：木料6、石料4；体力上限140", state.shelter ? "Shelter: built" : "Shelter: wood 6, stone 4; stamina limit 140"));
-            lines.push_back(tr(state.press ? "压机：已建成" : "建压机：石料4、支架2、导线2；产出2", state.press ? "Press: built" : "Press: stone 4, braces 2, wire 2; base yield 2"));
-            lines.push_back(tr("免费休息，恢复体力与稳定度", "Rest freely to restore stamina and stability"));
+            lines.push_back(tr("手动制造", "Manual crafting"));
+            lines.push_back(tr(state.shelter ? "棚屋已建成" : "建棚屋", state.shelter ? "Shelter built" : "Build shelter"));
+            lines.push_back(tr(state.press ? "压机已建成" : "建压机", state.press ? "Press built" : "Build press"));
+            lines.push_back(tr("免费休息", "Rest (free)"));
             const Inventory cost = selection == 1 ? Inventory{6, 4, 0, 0, 0} :
                 selection == 2 ? Inventory{0, 4, 0, 2, 2} : Inventory{};
             for (int i = 0; i < kItemCount; ++i)
                 if (cost[i]) lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) + " " + std::to_string(state.inventory[i]) + "/" + std::to_string(cost[i]));
-            if (selection == 1) lines.push_back(tr("收益：体力上限140；基础休息始终免费", "Stamina limit 140; basic rest is always free."));
-            if (selection == 2) lines.push_back(tr("收益：零件基础产出2，供能增益再加1", "Base component yield 2; a powered boost adds 1."));
+            if (selection == 0) lines.push_back(tr("制造支架与导线，不需要供能", "Craft braces and wire without power."));
+            if (selection == 1)
+            {
+                lines.push_back(tr("体力上限：140；基础休息始终免费", "Stamina limit: 140; basic rest stays free."));
+                if (state.shelter) lines.push_back(tr("已建成；重复确认不扣料", "Built; repeat confirmation spends nothing."));
+            }
+            if (selection == 2)
+            {
+                lines.push_back(tr("零件基础产出：每批2", "Base component yield: 2 per batch."));
+                lines.push_back(tr(state.press ? "供能时再加1；已建成，再确认不扣料" : "供能时：每批再加1", state.press ? "When powered: +1; built, no repeat cost." : "When powered: +1 per batch."));
+            }
+            if (selection == 3) lines.push_back(tr("恢复体力与稳定度，设为安全点", "Restore stamina/stability; set checkpoint."));
         }
         else if (place == 1)
         {
-            lines.push_back(tr("手动制造支架与导线", "Craft braces and wire"));
-            lines.push_back(tr("免费休息，设为最后安全点", "Rest freely; set the last checkpoint"));
+            lines.push_back(tr("手动制造", "Manual crafting"));
+            lines.push_back(tr("免费休息", "Rest (free)"));
+            lines.push_back(tr(selection == 0 ? "制造支架与导线，不需要供能" : "恢复体力与稳定度，设为安全点", selection == 0 ? "Craft braces and wire without power." : "Restore stamina/stability; set checkpoint."));
         }
         else
         {
-            lines.push_back(tr(state.places[place].repaired ? "已修复，不再扣料" : "确认安全修复", state.places[place].repaired ? "Repaired; no further materials spent" : "Confirm safe repair"));
-            lines.push_back(place == 5 ? tr("接听/重看云岚回应", "Receive/revisit Yun Lan's reply") : tr("检查说明与事故线索", "Inspection and incident clues"));
-            lines.push_back(place == 5 ? tr("查看中枢说明", "Read core instructions") : tr(state.places[place].export_enabled ? "共享余量：开（A关闭）" : "共享余量：关（A开启）", state.places[place].export_enabled ? "Surplus: on (A disables)" : "Surplus: off (A enables)"));
+            lines.push_back(tr(state.places[place].repaired ? "已修复" : "安全修复", state.places[place].repaired ? "Repaired" : "Safe repair"));
+            lines.push_back(place == 5 ? tr("接听/重看回应", "Receive/revisit reply") : tr("检查说明", "Inspection"));
+            lines.push_back(place == 5 ? tr("中枢说明", "Core instructions") : tr(state.places[place].export_enabled ? "共享余量：开" : "共享余量：关", state.places[place].export_enabled ? "Surplus: on" : "Surplus: off"));
             for (int i = 0; i < kItemCount; ++i)
             {
                 if (places()[place].cost[i] != 0)
                     lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) + " " +
                         std::to_string(state.inventory[i]) + "/" + std::to_string(places()[place].cost[i]));
             }
-            if (place == 5) lines.push_back(tr("前置：采光、风轮、潮闸均已安全修复", "Requires garden, windmill and tide gate repairs."));
-            else lines.push_back(tr("收益：本地功能、安全通路与1份共享余量", "Restores local service, safe access and 1 surplus unit."));
+            if (place == 5)
+            {
+                lines.push_back(tr("前置：三处地方设施安全修复", "Requires all three local repairs."));
+                lines.push_back(tr(state.places[place].repaired ? "通信已恢复；重复确认不扣料" : "收益：通信与共享协调，可接听回应", state.places[place].repaired ? "Contact restored; no repeat cost." : "Restores contact/coordination; receive the reply."));
+            }
+            else lines.push_back(tr(state.places[place].repaired ? "功能/安全通路已恢复；再确认不扣料" : "恢复本地功能、安全通路，提供1份余量", state.places[place].repaired ? "Local service/paths restored; no repeat cost." : "Restores local service, safe paths and 1 surplus."));
         }
         break;
     }
@@ -943,9 +958,10 @@ std::vector<std::string> Game::panel_lines() const
         lines.emplace_back(chinese ? zh[current_tab] : en[current_tab]);
         if (current_tab == 0)
         {
+            const std::array<std::string_view, kPlaceCount> short_en{"Landing", "Meadow", "Sun garden", "Wind crossing", "Tide gate", "Core"};
             for (int i = 0; i < kPlaceCount; ++i)
-                lines.push_back(std::string(chinese ? places()[i].zh : places()[i].en) +
-                    tr(state.places[i].repaired ? " · 已修复" : state.places[i].discovered ? " · 已发现" : " · 地标线索", state.places[i].repaired ? " · repaired" : state.places[i].discovered ? " · discovered" : " · landmark clue") + (state.pinned_place == i ? tr(" · 已标记", " · pinned") : ""));
+                lines.push_back(std::string(chinese ? places()[i].zh : short_en[i]) +
+                    tr(state.places[i].repaired ? " · 已修复" : state.places[i].discovered ? " · 已发现" : " · 地标", state.places[i].repaired ? " · repaired" : state.places[i].discovered ? " · found" : " · clue") + (state.pinned_place == i ? tr(" · 标记", " · pin") : ""));
             lines.push_back(objective());
         }
         else if (current_tab == 1)
@@ -968,13 +984,13 @@ std::vector<std::string> Game::panel_lines() const
                     (requested ? " #" + std::to_string(found - state.boost_order.begin() + 1) : ""));
             }
             lines.push_back(tr("共享余量：", "Surplus capacity: ") + std::to_string(energy_capacity()) + "/3");
-            lines.push_back(tr("A启停请求；X上移优先级；每项需1余量", "A toggles request; X raises priority; each uses 1 unit"));
+            lines.push_back(tr("确认启停 · X上移 · 每项需1余量", "Confirm toggles · X priority · 1 unit each"));
             const int focus = std::clamp(selection, 0, 3);
-            const std::array<std::string_view, 4> effect_zh{"本次零件额外+1；无电仍可手动制造", "苗圃木料45秒恢复；停供恢复基础速率", "可接驳已发现的渡口和风轮；步行桥始终安全", "湿地24米晶簇标记，普通晶簇产量2→3"};
-            const std::array<std::string_view, 4> effect_en{"Adds 1 component per batch; manual crafting remains available.", "Garden wood replenishes in 45s; no supply restores the base rate.", "Transit to discovered landing/wind checkpoints; the walking bridge stays safe.", "Marks wetland crystals within 24m; ordinary yield increases from 2 to 3."};
+            const std::array<std::string_view, 4> effect_zh{"供能时：每批零件额外+1；无电可手动制造", "供能时苗圃木料45秒恢复；停供90秒", "供能时接驳已发现的渡口/风轮；步行桥安全", "供能时：湿地晶簇24米标记，普通产量2→3"};
+            const std::array<std::string_view, 4> effect_en{"When powered: yield +1 per batch. Manual craft always works.", "When powered: garden wood 45s; otherwise 90s.", "When powered: transit to found landing/wind sites. Paths stay safe.", "When powered: mark wetland crystals within 24m; ordinary yield 2 to 3."};
             lines.emplace_back(chinese ? effect_zh[focus] : effect_en[focus]);
         }
-        lines.push_back(tr("L1/R1换页；B/Y返回", "L1/R1 changes tab; B/Y returns"));
+        lines.push_back(tr("L1/R1换页 · 返回键/Y返回", "L1/R1 tabs · Back/Y closes"));
         break;
     }
     case Panel::Return:
@@ -992,19 +1008,19 @@ std::vector<std::string> Game::panel_lines() const
             if (state.places[static_cast<int>(record.region)].repaired)
                 lines.push_back(tr("你已经让这里恢复了功能，这份记录解释了它的过去。", "You have restored this place. The record explains its past."));
             if (state.ending_seen) lines.push_back(tr("云岚已经回应：岛民平安，返岛准备正在继续。", "Yun Lan has replied: everyone is safe, and preparations to return continue."));
-            lines.push_back(tr("A确认记入笔记 / 关闭；B返回", "A records/closes; B returns"));
+            lines.push_back(tr("确认记入笔记/关闭；返回键返回", "Confirm records/closes; Back returns"));
         }
         else if (target.index == -2)
-            return {tr("采光器检查说明", "Garden inspection"), tr("阳光还在，歪斜叶片与损坏缓冲让灌溉停止。手动制造零件后，完成安全修复。", "Sunlight remains. Misaligned panels and a broken reserve stopped irrigation. Craft components and complete the safe repair."), tr("恢复后水渠与苗床重新工作。共享余量只改善附近木料补给，不维持基础灌溉。", "Repair restores the water channel and seedbeds. Optional surplus improves nearby wood supply; basic irrigation is protected."), tr("旧网络抽取过多储备。护苗者的个人记录仍需在附近独立探索。", "The old network drew too much reserve. Explore nearby to discover the gardener's personal record."), tr("A/B关闭检查说明", "A/B closes inspection")};
+            return {tr("采光器检查说明", "Garden inspection"), tr("阳光还在，歪斜叶片与损坏缓冲让灌溉停止。手动制造零件后，完成安全修复。", "Sunlight remains. Misaligned panels and a broken reserve stopped irrigation. Craft components and complete the safe repair."), tr("恢复后水渠与苗床重新工作。共享余量只改善附近木料补给，不维持基础灌溉。", "Repair restores the water channel and seedbeds. Optional surplus improves nearby wood supply; basic irrigation is protected."), tr("旧网络抽取过多储备。护苗者的个人记录仍需在附近独立探索。", "The old network drew too much reserve. Explore nearby to discover the gardener's personal record."), tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
         else if (target.index == -3)
-            return {tr("风轮与渡桥检查说明", "Wind crossing inspection"), tr("风没有离开，轮片卡住，桥的安全锁闭合。修复包括轮轴、缓冲和桥的机械安全位。", "The wind never left. The blades are jammed and the bridge is locked. Repair includes the axle, reserve and safe bridge position."), tr("已修桥永久安全。停掉可选余量只关闭接驳，北脊基础徒步路始终可走。", "The repaired bridge stays safe. Disabling surplus stops transit only; the northern walking route remains open."), tr("旧网络未给地方留下足够余量。工匠的风铃与留言需要在观风处发现。", "The old network left too little local reserve. Discover the chime and personal message at the lookout."), tr("A/B关闭检查说明", "A/B closes inspection")};
+            return {tr("风轮与渡桥检查说明", "Wind crossing inspection"), tr("风没有离开，轮片卡住，桥的安全锁闭合。修复包括轮轴、缓冲和桥的机械安全位。", "The wind never left. The blades are jammed and the bridge is locked. Repair includes the axle, reserve and safe bridge position."), tr("已修桥永久安全。停掉可选余量只关闭接驳，北脊基础徒步路始终可走。", "The repaired bridge stays safe. Disabling surplus stops transit only; the northern walking route remains open."), tr("旧网络未给地方留下足够余量。工匠的风铃与留言需要在观风处发现。", "The old network left too little local reserve. Discover the chime and personal message at the lookout."), tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
         else if (target.index == -4)
-            return {tr("潮闸检查说明", "Tide gate inspection"), tr("旧刻度高于现在的储备水位：中枢曾抽空本地蓄能池，水闸随后保护停机。", "The old mark stands above the reserve level: the core drained this local pool, and the gate shut down for safety."), tr("修复本地潮泵与缓冲后，安全水道永久开放。勘测供能只改善晶簇发现与产量。", "Repairing the pump and reserve permanently opens the safe waterway. Survey supply only improves crystal discovery and yield."), tr("按手动配方准备零件，完成安全修复。值班者个人留言在刻度柱附近，需独立探索。", "Craft the needed components and repair safely. Discover the keeper's personal message near the marker."), tr("A/B关闭检查说明", "A/B closes inspection")};
+            return {tr("潮闸检查说明", "Tide gate inspection"), tr("旧刻度高于现在的储备水位：中枢曾抽空本地蓄能池，水闸随后保护停机。", "The old mark stands above the reserve level: the core drained this local pool, and the gate shut down for safety."), tr("修复本地潮泵与缓冲后，安全水道永久开放。勘测供能只改善晶簇发现与产量。", "Repairing the pump and reserve permanently opens the safe waterway. Survey supply only improves crystal discovery and yield."), tr("按手动配方准备零件，完成安全修复。值班者个人留言在刻度柱附近，需独立探索。", "Craft the needed components and repair safely. Discover the keeper's personal message near the marker."), tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
         else return {tr("中枢：不要照原样重启", "Core: do not simply restart the old network"), tr("自然能源仍在。旧网络抽空地方储备，保护装置才切断了线路。", "Natural energy remains. The old network drained local reserves, triggering a safety shutdown."), tr("先让采光、风轮与潮闸独立安全运行，再恢复中枢协调。日志和营地升级不是前置。", "Make the garden, windmill and tide gate safe, then restore coordination. Records and camp upgrades are optional."), tr("共享余量只供便利，基础安全与通信有独立保底回路。", "Surplus powers comforts. Local safety and communication have protected circuits.")};
         break;
     case Panel::Ending:
-        return page == 0 ? std::vector<std::string>{tr("远方终于传来回应 · 1/2", "A reply from beyond the island · 1/2"), tr("云岚：林舟，我们都平安。是我断开的旧网络；我想让它撑住一切，却忘了给每一处留下余量。", "Yun Lan: Lin Zhou, we are all safe. I disconnected the old network. I wanted it to carry everything, but forgot to leave each place a reserve."), tr("你让地方先照顾好自己，再重新接住彼此。岛已经有了重新生活的条件。", "You let each place care for itself, then reconnect. The island is ready for life to return."), tr("A继续；B暂时离开，回应仍可重看", "A continues; B leaves the reply available")}
-            : std::vector<std::string>{tr("岛的灯会等你回来 · 2/2", "The lights will welcome you home · 2/2"), tr("云岚与岛民正在准备返岛。砾：这一次，灯会等我们回来。", "Yun Lan and the islanders are preparing to return. Li: this time, the lights will be waiting."), tr("故事在这里结束，岛仍向你敞开。可以继续探索、回访与建设营地。", "The story ends here, and the island remains open. Keep exploring, revisiting and improving your camp."), tr("A确认看完；所有材料与修复成果保留", "A completes the reply; all materials and repairs remain")};
+        return page == 0 ? std::vector<std::string>{tr("远方终于传来回应 · 1/2", "A reply from beyond the island · 1/2"), tr("云岚：林舟，我们都平安。是我断开的旧网络；我想让它撑住一切，却忘了给每一处留下余量。", "Yun Lan: Lin Zhou, we are all safe. I disconnected the old network. I wanted it to carry everything, but forgot to leave each place a reserve."), tr("你让地方先照顾好自己，再重新接住彼此。岛已经有了重新生活的条件。", "You let each place care for itself, then reconnect. The island is ready for life to return."), tr("确认继续；返回暂时离开，回应仍可重看", "Confirm continues; Back leaves the reply available")}
+            : std::vector<std::string>{tr("岛的灯会等你回来 · 2/2", "The lights will welcome you home · 2/2"), tr("云岚与岛民正在准备返岛。砾：这一次，灯会等我们回来。", "Yun Lan and the islanders are preparing to return. Li: this time, the lights will be waiting."), tr("故事在这里结束，岛仍向你敞开。可以继续探索、回访与建设营地。", "The story ends here, and the island remains open. Keep exploring, revisiting and improving your camp."), tr("确认看完；所有材料与修复成果保留", "Confirm completes the reply; materials and repairs remain")};
     default: break;
     }
     return lines;
