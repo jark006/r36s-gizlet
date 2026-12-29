@@ -1,0 +1,28 @@
+[
+  {
+    "duration_ms": 102,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T18:57:46Z\n 544692  544684 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-544684/bin/energy-island\nVmHWM:\t  157396 kB\nVmRSS:\t  157396 kB\nThreads:\t6\n200000000\nMemTotal:         975636 kB\nMemFree:          303920 kB\nMemAvailable:     624712 kB\nBuffers:           24500 kB\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"event\":\"feedback\",\"frame\":0,\"game_seconds\":0.000,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  {
+    "duration_ms": 78,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T18:59:31Z\n200000000\nMemTotal:         975636 kB\nMemFree:          298380 kB\nMemAvailable:     612080 kB\nBuffers:           24440 kB\n{\"event\":\"feedback\",\"frame\":1650,\"game_seconds\":55.022,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":1725,\"game_seconds\":57.522,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback_totals\",\"repair_started\":0,\"warning\":0,\"ambient\":24,\"ending\":0}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":1800,\"startup_ms\":1792.305,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.600,\"max_ms\":59.351,\"max_rss_kib\":157132,\"peak_draw_calls\":112,\"triangles\":20208,\"peak_submitted_triangles\":92140,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"0b133608d6cc3ac7\",\"audio_ok\":true,\"generation\":0,\"replay_complete\":false,\"screenshot_ok\":true}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  }
+]

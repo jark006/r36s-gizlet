@@ -1,0 +1,4136 @@
+{
+  "source_sha256": "c4eb05b5c6efaced703c5b1c7b9330e5aec089bd27c2da0848b2822cfeb99358",
+  "elf_sha256": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1",
+  "cases": {
+    "coast": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 1800,
+        "startup_ms": 1789.155,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.5,
+        "max_ms": 42.934,
+        "max_rss_kib": 157236,
+        "peak_draw_calls": 88,
+        "triangles": 20208,
+        "peak_submitted_triangles": 71340,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "0b133608d6cc3ac7",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "db923eb277e071f48ccefe6d1f210115479cd569415a4035a154ef0b3725175d",
+        "bytes": 1734,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          26.0,
+          0.0,
+          1.20000005,
+          0.379999995,
+          7.0,
+          140.0,
+          100.0,
+          59.983532
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "tide",
+          "workshop",
+          "garden",
+          "wind"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 24,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "097df95821493936d6150dd00d58c4a5ee80c8f8eeae71764c9180b32ee9f2d4",
+        "bytes": 1735,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          26.0,
+          0.0,
+          1.20000005,
+          0.379999995,
+          7.0,
+          140.0,
+          100.0,
+          50.0156364
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "tide",
+          "workshop",
+          "garden",
+          "wind"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "duration_ms": 98,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:54:31Z\n 543481  543475 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-543475/bin/energy-island\nVmHWM:\t  157400 kB\nVmRSS:\t  157400 kB\nThreads:\t6\n300000000\nMemTotal:         975636 kB\nMemFree:          315024 kB\nMemAvailable:     635772 kB\nBuffers:           24456 kB\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"event\":\"feedback\",\"frame\":0,\"game_seconds\":0.000,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        }
+      ]
+    },
+    "combined": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 1800,
+        "startup_ms": 1753.209,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.5,
+        "max_ms": 37.951,
+        "max_rss_kib": 157012,
+        "peak_draw_calls": 87,
+        "triangles": 20208,
+        "peak_submitted_triangles": 73544,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "0b133608d6cc3ac7",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "5f204985356cb0653634e968600814beebcf496936cc4bbb8362e9b99aa61a10",
+        "bytes": 1735,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          -18.0,
+          6.77775192,
+          -27.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          140.0,
+          100.0,
+          59.9810333
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "workshop",
+          "garden",
+          "wind",
+          "tide"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "1b05930e4c655dcd706580b3883c45e35800bb9b2e6d3d6d58caf2f9ab3dc713",
+        "bytes": 1733,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          -18.0,
+          6.77775192,
+          -27.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          140.0,
+          100.0,
+          50.012825
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "workshop",
+          "garden",
+          "wind",
+          "tide"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "duration_ms": 87,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:52:39Z\n 542757  542751 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-542751/bin/energy-island\nVmHWM:\t  157340 kB\nVmRSS:\t  157340 kB\nThreads:\t6\n200000000\nMemTotal:         975636 kB\nMemFree:          308540 kB\nMemAvailable:     629200 kB\nBuffers:           24384 kB\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        },
+        {
+          "duration_ms": 78,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:53:48Z\n200000000\nMemTotal:         975636 kB\nMemFree:          287660 kB\nMemAvailable:     601244 kB\nBuffers:           24324 kB\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"event\":\"feedback_totals\",\"repair_started\":0,\"warning\":0,\"ambient\":0,\"ending\":0}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":1800,\"startup_ms\":1753.209,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.500,\"max_ms\":37.951,\"max_rss_kib\":157012,\"peak_draw_calls\":87,\"triangles\":20208,\"peak_submitted_triangles\":73544,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"0b133608d6cc3ac7\",\"audio_ok\":true,\"generation\":0,\"replay_complete\":false,\"screenshot_ok\":true}\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        }
+      ]
+    },
+    "combined-view": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 17,
+        "startup_ms": 1700.293,
+        "p50_ms": 33.4,
+        "p95_ms": 266.2,
+        "p99_ms": 266.2,
+        "max_ms": 266.13,
+        "max_rss_kib": 158092,
+        "peak_draw_calls": 87,
+        "triangles": 20208,
+        "peak_submitted_triangles": 73544,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "0b133608d6cc3ac7",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "e4edd2acf980b3b24652bb85cadcd58978b710f5e8fa2b7b5a707958e37f26ac",
+        "bytes": 1743,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          -18.0,
+          6.77775192,
+          -27.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          113.203003,
+          100.0,
+          0.550124943
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "workshop",
+          "garden",
+          "wind",
+          "tide"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "duration_ms": 833,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "SIGTERM process_and_supervisor_exit_ms=720\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    "core-continue": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 97,
+        "startup_ms": 1717.244,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 273.0,
+        "max_ms": 272.983,
+        "max_rss_kib": 158708,
+        "peak_draw_calls": 88,
+        "triangles": 20136,
+        "peak_submitted_triangles": 77936,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 2,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "e1d353a6dd37426c3b160e725a64efa03e4bd18a67e53660b6482fbf33431600",
+        "bytes": 1733,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.757288,
+          -36.4798012,
+          3.14159274,
+          0.420075983,
+          0.314999998,
+          10.0,
+          100.0,
+          100.0,
+          8.18807316
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 94,
+          "crystal": 100,
+          "brace": 98,
+          "wire": 97
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "c679b1bcbeb5cce2481d46f13e5a18fb01d4b8ce57ab2fd95c43d5802efc6b3b",
+        "bytes": 1732,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.757288,
+          -36.4798012,
+          3.14159274,
+          0.420075983,
+          0.314999998,
+          10.0,
+          100.0,
+          100.0,
+          6.5758605
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 94,
+          "crystal": 100,
+          "brace": 98,
+          "wire": 97
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ]
+      },
+      "sigterm": {
+        "duration_ms": 901,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "SIGTERM process_and_supervisor_exit_ms=785\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    "core": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 458,
+        "startup_ms": 1785.995,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 38.7,
+        "max_ms": 328.776,
+        "max_rss_kib": 160848,
+        "peak_draw_calls": 88,
+        "triangles": 20136,
+        "peak_submitted_triangles": 77936,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 2,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "c679b1bcbeb5cce2481d46f13e5a18fb01d4b8ce57ab2fd95c43d5802efc6b3b",
+        "bytes": 1732,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.757288,
+          -36.4798012,
+          3.14159274,
+          0.420075983,
+          0.314999998,
+          10.0,
+          100.0,
+          100.0,
+          6.5758605
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 94,
+          "crystal": 100,
+          "brace": 98,
+          "wire": 97
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 1,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 1
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 8,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 8,
+          "panel_after": 8,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 8,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 8192,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -36.48,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -36.48,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -36.48,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -36.48,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -36.48,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -36.48,
+          "target_kind": 0,
+          "target_index": -1
+        }
+      ],
+      "previous": {
+        "sha256": "4444c30cad68946466882090ea84494b8fb1c9ef56419fa942d74d48e14f57c8",
+        "bytes": 1707,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.7153139,
+          -40.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          2.90760636
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 94,
+          "crystal": 100,
+          "brace": 98,
+          "wire": 97
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ]
+      },
+      "menu-actions": {
+        "place": 5,
+        "material_source": "合成100库存，修复与停供／结尾由真实菜单提交",
+        "repair_feedback_once": true
+      }
+    },
+    "garden-before": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 116,
+        "startup_ms": 1812.202,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 39.7,
+        "max_ms": 254.612,
+        "max_rss_kib": 158012,
+        "peak_draw_calls": 107,
+        "triangles": 18804,
+        "peak_submitted_triangles": 93116,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "35af7b3eca158bd8442c84dce7c70647fc51a8df22857b2a509bd7d4ece26b78",
+        "bytes": 1727,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21678877,
+          -2.53096414,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          3.84115362
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "duration_ms": 907,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "SIGTERM process_and_supervisor_exit_ms=788\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    "garden-continue": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 130,
+        "startup_ms": 1770.809,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 59.2,
+        "max_ms": 297.2,
+        "max_rss_kib": 157752,
+        "peak_draw_calls": 106,
+        "triangles": 19068,
+        "peak_submitted_triangles": 89408,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "03f4887ccff9fb37",
+        "audio_ok": true,
+        "generation": 2,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "1c0d953bd6ed82809a5f4775d966ae0e0506ba500690254e972337b3234c6b25",
+        "bytes": 1724,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21898949,
+          -2.63950634,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          116.824928
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 2,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "a855faca6215d0f83e9f830114cf9f496c0dc615f22aadf9441347c311749a38",
+        "bytes": 1723,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21898949,
+          -2.63950634,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          112.937721
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "sigterm": {
+        "duration_ms": 1017,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "SIGTERM process_and_supervisor_exit_ms=898\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    "garden": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 3890,
+        "startup_ms": 1787.595,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.6,
+        "max_ms": 297.015,
+        "max_rss_kib": 164912,
+        "peak_draw_calls": 109,
+        "triangles": 19068,
+        "peak_submitted_triangles": 93432,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "03f4887ccff9fb37",
+        "audio_ok": true,
+        "generation": 2,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "a855faca6215d0f83e9f830114cf9f496c0dc615f22aadf9441347c311749a38",
+        "bytes": 1723,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21898949,
+          -2.63950634,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          112.937721
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 1,
+        "warning": 0,
+        "ambient": 45,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [
+        {
+          "event": "focus",
+          "active": false,
+          "game_seconds": 6.384
+        },
+        {
+          "event": "focus",
+          "active": true,
+          "game_seconds": 6.417
+        }
+      ],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 8192,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 2,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 4096,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 512,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 13,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 13,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -2.64,
+          "target_kind": 0,
+          "target_index": -1
+        }
+      ],
+      "previous": {
+        "sha256": "4672bf0e0f0529a2eff0b22ab96364351afaac42f1e79300a3149ac42a08c3f6",
+        "bytes": 1723,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21898949,
+          -2.63950634,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          107.868561
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "sigterm": {
+        "duration_ms": 858,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "SIGTERM process_and_supervisor_exit_ms=728\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      },
+      "menu-actions": {
+        "place": 2,
+        "material_source": "合成100库存，修复与停供／结尾由真实菜单提交",
+        "repair_feedback_once": true
+      }
+    },
+    "home-back": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 24,
+        "startup_ms": 1699.615,
+        "p50_ms": 33.4,
+        "p95_ms": 36.8,
+        "p99_ms": 255.6,
+        "max_ms": 255.534,
+        "max_rss_kib": 158256,
+        "peak_draw_calls": 89,
+        "triangles": 18804,
+        "peak_submitted_triangles": 80176,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "ec6e6accd6d9ffd296a7466c7369b4a877e3088284410414555a4a70f125b07c",
+        "bytes": 1744,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          -23.3218727,
+          1.90021408,
+          26.8997135,
+          0.0,
+          -0.885066807,
+          0.379999995,
+          4.0,
+          100.0,
+          100.0,
+          0.770835459
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "duration_ms": 893,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "SIGTERM process_and_supervisor_exit_ms=778\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    "home": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 41,
+        "startup_ms": 1774.905,
+        "p50_ms": 33.4,
+        "p95_ms": 34.0,
+        "p99_ms": 268.8,
+        "max_ms": 268.713,
+        "max_rss_kib": 158464,
+        "peak_draw_calls": 91,
+        "triangles": 18804,
+        "peak_submitted_triangles": 79800,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "b115c340650b1d4c29e88fcd5e16ced08a654bad0fbe2a9d073185f05270923d",
+        "bytes": 1740,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          -18.6781273,
+          1.69958007,
+          23.1002865,
+          0.0,
+          2.25652575,
+          0.379999995,
+          4.0,
+          100.0,
+          100.0,
+          1.34503746
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "duration_ms": 1024,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "SIGTERM process_and_supervisor_exit_ms=905\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    "replay": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 50,
+        "frames": 8425,
+        "startup_ms": 1749.139,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.5,
+        "max_ms": 136.055,
+        "max_rss_kib": 159628,
+        "peak_draw_calls": 124,
+        "triangles": 20208,
+        "peak_submitted_triangles": 95472,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "0b133608d6cc3ac7",
+        "audio_ok": true,
+        "generation": 78,
+        "replay_complete": true,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+        "bytes": 1789,
+        "generation": 78,
+        "fnv_verified": true,
+        "player": [
+          -0.00819153991,
+          10.7153139,
+          -41.3991165,
+          0.0136316409,
+          0.0,
+          0.379999995,
+          7.0,
+          22.3999939,
+          100.0,
+          421.220673
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 1,
+          "stone": 0,
+          "crystal": 0,
+          "brace": 1,
+          "wire": 0
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "4",
+          "memory_seed",
+          "memory_chime",
+          "memory_tide",
+          "memory_home"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "1"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 6,
+        "warning": 3,
+        "ambient": 18,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 0.371,
+          "z": 10.212,
+          "target_kind": 1,
+          "target_index": 3
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.295,
+          "z": 13.649,
+          "target_kind": 1,
+          "target_index": 6
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.584,
+          "z": 5.031,
+          "target_kind": 1,
+          "target_index": 13
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.366,
+          "z": 8.774,
+          "target_kind": 1,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.064,
+          "z": -2.332,
+          "target_kind": 1,
+          "target_index": 14
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -11.586,
+          "z": 4.439,
+          "target_kind": 1,
+          "target_index": 15
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -2.768,
+          "z": -2.155,
+          "target_kind": 1,
+          "target_index": 43
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.361,
+          "z": -5.537,
+          "target_kind": 1,
+          "target_index": 44
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 5.915,
+          "z": 11.275,
+          "target_kind": 1,
+          "target_index": 34
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 10.222,
+          "z": 1.274,
+          "target_kind": 1,
+          "target_index": 24
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 6.508,
+          "z": 4.293,
+          "target_kind": 1,
+          "target_index": 33
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 12.205,
+          "z": 5.071,
+          "target_kind": 1,
+          "target_index": 35
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.51,
+          "z": -2.168,
+          "target_kind": 1,
+          "target_index": 23
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -10.496,
+          "z": -3.906,
+          "target_kind": 1,
+          "target_index": 16
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 2.87,
+          "z": -11.327,
+          "target_kind": 1,
+          "target_index": 46
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -1.105,
+          "z": 17.794,
+          "target_kind": 1,
+          "target_index": 7
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.612,
+          "z": 9.409,
+          "target_kind": 1,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 1.21,
+          "z": 14.117,
+          "target_kind": 1,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.937,
+          "z": 3.773,
+          "target_kind": 1,
+          "target_index": 13
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -11.428,
+          "z": 4.047,
+          "target_kind": 1,
+          "target_index": 15
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.774,
+          "z": -2.629,
+          "target_kind": 1,
+          "target_index": 14
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.671,
+          "z": -5.239,
+          "target_kind": 1,
+          "target_index": 44
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 6.664,
+          "z": 3.761,
+          "target_kind": 1,
+          "target_index": 33
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 1.009,
+          "z": 9.278,
+          "target_kind": 1,
+          "target_index": 3
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.307,
+          "z": 13.607,
+          "target_kind": 1,
+          "target_index": 6
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.802,
+          "z": 9.047,
+          "target_kind": 1,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 5.784,
+          "z": 11.63,
+          "target_kind": 1,
+          "target_index": 34
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 10.173,
+          "z": 1.244,
+          "target_kind": 1,
+          "target_index": 24
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 1.347,
+          "z": 14.005,
+          "target_kind": 1,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.92,
+          "z": -2.204,
+          "target_kind": 1,
+          "target_index": 23
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.689,
+          "z": -2.743,
+          "target_kind": 1,
+          "target_index": 14
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.745,
+          "z": -5.369,
+          "target_kind": 1,
+          "target_index": 44
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -3.768,
+          "z": -14.355,
+          "target_kind": 1,
+          "target_index": 47
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 6.524,
+          "z": 4.012,
+          "target_kind": 1,
+          "target_index": 33
+        }
+      ],
+      "previous": {
+        "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7",
+        "bytes": 1775,
+        "generation": 77,
+        "fnv_verified": true,
+        "player": [
+          -0.0610807166,
+          10.750021,
+          -37.5194855,
+          0.01363168,
+          0.0,
+          0.379999995,
+          7.0,
+          9.0,
+          100.0,
+          420.070953
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 1,
+          "stone": 0,
+          "crystal": 0,
+          "brace": 1,
+          "wire": 0
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "4",
+          "memory_seed",
+          "memory_chime",
+          "memory_tide",
+          "memory_home"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "duration_ms": 99,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:37:42Z\n 537677  537671 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671/bin/energy-island\nVmHWM:\t  157400 kB\nVmRSS:\t  157400 kB\nThreads:\t6\n480000000\nMemTotal:         975636 kB\nMemFree:          321336 kB\nMemAvailable:     640816 kB\nBuffers:           23220 kB\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        },
+        {
+          "duration_ms": 98,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:42:13Z\n 537677  537671 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671/bin/energy-island\nVmHWM:\t  160060 kB\nVmRSS:\t  160060 kB\nThreads:\t6\n300000000\nMemTotal:         975636 kB\nMemFree:          299836 kB\nMemAvailable:     624848 kB\nBuffers:           24116 kB\n{\"event\":\"feedback\",\"frame\":7608,\"game_seconds\":380.431,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7659,\"game_seconds\":382.980,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7710,\"game_seconds\":385.529,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7761,\"game_seconds\":388.079,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        },
+        {
+          "duration_ms": 78,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:43:07Z\n200000000\nMemTotal:         975636 kB\nMemFree:          302108 kB\nMemAvailable:     615256 kB\nBuffers:           24008 kB\n{\"event\":\"feedback\",\"frame\":7710,\"game_seconds\":385.529,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7761,\"game_seconds\":388.079,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback_totals\",\"repair_started\":6,\"warning\":3,\"ambient\":18,\"ending\":0}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":50,\"frames\":8425,\"startup_ms\":1749.139,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.500,\"max_ms\":136.055,\"max_rss_kib\":159628,\"peak_draw_calls\":124,\"triangles\":20208,\"peak_submitted_triangles\":95472,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"0b133608d6cc3ac7\",\"audio_ok\":true,\"generation\":78,\"replay_complete\":true,\"screenshot_ok\":true}\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        }
+      ]
+    },
+    "wind": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 1800,
+        "startup_ms": 1792.305,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.6,
+        "max_ms": 59.351,
+        "max_rss_kib": 157132,
+        "peak_draw_calls": 112,
+        "triangles": 20208,
+        "peak_submitted_triangles": 92140,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "0b133608d6cc3ac7",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "c9eef02f4571949ca5b55d0a23acfd0ea4dcf8e9bad67059b874c454857cc1d1",
+        "bytes": 1731,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          140.0,
+          100.0,
+          59.9887123
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "wind",
+          "tide",
+          "workshop",
+          "garden"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 24,
+        "ending": 0
+      },
+      "actual_launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "fe51eb39528b9dc4844b664a24fd351d77b63b91e4b265cf42ce73a4078f7a4d",
+        "bytes": 1730,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          140.0,
+          100.0,
+          50.0205841
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "wind",
+          "tide",
+          "workshop",
+          "garden"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "duration_ms": 102,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:57:46Z\n 544692  544684 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-544684/bin/energy-island\nVmHWM:\t  157396 kB\nVmRSS:\t  157396 kB\nThreads:\t6\n200000000\nMemTotal:         975636 kB\nMemFree:          303920 kB\nMemAvailable:     624712 kB\nBuffers:           24500 kB\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"event\":\"feedback\",\"frame\":0,\"game_seconds\":0.000,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        },
+        {
+          "duration_ms": 78,
+          "exit_code": 0,
+          "shell": {
+            "name": "sh",
+            "program": "/bin/sh"
+          },
+          "stderr": "",
+          "stderr_truncated": false,
+          "stdout": "2026-12-29T18:59:31Z\n200000000\nMemTotal:         975636 kB\nMemFree:          298380 kB\nMemAvailable:     612080 kB\nBuffers:           24440 kB\n{\"event\":\"feedback\",\"frame\":1650,\"game_seconds\":55.022,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":1725,\"game_seconds\":57.522,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback_totals\",\"repair_started\":0,\"warning\":0,\"ambient\":24,\"ending\":0}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":1800,\"startup_ms\":1792.305,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.600,\"max_ms\":59.351,\"max_rss_kib\":157132,\"peak_draw_calls\":112,\"triangles\":20208,\"peak_submitted_triangles\":92140,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"0b133608d6cc3ac7\",\"audio_ok\":true,\"generation\":0,\"replay_complete\":false,\"screenshot_ok\":true}\n",
+          "stdout_truncated": false,
+          "timed_out": false
+        }
+      ]
+    }
+  },
+  "cleanup": [
+    {
+      "kind": "before",
+      "result": {
+        "duration_ms": 49,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "input-status",
+      "result": {
+        "error": null,
+        "exit_code": null,
+        "finished_at_ms": null,
+        "job_id": 31,
+        "next_stderr_cursor": 0,
+        "next_stdout_cursor": 0,
+        "pid": 540749,
+        "started_at_ms": 1798570089544,
+        "state": "running",
+        "stderr": "",
+        "stderr_complete": false,
+        "stderr_start_cursor": 0,
+        "stderr_truncated": false,
+        "stdout": "",
+        "stdout_complete": false,
+        "stdout_start_cursor": 0,
+        "stdout_truncated": false,
+        "timed_out": false,
+        "timeout_ms": 1800000
+      }
+    },
+    {
+      "kind": "input-stopped",
+      "result": {
+        "error": null,
+        "exit_code": 0,
+        "finished_at_ms": 1798570996007,
+        "job_id": 31,
+        "next_stderr_cursor": 0,
+        "next_stdout_cursor": 0,
+        "pid": 540749,
+        "started_at_ms": 1798570089544,
+        "state": "exited",
+        "stderr": "",
+        "stderr_complete": true,
+        "stderr_start_cursor": 0,
+        "stderr_truncated": false,
+        "stdout": "",
+        "stdout_complete": true,
+        "stdout_start_cursor": 0,
+        "stdout_truncated": false,
+        "timed_out": false,
+        "timeout_ms": 1800000
+      }
+    },
+    {
+      "kind": "awake-status",
+      "result": {
+        "error": null,
+        "exit_code": null,
+        "finished_at_ms": null,
+        "job_id": 32,
+        "next_stderr_cursor": 0,
+        "next_stdout_cursor": 69,
+        "pid": 543138,
+        "started_at_ms": 1798570428331,
+        "state": "running",
+        "stderr": "",
+        "stderr_complete": false,
+        "stderr_start_cursor": 0,
+        "stderr_truncated": false,
+        "stdout": "Temporary awake request sent; connection held until exit or timeout.\n",
+        "stdout_complete": false,
+        "stdout_start_cursor": 0,
+        "stdout_truncated": false,
+        "timed_out": false,
+        "timeout_ms": 1210000
+      }
+    },
+    {
+      "kind": "awake-stopped",
+      "result": {
+        "error": null,
+        "exit_code": 0,
+        "finished_at_ms": 1798570996852,
+        "job_id": 32,
+        "next_stderr_cursor": 0,
+        "next_stdout_cursor": 104,
+        "pid": 543138,
+        "started_at_ms": 1798570428331,
+        "state": "exited",
+        "stderr": "",
+        "stderr_complete": true,
+        "stderr_start_cursor": 0,
+        "stderr_truncated": false,
+        "stdout": "Temporary awake request sent; connection held until exit or timeout.\nTemporary awake connection closed.\n",
+        "stdout_complete": true,
+        "stdout_start_cursor": 0,
+        "stdout_truncated": false,
+        "timed_out": false,
+        "timeout_ms": 1210000
+      }
+    },
+    {
+      "kind": "old-awake-stopped",
+      "result": {
+        "error": null,
+        "exit_code": 0,
+        "finished_at_ms": 1798570419839,
+        "job_id": 30,
+        "next_stderr_cursor": 0,
+        "next_stdout_cursor": 104,
+        "pid": 532011,
+        "started_at_ms": 1798568619703,
+        "state": "exited",
+        "stderr": "",
+        "stderr_complete": true,
+        "stderr_start_cursor": 0,
+        "stderr_truncated": false,
+        "stdout": "Temporary awake request sent; connection held until exit or timeout.\nTemporary awake connection closed.\n",
+        "stdout_complete": true,
+        "stdout_start_cursor": 0,
+        "stdout_truncated": false,
+        "timed_out": false,
+        "timeout_ms": 1810000
+      }
+    },
+    {
+      "kind": "input_after",
+      "result": {
+        "duration_ms": 48,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\nI: Bus=0019 Vendor=0000 Product=0000 Version=0000\nN: Name=\"rk805 pwrkey\"\nP: Phys=rk805_pwrkey/input0\nS: Sysfs=/devices/platform/ff180000.i2c/i2c-0/0-0020/rk805-pwrkey.2.auto/input/input0\nU: Uniq=\nH: Handlers=kbd event0 \nB: PROP=0\nB: EV=3\nB: KEY=10000000000000 0\n\nI: Bus=0019 Vendor=0001 Product=0001 Version=0100\nN: Name=\"gpio-keys-vol\"\nP: Phys=adc-keys/input0\nS: Sysfs=/devices/platform/gpio-keys-vol/input/input1\nU: Uniq=\nH: Handlers=kbd event1 \nB: PROP=0\nB: EV=100003\nB: KEY=c000000000000 0\n\nI: Bus=0000 Vendor=0000 Product=0000 Version=0000\nN: Name=\"G80C Headphones\"\nP: Phys=ALSA\nS: Sysfs=/devices/platform/rk817-sound-simple/sound/card0/input2\nU: Uniq=\nH: Handlers=event2 \nB: PROP=0\nB: EV=21\nB: SW=4\n\nI: Bus=0019 Vendor=0001 Product=1188 Version=0188\nN: Name=\"r36s_Gamepad\"\nP: Phys=rocknix-singleadc-joypad/input0\nS: Sysfs=/devices/platform/joypad/input/input3\nU: Uniq=\nH: Handlers=event3 \nB: PROP=0\nB: EV=b\nB: KEY=f00000000 0 0 0 7fdb000000000000 0 0 0 0\nB: ABS=1b\n\nI: Bus=0003 Vendor=045e Product=028e Version=0110\nN: Name=\"Microsoft X-Box 360 pad\"\nP: Phys=gizlet-vpad/slot0\nS: Sysfs=/devices/virtual/input/input4\nU: Uniq=\nH: Handlers=event4 \nB: PROP=0\nB: EV=20000b\nB: KEY=7cdb000000000000 0 0 0 0\nB: ABS=3003f\nB: FF=10000 0\n\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "uninstall",
+      "result": {
+        "duration_ms": 140,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "removed io.github.jark006.energy-island-validation; each profile keeps its files\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "original_sha",
+      "result": {
+        "duration_ms": 58,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "c4eb05b5c6efaced703c5b1c7b9330e5aec089bd27c2da0848b2822cfeb99358  /tmp/energy-island-environment-original.gzl\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "install_original",
+      "result": {
+        "duration_ms": 7874,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "installed io.github.jark006.energy-island 0.1.0 (Energy Island: Returning Tides) in /media/tf1/apps/io.github.jark006.energy-island\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "installed_elf",
+      "result": {
+        "duration_ms": 129,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1  /tmp/energy-island-environment-installed/bin/energy-island\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "kind": "final",
+      "result": {
+        "duration_ms": 108,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\nio.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\nio.github.jark006.scrap-storm\t0.2.0\tScrap Storm\nio.github.jark006.3d-bench\t0.2.0\t3D Bench\nio.gizlet.hw-info\t0.1.0\tHW Info\nio.gizlet.element\t0.1.1\tElements\nio.github.gizlet-ports.wiliwili\t0.1.4-dev.5\twiliwili\ndev.workbuddy.neon-rift-v2\t0.11.3-dev.1\tNeon Rift V2\nio.gizlet.exit-hunt\t0.7.2-dev.23\tBreaking the Siege\nio.gizlet.rustcraft\t1.0.5\tRustcraft\n 548445     570     0 /bin/sh -c sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous gizlet list ps -eo pid,ppid,uid,args | sed -n '/native-io.github.jark006.energy-island\\|energy-island-environment/p' unlink /tmp/energy-island-environment-original.gzl\n 548453  548445     0 sed -n /native-io.github.jark006.energy-island\\|energy-island-environment/p\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    }
+  ],
+  "scope": "同一c4eb05/c897候选的R36S自动路线、合法诊断负载、真实菜单/FN/普通继续；未代替实体按键/屏幕/听感与G07完整闭环",
+  "evidence_files": [
+    {
+      "path": "environment-device-coast-current.save",
+      "sha256": "db923eb277e071f48ccefe6d1f210115479cd569415a4035a154ef0b3725175d",
+      "bytes": 1734
+    },
+    {
+      "path": "environment-device-coast-feedback-totals.json",
+      "sha256": "cf8774966e3b2c56a2ac83a467a1d714226c1f57d0a8166af6256dab0a3eb497",
+      "bytes": 104
+    },
+    {
+      "path": "environment-device-coast-final.save",
+      "sha256": "db923eb277e071f48ccefe6d1f210115479cd569415a4035a154ef0b3725175d",
+      "bytes": 1734
+    },
+    {
+      "path": "environment-device-coast-launcher.json",
+      "sha256": "ae6ee425681a2355fd03129700e952f673d1c118753ad5ef3895938b8e3f5020",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-coast-metrics.json",
+      "sha256": "535c24d5f843980a578d2cf83da47934a6183b1b5d97ee8fd2adfe0cd5ca975e",
+      "bytes": 476
+    },
+    {
+      "path": "environment-device-coast-previous.save",
+      "sha256": "097df95821493936d6150dd00d58c4a5ee80c8f8eeae71764c9180b32ee9f2d4",
+      "bytes": 1735
+    },
+    {
+      "path": "environment-device-coast-samples.json",
+      "sha256": "9957e1b93bf9966e749d2a0ac117ffc875776f5670bc59efcaff197a8c1ccc44",
+      "bytes": 1079
+    },
+    {
+      "path": "environment-device-coast-save-check.json",
+      "sha256": "b2f6aa6a4a6f0fb3013ba239da71e7bd91a0c3382f0fd3cc7ab09fec37922d2d",
+      "bytes": 622
+    },
+    {
+      "path": "environment-device-coast-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-coast.log",
+      "sha256": "c905cee8b16606d14c89c3827b52a448334ede8291cf75563838c14df2bec5ac",
+      "bytes": 4508
+    },
+    {
+      "path": "environment-device-combined-current.save",
+      "sha256": "5f204985356cb0653634e968600814beebcf496936cc4bbb8362e9b99aa61a10",
+      "bytes": 1735
+    },
+    {
+      "path": "environment-device-combined-feedback-totals.json",
+      "sha256": "d6d34d46f144fe7f89a7f7f6b9a93bf17f558847c2e22725ad317999ef1ea428",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-combined-final.save",
+      "sha256": "5f204985356cb0653634e968600814beebcf496936cc4bbb8362e9b99aa61a10",
+      "bytes": 1735
+    },
+    {
+      "path": "environment-device-combined-launcher.json",
+      "sha256": "ae6ee425681a2355fd03129700e952f673d1c118753ad5ef3895938b8e3f5020",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-combined-metrics.json",
+      "sha256": "843f83716d904a016615d0c9f1f546073c6b6f253c159e79dc2ae849cca08b44",
+      "bytes": 476
+    },
+    {
+      "path": "environment-device-combined-previous.save",
+      "sha256": "1b05930e4c655dcd706580b3883c45e35800bb9b2e6d3d6d58caf2f9ab3dc713",
+      "bytes": 1733
+    },
+    {
+      "path": "environment-device-combined-samples.json",
+      "sha256": "b735b11b89935e0f656b97c7629341f2f3b4ae20fb2877f8483a920f9495f254",
+      "bytes": 2052
+    },
+    {
+      "path": "environment-device-combined-save-check.json",
+      "sha256": "8dc6f89cd9cdfcaaf6f9deb36fe376500d18016f67fb8ac0805741a987ca2d47",
+      "bytes": 625
+    },
+    {
+      "path": "environment-device-combined-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-combined-view-current.save",
+      "sha256": "e4edd2acf980b3b24652bb85cadcd58978b710f5e8fa2b7b5a707958e37f26ac",
+      "bytes": 1743
+    },
+    {
+      "path": "environment-device-combined-view-feedback-totals.json",
+      "sha256": "d6d34d46f144fe7f89a7f7f6b9a93bf17f558847c2e22725ad317999ef1ea428",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-combined-view-final.save",
+      "sha256": "e4edd2acf980b3b24652bb85cadcd58978b710f5e8fa2b7b5a707958e37f26ac",
+      "bytes": 1743
+    },
+    {
+      "path": "environment-device-combined-view-launcher.json",
+      "sha256": "bf5e611f9f168b672c2788fbb47d0a40f344421e423dc2806db3702803a6e7a8",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-combined-view-metrics.json",
+      "sha256": "389320f09486b4b03f457d9a1e68747ba9b3c676d513c7f49e1ad2df5374d5f0",
+      "bytes": 476
+    },
+    {
+      "path": "environment-device-combined-view-save-check.json",
+      "sha256": "7058e15468fef2005f2a66265dd5c64bfe5b177e2767aedf41f8bec43c2879aa",
+      "bytes": 479
+    },
+    {
+      "path": "environment-device-combined-view-sigterm.json",
+      "sha256": "f70c33ac28ac13bf5b875dcc1a345d022a08fcc704945d530db636e2f331ee7f",
+      "bytes": 260
+    },
+    {
+      "path": "environment-device-combined-view-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-combined-view.log",
+      "sha256": "f03f94d1a83b0243092c8e8771c19108fba024250d9261e852b5baaaa1a50335",
+      "bytes": 881
+    },
+    {
+      "path": "environment-device-combined-view.png",
+      "sha256": "2d73396ed04386035f57fe5188a912d6ccf8e53c95e87f3f0c9da92eb456c853",
+      "bytes": 64720
+    },
+    {
+      "path": "environment-device-combined.log",
+      "sha256": "133b1462fdf68841d08344227dedf5da1427fff477f35838d9855d81085b411e",
+      "bytes": 880
+    },
+    {
+      "path": "environment-device-core-continue-current.save",
+      "sha256": "e1d353a6dd37426c3b160e725a64efa03e4bd18a67e53660b6482fbf33431600",
+      "bytes": 1733
+    },
+    {
+      "path": "environment-device-core-continue-feedback-totals.json",
+      "sha256": "d6d34d46f144fe7f89a7f7f6b9a93bf17f558847c2e22725ad317999ef1ea428",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-core-continue-final.save",
+      "sha256": "e1d353a6dd37426c3b160e725a64efa03e4bd18a67e53660b6482fbf33431600",
+      "bytes": 1733
+    },
+    {
+      "path": "environment-device-core-continue-launcher.json",
+      "sha256": "b36e1e256025d787c21634d523ec21dc70d6f395d7b71f82743c188ad86e473f",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-core-continue-metrics.json",
+      "sha256": "33bd8fc953e366dcd244130a545d6ccaa50ad06e0a9c7b763204bc8374c85646",
+      "bytes": 476
+    },
+    {
+      "path": "environment-device-core-continue-previous.save",
+      "sha256": "c679b1bcbeb5cce2481d46f13e5a18fb01d4b8ce57ab2fd95c43d5802efc6b3b",
+      "bytes": 1732
+    },
+    {
+      "path": "environment-device-core-continue-save-check.json",
+      "sha256": "86ac9ea209a2a04e9a64e624716daf0b3221bea5341c6c62888040eaf561f01a",
+      "bytes": 632
+    },
+    {
+      "path": "environment-device-core-continue-sigterm.json",
+      "sha256": "d26851d0615545cc4eb87585fd354633d41fa02af46113623da640e0f608d048",
+      "bytes": 260
+    },
+    {
+      "path": "environment-device-core-continue-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-core-continue.log",
+      "sha256": "15dd8ee421b7a2b69d5acc8c24cfc9d9f56a74f7c21a5a402b50afd546fd12ba",
+      "bytes": 880
+    },
+    {
+      "path": "environment-device-core-continue.png",
+      "sha256": "800dda96e888ad7c33218395410c42eb780930ca4294afe1537d7abbd7add57c",
+      "bytes": 89825
+    },
+    {
+      "path": "environment-device-core-current.save",
+      "sha256": "c679b1bcbeb5cce2481d46f13e5a18fb01d4b8ce57ab2fd95c43d5802efc6b3b",
+      "bytes": 1732
+    },
+    {
+      "path": "environment-device-core-feedback-totals.json",
+      "sha256": "cb836b403b52850a04bb7ea5ee0157ea6a603404f0b4eeca9a38d456d0ac1214",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-core-feedback.log",
+      "sha256": "a182700c55e307dc684119c93b64ac81dd1ea585696beaa312e3b288ae49bc65",
+      "bytes": 1035
+    },
+    {
+      "path": "environment-device-core-final.save",
+      "sha256": "c679b1bcbeb5cce2481d46f13e5a18fb01d4b8ce57ab2fd95c43d5802efc6b3b",
+      "bytes": 1732
+    },
+    {
+      "path": "environment-device-core-launcher.json",
+      "sha256": "ae6ee425681a2355fd03129700e952f673d1c118753ad5ef3895938b8e3f5020",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-core-menu-actions.json",
+      "sha256": "8219a0301684d85f2a3edd5b83d26cc09297b0e3f80ec5b8211c4a4daa0f1ed9",
+      "bytes": 137
+    },
+    {
+      "path": "environment-device-core-metrics.json",
+      "sha256": "8170fb4594ff1b426876980907bcd66c3bf1b67b7cf1bbc0c513a6aa4ab0f53d",
+      "bytes": 476
+    },
+    {
+      "path": "environment-device-core-panel-wait.log",
+      "sha256": "62e10d127f9f1768641a4c25811ccc46141621d589a3f73c31c0c8e96fed4021",
+      "bytes": 723
+    },
+    {
+      "path": "environment-device-core-previous.save",
+      "sha256": "4444c30cad68946466882090ea84494b8fb1c9ef56419fa942d74d48e14f57c8",
+      "bytes": 1707
+    },
+    {
+      "path": "environment-device-core-save-check.json",
+      "sha256": "33a8296f65397eec2aeb68e4fe57a22fa5d1e801864438b0dbe1f33bab3bfd0c",
+      "bytes": 621
+    },
+    {
+      "path": "environment-device-core-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-core.log",
+      "sha256": "ba5b6aef1727e84d134169a5a6751e3c75b0c32d8f900df6e62939e789e7df9c",
+      "bytes": 3477
+    },
+    {
+      "path": "environment-device-core.png",
+      "sha256": "e4734e677e16ebab087f9ba6e9b5d039daab0344e8bf1f5cd02bbe7d4805f06a",
+      "bytes": 76671
+    },
+    {
+      "path": "environment-device-garden-before-current.save",
+      "sha256": "35af7b3eca158bd8442c84dce7c70647fc51a8df22857b2a509bd7d4ece26b78",
+      "bytes": 1727
+    },
+    {
+      "path": "environment-device-garden-before-feedback-totals.json",
+      "sha256": "d6d34d46f144fe7f89a7f7f6b9a93bf17f558847c2e22725ad317999ef1ea428",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-garden-before-final.save",
+      "sha256": "35af7b3eca158bd8442c84dce7c70647fc51a8df22857b2a509bd7d4ece26b78",
+      "bytes": 1727
+    },
+    {
+      "path": "environment-device-garden-before-launcher.json",
+      "sha256": "e07fcb4427d09d5f7cf557f633db33310429e24a832c001fdf2e43a2752bafd3",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-garden-before-metrics.json",
+      "sha256": "02b4bd5853559c9b75852f6c1a92f2c6ff61ae491f8d94302f47c806fee5ca77",
+      "bytes": 477
+    },
+    {
+      "path": "environment-device-garden-before-save-check.json",
+      "sha256": "7cb9b98bce63e129281e6e66fb8756c4d36efebeb1143cf079344aebf4d8f8a0",
+      "bytes": 472
+    },
+    {
+      "path": "environment-device-garden-before-sigterm.json",
+      "sha256": "a0f2aa04472465d2144a7b6f201bcb9ef039a5a99d685146b60b419b91b9d2a4",
+      "bytes": 260
+    },
+    {
+      "path": "environment-device-garden-before-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-garden-before.log",
+      "sha256": "ff9451765294138044831c35829df6c1caa79195153dccdcdd606d8edff2b7cb",
+      "bytes": 881
+    },
+    {
+      "path": "environment-device-garden-before.png",
+      "sha256": "399cedd7f78fc1ef9efcea9198e1c40041c4d6b53e33519080e22016fb5e76ee",
+      "bytes": 78627
+    },
+    {
+      "path": "environment-device-garden-continue-current.save",
+      "sha256": "1c0d953bd6ed82809a5f4775d966ae0e0506ba500690254e972337b3234c6b25",
+      "bytes": 1724
+    },
+    {
+      "path": "environment-device-garden-continue-feedback-totals.json",
+      "sha256": "691b8f5aa769d729e65556e8cd9b214ed7983e5d722146d82f092950ea64b586",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-garden-continue-final.save",
+      "sha256": "1c0d953bd6ed82809a5f4775d966ae0e0506ba500690254e972337b3234c6b25",
+      "bytes": 1724
+    },
+    {
+      "path": "environment-device-garden-continue-input.json",
+      "sha256": "e9d42ef49ef9642025595d7af29bdb055bb2aca49cdb2976a19fa534fd667403",
+      "bytes": 159
+    },
+    {
+      "path": "environment-device-garden-continue-launcher.json",
+      "sha256": "b36e1e256025d787c21634d523ec21dc70d6f395d7b71f82743c188ad86e473f",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-garden-continue-metrics.json",
+      "sha256": "c6a2fd54260f8b491b4381a88d177b127f7560c4eb215416c588f12e7978cec4",
+      "bytes": 475
+    },
+    {
+      "path": "environment-device-garden-continue-previous.save",
+      "sha256": "a855faca6215d0f83e9f830114cf9f496c0dc615f22aadf9441347c311749a38",
+      "bytes": 1723
+    },
+    {
+      "path": "environment-device-garden-continue-save-check.json",
+      "sha256": "29dc67c4a808adb89c7d11a8a530bac7f4b9b79757ccee36db856525819f409b",
+      "bytes": 632
+    },
+    {
+      "path": "environment-device-garden-continue-sigterm.json",
+      "sha256": "919720e0d9f937aa36ca42e2c232861a12b30ab0da6d9fb84d2fb209828c35dd",
+      "bytes": 261
+    },
+    {
+      "path": "environment-device-garden-continue-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-garden-continue.log",
+      "sha256": "440c80a38edab6f22e75d899555effb0280af424a70eae9e073e78da8ea62b9f",
+      "bytes": 881
+    },
+    {
+      "path": "environment-device-garden-continue.png",
+      "sha256": "0797ae1f2154a1ebbdb409f125aaaa3c5e1cbbe4896d358fff246d97863fbd28",
+      "bytes": 78921
+    },
+    {
+      "path": "environment-device-garden-after-fn.log",
+      "sha256": "54afbbf441bbca49e9f1b0b784edfc62c690b04372bad7adbb32f76ab52bad5e",
+      "bytes": 2752
+    },
+    {
+      "path": "environment-device-garden-companion.log",
+      "sha256": "a00b97122b29fa8f24f30bb6e96273de0efdb37f01bc430fba42f01a0c11ac6a",
+      "bytes": 4071
+    },
+    {
+      "path": "environment-device-garden-current.save",
+      "sha256": "a855faca6215d0f83e9f830114cf9f496c0dc615f22aadf9441347c311749a38",
+      "bytes": 1723
+    },
+    {
+      "path": "environment-device-garden-feedback-totals.json",
+      "sha256": "2d471e50e732656ff0047747af406d100deb4d8ef2046a050fcc274238f74ea9",
+      "bytes": 104
+    },
+    {
+      "path": "environment-device-garden-feedback.log",
+      "sha256": "6f9c6cca490279132b571a81879708bbc685f8d2ff4c0bdb3f645717373d70a5",
+      "bytes": 1190
+    },
+    {
+      "path": "environment-device-garden-final.save",
+      "sha256": "a855faca6215d0f83e9f830114cf9f496c0dc615f22aadf9441347c311749a38",
+      "bytes": 1723
+    },
+    {
+      "path": "environment-device-garden-launcher.json",
+      "sha256": "e07fcb4427d09d5f7cf557f633db33310429e24a832c001fdf2e43a2752bafd3",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-garden-menu-actions.json",
+      "sha256": "1b6dfe95ca05ef1e913231043cf2f4ab07854f436e9d50a1187a189330060e5f",
+      "bytes": 137
+    },
+    {
+      "path": "environment-device-garden-metrics.json",
+      "sha256": "040bcc66b3d5a318a559e22192b463b18534f17b963d6d1e13be47ba3118b6e8",
+      "bytes": 478
+    },
+    {
+      "path": "environment-device-garden-panel-wait.log",
+      "sha256": "18ec510759dda0789b58701013ea773d70f77394a7ab1eb5eb54b7d479dd0acd",
+      "bytes": 727
+    },
+    {
+      "path": "environment-device-garden-previous.save",
+      "sha256": "4672bf0e0f0529a2eff0b22ab96364351afaac42f1e79300a3149ac42a08c3f6",
+      "bytes": 1723
+    },
+    {
+      "path": "environment-device-garden-save-check.json",
+      "sha256": "d6a6705e1034a9989e736b556c571b647158da6fbf7a791783d587bd18e360ef",
+      "bytes": 623
+    },
+    {
+      "path": "environment-device-garden-sigterm.json",
+      "sha256": "8d8660ec1fcd1faacef10d0abd9d60d76e3137ad54539f64c5ac5075da8afd58",
+      "bytes": 260
+    },
+    {
+      "path": "environment-device-garden-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-garden.log",
+      "sha256": "fed9aef7deb5eb0c16d1b493b8c73804d0466639dbc50315df35e8311a5f54c2",
+      "bytes": 11272
+    },
+    {
+      "path": "environment-device-garden.png",
+      "sha256": "8eaaadfcfbc54f67e912204bbb18023b4a12864ec8b85877b46b7f244b87883c",
+      "bytes": 78743
+    },
+    {
+      "path": "environment-device-home-back-current.save",
+      "sha256": "ec6e6accd6d9ffd296a7466c7369b4a877e3088284410414555a4a70f125b07c",
+      "bytes": 1744
+    },
+    {
+      "path": "environment-device-home-back-feedback-totals.json",
+      "sha256": "d6d34d46f144fe7f89a7f7f6b9a93bf17f558847c2e22725ad317999ef1ea428",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-home-back-final.save",
+      "sha256": "ec6e6accd6d9ffd296a7466c7369b4a877e3088284410414555a4a70f125b07c",
+      "bytes": 1744
+    },
+    {
+      "path": "environment-device-home-back-launcher.json",
+      "sha256": "ae6ee425681a2355fd03129700e952f673d1c118753ad5ef3895938b8e3f5020",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-home-back-metrics.json",
+      "sha256": "a8c29501249e53cea3f824550d56686359a5c03f1ae64a4364d6edea993af9c5",
+      "bytes": 476
+    },
+    {
+      "path": "environment-device-home-back-save-check.json",
+      "sha256": "60fe4a407743e3ef04f5f798f38193b440c4db27594158da35a6a918a13e3b20",
+      "bytes": 475
+    },
+    {
+      "path": "environment-device-home-back-sigterm.json",
+      "sha256": "3995aa266e63b4ee49691675105697058dc3d055fe1b92241e7cfcaaaaae3d08",
+      "bytes": 260
+    },
+    {
+      "path": "environment-device-home-back-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-home-back.log",
+      "sha256": "44a5ec8f63c313fa4d46534bac3948050021370a94942e9fa00e30e2f26b241e",
+      "bytes": 880
+    },
+    {
+      "path": "environment-device-home-back.png",
+      "sha256": "04b225d7cd6779bdfbf9d43ad9e69d29221c7bd8080c72137dfa00e1381e6f6c",
+      "bytes": 86787
+    },
+    {
+      "path": "environment-device-home-current.save",
+      "sha256": "b115c340650b1d4c29e88fcd5e16ced08a654bad0fbe2a9d073185f05270923d",
+      "bytes": 1740
+    },
+    {
+      "path": "environment-device-home-feedback-totals.json",
+      "sha256": "d6d34d46f144fe7f89a7f7f6b9a93bf17f558847c2e22725ad317999ef1ea428",
+      "bytes": 103
+    },
+    {
+      "path": "environment-device-home-final.save",
+      "sha256": "b115c340650b1d4c29e88fcd5e16ced08a654bad0fbe2a9d073185f05270923d",
+      "bytes": 1740
+    },
+    {
+      "path": "environment-device-home-launcher.json",
+      "sha256": "ae6ee425681a2355fd03129700e952f673d1c118753ad5ef3895938b8e3f5020",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-home-metrics.json",
+      "sha256": "b29a3b499dfc66f4d0fc6749f2955f0475adac6ae6efa87f10039a2bc29927ac",
+      "bytes": 476
+    },
+    {
+      "path": "environment-device-home-save-check.json",
+      "sha256": "6c664f67ec45d5a71350ed5b3d7cf6ca061b7bc1959a1e983a660fa210c145ba",
+      "bytes": 470
+    },
+    {
+      "path": "environment-device-home-sigterm.json",
+      "sha256": "c7eb30156beb8f3066ed8781d35acf94dbfcf7aa354818ec66b147c37d7addae",
+      "bytes": 261
+    },
+    {
+      "path": "environment-device-home-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-home.log",
+      "sha256": "aeb9a66d4ddc6cc47565c40359bb1de591f9c6e4c8c0bb066e90529f1ff1f6a3",
+      "bytes": 880
+    },
+    {
+      "path": "environment-device-home.png",
+      "sha256": "0b08546c71b3fc571a343abeb9c569b924c568a03b34071a9331c729148ff2f4",
+      "bytes": 79845
+    },
+    {
+      "path": "environment-device-replay-current.save",
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+      "bytes": 1789
+    },
+    {
+      "path": "environment-device-replay-feedback-totals.json",
+      "sha256": "4c108be16cd9f2d702ad7550e7d2347a83f4f8cd41ca372f4c13404052b058be",
+      "bytes": 104
+    },
+    {
+      "path": "environment-device-replay-final.save",
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+      "bytes": 1789
+    },
+    {
+      "path": "environment-device-replay-identity.json",
+      "sha256": "ca64b8f19f5903b097019f6fd12457c9b147cfedc671c95da2e93aefd0496b04",
+      "bytes": 1186
+    },
+    {
+      "path": "environment-device-replay-launcher.json",
+      "sha256": "ae6ee425681a2355fd03129700e952f673d1c118753ad5ef3895938b8e3f5020",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-replay-metrics.json",
+      "sha256": "2d960743968eb27b76faa740a03a945d7df82833454dfef88dbe3573ef9e3966",
+      "bytes": 479
+    },
+    {
+      "path": "environment-device-replay-previous.save",
+      "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7",
+      "bytes": 1775
+    },
+    {
+      "path": "environment-device-replay-samples.json",
+      "sha256": "2c412a0c283b56efd68b7225a656bd0a0d4e00946601e1f424c9ec13481d0617",
+      "bytes": 3642
+    },
+    {
+      "path": "environment-device-replay-save-check.json",
+      "sha256": "566ae26d0bd756c29ad1ba2181b05102d1a5ebed3a5cecace6e73e8b00ee9b0a",
+      "bytes": 623
+    },
+    {
+      "path": "environment-device-replay-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-replay.log",
+      "sha256": "3284e62f238163f9f221c239d110b4401d49f3580a494d2019bd45ce41879d01",
+      "bytes": 10022
+    },
+    {
+      "path": "environment-device-wind-current.save",
+      "sha256": "c9eef02f4571949ca5b55d0a23acfd0ea4dcf8e9bad67059b874c454857cc1d1",
+      "bytes": 1731
+    },
+    {
+      "path": "environment-device-wind-feedback-totals.json",
+      "sha256": "cf8774966e3b2c56a2ac83a467a1d714226c1f57d0a8166af6256dab0a3eb497",
+      "bytes": 104
+    },
+    {
+      "path": "environment-device-wind-final.save",
+      "sha256": "c9eef02f4571949ca5b55d0a23acfd0ea4dcf8e9bad67059b874c454857cc1d1",
+      "bytes": 1731
+    },
+    {
+      "path": "environment-device-wind-launcher.json",
+      "sha256": "ae6ee425681a2355fd03129700e952f673d1c118753ad5ef3895938b8e3f5020",
+      "bytes": 373
+    },
+    {
+      "path": "environment-device-wind-metrics.json",
+      "sha256": "af00a8cd44e5a19bc79ebc7fe83348b0e806e76af5f160c75e491b758c99551e",
+      "bytes": 477
+    },
+    {
+      "path": "environment-device-wind-previous.save",
+      "sha256": "fe51eb39528b9dc4844b664a24fd351d77b63b91e4b265cf42ce73a4078f7a4d",
+      "bytes": 1730
+    },
+    {
+      "path": "environment-device-wind-samples.json",
+      "sha256": "85f11ff553c715622592038328e271a2f7fe5fad8ff4cb1ac2dd0a3535d1b6ee",
+      "bytes": 2356
+    },
+    {
+      "path": "environment-device-wind-save-check.json",
+      "sha256": "f90ff916cd5f81bb3950964fa4ec9f007c065b7be958e32703d6624c5c973f2f",
+      "bytes": 621
+    },
+    {
+      "path": "environment-device-wind-start.json",
+      "sha256": "d56557d80672c05137ca9ed5d692fbe56808ba9a31c08f7bcb1afb754feb4b9b",
+      "bytes": 106
+    },
+    {
+      "path": "environment-device-wind.log",
+      "sha256": "70877ca7a625cc757db13753c67665e0f3cbbffa90c3e2f674b6e246bfc08fc7",
+      "bytes": 4509
+    },
+    {
+      "path": "environment-device-baseline.json",
+      "sha256": "a99d58f0f4d7a8d73c0af72ae31177d1c9a5a62e61d03f0df28910e99b7eeece",
+      "bytes": 3572
+    },
+    {
+      "path": "environment-device-candidate.json",
+      "sha256": "85bc6cb12971abbfff7b2eac3e824e06de2c6f8d86ae6aed88d5635a60bf736d",
+      "bytes": 5498
+    },
+    {
+      "path": "environment-device-bundle-candidate.json",
+      "sha256": "be2535aa5dadc2bef9b33b965bcae943e75ed33828fc51cfd4b7c1442a706f95",
+      "bytes": 2481
+    },
+    {
+      "path": "environment-device-bundle-remote-identity.json",
+      "sha256": "d84655f13ae185400bf939714e7ff5ce2dc91fb69a51457065cdaa4fe2abd30b",
+      "bytes": 647
+    },
+    {
+      "path": "environment-device-original-remote-sha.json",
+      "sha256": "b84304fc80a58f808ecf3585f1c22d33c9693f005ccf0a090d2e0bb8a1188f7f",
+      "bytes": 341
+    },
+    {
+      "path": "environment-device-scp-bundle.json",
+      "sha256": "26ead7f88cd200c0eadb4e5c4a4f543d3fa5c65b0e7294bf4d41507bab18abce",
+      "bytes": 200
+    },
+    {
+      "path": "environment-device-scp-original.json",
+      "sha256": "90c45aed5e9dac9ec834c717b9135aefa6d94709b87e5b84de7af2ba89268c74",
+      "bytes": 201
+    },
+    {
+      "path": "environment-device-cleanup-install.json",
+      "sha256": "3bd93b9083e182f6768a097341a00b3ed3d7b72c1bedd5ff816f71f7a9d1d699",
+      "bytes": 9275
+    },
+    {
+      "path": "environment-device-input-baseline.json",
+      "sha256": "8bf247667d568e310534fdb9928d77da58a70a8cdfa37dcf5ff462457c73fde7",
+      "bytes": 2071
+    },
+    {
+      "path": "environment-device-awake-renewal.json",
+      "sha256": "ed703fdd9bfd2d7b8f2fef18cfa4766142f805dfaa8b100606af8c96cea2335c",
+      "bytes": 916
+    },
+    {
+      "path": "environment-device-first-launch-failure.json",
+      "sha256": "5f28be6ab63ba55ad55ee0c1d5be4d369c4522831a8b39b7367acce3b432bac4",
+      "bytes": 918
+    },
+    {
+      "path": "environment-device-first-launch-observation.json",
+      "sha256": "9e607983c044381485a3a791069b975397bbbb5213df9252f24822efe4e32531",
+      "bytes": 2093
+    },
+    {
+      "path": "environment-device-transport-failures.json",
+      "sha256": "e967a58f133a45b2ef5321baa107b4ff1b64d29ebdd69766c6ca7c4acb847593",
+      "bytes": 2607
+    },
+    {
+      "path": "environment-device-live-calls.jsonl",
+      "sha256": "9e64a242072bbd028675548080f331c8e34511771789935e653bfb66c4f112f6",
+      "bytes": 494648
+    },
+    {
+      "path": "environment-device-seeds.cpp",
+      "sha256": "38b496b520498ce69a45b6f76cfa5cb132e8c10fa146839e48be14a19eb015e0",
+      "bytes": 3388
+    },
+    {
+      "path": "environment-device-runner.py",
+      "sha256": "a4b87464a4e231118e04e4da292d8e7090baf31c84b9ce284ef7787ee0686596",
+      "bytes": 7471
+    },
+    {
+      "path": "environment-device-analyze.py",
+      "sha256": "84ed79907f187503af9dca02c6a3b6b4c93263027d178d3fa23f46fac483fbb9",
+      "bytes": 3780
+    },
+    {
+      "path": "environment-device-make_bundle.py",
+      "sha256": "8f37bb579ccd698d91d758d8485d0e013f5a3a17f50163935cf5af30f1985eda",
+      "bytes": 3510
+    },
+    {
+      "path": "environment-device-cleanup.py",
+      "sha256": "77e69c7ff55f5e53b7558a3718cab4ac4ef1dc50b924b16ab41a4bfe57fcfadb",
+      "bytes": 2949
+    },
+    {
+      "path": "environment-device-seed-coast.save",
+      "sha256": "85e6ba22db110f29c8fa692e1245948bcfc73032c1c4c562eec83ffada9763d4",
+      "bytes": 1725
+    },
+    {
+      "path": "environment-device-seed-combined.save",
+      "sha256": "3c3bfbb40e8b920f9f86ea6cbecc74074005cc4b8d965f339f2c276cb2b9eab4",
+      "bytes": 1726
+    },
+    {
+      "path": "environment-device-seed-core.save",
+      "sha256": "7972a2fe1ee7ef9ae08dd6984b5fc6cec899b8e1087a593b99d5d1764d1d2e28",
+      "bytes": 1701
+    },
+    {
+      "path": "environment-device-seed-garden.save",
+      "sha256": "ab3d2ca507cf0167f8cd09a39dbfcc0fbd4d3eb6c44f119839b657d2fd29bed9",
+      "bytes": 1701
+    },
+    {
+      "path": "environment-device-seed-home-back.save",
+      "sha256": "d99b6dc681c23da09c8a0714c2c96beb4bbdb1e9f3aceafd7c7a9618e83138e3",
+      "bytes": 1732
+    },
+    {
+      "path": "environment-device-seed-home.save",
+      "sha256": "d9c426d5a497681de95da34050d321f09359d5593e9510e5a33dac44937b4d24",
+      "bytes": 1730
+    },
+    {
+      "path": "environment-device-seed-wind.save",
+      "sha256": "627911b9b16712aacd0b630fb0eceb523611e46cfcc356a8fea856524e7b6caa",
+      "bytes": 1721
+    },
+    {
+      "path": "environment-device-remote-driver.py",
+      "sha256": "a09ef682471413758e8492aa01cfb861499a7a13aaae2fe2a8f30fd0d24edbf6",
+      "bytes": 2981,
+      "scope": "RPC客户端原文，SSH凭据函数不归档"
+    }
+  ]
+}

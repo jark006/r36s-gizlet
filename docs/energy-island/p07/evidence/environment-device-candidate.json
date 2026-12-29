@@ -1,0 +1,49 @@
+{
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/build/device-environment/frozen.gzl",
+  "source_sha256": "c4eb05b5c6efaced703c5b1c7b9330e5aec089bd27c2da0848b2822cfeb99358",
+  "elf_sha256": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1",
+  "same_elf_in_source_and_wrappers": true,
+  "wrappers": [
+    {
+      "kind": "replay",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-environment/replay.gzl",
+      "sha256": "7753ec22e1b779178896b3c6d4f76342253f82abe5570b532662a02144acc60f",
+      "elf_sha256": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=20000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=1\nexport GIZLET_SDK_FIXED_DELTA_MS=50\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\n\nunset GIZLET_SDK_SCREENSHOT\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    },
+    {
+      "kind": "feedback",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-environment/feedback.gzl",
+      "sha256": "7dcc6d3322e2480b8b1b5860f5e1a8fcc23c16101f34fb92b351e3cf220a80b5",
+      "elf_sha256": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nexport ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_APP_DIR/assets/environment-device-seed.save\"\nexport GIZLET_SDK_SCREENSHOT=/tmp/energy-island-validation.png\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    },
+    {
+      "kind": "menu",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-environment/menu.gzl",
+      "sha256": "7dcc6d3322e2480b8b1b5860f5e1a8fcc23c16101f34fb92b351e3cf220a80b5",
+      "elf_sha256": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nexport ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_APP_DIR/assets/environment-device-seed.save\"\nexport GIZLET_SDK_SCREENSHOT=/tmp/energy-island-validation.png\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    }
+  ],
+  "bundle": {
+    "source_sha256": "c4eb05b5c6efaced703c5b1c7b9330e5aec089bd27c2da0848b2822cfeb99358",
+    "bundle_sha256": "7da43d3a36b3fd40f6b85f7c72ace00623508be3462ac1383a54f32421fa6992",
+    "elf_sha256": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1",
+    "original_payload_unchanged": true,
+    "script": "#!/bin/sh\nset -eu\nscenario=$(cat /tmp/energy-island-environment-case)\nexport GIZLET_SDK_AUDIO=1\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_DEBUG_STATE=play\nexport ENERGY_ISLAND_STATE_OUT=\"/tmp/energy-island-environment-$scenario.save\"\nexport GIZLET_SDK_SCREENSHOT=\"/tmp/energy-island-environment-$scenario.png\"\nunset ENERGY_ISLAND_CAPTURE_SAVE GIZLET_SDK_FPS\ncase \"$scenario\" in\nreplay)\n    export GIZLET_SDK_AUTOPLAY=1 GIZLET_SDK_FIXED_DELTA_MS=50 GIZLET_SDK_FRAMES=20000\n    unset GIZLET_SDK_SCREENSHOT\n    ;;\nhome|home-back|garden|core)\n    export ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_APP_DIR/assets/environment-seeds/$scenario.save\"\n    ;;\ncombined|coast|wind)\n    export ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_APP_DIR/assets/environment-seeds/$scenario.save\"\n    export GIZLET_SDK_FRAMES=1800\n    unset GIZLET_SDK_SCREENSHOT\n    ;;\ncombined-view)\n    export ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_APP_DIR/assets/environment-seeds/combined.save\"\n    export GIZLET_SDK_FPS=1\n    ;;\ngarden-revisit)\n    export ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_SAVE_DIR/island.save\"\n    ;;\ngarden-continue)\n    unset GIZLET_SDK_DEBUG_STATE\n    ;;\n*) exit 2 ;;\nesac\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > \"/tmp/energy-island-environment-$scenario.log\" 2>&1\n",
+    "seeds": {
+      "coast.save": "85e6ba22db110f29c8fa692e1245948bcfc73032c1c4c562eec83ffada9763d4",
+      "combined.save": "3c3bfbb40e8b920f9f86ea6cbecc74074005cc4b8d965f339f2c276cb2b9eab4",
+      "core.save": "7972a2fe1ee7ef9ae08dd6984b5fc6cec899b8e1087a593b99d5d1764d1d2e28",
+      "garden.save": "ab3d2ca507cf0167f8cd09a39dbfcc0fbd4d3eb6c44f119839b657d2fd29bed9",
+      "home-back.save": "d99b6dc681c23da09c8a0714c2c96beb4bbdb1e9f3aceafd7c7a9618e83138e3",
+      "home.save": "d9c426d5a497681de95da34050d321f09359d5593e9510e5a33dac44937b4d24",
+      "wind.save": "627911b9b16712aacd0b630fb0eceb523611e46cfcc356a8fea856524e7b6caa"
+    },
+    "seed_scope": "合成材料与前置设施，只用于工程情境；真实菜单操作与成本另记"
+  }
+}

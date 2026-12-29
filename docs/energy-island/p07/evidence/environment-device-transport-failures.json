@@ -1,0 +1,77 @@
+{
+  "upload_outcome": "unknown",
+  "installation_started": false,
+  "launcher_started": false,
+  "failed_requests": [
+    {
+      "utc": "2026-12-29T18:27:50Z",
+      "tool": "upload_file",
+      "arguments": {
+        "local_path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-environment/replay.gzl",
+        "remote_path": "/tmp/energy-island-environment-replay.gzl",
+        "mode": 420,
+        "overwrite": true,
+        "response_mode": "full"
+      },
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":{\"kind\":\"connection_uncertain\",\"message\":\"remote connection failed; request was not replayed: I/O error: frame I/O deadline exceeded\",\"outcome\":\"unknown\",\"prior_requests\":0,\"request_started\":true,\"source\":\"transport\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "utc": "2026-12-29T18:27:52Z",
+      "tool": "environment",
+      "arguments": {
+        "response_mode": "full"
+      },
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":{\"kind\":\"manager_busy\",\"message\":\"another authenticated proxy is executing a request; retry later\",\"outcome\":\"rejected\",\"prior_requests\":0,\"request_started\":true,\"source\":\"remote\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "utc": "2026-12-29T18:27:53Z",
+      "tool": "environment",
+      "arguments": {
+        "response_mode": "full"
+      },
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":{\"kind\":\"manager_busy\",\"message\":\"another authenticated proxy is executing a request; retry later\",\"outcome\":\"rejected\",\"prior_requests\":0,\"request_started\":true,\"source\":\"remote\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "utc": "2026-12-29T18:27:54Z",
+      "tool": "environment",
+      "arguments": {
+        "response_mode": "full"
+      },
+      "result": {
+        "content": [
+          {
+            "text": "{\"error\":{\"kind\":\"manager_busy\",\"message\":\"another authenticated proxy is executing a request; retry later\",\"outcome\":\"rejected\",\"prior_requests\":0,\"request_started\":true,\"source\":\"remote\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ],
+  "ssh_observation": "20秒只读连接无响应；未推断文件是否上传完成",
+  "status": "等待可达后只读核对远端文件，再通过SSH传输同ELF多情境包装"
+}

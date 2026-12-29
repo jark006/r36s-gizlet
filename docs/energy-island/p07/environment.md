@@ -1,6 +1,6 @@
 # P07 环境线索与局部活动
 
-P07-02.03／P07-03.03，输入为 `307f0ef`、[代表性切片](slice.md)与P02–P05环境叙事／修复规格。主Agent负责Scene、集成与交付；独立Agent分别复核设计和画面、制作CPU回归、拆分Bob水面。实现 `f234405` 已提交推送。本批完成本机工程与Web验证，真机待验，G07未通过。
+P07-02.03／P07-03.03，输入为 `307f0ef`、[代表性切片](slice.md)与P02–P05环境叙事／修复规格。主Agent负责Scene、集成与交付；独立Agent分别复核设计和画面、制作CPU回归、拆分Bob水面。实现 `f234405` 已提交推送。本批完成本机／Web及同源真机工程验证，G07未通过。
 
 ## 玩家可观察的变化
 
@@ -47,8 +47,8 @@ ENERGY_ISLAND_CAPTURE_ENVIRONMENT_ONLY=1 ./scripts/capture_ui.sh 720 720
 
 证据包括[统一测试](evidence/environment-validation.log)、[环境回归](evidence/environment-rules.json)、[图像索引](evidence/environment-ui-index.json)、[Web功能](evidence/environment-web-functional-results.json)、[控制](evidence/environment-web-controls-results.json)、[切片](evidence/environment-web-slice-results.json)、[音频](evidence/environment-web-audio-results.json)与[独立复核](../reviews/p07-environment.md)。诊断图与Bob预览不进入商店截图。
 
-## 待验与下一步
+## 同源真机与下一步
 
-掌机本轮先完成只读RemoteOps／SSH检查，target为aarch64/lite，普通两档最后可达时均为 `18691263…`。准备上传时新RemoteOps会话无法连接，环境请求明确 `outcome=not_sent`，随后一次健康探测也超时；本批未上传、未安装、未启动，未修改设备。不能引用旧95c8候选性能批准新场景。恢复步骤与候选身份见[真机待验](device-environment-pending.md)。
+此前离线会话的[待验记录](device-environment-pending.md)保留历史。本轮同源c4eb05／c897候选经Launcher完成8425帧P95=33.4／P99=33.5／max136.055ms，current=final78／previous77；三组供能负载各1800帧、真实苗圃／中枢菜单、FN／普通继续、12成功场／32快照／8实际图通过独立核对。临时ID／helper已清理，正式原包已安装、ELF再核对c897，普通两档保持1869；正式游戏未启动。见[同源设备报告](device-environment.md)。
 
 默认正向Core取景时左上目标栏覆盖塔顶灯；斜侧图证明灯几何和状态可辨，未修复默认HUD／镜头问题。完整机械归位、角色动作混合、镜头硬裁剪／建筑遮挡、全部供能高负载，以及实体按键／屏幕／扬声器耳机与玩家完整闭环继续后续工作。P07父任务继续进行，P07-04～06、G07、量产及完整第一版未完成。

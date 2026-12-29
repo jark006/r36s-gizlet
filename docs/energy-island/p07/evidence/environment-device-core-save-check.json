@@ -1,0 +1,13 @@
+{
+  "duration_ms": 36,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "c679b1bcbeb5cce2481d46f13e5a18fb01d4b8ce57ab2fd95c43d5802efc6b3b  /tmp/energy-island-environment-core.save\nc679b1bcbeb5cce2481d46f13e5a18fb01d4b8ce57ab2fd95c43d5802efc6b3b  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save\n4444c30cad68946466882090ea84494b8fb1c9ef56419fa942d74d48e14f57c8  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.previous\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}

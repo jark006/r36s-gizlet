@@ -1,0 +1,36 @@
+{
+  "old": {
+    "error": null,
+    "exit_code": 0,
+    "finished_at_ms": 1798570419839,
+    "job_id": 30,
+    "next_stderr_cursor": 0,
+    "next_stdout_cursor": 104,
+    "pid": 532011,
+    "started_at_ms": 1798568619703,
+    "state": "exited",
+    "stderr": "",
+    "stderr_complete": true,
+    "stderr_start_cursor": 0,
+    "stderr_truncated": false,
+    "stdout": "Temporary awake request sent; connection held until exit or timeout.\nTemporary awake connection closed.\n",
+    "stdout_complete": true,
+    "stdout_start_cursor": 0,
+    "stdout_truncated": false,
+    "timed_out": false,
+    "timeout_ms": 1810000
+  },
+  "new": {
+    "error": null,
+    "exit_code": null,
+    "finished_at_ms": null,
+    "job_id": 32,
+    "pid": 543138,
+    "started_at_ms": 1798570428331,
+    "state": "running",
+    "stderr_complete": false,
+    "stdout_complete": false,
+    "timed_out": false,
+    "timeout_ms": 1210000
+  }
+}

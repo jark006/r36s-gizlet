@@ -1,0 +1,234 @@
+[
+  {
+    "kind": "before",
+    "result": {
+      "duration_ms": 49,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "input-status",
+    "result": {
+      "error": null,
+      "exit_code": null,
+      "finished_at_ms": null,
+      "job_id": 31,
+      "next_stderr_cursor": 0,
+      "next_stdout_cursor": 0,
+      "pid": 540749,
+      "started_at_ms": 1798570089544,
+      "state": "running",
+      "stderr": "",
+      "stderr_complete": false,
+      "stderr_start_cursor": 0,
+      "stderr_truncated": false,
+      "stdout": "",
+      "stdout_complete": false,
+      "stdout_start_cursor": 0,
+      "stdout_truncated": false,
+      "timed_out": false,
+      "timeout_ms": 1800000
+    }
+  },
+  {
+    "kind": "input-stopped",
+    "result": {
+      "error": null,
+      "exit_code": 0,
+      "finished_at_ms": 1798570996007,
+      "job_id": 31,
+      "next_stderr_cursor": 0,
+      "next_stdout_cursor": 0,
+      "pid": 540749,
+      "started_at_ms": 1798570089544,
+      "state": "exited",
+      "stderr": "",
+      "stderr_complete": true,
+      "stderr_start_cursor": 0,
+      "stderr_truncated": false,
+      "stdout": "",
+      "stdout_complete": true,
+      "stdout_start_cursor": 0,
+      "stdout_truncated": false,
+      "timed_out": false,
+      "timeout_ms": 1800000
+    }
+  },
+  {
+    "kind": "awake-status",
+    "result": {
+      "error": null,
+      "exit_code": null,
+      "finished_at_ms": null,
+      "job_id": 32,
+      "next_stderr_cursor": 0,
+      "next_stdout_cursor": 69,
+      "pid": 543138,
+      "started_at_ms": 1798570428331,
+      "state": "running",
+      "stderr": "",
+      "stderr_complete": false,
+      "stderr_start_cursor": 0,
+      "stderr_truncated": false,
+      "stdout": "Temporary awake request sent; connection held until exit or timeout.\n",
+      "stdout_complete": false,
+      "stdout_start_cursor": 0,
+      "stdout_truncated": false,
+      "timed_out": false,
+      "timeout_ms": 1210000
+    }
+  },
+  {
+    "kind": "awake-stopped",
+    "result": {
+      "error": null,
+      "exit_code": 0,
+      "finished_at_ms": 1798570996852,
+      "job_id": 32,
+      "next_stderr_cursor": 0,
+      "next_stdout_cursor": 104,
+      "pid": 543138,
+      "started_at_ms": 1798570428331,
+      "state": "exited",
+      "stderr": "",
+      "stderr_complete": true,
+      "stderr_start_cursor": 0,
+      "stderr_truncated": false,
+      "stdout": "Temporary awake request sent; connection held until exit or timeout.\nTemporary awake connection closed.\n",
+      "stdout_complete": true,
+      "stdout_start_cursor": 0,
+      "stdout_truncated": false,
+      "timed_out": false,
+      "timeout_ms": 1210000
+    }
+  },
+  {
+    "kind": "old-awake-stopped",
+    "result": {
+      "error": null,
+      "exit_code": 0,
+      "finished_at_ms": 1798570419839,
+      "job_id": 30,
+      "next_stderr_cursor": 0,
+      "next_stdout_cursor": 104,
+      "pid": 532011,
+      "started_at_ms": 1798568619703,
+      "state": "exited",
+      "stderr": "",
+      "stderr_complete": true,
+      "stderr_start_cursor": 0,
+      "stderr_truncated": false,
+      "stdout": "Temporary awake request sent; connection held until exit or timeout.\nTemporary awake connection closed.\n",
+      "stdout_complete": true,
+      "stdout_start_cursor": 0,
+      "stdout_truncated": false,
+      "timed_out": false,
+      "timeout_ms": 1810000
+    }
+  },
+  {
+    "kind": "input_after",
+    "result": {
+      "duration_ms": 48,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\nI: Bus=0019 Vendor=0000 Product=0000 Version=0000\nN: Name=\"rk805 pwrkey\"\nP: Phys=rk805_pwrkey/input0\nS: Sysfs=/devices/platform/ff180000.i2c/i2c-0/0-0020/rk805-pwrkey.2.auto/input/input0\nU: Uniq=\nH: Handlers=kbd event0 \nB: PROP=0\nB: EV=3\nB: KEY=10000000000000 0\n\nI: Bus=0019 Vendor=0001 Product=0001 Version=0100\nN: Name=\"gpio-keys-vol\"\nP: Phys=adc-keys/input0\nS: Sysfs=/devices/platform/gpio-keys-vol/input/input1\nU: Uniq=\nH: Handlers=kbd event1 \nB: PROP=0\nB: EV=100003\nB: KEY=c000000000000 0\n\nI: Bus=0000 Vendor=0000 Product=0000 Version=0000\nN: Name=\"G80C Headphones\"\nP: Phys=ALSA\nS: Sysfs=/devices/platform/rk817-sound-simple/sound/card0/input2\nU: Uniq=\nH: Handlers=event2 \nB: PROP=0\nB: EV=21\nB: SW=4\n\nI: Bus=0019 Vendor=0001 Product=1188 Version=0188\nN: Name=\"r36s_Gamepad\"\nP: Phys=rocknix-singleadc-joypad/input0\nS: Sysfs=/devices/platform/joypad/input/input3\nU: Uniq=\nH: Handlers=event3 \nB: PROP=0\nB: EV=b\nB: KEY=f00000000 0 0 0 7fdb000000000000 0 0 0 0\nB: ABS=1b\n\nI: Bus=0003 Vendor=045e Product=028e Version=0110\nN: Name=\"Microsoft X-Box 360 pad\"\nP: Phys=gizlet-vpad/slot0\nS: Sysfs=/devices/virtual/input/input4\nU: Uniq=\nH: Handlers=event4 \nB: PROP=0\nB: EV=20000b\nB: KEY=7cdb000000000000 0 0 0 0\nB: ABS=3003f\nB: FF=10000 0\n\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "uninstall",
+    "result": {
+      "duration_ms": 140,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "removed io.github.jark006.energy-island-validation; each profile keeps its files\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "original_sha",
+    "result": {
+      "duration_ms": 58,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "c4eb05b5c6efaced703c5b1c7b9330e5aec089bd27c2da0848b2822cfeb99358  /tmp/energy-island-environment-original.gzl\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "install_original",
+    "result": {
+      "duration_ms": 7874,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "installed io.github.jark006.energy-island 0.1.0 (Energy Island: Returning Tides) in /media/tf1/apps/io.github.jark006.energy-island\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "installed_elf",
+    "result": {
+      "duration_ms": 129,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "c8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1  /tmp/energy-island-environment-installed/bin/energy-island\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "final",
+    "result": {
+      "duration_ms": 108,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\nio.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\nio.github.jark006.scrap-storm\t0.2.0\tScrap Storm\nio.github.jark006.3d-bench\t0.2.0\t3D Bench\nio.gizlet.hw-info\t0.1.0\tHW Info\nio.gizlet.element\t0.1.1\tElements\nio.github.gizlet-ports.wiliwili\t0.1.4-dev.5\twiliwili\ndev.workbuddy.neon-rift-v2\t0.11.3-dev.1\tNeon Rift V2\nio.gizlet.exit-hunt\t0.7.2-dev.23\tBreaking the Siege\nio.gizlet.rustcraft\t1.0.5\tRustcraft\n 548445     570     0 /bin/sh -c sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous gizlet list ps -eo pid,ppid,uid,args | sed -n '/native-io.github.jark006.energy-island\\|energy-island-environment/p' unlink /tmp/energy-island-environment-original.gzl\n 548453  548445     0 sed -n /native-io.github.jark006.energy-island\\|energy-island-environment/p\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  }
+]

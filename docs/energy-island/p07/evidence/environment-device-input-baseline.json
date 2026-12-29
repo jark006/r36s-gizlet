@@ -1,0 +1,13 @@
+{
+  "duration_ms": 464,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\nI: Bus=0019 Vendor=0000 Product=0000 Version=0000\nN: Name=\"rk805 pwrkey\"\nP: Phys=rk805_pwrkey/input0\nS: Sysfs=/devices/platform/ff180000.i2c/i2c-0/0-0020/rk805-pwrkey.2.auto/input/input0\nU: Uniq=\nH: Handlers=kbd event0 \nB: PROP=0\nB: EV=3\nB: KEY=10000000000000 0\n\nI: Bus=0019 Vendor=0001 Product=0001 Version=0100\nN: Name=\"gpio-keys-vol\"\nP: Phys=adc-keys/input0\nS: Sysfs=/devices/platform/gpio-keys-vol/input/input1\nU: Uniq=\nH: Handlers=kbd event1 \nB: PROP=0\nB: EV=100003\nB: KEY=c000000000000 0\n\nI: Bus=0000 Vendor=0000 Product=0000 Version=0000\nN: Name=\"G80C Headphones\"\nP: Phys=ALSA\nS: Sysfs=/devices/platform/rk817-sound-simple/sound/card0/input2\nU: Uniq=\nH: Handlers=event2 \nB: PROP=0\nB: EV=21\nB: SW=4\n\nI: Bus=0019 Vendor=0001 Product=1188 Version=0188\nN: Name=\"r36s_Gamepad\"\nP: Phys=rocknix-singleadc-joypad/input0\nS: Sysfs=/devices/platform/joypad/input/input3\nU: Uniq=\nH: Handlers=event3 \nB: PROP=0\nB: EV=b\nB: KEY=f00000000 0 0 0 7fdb000000000000 0 0 0 0\nB: ABS=1b\n\nI: Bus=0003 Vendor=045e Product=028e Version=0110\nN: Name=\"Microsoft X-Box 360 pad\"\nP: Phys=gizlet-vpad/slot0\nS: Sysfs=/devices/virtual/input/input4\nU: Uniq=\nH: Handlers=event4 \nB: PROP=0\nB: EV=20000b\nB: KEY=7cdb000000000000 0 0 0 0\nB: ABS=3003f\nB: FF=10000 0\n\nI: Bus=0003 Vendor=1234 Product=3600 Version=0001\nN: Name=\"energy-island-qa\"\nP: Phys=\nS: Sysfs=/devices/virtual/input/input16\nU: Uniq=\nH: Handlers=event5 \nB: PROP=0\nB: EV=b\nB: KEY=f00000000 0 0 0 7fdb000000000000 0 0 0 0\nB: ABS=1b\n\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}

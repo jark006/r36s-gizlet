@@ -1,0 +1,13 @@
+{
+  "duration_ms": 222,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "    PID    PPID   UID   GID COMMAND\n 537677  537671 20019 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671/bin/energy-island\nc8974f5109063ac130b5652e4a4da3611efa473222666cdaefa06502e45bbfe1  /proc/537677/root/run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671/bin/energy-island\nGIZLET_RUNTIME_1=/var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root\nGIZLET_SWAP_AB=0\nGIZLET_APP_DIR=/run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671\nGIZLET_SAVE_DIR=/run/gizlet/profile/apps/io.github.jark006.energy-island-validation\nGIZLET_LANG=zh-CN\nVmHWM:\t  159940 kB\nVmRSS:\t  159940 kB\nNoNewPrivs:\t1\n371 361 7:3 / /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671 ro,nosuid,nodev,relatime master:297 - squashfs /dev/loop3 ro,errors=continue\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}

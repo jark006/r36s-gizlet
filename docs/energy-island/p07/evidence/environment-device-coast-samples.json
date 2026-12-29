@@ -1,0 +1,15 @@
+[
+  {
+    "duration_ms": 98,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T18:54:31Z\n 543481  543475 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-543475/bin/energy-island\nVmHWM:\t  157400 kB\nVmRSS:\t  157400 kB\nThreads:\t6\n300000000\nMemTotal:         975636 kB\nMemFree:          315024 kB\nMemAvailable:     635772 kB\nBuffers:           24456 kB\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"event\":\"feedback\",\"frame\":0,\"game_seconds\":0.000,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  }
+]

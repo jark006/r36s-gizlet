@@ -1,0 +1,41 @@
+[
+  {
+    "duration_ms": 99,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T18:37:42Z\n 537677  537671 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671/bin/energy-island\nVmHWM:\t  157400 kB\nVmRSS:\t  157400 kB\nThreads:\t6\n480000000\nMemTotal:         975636 kB\nMemFree:          321336 kB\nMemAvailable:     640816 kB\nBuffers:           23220 kB\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  {
+    "duration_ms": 98,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T18:42:13Z\n 537677  537671 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-537671/bin/energy-island\nVmHWM:\t  160060 kB\nVmRSS:\t  160060 kB\nThreads:\t6\n300000000\nMemTotal:         975636 kB\nMemFree:          299836 kB\nMemAvailable:     624848 kB\nBuffers:           24116 kB\n{\"event\":\"feedback\",\"frame\":7608,\"game_seconds\":380.431,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7659,\"game_seconds\":382.980,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7710,\"game_seconds\":385.529,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7761,\"game_seconds\":388.079,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  {
+    "duration_ms": 78,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T18:43:07Z\n200000000\nMemTotal:         975636 kB\nMemFree:          302108 kB\nMemAvailable:     615256 kB\nBuffers:           24008 kB\n{\"event\":\"feedback\",\"frame\":7710,\"game_seconds\":385.529,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7761,\"game_seconds\":388.079,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback_totals\",\"repair_started\":6,\"warning\":3,\"ambient\":18,\"ending\":0}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":50,\"frames\":8425,\"startup_ms\":1749.139,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.500,\"max_ms\":136.055,\"max_rss_kib\":159628,\"peak_draw_calls\":124,\"triangles\":20208,\"peak_submitted_triangles\":95472,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"0b133608d6cc3ac7\",\"audio_ok\":true,\"generation\":78,\"replay_complete\":true,\"screenshot_ok\":true}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  }
+]

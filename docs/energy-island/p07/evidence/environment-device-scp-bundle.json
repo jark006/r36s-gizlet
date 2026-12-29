@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "duration_seconds": 123.37015056799282,
+  "transport": "SSH scp 限速512Kbit/s",
+  "remote_path": "/tmp/energy-island-environment-bundle.part"
+}

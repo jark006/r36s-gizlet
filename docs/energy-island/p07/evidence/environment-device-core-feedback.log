@@ -1,0 +1,10 @@
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: SetWindowPosition() not available on target platform
+WARNING: SYSTEM: Failed to open input device: /dev/input/event5
+WARNING: SYSTEM: Failed to open input device: /dev/input/event3
+WARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":4,"x":0.000,"z":-40.000,"target_kind":2,"target_index":5}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":4,"panel_after":4,"x":0.000,"z":-40.000,"target_kind":2,"target_index":5}
+{"event":"feedback","frame":144,"game_seconds":0.807,"repair_started":true,"repair_place":5,"repair_flash":1.200,"warning":false,"ambient_place":-1}
+{"event":"input","buttons":32,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":4,"panel_after":0,"x":0.000,"z":-40.000,"target_kind":2,"target_index":5}

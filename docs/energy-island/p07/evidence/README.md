@@ -17,3 +17,5 @@
 `.save`为临时验证ID的工程状态，库存／发现条件按种子说明使用；普通游戏档只记录基线哈希，未当作公开玩家成果。PNG是实际渲染输出或合成诊断，不代替实体屏幕／按键／人的听感。
 
 本目录`.gitattributes`保留原始终端CRLF与捕获尾部空白／空行，不转换日志或快照字节，保证机器报告中的SHA-256／FNV可重算。
+
+本轮新增`environment-device-*`保存同源c4eb05／c897的12已收齐场、32运行快照／7种子、8实际图、合并包装／SSH传输／首次失败、运行身份、清理与正式安装；`environment-device-live-calls.jsonl`为本轮调用，旧`environment-device-calls.jsonl`仍是离线未发送历史。完整范围见[设备报告](../device-environment.md)，实体体验及G07未批准。

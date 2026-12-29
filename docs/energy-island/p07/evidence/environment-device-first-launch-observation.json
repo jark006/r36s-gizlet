@@ -1,0 +1,13 @@
+{
+  "duration_ms": 77,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "600 root /tmp/energy-island-environment-case\nreplay\nINFO: GL: VAO extension detected, VAO functions loaded successfully\r\nINFO: GL: NPOT textures extension detected, full NPOT textures supported\r\nINFO: DISPLAY: Device initialized successfully \r\nINFO:     > Display size: 640 x 480\r\nINFO:     > Screen size:  640 x 480\r\nINFO:     > Render size:  640 x 480\r\nINFO:     > Viewport offsets: 0, 0\r\nWARNING: GetCurrentMonitor() not implemented on target platform\r\nWARNING: GetCurrentMonitor() not implemented on target platform\r\nWARNING: SetWindowPosition() not available on target platform\r\nINFO: INPUT: Initialized input device /dev/input/event4 as gamepad\r\nINFO: INPUT: Initialized input device /dev/input/event3 as gamepad\r\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\r\nINFO: DISPLAY: DRM: Added new buffer object [43]\r\nINFO: PLATFORM: DRM: Initialized successfully\r\nINFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)\r\nINFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)\r\nINFO: RLGL: Default OpenGL state initialized successfully\r\nINFO: FONT: Default font loaded successfully (224 glyphs)\r\nINFO: SYSTEM: Working Directory: /var/lib/gizlet/device\r\nINFO: TIMER: Target time per frame: 16.667 milliseconds\r\nINFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)\r\nINFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)\r\nINFO: DISPLAY: DRM: Added new buffer object [44]\r\nINFO: DISPLAY: DRM: Added new buffer object [45]\r\n 537374 /bin/sh -c stat -c \"%a %U %n\" /tmp/energy-island-environment-case cat /tmp/energy-island-environment-case tail -25 /run/gizlet-session.log ps -eo pid,args | sed -n '/native-io.github.jark006.energy-island-validation/p'\n 537381 sed -n /native-io.github.jark006.energy-island-validation/p\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}
