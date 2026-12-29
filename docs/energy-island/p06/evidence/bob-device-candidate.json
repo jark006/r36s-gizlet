@@ -1,0 +1,33 @@
+{
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl",
+  "source_sha256": "93fce4fd2a71dad4d2157d387835e80c19e4bc86f5c10fc99ece3e9f78062154",
+  "elf_sha256": "71a385639dd6275e1875a9c8473238fdc584e16457cf679d18262b3d11a496db",
+  "same_elf_in_source_and_wrappers": true,
+  "wrappers": [
+    {
+      "kind": "replay",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-bob/bob-replay.gzl",
+      "sha256": "3b6cf88116bbbc5b7e7228faeacef01df696d07a2fedef14583d540aa249604c",
+      "elf_sha256": "71a385639dd6275e1875a9c8473238fdc584e16457cf679d18262b3d11a496db",
+      "manifest_id": "io.github.jark006.energy-island-validation",
+      "version": "0.1.0",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=20000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=1\nexport GIZLET_SDK_FIXED_DELTA_MS=50\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nunset GIZLET_SDK_SCREENSHOT\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true,
+      "elf_cli_replay": false,
+      "elf_exec_line": "exec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1"
+    },
+    {
+      "kind": "input",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-bob/bob-input.gzl",
+      "sha256": "59ce039f789aa9b53acdd4a01b6fff22645dbb869f8ca90009d5e36b5867c5e8",
+      "elf_sha256": "71a385639dd6275e1875a9c8473238fdc584e16457cf679d18262b3d11a496db",
+      "manifest_id": "io.github.jark006.energy-island-validation",
+      "version": "0.1.0",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nexport GIZLET_SDK_SCREENSHOT=/tmp/energy-island-validation.png\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true,
+      "elf_cli_replay": false,
+      "elf_exec_line": "exec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1"
+    }
+  ],
+  "device_started": false
+}

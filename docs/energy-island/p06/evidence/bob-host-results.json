@@ -1,0 +1,134 @@
+{
+  "platform": "WSL Linux主机，非R36S性能证据",
+  "metrics": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 50,
+    "frames": 10915,
+    "startup_ms": 483.59,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.4,
+    "max_ms": 36.672,
+    "max_rss_kib": 198672,
+    "peak_draw_calls": 125,
+    "triangles": 19944,
+    "peak_submitted_triangles": 96300,
+    "model_distance": 34,
+    "resource_distance": 28,
+    "world_digest": "d30e0f6a812610f5",
+    "audio_ok": true,
+    "generation": 78,
+    "replay_complete": true,
+    "screenshot_ok": true
+  },
+  "binary_sha256": "098e60e6f684a59b4f9f0344488cefa33c27d8b26bc26348f8c4acafd76a4b86",
+  "save_equal_final": true,
+  "snapshot_checks": {
+    "bob-host-final.save": {
+      "generation": 78,
+      "body_length": 1741,
+      "expected_checksum": 12245443796370653005,
+      "computed_checksum": 12245443796370653005,
+      "checksum_ok": true
+    },
+    "bob-host-current.save": {
+      "generation": 78,
+      "body_length": 1741,
+      "expected_checksum": 12245443796370653005,
+      "computed_checksum": 12245443796370653005,
+      "checksum_ok": true
+    },
+    "bob-host-previous.save": {
+      "generation": 77,
+      "body_length": 1741,
+      "expected_checksum": 10086071769966122905,
+      "computed_checksum": 10086071769966122905,
+      "checksum_ok": true
+    }
+  },
+  "places": {
+    "landing_workshop": [
+      "1",
+      "0",
+      "0"
+    ],
+    "meadow_camp": [
+      "1",
+      "0",
+      "0"
+    ],
+    "sun_garden": [
+      "1",
+      "1",
+      "1"
+    ],
+    "wind_crossing": [
+      "1",
+      "1",
+      "1"
+    ],
+    "tide_gate": [
+      "1",
+      "1",
+      "1"
+    ],
+    "island_core": [
+      "1",
+      "1",
+      "0"
+    ]
+  },
+  "facts": {
+    "boosts": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "records": [
+      "4",
+      "memory_seed",
+      "memory_chime",
+      "memory_tide",
+      "memory_home"
+    ],
+    "upgrades": [
+      "1",
+      "1"
+    ],
+    "ending": [
+      "1"
+    ]
+  },
+  "screenshot_requested": false,
+  "process_exit_status": null,
+  "process_ended": true,
+  "scenario": "AUTOPLAY1 / TEST_SAVE1 / fixed50ms；部分事务直接调用API并关闭面板，共用桌面显示，非玩家菜单通关或严格前后性能对照",
+  "focus_events": 6,
+  "files": {
+    "bob-host-replay.log": {
+      "bytes": 6279,
+      "sha256": "93634dcb3eb8c8f0a7cd36453acd8610e7ecb6c7d9b7405aca76b46a040e4063"
+    },
+    "bob-host-final.save": {
+      "bytes": 1788,
+      "sha256": "25582c76bdc8aee11ee65ed3a7edd91252704090d36d932b8efcd52ae9e6968b"
+    },
+    "bob-host-current.save": {
+      "bytes": 1788,
+      "sha256": "25582c76bdc8aee11ee65ed3a7edd91252704090d36d932b8efcd52ae9e6968b"
+    },
+    "bob-host-previous.save": {
+      "bytes": 1788,
+      "sha256": "4bfcdd413dca3d3c4f47865cef9efb9f0dd7e05c416146db4979bcf29efd71be"
+    }
+  },
+  "incomplete_prior_run": {
+    "exit_code": 143,
+    "final_json": false,
+    "final_state": false,
+    "log_sha256": "36ca7629b81bf474fed0712d7b8fc9878fce2a763444c8425d9c6c555c97bd3e",
+    "reason": "未确认，保留失败，不与完整场拼接"
+  }
+}

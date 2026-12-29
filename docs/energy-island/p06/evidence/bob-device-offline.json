@@ -1,0 +1,70 @@
+{
+  "checked_at_utc": "2026-12-29T13:28:34Z",
+  "scope": "Bob新候选真机验证前只读连接检查",
+  "set_remote": {
+    "address": "192.168.43.201:8022",
+    "ok": true
+  },
+  "environment": {
+    "is_error": true,
+    "message": "could not establish remote connection; request was not sent: I/O error: Host is unreachable (os error 113)",
+    "outcome": "not_sent",
+    "request_started": false
+  },
+  "remote_status": {
+    "address": "192.168.43.201:8022",
+    "agent_info": null,
+    "connected": false,
+    "connection_state": "disconnected",
+    "custom_psk": false,
+    "ip": "192.168.43.201",
+    "last_error": {
+      "kind": "connection_unavailable",
+      "message": "could not establish remote connection; request was not sent: I/O error: connection timed out",
+      "outcome": "not_sent",
+      "prior_requests": 0,
+      "request_started": false,
+      "source": "transport"
+    },
+    "last_probe": {
+      "address": "192.168.43.201:8022",
+      "agent_info": null,
+      "connected": false,
+      "connection_reused": false,
+      "custom_psk": false,
+      "error": {
+        "kind": "connection_unavailable",
+        "message": "could not establish remote connection; request was not sent: I/O error: connection timed out",
+        "outcome": "not_sent",
+        "prior_requests": 0,
+        "request_started": false,
+        "source": "transport"
+      },
+      "latency_ms": 2001,
+      "lifecycle_state": "ready",
+      "probed_at_ms": 1798550913421,
+      "psk_fallback": false,
+      "reachable": false
+    },
+    "last_success_at_ms": null,
+    "lifecycle_state": "ready",
+    "port": 8022,
+    "psk_fallback": false
+  },
+  "wsl": {
+    "route": "192.168.43.201 dev eth1 src 192.168.43.227 uid 1000",
+    "neighbour": "192.168.43.201 dev eth1 INCOMPLETE",
+    "ssh": {
+      "command": "timeout 5 ssh -o BatchMode=yes -o ConnectTimeout=2 root@192.168.43.201 true",
+      "output": "ssh: connect to host 192.168.43.201 port 22: No route to host"
+    }
+  },
+  "device_mutations": {
+    "uploads": 0,
+    "installs": 0,
+    "starts": 0,
+    "input_injections": 0,
+    "settings_changed": false
+  },
+  "candidate_device_result": null
+}

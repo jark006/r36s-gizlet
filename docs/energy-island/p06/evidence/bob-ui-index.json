@@ -1,0 +1,123 @@
+{
+  "scope": "实际raylib合成诊断状态，不是实体屏幕或玩家路线",
+  "capture_source_sha256": "c0f825057c2d1731b932115967ab1690c57b334e82df6a88832d8ce1a4d9e207",
+  "scene_sha256": "aa832d86a6e50aed3b8a65bc1a04c84112e4f9e8797ad10ffdf91ae0f41b12bb",
+  "images": [
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-face-north.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-face-north.png",
+      "sha256": "9040943024cb3b06578b4e1fc034baead566ba431bc8c7597261c28f36e548de"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-face-east.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-face-east.png",
+      "sha256": "49710c6eeef5425d7fb5ad3fa56bbb135cad298dae23d582de4fffd8e29baa76"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-face-south.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-face-south.png",
+      "sha256": "6c285f1119b1d602ae22782113ef857a8e1ecdcf0ce31952063ba5f85066fab2"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-face-west.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-face-west.png",
+      "sha256": "980af73ce5175d448a5519776e1e51eccd6e8877177689f0423a84e31810592f"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-garden-raw.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-garden-raw.png",
+      "sha256": "d2c5e89d9079b855ca2d0ddb892acbb22b1c98206a7632ba46d4876d9fa6a609"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-garden-restored.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-garden-restored.png",
+      "sha256": "400a771435c0d02e63492cde57579ff875c898a8ca59848c2f47fa3cb0336986"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-wind-raw.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-wind-raw.png",
+      "sha256": "7cf1f95e9aee445f8b5f443321edbc86edaabbf4e5e5676ed69554f55614b287"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-wind-restored.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-wind-restored.png",
+      "sha256": "0fb4dc0702d7f98c866bc8ab825455584b71ca31b15d48ef859e4ac14b19e45c"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-tide-raw.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-tide-raw.png",
+      "sha256": "fec040a3ea4e16e32613107b3a2401ffd76290cfb5da1b7155a4ba4fe3e01072"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-tide-restored.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-tide-restored.png",
+      "sha256": "3b78cfe4656f6f44d9dbc8234dc7e215cb94feb3f6f5bba047a0656569a7a79a"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-core-raw.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-core-raw.png",
+      "sha256": "41669e876d7b7a65973b42b301f2c8599bce6cea5b272def198ca516d4050c13"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-core-restored.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-640-480/zh-scene-core-restored.png",
+      "sha256": "a794780a3c321325cfa99129b853e3155a94e5bc07ae491f0171e612b28981a1"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-intro.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-1024-768/zh-intro.png",
+      "sha256": "3953a4cf3698e1751c91f7f31d63c145156dac7646881fdaa785164d3aa41ecd"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-help.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-1024-768/en-help.png",
+      "sha256": "1c9dfd32ce6ccd88561c10ba515948a2d9299254e960b975b5e54d2e450e70d8"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-face-north.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-1024-768/zh-face-north.png",
+      "sha256": "93c55792406f538f0860478139285fca00a84a130c3879910bd715c83da19cff"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-face-south.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-1024-768/zh-face-south.png",
+      "sha256": "8d2a87b76681ee6a92e1e937a6d7f307288c668ed4468b6930dc8c491327369d"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-ending-1.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-1024-768/en-ending-1.png",
+      "sha256": "e02d3787b6b06b06afdada49efed0f0f5ef716f75522da7b81f2e58034696e45"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-energy-full.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-1024-768/en-energy-full.png",
+      "sha256": "d3b313645bf759f2f6e8ad9aab1e06e092119e087471836b46df85c6f18b9581"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-intro.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-720-720/zh-intro.png",
+      "sha256": "9231c8f928595d68c4b3cb00b526c200fc93522d7e4a14c5a7659832bdb8bcc3"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-help.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-720-720/en-help.png",
+      "sha256": "bebcbe75df9c16b3428371d0a9c599b9da2c581e7e0aee9a0e521258e9583f2f"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-face-south.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-720-720/zh-face-south.png",
+      "sha256": "9695708a7492d0d0306d5b30b4ab8af495dfa86b459d18340baa24f5b57054a6"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-energy-full.png",
+      "archived": "docs/energy-island/p06/evidence/bob-ui/ui-720-720/en-energy-full.png",
+      "sha256": "a428f3699e15f308e9ba550cbbbbe36368c6d147225ec6e61b5d45ddc452cc66"
+    }
+  ],
+  "captured_total": 192,
+  "viewports": [
+    "640x480",
+    "1024x768",
+    "720x720"
+  ]
+}
