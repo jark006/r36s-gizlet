@@ -47,11 +47,19 @@ int main(int argc, char **argv)
                            "face-north",     "face-east",     "face-south",   "face-west",
                            "scene-garden-raw", "scene-garden-restored", "scene-wind-raw",
                            "scene-wind-restored", "scene-tide-raw", "scene-tide-restored",
-                           "scene-core-raw", "scene-core-restored"};
-    const int first_case = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_SCENE_ONLY") ? 24 : 0;
+                           "scene-core-raw", "scene-core-restored",
+                           "interaction-new", "interaction-collect", "interaction-notice",
+                           "companion-new", "companion-restored", "companion-priority",
+                           "companion-page-new", "companion-page-restored", "companion-page-scroll",
+                           "repair-pending", "repair-world", "repair-paused", "repair-camp",
+                           "interaction-facility", "companion-hints-off", "interaction-record"};
+    const bool p07_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_P07_ONLY");
+    const bool scene_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_SCENE_ONLY");
+    const int first_case = p07_only ? 32 : scene_only ? 24 : 0;
+    const int last_case = scene_only && !p07_only ? 32 : static_cast<int>(std::size(cases));
     for (const bool chinese : {true, false})
     {
-        for (int index = first_case; index < static_cast<int>(std::size(cases)); ++index)
+        for (int index = first_case; index < last_case; ++index)
         {
             using namespace energy_island;
             Game game;
@@ -73,7 +81,7 @@ int main(int argc, char **argv)
                 game.target = {TargetKind::Place, place};
                 game.selection = index < 6 ? index - 3 : 0;
             }
-            else
+            else if (index < 32)
             {
                 game.panel = Panel::Journal;
                 game.tab = 3;
@@ -132,7 +140,7 @@ int main(int argc, char **argv)
                     game.state.facing = headings[index - 20];
                     game.state.hints = false;
                 }
-                else if (index >= 24)
+                else if (index >= 24 && index < 32)
                 {
                     game.new_game();
                     const int place = 2 + (index - 24) / 2;
@@ -159,6 +167,119 @@ int main(int argc, char **argv)
             }
             game.notice.clear();
             game.repair_flash = game.collect_progress = 0;
+            if (index >= 32)
+            {
+                game.panel = Panel::None;
+                game.state.hints = true;
+                const auto view_place = [&](int place)
+                {
+                    game.state.player = places()[place].position + gizlet::Vec3{0, 0, -8};
+                    game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                    game.state.camera_yaw = game.state.facing = 3.1415927f;
+                    game.state.camera_pitch = 0.38f;
+                    game.state.camera_distance = 10;
+                };
+                const auto repair_through = [&](int last)
+                {
+                    game.state.inventory.fill(100);
+                    for (int place = 2; place <= last; ++place)
+                    {
+                        game.state.player = places()[place].position;
+                        if (!game.perform({CommandType::Repair, place}))
+                        {
+                            return false;
+                        }
+                    }
+                    return true;
+                };
+                const auto companion = [&]
+                {
+                    const auto lines = game.companion_lines();
+                    game.companion_notice = lines.size() > 1 ? lines.back() : "";
+                    game.companion_notice_time = 6;
+                };
+                if (index == 33 || index == 34)
+                {
+                    game.state.player = nodes()[0].position;
+                    game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                    game.target = {TargetKind::Node, 0};
+                    game.collect_progress = 1.2f;
+                }
+                else if (index == 35 || index == 37 || index == 46)
+                {
+                    companion();
+                    game.state.hints = index != 46;
+                }
+                else if (index == 36)
+                {
+                    if (!repair_through(2))
+                    {
+                        return 1;
+                    }
+                    view_place(2);
+                    game.notice.clear();
+                    companion();
+                    game.repair_flash = 0;
+                }
+                else if (index >= 38 && index <= 40)
+                {
+                    if (index >= 39 && !repair_through(index == 40 ? 5 : 2))
+                    {
+                        return 1;
+                    }
+                    if (index == 40)
+                    {
+                        game.state.read_records = (1u << records().size()) - 1;
+                        game.text_scroll = 100;
+                    }
+                    game.notice.clear();
+                    game.repair_flash = 0;
+                    game.panel = Panel::Companion;
+                }
+                else if (index >= 41 && index <= 43)
+                {
+                    if (!repair_through(2))
+                    {
+                        return 1;
+                    }
+                    view_place(2);
+                    game.target = {TargetKind::Place, 2};
+                    game.repair_place = 2;
+                    game.panel = index == 41 ? Panel::Facility
+                                            : index == 43 ? Panel::Pause : Panel::None;
+                    game.repair_flash = index == 41 ? 0 : 0.9f;
+                }
+                else if (index == 44)
+                {
+                    game.state.inventory.fill(100);
+                    if (!game.perform({CommandType::Shelter, 0}))
+                    {
+                        return 1;
+                    }
+                    view_place(0);
+                    game.target = {TargetKind::Place, 0};
+                    game.repair_place = 0;
+                    game.repair_flash = 0.9f;
+                }
+                else if (index == 45)
+                {
+                    view_place(0);
+                    game.target = {TargetKind::Place, 0};
+                }
+                else if (index == 47)
+                {
+                    game.state.player = records()[0].position;
+                    game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                    game.target = {TargetKind::Record, 0};
+                }
+                if (index == 34 || index == 37)
+                {
+                    game.notice = chinese
+                                      ? "原存档无法读取，已保留；确认新游戏后才能写入"
+                                      : "Original save unreadable and kept. Confirm a new game before writing.";
+                    game.notice_time = 12;
+                }
+            }
             if (index == 15)
             {
                 game.notice =
@@ -174,6 +295,7 @@ int main(int argc, char **argv)
             }
             const auto name = std::string(chinese ? "zh-" : "en-") + cases[index];
             const auto path = output / (name + ".png");
+            const auto before = game.encode_snapshot();
             for (int frame = 0; frame < 3; ++frame)
             {
                 display.begin_frame();
@@ -183,6 +305,11 @@ int main(int argc, char **argv)
                     return 1;
                 }
                 display.end_frame();
+            }
+            if (game.encode_snapshot() != before)
+            {
+                std::fprintf(stderr, "诊断绘制改变了世界快照：%s\n", name.c_str());
+                return 1;
             }
             std::printf("UI %s %dx%d captured\n", name.c_str(), display.width(), display.height());
         }

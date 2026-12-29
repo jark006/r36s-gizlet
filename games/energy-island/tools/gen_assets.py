@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""生成原创 72 BPM 五声音阶音乐与音效；统一调用 store/ 美术管线。"""
+"""生成确定性原创72 BPM五声音阶音频；可选调用store美术管线。"""
 from array import array
+import argparse
 import hashlib
 import json
 import math
@@ -16,6 +17,13 @@ BPM = 72
 BEAT = 60 / BPM
 SEED = 36072
 REPORT = {}
+SLICE_EFFECTS = {
+    'garden': {'seconds': 1.25, 'seed_offset': 701, 'purpose': '苗圃水滴与本地灌溉'},
+    'wind': {'seconds': 2 * BEAT, 'seed_offset': 702, 'purpose': '风轮机械脉动与低声风铃'},
+    'tide': {'seconds': 1.25, 'seed_offset': 703, 'purpose': '水闸低声水流与泵轮'},
+    'warning': {'seconds': BEAT / 4, 'seed_offset': 704, 'purpose': '漏能先兆双脉冲'},
+    'ending': {'seconds': 2.40, 'seed_offset': 705, 'purpose': '首次结尾的同主题回答'},
+}
 
 
 def envelope(t, duration, attack=0.012, release=0.10):
@@ -30,11 +38,18 @@ def write_wav(name, samples):
     values = array('h')
     peak = dc = 0.0
     for value in samples:
+        if not math.isfinite(value):
+            raise ValueError(f'{name} 含非有限样本')
         peak = max(peak, abs(value))
         dc += value
         values.append(round(max(-1, min(1, value)) * 32767))
     if peak >= 0.90:
         raise ValueError(f'{name} 峰值超过设计上限: {peak}')
+    if not values:
+        raise ValueError(f'{name} 没有有效样本')
+    kind = name.removeprefix('sfx-').removesuffix('.wav')
+    if kind in SLICE_EFFECTS and peak > 0.35:
+        raise ValueError(f'{name} 超过切片短音0.35峰值上限: {peak}')
     path = ROOT / 'assets' / name
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), 'wb') as output:
@@ -46,6 +61,19 @@ def write_wav(name, samples):
                     'peak': round(peak, 6), 'dc': round(dc / len(values), 6),
                     'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                     'license': 'CC-BY-4.0', 'author': 'JARK006'}
+    if kind in SLICE_EFFECTS:
+        edge_count = min(round(0.005 * RATE), len(values))
+        pcm_rms = math.sqrt(sum(value * value for value in values) / len(values)) / 32767
+        first_rms = math.sqrt(sum(value * value for value in values[:edge_count]) / edge_count) / 32767
+        last_rms = math.sqrt(sum(value * value for value in values[-edge_count:]) / edge_count) / 32767
+        REPORT[name].update({'source': 'tools/gen_assets.py::slice_effect',
+                             'purpose': SLICE_EFFECTS[kind]['purpose'],
+                             'seed_offset': SLICE_EFFECTS[kind]['seed_offset'],
+                             'pcm_peak': round(max(abs(value) for value in values) / 32767, 6),
+                             'pcm_dc': round(sum(values) / len(values) / 32767, 6),
+                             'pcm_rms': round(pcm_rms, 6),
+                             'first_5ms_rms': round(first_rms, 6),
+                             'last_5ms_rms': round(last_rms, 6)})
 
 
 def music(restored):
@@ -110,15 +138,76 @@ def effect(kind):
         yield value * envelope(t, duration, 0.008, min(0.20, duration / 2))
 
 
+def pluck(frequency, t, duration, amplitude, decay=4.0):
+    # 每次起音使用局部时间和包络；音符切换不直接跳变当前波形。
+    if t < 0 or t >= duration:
+        return 0.0
+    return amplitude * note(frequency, t) * math.exp(-t * decay) * envelope(t, duration, 0.018, 0.10)
+
+
+def slice_effect(kind):
+    settings = SLICE_EFFECTS[kind]
+    duration = settings['seconds']
+    rng = random.Random(SEED + settings['seed_offset'])
+    filtered = 0.0
+    scale = [293.6648, 329.6276, 369.9944, 440.0, 493.8833]
+    for i in range(round(duration * RATE)):
+        t = i / RATE
+        if kind == 'garden':
+            filtered = 0.965 * filtered + 0.035 * rng.uniform(-1, 1)
+            value = 0.18 * filtered * (0.65 + 0.25 * math.sin(2 * math.pi * t / BEAT))
+            value += pluck(scale[0] * 2, t - BEAT / 4, 0.38, 0.10, 6.0)
+            value += pluck(scale[3] * 2, t - BEAT, 0.36, 0.08, 6.0)
+            fade = envelope(t, duration, 0.025, 0.08)
+        elif kind == 'wind':
+            filtered = 0.98 * filtered + 0.02 * rng.uniform(-1, 1)
+            value = 0.035 * filtered
+            value += 0.025 * math.sin(2 * math.pi * scale[0] / 2 * t) * (0.6 + 0.4 * math.cos(2 * math.pi * t / BEAT))
+            for offset, index in enumerate([0, 2, 3]):
+                value += pluck(scale[index], t - offset * BEAT / 2, 0.72, 0.075)
+            fade = envelope(t, duration, 0.025, 0.12)
+        elif kind == 'tide':
+            filtered = 0.99 * filtered + 0.01 * rng.uniform(-1, 1)
+            value = 0.22 * filtered
+            for onset in [0, BEAT]:
+                value += pluck(scale[0] / 2, t - onset, 0.38, 0.085, 5.0)
+            fade = envelope(t, duration, 0.04, 0.12)
+        elif kind == 'warning':
+            value = 0.0
+            for onset, frequency in [(0, scale[0]), (BEAT / 8, scale[3])]:
+                local = t - onset
+                pulse_duration = BEAT / 10
+                if 0 <= local < pulse_duration:
+                    value += 0.245 * note(frequency, local) * envelope(local, pulse_duration, 0.010, 0.020)
+            fade = envelope(t, duration, 0.012, 0.03)
+        else:
+            value = 0.035 * math.sin(2 * math.pi * scale[0] / 2 * t) * envelope(t, duration, 0.08, 0.30)
+            for offset, index in enumerate([0, 2, 3, 1, 0]):
+                onset = offset * BEAT / 2
+                length = duration - onset if offset == 4 else 0.62
+                value += pluck(scale[index], t - onset, length, 0.14 if offset == 4 else 0.10, 2.5)
+            fade = envelope(t, duration, 0.025, 0.16)
+        yield value * fade
+
+
 def main():
+    parser = argparse.ArgumentParser(description='生成确定性原创声音与商店插画')
+    parser.add_argument('--audio-only', action='store_true', help='只重生成音频，不写商店插画')
+    args = parser.parse_args()
+    REPORT.clear()
     write_wav('music-explore.wav', music(False))
     write_wav('music-restored.wav', music(True))
     write_wav('sea.wav', sea())
     for kind in ['collect', 'craft', 'repair', 'hurt', 'rescue', 'step', 'ui']:
         write_wav(f'sfx-{kind}.wav', effect(kind))
-    subprocess.run([sys.executable, str(ROOT / 'store/gen_art.py')], check=True)
-    (ROOT / 'assets' / 'audio-report.json').write_text(json.dumps({'bpm': BPM, 'seed': SEED, 'assets': REPORT}, ensure_ascii=False, indent=2) + '\n')
-    print(f'生成 {len(REPORT)} 项音频与两张原创商店插画')
+    for kind in SLICE_EFFECTS:
+        write_wav(f'sfx-{kind}.wav', slice_effect(kind))
+    if not args.audio_only:
+        subprocess.run([sys.executable, str(ROOT / 'store/gen_art.py')], check=True)
+    report = {'bpm': BPM, 'seed': SEED, 'source': 'tools/gen_assets.py',
+              'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), 'assets': REPORT}
+    (ROOT / 'assets' / 'audio-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    print(f'生成 {len(REPORT)} 项原创音频' + ('' if args.audio_only else '与两张原创商店插画'))
 
 
 if __name__ == '__main__':

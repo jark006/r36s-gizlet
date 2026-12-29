@@ -863,16 +863,40 @@ void Scene::draw_panel(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &
                            game.chinese ? "上下滚动阅读" : "Up/Down: scroll");
         }
     }
-    const std::string hint = std::string{input.button_label(gizlet::Button::A)} +
-                             (game.chinese ? " 确认   " : " Confirm   ") +
-                             input.button_label(gizlet::Button::B) +
-                             (game.chinese ? " 返回" : " Back");
+    const std::string hint = game.panel == Panel::Companion
+                                 ? std::string{input.button_label(gizlet::Button::B)} +
+                                       (game.chinese ? " 返回笔记" : " Back to journal")
+                                 : std::string{input.button_label(gizlet::Button::A)} +
+                                       (game.chinese ? " 确认   " : " Confirm   ") +
+                                       input.button_label(gizlet::Button::B) +
+                                       (game.chinese ? " 返回" : " Back");
     gfx.text_centered(320, 446, 0.94f, kPaper, hint);
     if (game.panel == Panel::Journal)
     {
         gfx.text(38, 104, 0.88f, gizlet::rgb(0xa5ceca),
                  game.chinese ? "L1/R1  地图 · 笔记 · 背包 · 能源"
                               : "L1/R1  Map · Notes · Pack · Energy");
+    }
+}
+
+void Scene::draw_companion_notice(const Game &game, gizlet::Gfx &gfx)
+{
+    if (game.panel != Panel::None || !game.state.hints || game.companion_notice.empty() ||
+        game.companion_notice_time <= 0 || game.repair_flash > 0 ||
+        (!game.notice.empty() && game.notice_time > 0))
+    {
+        return;
+    }
+    constexpr float width = 242, scale = 0.9f;
+    const auto lines = wrap_text(gfx, game.companion_notice, width - 24, scale);
+    const float height = 34 + static_cast<float>(lines.size()) * 22;
+    // 留出画面中央给人物与设施，修复／重要通知结束后再呈现砾的完整回应。
+    gfx.rect(18, 108, width, height, gizlet::rgba(24, 49, 61, 224));
+    gfx.rect(18, 108, 3, height, gizlet::rgb(0xa5ceca));
+    gfx.text(30, 115, 0.8f, gizlet::rgb(0xa5ceca), game.chinese ? "砾的观察" : "Li's observation");
+    for (std::size_t i = 0; i < lines.size(); ++i)
+    {
+        gfx.text(30, 138 + static_cast<float>(i) * 22, scale, kPaper, lines[i]);
     }
 }
 
@@ -928,15 +952,19 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         draw_character(game);
     }
-    if (game.repair_flash > 0)
+    if (game.panel == Panel::None && game.repair_flash > 0 && game.repair_place >= 0 &&
+        game.repair_place < kPlaceCount)
     {
+        Vec3 center = places()[game.repair_place].position;
+        center.y = game.ground_height(center.x, center.z) + 1.8f;
         Vertices sparkles;
+        sparkles.reserve(24 * 3);
         for (int i = 0; i < 24; ++i)
         {
             const float angle = i * 2 * kPi / 24;
             const float radius = (1.3f - game.repair_flash) * 2;
             const auto p =
-                game.state.player +
+                center +
                 Vec3{std::sin(angle) * radius, 0.4f + game.repair_flash, std::cos(angle) * radius};
             triangle(sparkles, p + Vec3{0, 0.12f, 0}, p + Vec3{-0.07f, -0.05f, 0},
                      p + Vec3{0.07f, -0.05f, 0}, kGold);
@@ -950,6 +978,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     gfx.clear(kInk);
     gfx.draw_target(target_.get(), 0, 0, 640, 480);
     gfx.letterbox(kInk);
+    float notice_bottom = 378;
     if (game.panel != Panel::Title)
     {
         gfx.rect(18, 16, 314, 64, gizlet::rgba(24, 49, 61, 212));
@@ -980,16 +1009,30 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
             const auto interaction = game.interaction_label();
             if (!interaction.empty())
             {
-                gfx.rect(190, 392, 432, 45, gizlet::rgba(24, 49, 61, 224));
                 const std::string text =
                     std::string{input.button_label(gizlet::Button::A)} + "  " + interaction;
-                gfx.text(204, 400, 1, kGold, text);
+                float text_scale = 1;
+                auto rows = wrap_text(gfx, text, 404, text_scale);
+                while (rows.size() > 2 && text_scale > 0.8f)
+                {
+                    text_scale = std::max(0.8f, text_scale - 0.05f);
+                    rows = wrap_text(gfx, text, 404, text_scale);
+                }
+                // 当前文案最多两行；额外长按钮标签仍完整显示并把通知向上让开。
+                const float height = std::max(62.0f, static_cast<float>(rows.size()) * 24 + 14);
+                const float top = 440 - height;
+                notice_bottom = std::min(notice_bottom, top - 8);
+                gfx.rect(190, top, 432, height, gizlet::rgba(24, 49, 61, 224));
+                for (std::size_t i = 0; i < rows.size(); ++i)
+                {
+                    gfx.text(204, top + 6 + static_cast<float>(i) * 24, text_scale, kGold, rows[i]);
+                }
                 if (game.collect_progress > 0)
                 {
                     const bool bootstrap = game.target.kind == TargetKind::Node &&
                                            game.target.index >= 0 &&
                                            nodes()[game.target.index].bootstrap;
-                    gfx.rect(202, 428,
+                    gfx.rect(202, 436,
                              402 *
                                  std::min(1.0f, game.collect_progress / (bootstrap ? 3.0f : 0.8f)),
                              3, kGold);
@@ -1005,6 +1048,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
             }
         }
     }
+    draw_companion_notice(game, gfx);
     if (game.panel != Panel::None)
     {
         draw_panel(game, gfx, input);
@@ -1013,7 +1057,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         const auto message = wrap_text(gfx, game.notice, 450, 0.95f);
         const auto count = std::min<std::size_t>(message.size(), 3);
-        const float top = 378 - static_cast<float>(count) * 24 - 16;
+        const float top = notice_bottom - static_cast<float>(count) * 24 - 16;
         gfx.rect(82, top, 476, static_cast<float>(count) * 24 + 16, gizlet::rgba(24, 49, 61, 242));
         for (std::size_t i = 0; i < count; ++i)
         {

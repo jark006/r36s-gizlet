@@ -13,6 +13,15 @@ OUT = ROOT / 'packaging' / 'licenses'
 EMSDK = Path(os.environ.get('GIZLET_EMSDK_DIR', '/home/jark006/.cache/energy-island-tools/emsdk'))
 RAYLIB = Path(os.environ.get('GIZLET_WEB_RAYLIB_SOURCE', '/home/jark006/.cache/energy-island-tools/raylib'))
 REPORT = []
+ORIGINAL_CONTENT = '''能源岛：回澜 — JARK006
+Copyright (c) 2026 JARK006
+
+原创地形、模型、动画、音乐、音效、剧情、对白与商店插画采用 CC BY 4.0。
+来源：本项目 tools/、src/与models/bob/。Bob PIPE为原创模型源，GLB及EIM为其导出；分发时署名、保留许可并标明修改。
+P07苗圃、风轮、水闸、漏能预警与结尾短音源来自tools/gen_assets.py，导出为assets/sfx-garden.wav、sfx-wind.wav、sfx-tide.wav、sfx-warning.wav与sfx-ending.wav。
+https://creativecommons.org/licenses/by/4.0/
+源代码及生成器为 MIT，字体、SDK与运行库适用各自许可。
+'''
 
 
 def copy(source, destination):
@@ -71,7 +80,7 @@ def main():
     content = OUT / 'CC-BY-4.0.txt'
     if not content.is_file() or 'Attribution 4.0 International' not in content.read_text()[:1000]:
         raise SystemExit('缺少标准 CC BY4.0 legalcode.txt')
-    (OUT / 'ORIGINAL-CONTENT.txt').write_text('能源岛：回澜 — JARK006\nCopyright (c) 2026 JARK006\n\n原创地形、模型、动画、音乐、音效、剧情、对白与商店插画采用 CC BY 4.0。\n来源：本项目 tools/ 和 src/；分发时署名、保留许可并标明修改。\nhttps://creativecommons.org/licenses/by/4.0/\n源代码及生成器为 MIT，字体、SDK与运行库适用各自许可。\n')
+    (OUT / 'ORIGINAL-CONTENT.txt').write_text(ORIGINAL_CONTENT)
     (OUT / 'sources.json').write_text(json.dumps(REPORT, ensure_ascii=False, indent=2) + '\n')
     print(f'收集 {len(REPORT)} 项第三方与代码许可，另含原创内容 CC BY4.0')
 

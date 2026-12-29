@@ -555,6 +555,19 @@ class App
             game.suspend_input();
         }
         was_inactive = !active;
+        event_totals[0] += events.repair_started ? 1 : 0;
+        event_totals[1] += events.warning ? 1 : 0;
+        event_totals[2] += events.ambient_place >= 0 ? 1 : 0;
+        event_totals[3] += events.ending ? 1 : 0;
+        if (debug && (events.repair_started || events.warning || events.ambient_place >= 0))
+        {
+            std::printf(
+                "{\"event\":\"feedback\",\"frame\":%d,\"game_seconds\":%.3f,\"repair_started\":%s,\"repair_place\":%d,\"repair_flash\":%.3f,\"warning\":%s,\"ambient_place\":%d}\n",
+                frame_count, game.state.game_seconds, events.repair_started ? "true" : "false",
+                game.repair_place, game.repair_flash, events.warning ? "true" : "false",
+                events.ambient_place);
+            std::fflush(stdout);
+        }
         if (debug && controls.pressed_mask != 0)
         {
             std::printf(
@@ -788,19 +801,24 @@ class App
         const auto load = [&](std::string_view name, gizlet::Music &music)
         {
             const auto path = gizlet::asset_path(std::string{"assets/"} + std::string{name});
-            audio.load_music(path.c_str(), music);
+            audio_ok &= audio.load_music(path.c_str(), music);
             music.set_loop(true);
         };
         load("music-explore.wav", music[0]);
         load("music-restored.wav", music[1]);
         load("sea.wav", sea);
-        constexpr std::array<std::string_view, 7> names{"collect", "craft", "repair", "hurt",
-                                                        "rescue",  "step",  "ui"};
+        constexpr std::array<std::string_view, 12> names{
+            "collect", "craft", "repair", "hurt", "rescue", "step", "ui",
+            "garden", "wind", "tide", "warning", "ending"};
         for (std::size_t i = 0; i < names.size(); ++i)
         {
             const auto path =
                 gizlet::asset_path(std::string{"assets/sfx-"} + std::string{names[i]} + ".wav");
-            audio.load_sound(path.c_str(), sounds[i]);
+            audio_ok &= audio.load_sound(path.c_str(), sounds[i]);
+        }
+        if (!audio_ok)
+        {
+            return;
         }
         bool restored = false;
         for (int i = 2; i <= 4; ++i)
@@ -871,14 +889,38 @@ class App
                 music[0].stop();
             }
             sea.update();
-            const std::array<bool, 6> flags{events.collected, events.crafted, events.repaired,
+            // 成功音与首次可见修复同步；重要声音让脚步和地方声暂时退后。
+            const bool important = events.repair_started || events.warning || events.ending;
+            if (important)
+            {
+                for (const int index : {5, 7, 8, 9})
+                {
+                    sounds[index].stop();
+                }
+            }
+            const std::array<bool, 6> flags{events.collected, events.crafted, events.repair_started,
                                             events.hurt,      events.rescued, events.step};
             for (std::size_t i = 0; i < flags.size(); ++i)
             {
-                if (flags[i])
+                if (flags[i] && !(important && i == 5))
                 {
                     sounds[i].play(i == 5 ? 0.12f : 0.45f);
                 }
+            }
+            if (events.warning)
+            {
+                sounds[10].play(0.5f);
+            }
+            if (events.ending)
+            {
+                sounds[11].play(0.45f);
+            }
+            if (!important && events.ambient_place >= 2 && events.ambient_place <= 4)
+            {
+                const float distance = distance_xz(
+                    game.state.player, places()[events.ambient_place].position);
+                const float gain = 0.14f * std::clamp(1 - distance / 14, 0.0f, 1.0f);
+                sounds[events.ambient_place + 5].play(gain);
             }
         }
         audio.update();
@@ -909,6 +951,9 @@ class App
         }
 #endif
         std::printf(
+            "{\"event\":\"feedback_totals\",\"repair_started\":%d,\"warning\":%d,\"ambient\":%d,\"ending\":%d}\n",
+            event_totals[0], event_totals[1], event_totals[2], event_totals[3]);
+        std::printf(
             "{\"version\":\"%s\",\"target_fps\":%d,\"fixed_delta_ms\":%d,\"frames\":%d,\"startup_ms\":%.3f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"max_ms\":%.3f,\"max_rss_kib\":%ld,\"peak_draw_calls\":%d,\"triangles\":%d,\"peak_submitted_triangles\":%d,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"%016llx\",\"audio_ok\":%s,\"generation\":%llu,\"replay_complete\":%s,\"screenshot_ok\":%s}\n",
             ENERGY_ISLAND_VERSION, target_fps, options.fixed_delta_ms, frame_count, startup_ms,
             percentile(0.5), percentile(0.95), percentile(0.99), maximum_frame_ms, rss_kib,
@@ -929,7 +974,7 @@ class App
     gizlet::Audio audio;
     std::array<gizlet::Music, 2> music;
     gizlet::Music sea;
-    std::array<gizlet::Sound, 7> sounds;
+    std::array<gizlet::Sound, 12> sounds;
     bool replay_enabled{}, was_inactive{}, was_active{true}, logged_active{true}, play_started{},
         audio_attempted{}, audio_ok{}, audio_paused{};
     int frame_count{}, peak_calls{}, music_index{}, target_fps{30};
@@ -937,6 +982,7 @@ class App
     float crossfade{};
     double startup_ms{}, last_save{}, last_attempt{-2}, maximum_frame_ms{};
     std::array<std::uint64_t, 10001> frame_histogram{};
+    std::array<int, 4> event_totals{};
 #if !defined(__EMSCRIPTEN__)
     // 最后析构，先等待后台保存完成，才释放其引用的Saves。
     std::future<SaveCompletion> save_job;

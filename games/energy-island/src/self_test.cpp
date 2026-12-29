@@ -565,7 +565,7 @@ bool game_self_test()
           intro.encode_snapshot() == before);
     intro.panel = Panel::Journal;
     intro.tab = 1;
-    CHECK(intro.panel_action_count() == 5);
+    CHECK(intro.panel_action_count() == 6);
     intro.update(press(gizlet::Button::A), 0.01f);
     CHECK(intro.panel == Panel::Intro && intro.page == 100 && intro.encode_snapshot() == before);
     intro.update(press(gizlet::Button::A), 0.01f);
@@ -582,6 +582,95 @@ bool game_self_test()
     CHECK(intro.text_scroll == 1 && intro.encode_snapshot() == before);
     intro.update(press(gizlet::Button::B), 0.01f);
     CHECK(intro.panel == Panel::Journal && intro.selection == 3 && intro.text_scroll == 0);
+
+    // 砾的笔记只展示已知事实；阅读与滚动不成为新的世界事务。
+    Game companion;
+    companion.new_game();
+    const auto text_of = [](const Game &game)
+    {
+        std::string text;
+        for (const auto &line : game.companion_lines())
+        {
+            text += line + '\n';
+        }
+        return text;
+    };
+    CHECK(text_of(companion).find("向阳育苗场") == std::string::npos);
+    CHECK(text_of(companion).find("旧中枢曾抽走") == std::string::npos);
+    companion.state.places[2].discovered = true;
+    CHECK(text_of(companion).find("向阳育苗场") != std::string::npos);
+    companion.state.hints = false;
+    companion.panel = Panel::Journal;
+    companion.tab = 1;
+    companion.selection = 5;
+    before = companion.encode_snapshot();
+    companion.update(press(gizlet::Button::A), 0.01f);
+    CHECK(companion.panel == Panel::Companion && companion.panel_action_count() == 0);
+    CHECK(companion.panel_lines() == companion.companion_lines());
+    companion.update(press(gizlet::Button::Down), 0.01f);
+    CHECK(companion.text_scroll == 1 && companion.encode_snapshot() == before);
+    companion.update(press(gizlet::Button::B), 0.01f);
+    CHECK(companion.panel == Panel::Journal && companion.tab == 1 &&
+          companion.selection == 5 && companion.encode_snapshot() == before);
+
+    // 正常确认只扣料一次，面板不耗尽首次反馈，关闭时开始一次。
+    Game feedback;
+    feedback.new_game();
+    feedback.state.places[2].discovered = true;
+    feedback.state.last_safe = 2;
+    feedback.state.inventory.fill(100);
+    at_place(feedback, 2);
+    feedback.panel = Panel::Facility;
+    feedback.target = {TargetKind::Place, 2};
+    auto feedback_event = feedback.update(press(gizlet::Button::A), 0.01f);
+    CHECK(feedback_event.repaired && !feedback_event.repair_started);
+    CHECK(feedback.state.places[2].repaired && feedback.repair_place == 2 &&
+          feedback.repair_flash == 0 && !feedback.companion_notice.empty());
+    before = feedback.encode_snapshot();
+    const auto materials = feedback.state.inventory;
+    for (int frame = 0; frame < 80; ++frame)
+    {
+        feedback_event = feedback.update({}, 0.05f);
+    }
+    CHECK(!feedback_event.repair_started && feedback.repair_flash == 0 &&
+          feedback.encode_snapshot() == before);
+    feedback_event = feedback.update(press(gizlet::Button::B), 0.01f);
+    CHECK(feedback.panel == Panel::None && feedback_event.repair_started &&
+          feedback.repair_flash == 1.2f && feedback.encode_snapshot() == before);
+    feedback.update(press(gizlet::Button::Start), 0.01f);
+    feedback.update({}, 0.05f);
+    CHECK(feedback.panel == Panel::Pause && feedback.repair_flash == 1.2f);
+    feedback_event = feedback.update(press(gizlet::Button::B), 0.01f);
+    CHECK(!feedback_event.repair_started && feedback.repair_flash == 1.2f);
+    feedback_event = feedback.update({}, 0.05f);
+    CHECK(!feedback_event.repair_started && feedback.repair_flash < 1.2f &&
+          feedback.state.inventory == materials);
+    CHECK(!feedback.perform({CommandType::Repair, 2}) && feedback.state.inventory == materials);
+    feedback_event = feedback.update({}, 0.05f);
+    CHECK(!feedback_event.repair_started);
+    Game feedback_loaded;
+    CHECK(feedback_loaded.restore_snapshot(feedback.encode_snapshot()) == LoadStatus::Ok);
+    feedback_loaded.panel = Panel::None;
+    CHECK(!feedback_loaded.update({}, 0.01f).repair_started &&
+          feedback_loaded.repair_place == -1 && feedback_loaded.companion_notice.empty());
+
+    // 先兆允许中途靠近，同一周期不重播，面板不推进声音节拍。
+    Game warning;
+    warning.new_game();
+    warning.state.player = hazards()[0].position + gizlet::Vec3{7.9f, 0, 0};
+    warning.state.player.y = warning.ground_height(warning.state.player.x, warning.state.player.z);
+    warning.state.game_seconds = 2.4f;
+    CHECK(warning.update({}, 0.01f).warning);
+    CHECK(!warning.update({}, 0.01f).warning);
+    warning.panel = Panel::Pause;
+    before = warning.encode_snapshot();
+    CHECK(!warning.update({}, 0.05f).warning && warning.encode_snapshot() == before);
+    warning.panel = Panel::None;
+    warning.state.game_seconds = 7.4f;
+    CHECK(warning.update({}, 0.01f).warning);
+    warning.state.player.x += 1;
+    warning.state.game_seconds = 12.4f;
+    CHECK(!warning.update({}, 0.01f).warning);
 
     Game ending_game;
     ending_game.new_game();

@@ -3,5 +3,6 @@ Copyright (c) 2026 JARK006
 
 原创地形、模型、动画、音乐、音效、剧情、对白与商店插画采用 CC BY 4.0。
 来源：本项目 tools/、src/与models/bob/。Bob PIPE为原创模型源，GLB及EIM为其导出；分发时署名、保留许可并标明修改。
+P07苗圃、风轮、水闸、漏能预警与结尾短音源来自tools/gen_assets.py，导出为assets/sfx-garden.wav、sfx-wind.wav、sfx-tide.wav、sfx-warning.wav与sfx-ending.wav。
 https://creativecommons.org/licenses/by/4.0/
 源代码及生成器为 MIT，字体、SDK与运行库适用各自许可。

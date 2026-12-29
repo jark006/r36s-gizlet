@@ -44,7 +44,8 @@ enum class Panel
     NewGame,
     Settings,
     Help,
-    Intro
+    Intro,
+    Companion
 };
 enum class TargetKind
 {
@@ -81,6 +82,8 @@ struct Command
 struct Events
 {
     bool changed{}, collected{}, crafted{}, repaired{}, hurt{}, rescued{}, ending{}, step{};
+    bool repair_started{}, warning{};
+    int ambient_place{-1};
 };
 enum class LoadStatus
 {
@@ -108,6 +111,7 @@ class Game
     gizlet::Vec3 safe_position(int index) const;
     std::string objective() const;
     std::string interaction_label() const;
+    std::vector<std::string> companion_lines() const;
     int panel_action_count() const;
     std::vector<std::string> panel_lines() const;
     std::string encode_snapshot() const;
@@ -119,13 +123,20 @@ class Game
     int selection{}, tab{}, page{}, text_scroll{};
     Target target;
     std::string notice;
+    std::string companion_notice;
     float notice_time{}, collect_progress{}, repair_flash{}, walk_phase{}, vertical_speed{};
+    float companion_notice_time{};
+    int repair_place{-1};
 
   private:
     void update_target();
     void update_panel(const gizlet::Input &input, float delta);
     void cancel_collect();
     void recover();
+    void clear_presentation();
+    void begin_repair_feedback();
+    void show_companion(std::string text);
+    std::string companion_place_line(int index) const;
     bool can_craft() const;
     bool close_to_place(int index) const;
     Events events_;
@@ -135,6 +146,9 @@ class Game
     std::uint64_t preview_generation_{};
     int preview_quantity_{-1};
     Target collecting_;
+    bool repair_pending_{};
+    float ambient_time_{2.5f};
+    std::array<int, 2> warning_cycles_{-1, -1};
 };
 
 bool game_self_test();
