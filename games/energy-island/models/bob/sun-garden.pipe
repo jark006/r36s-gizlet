@@ -15,7 +15,7 @@ inst(_bed_band,at=[(x,y,0) for x in (-2.48,2.48) for y in (-0.69,0.99)],name="co
 core__channel_floor = box(6.72,0.62,0.11,at=(0,-1.64,0.055)) | bevel(vertical,0.07,segs=1) | mat(color=stone,roughness=0.95)
 _channel_wall = box(6.72,0.11,0.25,at=(0,0,0.125)) | bevel(all,0.028,segs=1) | mat(color=stone,roughness=0.95)
 inst(_channel_wall,at=[(0,y,0) for y in (-1.89,-1.39)],name="core__channel_wall")
-core__water = box(6.48,0.38,0.055,at=(0,-1.64,0.12)) | bevel(vertical,0.04,segs=1) | mat(color=(0.24,0.60,0.58),roughness=0.94)
+water__surface = box(6.48,0.38,0.055,at=(0,-1.64,0.12)) | bevel(vertical,0.04,segs=1) | mat(color=(0.24,0.60,0.58),roughness=0.94)
 _outlet = tube([(0,-1.63,0.24),(0,-1.18,0.45),(0,-0.92,0.25)],r=0.064,segs=12) | mat(color=copper,roughness=0.88)
 inst(_outlet,at=[(x,0,0) for x in (-2.48,2.48)],name="core__water_outlet")
 _leg = box(0.22,0.32,2.16,z0=0.12) | bevel(all,0.04,segs=1) | mat(color=frame,roughness=0.92)

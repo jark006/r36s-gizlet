@@ -628,13 +628,14 @@
   },
   "sun-garden": {
     "source": "sun-garden.glb",
-    "source_sha256": "151c846eb9978d945433104d5db98e8e7d290a8babb93b025cc4143a3a0afd50",
+    "source_sha256": "791b59ca59c11f6aeff2a22ef33a979b95df556ae05c99ad766b76f392b56acd",
     "output": "sun-garden.eim",
-    "sha256": "a7c8d9dc5db2a560db3f8307dd8ea7e90214ad971edd0fff83e5560b1c8fd384",
+    "sha256": "c914a0c835ec0a67abb67eec6f7fe80ed74a7c2a57167b77b3cc2481d17bde0d",
     "up_axis": "Y",
     "forward_axis": "-Z",
     "groups": {
-      "core": 2904,
+      "core": 2876,
+      "water": 28,
       "rotor": 1016
     },
     "triangles": 3920,
@@ -684,7 +685,7 @@
         "triangles": 44
       },
       {
-        "name": "core__water",
+        "name": "water__surface",
         "triangles": 28
       },
       {

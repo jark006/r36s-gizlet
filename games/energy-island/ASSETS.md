@@ -6,8 +6,8 @@
 
 | 内容 | 源与运行时路径 | 当前状态 |
 | --- | --- | --- |
-| Bob角色／环境／设施 | `models/bob/*.pipe`、`assets/models/*.glb`／`*.eim` | 11项原创模型，PIPE生成代码与转换器MIT，模型造型及GLB／EIM几何输出CC BY4.0；部件封闭单组件无warning与实际preview完成。GLB已Y-up、正面-Z；顶点色按关节前缀合批，具体哈希／三角数见`assets/models/report.json`及P06三份Bob报告 |
-| 地形、设施、角色与动画 | `src/content.*`、`src/scene.*` | 自有形状／色表与输出CC BY4.0；生成算法代码MIT，已有真实主机渲染，36合法状态静态几何独立检查通过 |
+| Bob角色／环境／设施 | `models/bob/*.pipe`、`assets/models/*.glb`／`*.eim` | 11项原创模型，PIPE生成代码与转换器MIT，模型造型及GLB／EIM几何输出CC BY4.0；部件封闭单组件无warning与实际preview完成。GLB已Y-up、正面-Z；Sun水面拆独立water组，未修隐藏，几何BIN与原版相同；顶点色按关节前缀合批，具体哈希／三角数见`assets/models/report.json`及P06三份Bob报告 |
+| 地形、设施、角色与动画 | `src/content.*`、`src/scene.*` | 自有形状／色表与输出CC BY4.0；蓝绳／归家箭头、渠床／水纹和中枢灯由Scene生成，生成算法代码MIT，已有真实主机渲染，36合法状态静态几何独立检查通过 |
 | 剧情、对白与记录 | P02文档、`src/content.*` | 原创CC BY4.0；双语规则／面板已集成，原始可选记录保持独立发现 |
 | 音乐与音效 | `tools/gen_assets.py`、`assets/` | 原创CC BY4.0；保留P06十项WAV字节，P07新增苗圃／风轮／水闸／先兆／结尾五短音，均44100Hz单声道16-bit PCM；15项实际格式、峰值／DC／首尾与新短音预算校验通过，听感待实际确认 |
 | 字体 fallback | Noto CJK SC 子集，`assets/fonts/` | OFL1.1；SC face2改名Energy Island Sans，固定源哈希，字符集随源码导出，以font-report.json为准；完整通知与重复导出证据已归档 |

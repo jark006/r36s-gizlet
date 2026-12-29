@@ -105,6 +105,7 @@ int main(int argc, char **argv)
 '''
 
 SCENE_SOURCE = r'''
+#include <algorithm>
 #include "game.hpp"
 #include "bob_model.hpp"
 #include "gizlet/gfx.hpp"
@@ -394,6 +395,12 @@ int main()
             base.y = game.ground_height(base.x, base.z);
             for (const auto &part : scene.facilities_[place - 2].parts())
             {
+                if (part.name == "water" && !repaired)
+                {
+                    assert(std::none_of(draws.begin(), draws.end(),
+                        [&](const Draw &draw) { return draw.mesh == &part.mesh; }));
+                    continue;
+                }
                 Vec3 pivot{};
                 if (part.name == "rotor")
                 {
@@ -704,6 +711,7 @@ def main():
     expected_groups['li'] = {'core', 'left_leg', 'right_leg'}
     for name in ('sun-garden', 'windmill', 'island-core'):
         expected_groups[name] = {'core', 'rotor'}
+    expected_groups['sun-garden'].add('water')
     expected_groups['tide-gate'] = {'core', 'gate'}
     for name, expected in report.items():
         require(set(expected['groups']) == expected_groups[name], f'{name}: 动作分组不符合约定')

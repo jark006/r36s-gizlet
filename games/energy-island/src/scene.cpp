@@ -105,6 +105,34 @@ void cone(Vertices &vertices, Vec3 p, float radius, float height, Color color, i
     }
 }
 
+void beam(Vertices &vertices, Vec3 begin, Vec3 end, float width, Color color)
+{
+    const Vec3 forward = gizlet::normalized(end - begin);
+    const Vec3 right = gizlet::normalized(gizlet::cross(forward, {0, 1, 0})) * (width * 0.5f);
+    const Vec3 up = gizlet::normalized(gizlet::cross(right, forward)) * (width * 0.5f);
+    quad(vertices, begin - right - up, end - right - up, end + right - up, begin + right - up, color);
+    quad(vertices, begin + right + up, end + right + up, end - right + up, begin - right + up, color);
+    quad(vertices, begin + right - up, end + right - up, end + right + up, begin + right + up, color);
+    quad(vertices, begin - right + up, end - right + up, end - right - up, begin - right - up, color);
+    quad(vertices, begin - right - up, begin + right - up, begin + right + up, begin - right + up, color);
+    quad(vertices, end + right - up, end - right - up, end - right + up, end + right + up, color);
+}
+
+Vertices make_arrow()
+{
+    // 实体箭头沿本地+X，正反两面和侧边都有几何，不依赖镜头朝向。
+    Vertices result;
+    box(result, {-0.23f, 0, 0}, {0.7f, 0.18f, 0.12f}, WHITE);
+    const Vec3 a{0.12f, -0.26f, 0.06f}, b{0.65f, 0, 0.06f}, c{0.12f, 0.26f, 0.06f};
+    const Vec3 depth{0, 0, 0.12f};
+    triangle(result, a, b, c, WHITE);
+    triangle(result, c - depth, b - depth, a - depth, WHITE);
+    quad(result, a - depth, b - depth, b, a, WHITE);
+    quad(result, b - depth, c - depth, c, b, WHITE);
+    quad(result, c - depth, a - depth, a, c, WHITE);
+    return result;
+}
+
 Vertices make_stone()
 {
     Vertices result;
@@ -262,7 +290,8 @@ bool Scene::init()
     return bob_ready_ && renderer_.upload_mesh(cube, cube_) &&
            renderer_.upload_mesh(conical, cone_) && renderer_.upload_mesh(make_stone(), stone_) &&
            renderer_.upload_mesh(make_cylinder(false), cylinder_) &&
-           renderer_.upload_mesh(make_cylinder(true), ring_) && renderer_.upload_mesh(ocean, sea_);
+           renderer_.upload_mesh(make_cylinder(true), ring_) &&
+           renderer_.upload_mesh(make_arrow(), arrow_) && renderer_.upload_mesh(ocean, sea_);
 }
 
 void Scene::prepare(const Game &game, int screen_width)
@@ -284,6 +313,7 @@ void Scene::model(const gizlet::Mesh3d &mesh, Vec3 position, Vec3 size, Color co
                             : &mesh == &stone_    ? 8
                             : &mesh == &ring_     ? 128
                             : &mesh == &cylinder_ ? 64
+                            : &mesh == &arrow_    ? 20
                                                   : 14;
 }
 
@@ -375,6 +405,30 @@ void Scene::rebuild_world(const Game &game)
         }
     }
     const auto decor_end = vertices.size();
+    // 撤离蓝绳沿归家路标接到旧渡口，让工具与自举入口保持开放。
+    const Vec3 home_direction = gizlet::normalized(places()[0].position - records()[3].position);
+    const Vec3 rope_side{-home_direction.z * 1.4f, 0, home_direction.x * 1.4f};
+    const Vec3 rope_begin = records()[3].position + rope_side;
+    const Vec3 rope_end = places()[0].position + rope_side;
+    const auto rope_point = [&](float fraction, float sag)
+    {
+        Vec3 p = rope_begin + (rope_end - rope_begin) * fraction;
+        p.y = game.ground_height(p.x, p.z) + 0.72f - sag;
+        return p;
+    };
+    for (int i = 0; i <= 6; ++i)
+    {
+        const float fraction = static_cast<float>(i) / 6;
+        const Vec3 p = rope_point(fraction, 0);
+        box(vertices, p + Vec3{0, -0.32f, 0}, {0.09f, 0.8f, 0.09f}, gizlet::rgb(0x9a714f));
+        if (i < 6)
+        {
+            const Vec3 middle = rope_point(fraction + 1.0f / 12, 0.13f);
+            beam(vertices, p, middle, 0.065f, gizlet::rgb(0x397eb6));
+            beam(vertices, middle, rope_point(fraction + 1.0f / 6, 0), 0.065f,
+                 gizlet::rgb(0x397eb6));
+        }
+    }
     // 预设营地模型不占住手动台的交互点与三种自举入口。
     for (int place_index : {0, 1})
     {
@@ -440,6 +494,13 @@ void Scene::rebuild_world(const Game &game)
                      gizlet::rgb(0xa7be78));
             }
         }
+    }
+    // 干渠的两岸始终存在，浅水由永久修复事实决定，停供不撤销本地灌溉。
+    box(vertices, sun + Vec3{-3, -0.18f, 6.1f}, {7.2f, 0.66f, 0.75f}, gizlet::rgb(0x916d50));
+    for (float side : {-0.3f, 0.3f})
+    {
+        box(vertices, sun + Vec3{-3, 0.18f, 6.1f + side}, {7.2f, 0.24f, 0.16f},
+            gizlet::rgb(0xc4a47f));
     }
     if (game.state.places[2].repaired)
     {
@@ -603,6 +664,10 @@ void Scene::draw_places(const Game &game)
         const auto root = gizlet::Mat4::translation(p);
         for (const auto &part : facilities_[i - 2].parts())
         {
+            if (part.name == "water" && !repaired)
+            {
+                continue;
+            }
             auto transform = root;
             if (part.name == "rotor")
             {
@@ -655,8 +720,15 @@ void Scene::draw_places(const Game &game)
         {
             model(cube_, p + Vec3{0, 1.0f, 0}, {0.1f, 2.0f, 0.1f}, gizlet::rgb(0x9a714f));
             model(cube_, p + Vec3{0.3f, 1.9f, 0}, {0.7f, 0.1f, 0.1f}, gizlet::rgb(0x9a714f));
-            model(ring_, p + Vec3{0.5f, 1.6f, 0}, {0.5f, 0.5f, 0.5f}, record_color, 0, kPi * 0.5f);
-            model(cylinder_, p + Vec3{0.5f, 1.2f, 0}, {0.12f, 0.65f, 0.12f}, record_color);
+            const float sway = game.state.places[3].repaired ? std::sin(time * 1.4f) * 0.09f : 0;
+            const auto hanging = [&](float length)
+            {
+                return p + Vec3{0.5f + std::sin(sway) * length,
+                                1.9f - std::cos(sway) * length, 0};
+            };
+            model(ring_, hanging(0.3f), {0.5f, 0.5f, 0.5f}, record_color,
+                  0, kPi * 0.5f + sway);
+            model(cylinder_, hanging(0.7f), {0.12f, 0.65f, 0.12f}, record_color, 0, sway);
         }
         else if (i == 2)
         {
@@ -670,8 +742,9 @@ void Scene::draw_places(const Game &game)
         else
         {
             model(cube_, p + Vec3{0, 0.6f, 0}, {0.12f, 1.2f, 0.12f}, gizlet::rgb(0x9a714f));
-            model(cube_, p + Vec3{-0.2f, 1.0f, 0}, {0.8f, 0.32f, 0.12f}, record_color);
-            model(stone_, p + Vec3{-0.75f, 1.0f, 0}, {0.6f, 0.5f, 0.16f}, record_color);
+            const Vec3 direction = gizlet::normalized(places()[0].position - records()[i].position);
+            model(arrow_, p + Vec3{0, 1.0f, 0}, {1, 1, 1}, record_color,
+                  std::atan2(-direction.z, direction.x));
         }
     }
     for (const auto &hazard : hazards())
@@ -694,6 +767,56 @@ void Scene::draw_places(const Game &game)
                       {0.22f, 0.5f, 0.22f}, color);
             }
         }
+    }
+}
+
+void Scene::draw_activity(const Game &game)
+{
+    Vertices vertices;
+    vertices.reserve(252);
+    const float time = game.state.game_seconds;
+    Vec3 sun = places()[2].position;
+    if (game.state.places[2].repaired && distance_xz(sun, game.state.player) <= 34)
+    {
+        sun.y = game.ground_height(sun.x, sun.z);
+        for (int i = 0; i < 12; ++i)
+        {
+            const float phase = std::fmod(time * 0.65f + static_cast<float>(i) * 7 / 12, 7.0f);
+            const float x = -6.4f + phase * (6.8f / 7);
+            const float z = 6.1f + std::sin(time * 0.8f + i) * 0.015f;
+            quad(vertices, sun + Vec3{x - 0.04f, 0.217f, z + 0.16f},
+                 sun + Vec3{x + 0.04f, 0.217f, z + 0.16f},
+                 sun + Vec3{x + 0.04f, 0.217f, z - 0.16f},
+                 sun + Vec3{x - 0.04f, 0.217f, z - 0.16f}, gizlet::rgb(0xa5ceca));
+        }
+    }
+    Vec3 core = places()[5].position;
+    if (distance_xz(core, game.state.player) <= 34)
+    {
+        core.y = game.ground_height(core.x, core.z);
+        const bool repaired = game.state.places[5].repaired;
+        const float turn = repaired ? std::sin(time * 0.3f) * 0.12f : -0.45f;
+        const float cycle = std::fmod(time, 6.0f);
+        const float weak_pulse = cycle < 1.2f ? std::sin(cycle * kPi / 1.2f) * 0.2f : 0;
+        for (int i = 0; i < 4; ++i)
+        {
+            const float phase = static_cast<float>(i) * kPi * 0.5f;
+            const float brightness = repaired ? 0.65f + 0.3f * (0.5f + 0.5f * std::cos(time * 0.9f - phase))
+                                              : 0.06f + weak_pulse;
+            const float angle = phase + turn;
+            box(vertices, core + Vec3{std::sin(angle) * 1.58f, 3.17f, std::cos(angle) * 1.58f},
+                {0.44f, 0.07f, 0.28f}, gizlet::mix(gizlet::rgb(0x344e61), kGold, brightness), angle);
+        }
+        const float beacon = repaired ? 0.78f + 0.12f * std::sin(time * 0.9f)
+                                      : 0.06f + weak_pulse;
+        box(vertices, core + Vec3{0, 5.99f, 1.07f}, {0.25f, 0.25f, 0.25f},
+            gizlet::mix(gizlet::rgb(0x344e61), kGold, beacon));
+    }
+    if (!vertices.empty())
+    {
+        // 水纹与缓冲灯只查询世界时间与修复事实；无透明层、额外音源或存档字段。
+        renderer_.draw_triangles(vertices, gizlet::Mat4::identity(), WHITE, false);
+        submitted_triangles_ += static_cast<int>(vertices.size() / 3);
     }
 }
 
@@ -947,6 +1070,10 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
         draw_decor(game, eye, shoulder);
     }
     draw_places(game);
+    if (!title)
+    {
+        draw_activity(game);
+    }
     draw_nodes(game);
     if (!title)
     {

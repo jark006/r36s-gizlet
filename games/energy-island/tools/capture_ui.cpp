@@ -4,10 +4,12 @@
 #include "gizlet/gizlet.hpp"
 
 #include <cstdio>
+#include <cmath>
 #include <cstdlib>
 #include <filesystem>
 #include <iterator>
 #include <string>
+#include <utility>
 
 int main(int argc, char **argv)
 {
@@ -55,11 +57,19 @@ int main(int argc, char **argv)
                            "interaction-facility", "companion-hints-off", "interaction-record",
                            "repair-view-0", "repair-view-90", "repair-view-180", "repair-view-270",
                            "repair-view-late-0", "repair-view-late-90",
-                           "repair-view-late-180", "repair-view-late-270"};
+                           "repair-view-late-180", "repair-view-late-270",
+                           "route-home-front", "route-home-back", "route-home-read", "landing-blue-rope",
+                           "chime-still", "chime-restored", "chime-export-off",
+                           "channel-dry", "channel-restored", "channel-flow", "channel-export-off",
+                           "channel-revisit", "core-dim", "core-pulse", "core-steady",
+                           "core-sequence", "core-export-off", "core-ending",
+                           "core-beacon-dim", "core-beacon-steady"};
+    const bool environment_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_ENVIRONMENT_ONLY");
     const bool p07_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_P07_ONLY");
     const bool scene_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_SCENE_ONLY");
-    const int first_case = p07_only ? 32 : scene_only ? 24 : 0;
-    const int last_case = scene_only && !p07_only ? 32 : static_cast<int>(std::size(cases));
+    const int first_case = environment_only ? 56 : p07_only ? 32 : scene_only ? 24 : 0;
+    const int last_case = environment_only ? static_cast<int>(std::size(cases))
+                                          : p07_only ? 56 : scene_only ? 32 : static_cast<int>(std::size(cases));
     for (const bool chinese : {true, false})
     {
         for (int index = first_case; index < last_case; ++index)
@@ -310,6 +320,103 @@ int main(int argc, char **argv)
                         : "Original save unreadable and kept. Confirm a new game before writing.";
                 game.notice_time = 12;
             }
+            if (index >= 56)
+            {
+                game.new_game();
+                game.chinese = chinese;
+                game.panel = Panel::None;
+                game.state.hints = false;
+                game.state.game_seconds = 0;
+                game.notice.clear();
+                const auto repair = [&](int place)
+                {
+                    game.state.inventory.fill(100);
+                    game.state.player = places()[place].position;
+                    if (!game.perform({CommandType::Repair, place}))
+                    {
+                        return false;
+                    }
+                    game.repair_flash = 0;
+                    game.notice.clear();
+                    return true;
+                };
+                const auto view = [&](gizlet::Vec3 p, float yaw, float distance = 7)
+                {
+                    game.state.player = p;
+                    game.state.player.y = game.ground_height(p.x, p.z);
+                    game.state.camera_yaw = game.state.facing = yaw;
+                    game.state.camera_pitch = 0.48f;
+                    game.state.camera_distance = distance;
+                };
+                if (index <= 58)
+                {
+                    const auto direction = gizlet::normalized(places()[0].position - records()[3].position);
+                    const gizlet::Vec3 side{direction.z, 0, -direction.x};
+                    const float sign = index == 57 ? -1.0f : 1.0f;
+                    view(records()[3].position + side * (3 * sign),
+                         std::atan2(side.x * sign, side.z * sign), 4);
+                    if (index == 58)
+                    {
+                        game.state.read_records = 1u << 3;
+                    }
+                }
+                else if (index == 59)
+                {
+                    view(places()[0].position + gizlet::Vec3{-4, 0, -4}, 0.8f, 9);
+                }
+                else if (index <= 62)
+                {
+                    if (index != 60 && !repair(3))
+                    {
+                        return 1;
+                    }
+                    game.state.places[3].export_enabled = index == 61;
+                    game.state.game_seconds = 1.0f;
+                    view(records()[1].position + gizlet::Vec3{0, 0, -3}, 3.1415927f, 4);
+                }
+                else if (index <= 67)
+                {
+                    if (index != 63 && !repair(2))
+                    {
+                        return 1;
+                    }
+                    game.state.places[2].export_enabled = index != 63 && index != 66;
+                    game.state.game_seconds = index == 65 ? 1.2f : 0;
+                    if (index == 67)
+                    {
+                        Game loaded;
+                        if (loaded.restore_snapshot(game.encode_snapshot()) != LoadStatus::Ok)
+                        {
+                            return 1;
+                        }
+                        game = std::move(loaded);
+                        game.chinese = chinese;
+                        game.panel = Panel::None;
+                    }
+                    view(places()[2].position + gizlet::Vec3{-3, 0, 9.5f}, 0, 4);
+                }
+                else
+                {
+                    if (index >= 70 && index != 74)
+                    {
+                        for (int place = 2; place <= 5; ++place)
+                        {
+                            if (!repair(place))
+                            {
+                                return 1;
+                            }
+                            if (index == 72)
+                            {
+                                game.state.places[place].export_enabled = false;
+                            }
+                        }
+                    }
+                    game.state.game_seconds = index == 69 || index == 74 ? 0.6f : index == 71 ? 2.0f : 0;
+                    game.state.ending_seen = index == 73;
+                    view(places()[5].position + gizlet::Vec3{0, 0, 5.5f}, index >= 74 ? 0.35f : 0, 10);
+                    game.state.camera_pitch = 0.22f;
+                }
+            }
             scene.prepare(game, display.width());
             if (!scene.ready())
             {
@@ -333,7 +440,9 @@ int main(int argc, char **argv)
                 std::fprintf(stderr, "诊断绘制改变了世界快照：%s\n", name.c_str());
                 return 1;
             }
-            std::printf("UI %s %dx%d captured\n", name.c_str(), display.width(), display.height());
+            std::printf("UI %s %dx%d captured calls=%d submitted=%d static=%d\n", name.c_str(),
+                        display.width(), display.height(), scene.draw_calls(),
+                        scene.submitted_triangles(), scene.triangles());
         }
     }
     return 0;

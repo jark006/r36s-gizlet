@@ -42,6 +42,7 @@ class Scene
                float yaw = 0, float roll = 0, float pitch = 0);
     void draw_character(const Game &game);
     void draw_places(const Game &game);
+    void draw_activity(const Game &game);
     void draw_nodes(const Game &game);
     void draw_decor(const Game &game, gizlet::Vec3 eye, gizlet::Vec3 shoulder);
     void bob(const BobModel &model, gizlet::Vec3 position, float yaw = 0, float scale = 1);
@@ -50,7 +51,7 @@ class Scene
     void draw_companion_notice(const Game &game, gizlet::Gfx &gfx);
 
     gizlet::Render3d renderer_;
-    gizlet::Mesh3d cube_, cone_, stone_, cylinder_, ring_, world_, near_world_, sea_;
+    gizlet::Mesh3d cube_, cone_, stone_, cylinder_, ring_, arrow_, world_, near_world_, sea_;
     BobModel lin_, li_, pine_, rock_, wood_, crystal_, workshop_;
     std::array<BobModel, 4> facilities_;
     struct Decor
