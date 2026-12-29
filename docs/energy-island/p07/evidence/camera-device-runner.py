@@ -1,6 +1,7 @@
 """冻结镜头候选的实际虚拟输入；合成前置、截图与自动路线不替代实体体验。"""
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import shlex
@@ -13,6 +14,12 @@ spec = importlib.util.spec_from_file_location(
 d = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(d)
 HEADER = Path('/usr/include/linux/input-event-codes.h').read_text()
+
+
+def case_label(case):
+    prefix = os.environ.get('ENERGY_ISLAND_CAMERA_RUN_PREFIX', '')
+    assert re.fullmatch('[a-z0-9-]*', prefix)
+    return prefix + case
 
 
 def code(name):
@@ -38,15 +45,18 @@ def start(remote, case, label, keep=False):
     command += 'printf "%s\\n" ' + shlex.quote(case) + ' > ' + d.PREFIX + '-case\n'
     command += 'chmod 644 ' + d.PREFIX + '-case\ngizlet start ' + d.APP
     d.record(label + '-start', remote.sh(command, label + '-start'))
-    time.sleep(5)
     pattern = 'native-' + d.APP + r'-.*\/bin\/energy-island$'
     command = "ps -eo pid,ppid,uid,args | awk '$NF ~ /" + pattern
     command += "/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\n"
-    command += 'tail -10 ' + base + '.log'
-    identity = remote.sh(command, label + '-identity')
-    d.record(label + '-identity', identity)
-    assert candidate['elf_sha256'] in identity['stdout']
-    return identity
+    command += 'head -4 /proc/meminfo\ntail -10 ' + base + '.log 2>/dev/null || true'
+    for attempt in range(15):
+        identity = remote.sh(command, label + '-startup-probe-' + str(attempt))
+        d.record(label + '-startup-probe-' + str(attempt), identity)
+        if candidate['elf_sha256'] in identity['stdout']:
+            d.record(label + '-identity', identity)
+            return identity
+        time.sleep(1)
+    raise RuntimeError('本场启动身份在有限只读轮询后仍未知；不得重launch或清档')
 
 
 def send(remote, events, label, terminate=False):
@@ -80,29 +90,31 @@ def rows(label):
             if line.startswith('{')]
 
 
-def continue_actual(remote):
-    source = d.EVIDENCE / 'camera-device-core-lifecycle-final.save'
+def continue_actual(remote, label):
+    source = d.EVIDENCE / ('camera-device-' + case_label('core-lifecycle') + '-final.save')
     assert source.exists()
     remote.upload(source, d.SAVE + '/island.save', 'camera-continue-current')
-    previous = d.EVIDENCE / 'camera-device-core-lifecycle-previous.save'
+    previous = d.EVIDENCE / ('camera-device-' + case_label('core-lifecycle') + '-previous.save')
     if previous.exists():
         remote.upload(previous, d.SAVE + '/island.previous', 'camera-continue-previous')
     else:
         remote.sh('rm -f ' + d.SAVE + '/island.previous', 'camera-continue-no-previous')
-    start(remote, 'camera-continue', 'camera-continue', True)
-    send(remote, tap('BTN_EAST', 800), 'camera-continue', True)
-    d.collect(remote, 'camera-continue', 'camera-continue')
-    actual = d.EVIDENCE / 'camera-device-camera-continue-previous.save'
+    start(remote, 'camera-continue', label, True)
+    time.sleep(3)
+    send(remote, tap('BTN_EAST', 800), label, True)
+    d.collect(remote, 'camera-continue', label)
+    actual = d.EVIDENCE / ('camera-device-' + label + '-previous.save')
     assert actual.read_bytes() == source.read_bytes()
-    totals = json.loads((d.EVIDENCE / 'camera-device-camera-continue-feedback-totals.json').read_text())
+    totals = json.loads((d.EVIDENCE / ('camera-device-' + label + '-feedback-totals.json')).read_text())
     assert totals['repair_started'] == totals['ending'] == 0
 
 
 def run(case):
     remote = d.Remote()
+    label = case_label(case)
     try:
         if case == 'camera-continue':
-            continue_actual(remote)
+            continue_actual(remote, label)
             return
         scenario = 'core-default' if case in ('core-orbit', 'core-lifecycle', 'core-menu-exit') else case
         if case == 'core-lifecycle':
@@ -111,7 +123,9 @@ def run(case):
             scenario = 'workshop-crossing'
         elif case == 'shelter-orbit':
             scenario = 'shelter-diagonal'
-        start(remote, scenario, case)
+        start(remote, scenario, label)
+        # ELF出现早于资源/首帧就绪；留出真实初始化时间再发送输入。
+        time.sleep(3)
         terminate = True
         if case == 'core-orbit':
             events = axis('ABS_RX', 32767, 2100, 600)
@@ -125,16 +139,16 @@ def run(case):
             events = axis('ABS_RX', 32767, 2800, 1000)
         else:
             events = [(0, 0, 0, 150)]
-        send(remote, events, case, terminate)
-        d.collect(remote, scenario, case)
-        events = rows(case)
+        send(remote, events, label, terminate)
+        d.collect(remote, scenario, label)
+        events = rows(label)
         if case == 'core-lifecycle':
             focus = [event for event in events if event.get('event') == 'focus']
             assert len(focus) == 2 and not focus[0]['active'] and focus[1]['active']
             assert any(event.get('panel_after') == 2 for event in events)
         print('实际输入、同源身份、保存与Launcher退出0收齐:', case, flush=True)
     except Exception as error:
-        d.record(case + '-runner-failure', {'error': repr(error), 'case': case,
+        d.record(label + '-runner-failure', {'error': repr(error), 'case': case,
                                           'scope': '本场未收齐；不得计入成功场'})
         raise
     finally:

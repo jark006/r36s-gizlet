@@ -1,0 +1,33 @@
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: SetWindowPosition() not available on target platform
+WARNING: SYSTEM: Failed to open input device: /dev/input/event5
+WARNING: SYSTEM: Failed to open input device: /dev/input/event3
+WARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used
+{"event":"feedback","frame":0,"game_seconds":0.000,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":75,"game_seconds":2.501,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":150,"game_seconds":5.001,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":225,"game_seconds":7.501,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":300,"game_seconds":10.002,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":375,"game_seconds":12.502,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":450,"game_seconds":15.003,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":525,"game_seconds":17.503,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":600,"game_seconds":20.003,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":675,"game_seconds":22.503,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":750,"game_seconds":25.004,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":825,"game_seconds":27.504,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":900,"game_seconds":30.005,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":975,"game_seconds":32.506,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1050,"game_seconds":35.006,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1125,"game_seconds":37.507,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1200,"game_seconds":40.008,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1275,"game_seconds":42.508,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1350,"game_seconds":45.008,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1425,"game_seconds":47.509,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1500,"game_seconds":50.011,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1575,"game_seconds":52.511,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1650,"game_seconds":55.012,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback","frame":1725,"game_seconds":57.512,"repair_started":false,"repair_place":-1,"repair_flash":0.000,"warning":false,"ambient_place":3}
+{"event":"feedback_totals","repair_started":0,"warning":0,"ambient":24,"ending":0}
+{"event":"camera_totals","queries":5400,"frame_queries_peak":3,"nodes_peak":561,"triangles_peak":372,"query_us_peak":3493.777,"eye":[38.000000,6.543480,-25.488649],"target":[38.000000,6.339240,-26.000000],"framed":false,"blocked":false}
+{"version":"0.1.0","target_fps":30,"fixed_delta_ms":0,"frames":1800,"startup_ms":1974.378,"p50_ms":33.400,"p95_ms":33.400,"p99_ms":33.600,"max_ms":176.784,"max_rss_kib":158952,"peak_draw_calls":111,"triangles":20136,"peak_submitted_triangles":92536,"model_distance":34,"resource_distance":28,"world_digest":"4d414a03b8baf82b","audio_ok":true,"generation":9,"replay_complete":false,"screenshot_ok":true}

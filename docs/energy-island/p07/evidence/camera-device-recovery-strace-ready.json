@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:30:17Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "mkdir -p /tmp/energy-island-camera-recovery-tools\nps -p 498 -o pid,ppid,args=\nls /proc/498/task\ncat /proc/498/status | grep TracerPid\nif test -r /proc/sys/kernel/yama/ptrace_scope; then cat /proc/sys/kernel/yama/ptrace_scope; else echo YAMA_INTERFACE_ABSENT; fi"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 3.469856390991481,
+  "stdout": "    PID    PPID \n    498     497 /run/gizlet-ota-launcher/bin/cli session --launcher /run/gizlet-ota-launcher/bin/gizlet-launcher\n498\nTracerPid:\t0\nYAMA_INTERFACE_ABSENT\n",
+  "stderr": ""
+}

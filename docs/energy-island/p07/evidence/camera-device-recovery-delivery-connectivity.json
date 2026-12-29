@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-29T21:58:49Z",
+  "results": [
+    {
+      "port": 22,
+      "tcp_connected": true,
+      "seconds": 0.12526807699759956
+    },
+    {
+      "port": 8022,
+      "tcp_connected": true,
+      "seconds": 0.5098454599938123
+    }
+  ]
+}

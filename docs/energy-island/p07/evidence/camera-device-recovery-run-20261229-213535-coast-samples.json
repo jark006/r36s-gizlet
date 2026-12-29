@@ -1,0 +1,86 @@
+[
+  {
+    "utc": "2026-12-29T21:41:53Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-coast.log\nif test -r /proc/609322/status; then grep TracerPid /proc/609322/status; fi\nif test -f /tmp/energy-island-camera-coast.save; then echo CAMERA_SCENE_FINISHED; fi"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.40562840600614436,
+    "stdout": "2026-12-29T21:41:57Z\n 609322  609316 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\nVmHWM:\t  102056 kB\nVmRSS:\t  102056 kB\nThreads:\t3\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\n200000000\nMemTotal:         975636 kB\nMemFree:          397728 kB\nMemAvailable:     718724 kB\nBuffers:           27588 kB\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\nTracerPid:\t0\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-29T21:42:03Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-coast.log\nif test -r /proc/609322/status; then grep TracerPid /proc/609322/status; fi\nif test -f /tmp/energy-island-camera-coast.save; then echo CAMERA_SCENE_FINISHED; fi"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.4478592219966231,
+    "stdout": "2026-12-29T21:42:07Z\n 609322  609316 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\nVmHWM:\t  159244 kB\nVmRSS:\t  159244 kB\nThreads:\t6\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\n200000000\nMemTotal:         975636 kB\nMemFree:          297580 kB\nMemAvailable:     625956 kB\nBuffers:           27592 kB\n{\"event\":\"feedback\",\"frame\":0,\"game_seconds\":0.000,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":75,\"game_seconds\":2.506,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":150,\"game_seconds\":5.007,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":225,\"game_seconds\":7.507,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\nTracerPid:\t0\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-29T21:42:14Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-coast.log\nif test -r /proc/609322/status; then grep TracerPid /proc/609322/status; fi\nif test -f /tmp/energy-island-camera-coast.save; then echo CAMERA_SCENE_FINISHED; fi"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.48991080399719067,
+    "stdout": "2026-12-29T21:42:17Z\n 609322  609316 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\nVmHWM:\t  159252 kB\nVmRSS:\t  159252 kB\nThreads:\t6\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\n300000000\nMemTotal:         975636 kB\nMemFree:          301012 kB\nMemAvailable:     630032 kB\nBuffers:           27592 kB\n{\"event\":\"feedback\",\"frame\":300,\"game_seconds\":10.007,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":375,\"game_seconds\":12.507,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":450,\"game_seconds\":15.008,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":525,\"game_seconds\":17.509,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\nTracerPid:\t0\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-29T21:42:23Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-coast.log\nif test -r /proc/609322/status; then grep TracerPid /proc/609322/status; fi\nif test -f /tmp/energy-island-camera-coast.save; then echo CAMERA_SCENE_FINISHED; fi"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.4185632379958406,
+    "stdout": "2026-12-29T21:42:27Z\n 609322  609316 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\nVmHWM:\t  159256 kB\nVmRSS:\t  159256 kB\nThreads:\t6\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\n480000000\nMemTotal:         975636 kB\nMemFree:          302592 kB\nMemAvailable:     631612 kB\nBuffers:           27592 kB\n{\"event\":\"feedback\",\"frame\":600,\"game_seconds\":20.009,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":675,\"game_seconds\":22.509,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":750,\"game_seconds\":25.010,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":825,\"game_seconds\":27.510,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\nTracerPid:\t0\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-29T21:42:34Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-coast.log\nif test -r /proc/609322/status; then grep TracerPid /proc/609322/status; fi\nif test -f /tmp/energy-island-camera-coast.save; then echo CAMERA_SCENE_FINISHED; fi"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.4776388869941002,
+    "stdout": "2026-12-29T21:42:37Z\n 609322  609316 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\nVmHWM:\t  159256 kB\nVmRSS:\t  159256 kB\nThreads:\t6\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\n300000000\nMemTotal:         975636 kB\nMemFree:          304172 kB\nMemAvailable:     633192 kB\nBuffers:           27592 kB\n{\"event\":\"feedback\",\"frame\":900,\"game_seconds\":30.011,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":975,\"game_seconds\":32.512,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1050,\"game_seconds\":35.013,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1125,\"game_seconds\":37.513,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\nTracerPid:\t0\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-29T21:42:44Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-coast.log\nif test -r /proc/609322/status; then grep TracerPid /proc/609322/status; fi\nif test -f /tmp/energy-island-camera-coast.save; then echo CAMERA_SCENE_FINISHED; fi"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.4930180399969686,
+    "stdout": "2026-12-29T21:42:47Z\n 609322  609316 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\nVmHWM:\t  159256 kB\nVmRSS:\t  159256 kB\nThreads:\t6\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\n200000000\nMemTotal:         975636 kB\nMemFree:          303932 kB\nMemAvailable:     632952 kB\nBuffers:           27592 kB\n{\"event\":\"feedback\",\"frame\":1200,\"game_seconds\":40.014,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1275,\"game_seconds\":42.515,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1350,\"game_seconds\":45.015,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1425,\"game_seconds\":47.516,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\nTracerPid:\t0\n",
+    "stderr": ""
+  },
+  {
+    "utc": "2026-12-29T21:42:54Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-coast.log\nif test -r /proc/609322/status; then grep TracerPid /proc/609322/status; fi\nif test -f /tmp/energy-island-camera-coast.save; then echo CAMERA_SCENE_FINISHED; fi"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.9785392310004681,
+    "stdout": "2026-12-29T21:42:58Z\n 609322  609316 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\nVmHWM:\t  159256 kB\nVmRSS:\t  159256 kB\nThreads:\t6\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-609316/bin/energy-island\n300000000\nMemTotal:         975636 kB\nMemFree:          302420 kB\nMemAvailable:     631440 kB\nBuffers:           27592 kB\n{\"event\":\"feedback\",\"frame\":1500,\"game_seconds\":50.016,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1575,\"game_seconds\":52.516,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1650,\"game_seconds\":55.016,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1725,\"game_seconds\":57.516,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\nTracerPid:\t0\n",
+    "stderr": ""
+  }
+]

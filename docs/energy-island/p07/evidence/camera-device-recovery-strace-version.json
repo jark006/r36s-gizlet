@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:30:59Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "chmod 755 /tmp/energy-island-camera-recovery-tools/strace\nsha256sum /tmp/energy-island-camera-recovery-tools/strace\n/tmp/energy-island-camera-recovery-tools/strace --version"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.13712276599835604,
+  "stdout": "e4f0c42a07574df2fc6b353f5bc24423099d8c896cee72c605671d878fedeb5a  /tmp/energy-island-camera-recovery-tools/strace\nstrace -- version 6.13\nCopyright (c) 1991-2025 The strace developers <https://strace.io>.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nOptional features enabled: no-m32-mpers\n",
+  "stderr": ""
+}

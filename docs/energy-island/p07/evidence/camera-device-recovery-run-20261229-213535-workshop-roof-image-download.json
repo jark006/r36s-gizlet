@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-29T21:44:34Z",
+  "transport": "ssh-cat",
+  "source": "/tmp/energy-island-camera-workshop-roof.png",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/camera-device-recovery-run-20261229-213535-workshop-roof.png",
+  "exit_code": 0,
+  "duration_seconds": 0.6861545739957364,
+  "bytes": 92788,
+  "sha256": "2bccf7fe552db8908e675e9b79e3ac8a490c263620fe82fc28143a11ad9e362f",
+  "stderr": ""
+}

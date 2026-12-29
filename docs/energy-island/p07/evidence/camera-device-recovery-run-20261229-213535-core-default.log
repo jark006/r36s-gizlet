@@ -1,0 +1,9 @@
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: SetWindowPosition() not available on target platform
+WARNING: SYSTEM: Failed to open input device: /dev/input/event5
+WARNING: SYSTEM: Failed to open input device: /dev/input/event3
+WARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used
+{"event":"feedback_totals","repair_started":0,"warning":0,"ambient":0,"ending":0}
+{"event":"camera_totals","queries":1206,"frame_queries_peak":18,"nodes_peak":1018,"triangles_peak":0,"query_us_peak":1383.450,"eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false}
+{"version":"0.1.0","target_fps":30,"fixed_delta_ms":0,"frames":67,"startup_ms":1956.636,"p50_ms":33.400,"p95_ms":33.400,"p99_ms":269.300,"max_ms":269.260,"max_rss_kib":160456,"peak_draw_calls":88,"triangles":20184,"peak_submitted_triangles":77984,"model_distance":34,"resource_distance":28,"world_digest":"6594b9800debdd3f","audio_ok":true,"generation":4,"replay_complete":false,"screenshot_ok":true}

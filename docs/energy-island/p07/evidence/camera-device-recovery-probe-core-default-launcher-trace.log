@@ -1,0 +1,7 @@
+1798579926.082881 wait4(591735, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 591735
+1798579967.852315 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=591735, si_uid=0, si_status=0, si_utime=6946 /* 69.46 s */, si_stime=5528 /* 55.28 s */} ---
+1798579967.855464 write(1, "Gizlet launcher: starting io.github.jark006.energy-island-camera-validation\n", 76) = 76
+1798579967.861548 wait4(606043, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 606043
+1798579970.946475 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=606043, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=6 /* 0.06 s */} ---
+1798579970.946838 write(1, "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n", 90) = 90
+1798579970.953433 wait4(606111, 

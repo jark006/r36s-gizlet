@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:30:59Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "nohup sh -c '/tmp/energy-island-camera-awake 1800; printf \"%s\\n\" \"$?\" > /tmp/energy-island-camera-recovery-awake.status' > /tmp/energy-island-camera-recovery-awake.log 2>&1 < /dev/null &\necho $!"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.10152750500128604,
+  "stdout": "605349\n",
+  "stderr": ""
+}

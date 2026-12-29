@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:46:50Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\ntail -10 /tmp/energy-island-camera-workshop-crossing.log 2>/dev/null || true"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.19313816199428402,
+  "stdout": "MemTotal:         975636 kB\nMemFree:          263756 kB\nMemAvailable:     582920 kB\nBuffers:           27532 kB\n",
+  "stderr": ""
+}

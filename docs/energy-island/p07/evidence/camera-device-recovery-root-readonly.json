@@ -1,0 +1,13 @@
+{
+  "duration_ms": 140,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "Tue Dec 29 21:19:33 UTC 2026\ne447b80f-cc97-455b-9104-bac0deba5980\naarch64-unknown-linux-gnu lite\n9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n 590751       1     0 sh -c /tmp/energy-island-camera-input; printf \"%s\\n\" \"$?\" > /tmp/energy-island-camera-input.status\n 590752  590751     0 /tmp/energy-island-camera-input\n 590958       1     0 sh -c /tmp/energy-island-camera-awake 1800; printf \"%s\\n\" \"$?\" > /tmp/energy-island-camera-awake.status\n 590959  590958     0 /tmp/energy-island-camera-awake 1800\n 600945     570     0 /bin/sh -c date -u cat /proc/sys/kernel/random/boot_id gizlet target sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous ps -eo pid,ppid,uid,args | sed -n '/energy-island-camera\\|native-io.github.jark006.energy-island/p' ls -l /tmp/energy-island-camera-replay.log /tmp/energy-island-camera-replay.save /tmp/energy-island-camera-input /tmp/energy-island-camera-awake sed -n '/Gizlet launcher:.*energy-island-camera-validation/p' /run/gizlet-session.log | tail -n 4\n 600955  600945     0 sed -n /energy-island-camera\\|native-io.github.jark006.energy-island/p\n-rwxr-xr-x 1 root  root  71544 Dec 30 04:50 /tmp/energy-island-camera-awake\n-rwxr-xr-x 1 root  root  72232 Dec 30 04:49 /tmp/energy-island-camera-input\n-rw------- 1 20020 20020 10326 Dec 30 04:54 /tmp/energy-island-camera-replay.log\n-rw------- 1 20020 20020  1789 Dec 30 04:54 /tmp/energy-island-camera-replay.save\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}

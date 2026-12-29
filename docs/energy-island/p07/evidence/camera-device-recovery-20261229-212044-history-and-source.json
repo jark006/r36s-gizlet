@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:21:26Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nsha256sum /tmp/energy-island-camera-bundle.gzl\ncommand -v unsquashfs || true\nfor file in /run/gizlet-session* /var/log/gizlet*; do\n    if test -f \"$file\"; then ls -l \"$file\"; grep -a -n \"energy-island-camera-validation\" \"$file\" || true; fi\ndone\njournalctl --utc -b --no-pager --since \"2026-12-29 20:45:00\" --until \"2026-12-29 21:10:00\" | grep -a -n \"energy-island-camera-validation\" || true"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 2.175968457988347,
+  "stdout": "d6a7694368cdd5822eedb6687077b48fcd29e3963d8cb7afcdce6cf6cfa1b756  /tmp/energy-island-camera-bundle.gzl\n/usr/bin/unsquashfs\n-rw-r--r-- 1 root root 262144 Dec 30 03:57 /run/gizlet-session.log\n",
+  "stderr": ""
+}

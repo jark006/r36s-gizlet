@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:26:26Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "command -v strace || true\nwc -c /run/gizlet-session.log\nps -p 498 -o pid,ppid,args=\ncat /proc/sys/kernel/yama/ptrace_scope"
+  ],
+  "exit_code": 1,
+  "duration_seconds": 3.686972876996151,
+  "stdout": "262144 /run/gizlet-session.log\n    PID    PPID \n    498     497 /run/gizlet-ota-launcher/bin/cli session --launcher /run/gizlet-ota-launcher/bin/gizlet-launcher\n",
+  "stderr": "cat: /proc/sys/kernel/yama/ptrace_scope: No such file or directory\n"
+}

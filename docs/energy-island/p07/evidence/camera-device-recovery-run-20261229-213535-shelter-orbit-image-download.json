@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-29T21:47:21Z",
+  "transport": "ssh-cat",
+  "source": "/tmp/energy-island-camera-shelter-diagonal.png",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/camera-device-recovery-run-20261229-213535-shelter-orbit.png",
+  "exit_code": 0,
+  "duration_seconds": 0.8396440229989821,
+  "bytes": 70461,
+  "sha256": "c05e373fc77ecb5882897e6899e537cfe377c581699490df229c828567d9b473",
+  "stderr": ""
+}

@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:24:26Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "readlink /proc/498/fd/1\nreadlink /proc/498/fd/2\nps -eo pid,ppid,args | grep -E \"gizlet.*session|log.*cap|tee|logger|gizlet.*launcher\"\ncat /tmp/energy-island-camera-awake.status\ncat /tmp/energy-island-camera-awake.log"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 2.033127340997453,
+  "stdout": "/dev/pts/0\n/dev/pts/0\n    342       1 /run/gizlet-ota-launcher/bin/cli inputd serve\n    359       1 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet-ota-launcher/bin/gizlet-launcher --system-ui\n    372       1 /bin/sh /usr/lib/gizlet/boot-session\n    494     372 script -q -f -e -c /usr/lib/gizlet/gizlet-booter /run/gizlet-session.fifo\n    498     497 /run/gizlet-ota-launcher/bin/cli session --launcher /run/gizlet-ota-launcher/bin/gizlet-launcher\n    693       1 /run/gizlet-ota-launcher/bin/cli ai serve\n    730       1 /run/gizlet-ota-launcher/bin/cli remote serve\n 591735     498 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet-ota-launcher/bin/gizlet-launcher\n 602844  602842 bash -c readlink /proc/498/fd/1 readlink /proc/498/fd/2 ps -eo pid,ppid,args | grep -E \"gizlet.*session|log.*cap|tee|logger|gizlet.*launcher\" cat /tmp/energy-island-camera-awake.status cat /tmp/energy-island-camera-awake.log\n 602849  602844 grep -E gizlet.*session|log.*cap|tee|logger|gizlet.*launcher\n0\nTemporary awake request sent; connection held until exit or timeout.\nTemporary awake connection closed.\n",
+  "stderr": ""
+}

@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:20:46Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "date -u\ncat /proc/sys/kernel/random/boot_id\nsha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n/tmp/energy-island-camera-input --state /dev/input/event4\nps -eo pid,ppid,uid,args | sed -n \"/energy-island-camera/p\""
+  ],
+  "exit_code": 0,
+  "duration_seconds": 2.035530249995645,
+  "stdout": "Tue Dec 29 21:20:50 UTC 2026\ne447b80f-cc97-455b-9104-bac0deba5980\n9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\nkey 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\n 590751       1     0 sh -c /tmp/energy-island-camera-input; printf \"%s\\n\" \"$?\" > /tmp/energy-island-camera-input.status\n 590752  590751     0 /tmp/energy-island-camera-input\n 601468  601465     0 bash -c date -u cat /proc/sys/kernel/random/boot_id sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous /tmp/energy-island-camera-input --state /dev/input/event4 ps -eo pid,ppid,uid,args | sed -n \"/energy-island-camera/p\"\n 601475  601468     0 sed -n /energy-island-camera/p\n",
+  "stderr": ""
+}

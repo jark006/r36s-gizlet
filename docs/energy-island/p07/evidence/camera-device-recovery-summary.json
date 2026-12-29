@@ -1,0 +1,50 @@
+{
+  "status": "verified",
+  "source_commit": "8e3c77b",
+  "version": "0.1.0",
+  "source_sha256": "801da5049d9e4b8978ab898c148e8826aac8ea260931a78832a5002d877bd599",
+  "elf_sha256": "5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d",
+  "bundle_sha256": "d6a7694368cdd5822eedb6687077b48fcd29e3963d8cb7afcdce6cf6cfa1b756",
+  "run_prefix": "recovery-run-20261229-213535-",
+  "successful_primary_cases": 22,
+  "verified_runtime_snapshots": 50,
+  "primary_device_images": 18,
+  "short_probe": {
+    "label": "recovery-probe-core-default",
+    "frames": 1,
+    "scope": "日志/正常detach探针，独立于长场预算"
+  },
+  "old_first": {
+    "archived_prefix": "recovery-20261229-212044",
+    "fnv_verified": true,
+    "launcher_exit": "unknown",
+    "counted_as_success": false
+  },
+  "formal_installation": {
+    "status": "confirmed_by_manifest_and_ro_payload_elf",
+    "ssh_install_response": "unknown_exit255",
+    "reinstall_executed": false,
+    "formal_game_started": false
+  },
+  "cleanup": {
+    "trace_detached": true,
+    "input_and_awake_exit0": true,
+    "delivery_awake_exit0": true,
+    "temporary_id_uninstalled": true,
+    "temporary_profile_and_pulse_config_removed": true,
+    "temporary_tools_and_uploaded_gzl_removed": true,
+    "no_formal_or_temporary_native_process": true,
+    "session_tracer_pid": 0
+  },
+  "original_saves_sha256": [
+    "9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d",
+    "73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14"
+  ],
+  "limitations": [
+    "新长场233.795ms/旧首场240.367ms未归因",
+    "自动路线终点起点受阻回退eye-target约1mm",
+    "工作坊墙遮人物/棚内高俯角身体占满",
+    "实体按键/听感/玩家完整闭环与G07未通过"
+  ],
+  "public_store_published": false
+}

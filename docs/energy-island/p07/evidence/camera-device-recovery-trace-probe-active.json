@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:32:03Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "ps -p 605751 -o pid,ppid,args=\ngrep TracerPid /proc/498/status\ncat /tmp/energy-island-camera-recovery-probe.trace.stderr\nhead -5 /tmp/energy-island-camera-recovery-probe.trace"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.31102290299895685,
+  "stdout": "    PID    PPID \n 605751       1 /tmp/energy-island-camera-recovery-tools/strace -p 498 -e trace=write,writev,wait4,waitid -s 1024 -ttt -o /tmp/energy-island-camera-recovery-probe.trace\nTracerPid:\t605751\n/tmp/energy-island-camera-recovery-tools/strace: Process 498 attached\n1798579926.082881 wait4(591735, ",
+  "stderr": ""
+}

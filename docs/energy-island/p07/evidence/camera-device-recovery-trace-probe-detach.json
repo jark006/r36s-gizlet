@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:34:12Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "kill -TERM 605751\nsleep 1\ngrep TracerPid /proc/498/status\nps -p 498 -o pid,ppid,args=\ncat /tmp/energy-island-camera-recovery-probe.trace.stderr"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 2.6968846910021966,
+  "stdout": "TracerPid:\t0\n    PID    PPID \n    498     497 /run/gizlet-ota-launcher/bin/cli session --launcher /run/gizlet-ota-launcher/bin/gizlet-launcher\n/tmp/energy-island-camera-recovery-tools/strace: Process 498 attached\n/tmp/energy-island-camera-recovery-tools/strace: Process 498 detached\n",
+  "stderr": ""
+}

@@ -1,0 +1,14 @@
+{
+  "source": "strace session父进程write/writev/wait4/waitid，无-f，无原生附加",
+  "app_pid": 616094,
+  "supervisor_pid": 616086,
+  "trace_path": "/tmp/energy-island-camera-recovery-batch.trace",
+  "wait4": "1798580893.471649 wait4(616086, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 616086",
+  "stdout": "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n",
+  "actual_console_after_wait4": "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n",
+  "actual_starting": "Gizlet launcher: starting io.github.jark006.energy-island-camera-validation",
+  "finished_trace": [
+    "1798580899.802931 write(1, \"Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\\n\", 90) = 90"
+  ],
+  "native_traced": false
+}

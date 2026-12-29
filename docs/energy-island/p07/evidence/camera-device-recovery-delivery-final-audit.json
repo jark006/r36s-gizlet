@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"duration_ms\":130,\"exit_code\":0,\"shell\":{\"name\":\"sh\",\"program\":\"/bin/sh\"},\"stderr\":\"\",\"stderr_truncated\":false,\"stdout\":\"total 0\\ndrwx------  2 20020 20020  40 Dec 30 04:50 .\\ndrwxrwxrwt 17 root  root  800 Dec 30 06:08 ..\\nTracerPid:\\t0\\n9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\\n73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\\nio.github.jark006.energy-island\\t0.1.0\\tEnergy Island: Returning Tides\\n\",\"stdout_truncated\":false,\"timed_out\":false}"
+    }
+  ],
+  "structuredContent": {
+    "duration_ms": 130,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "total 0\ndrwx------  2 20020 20020  40 Dec 30 04:50 .\ndrwxrwxrwt 17 root  root  800 Dec 30 06:08 ..\nTracerPid:\t0\n9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\nio.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "isError": false,
+  "executed_command": "set -eu\nls -la /tmp/pulse-s6YhteYQrpJA\nrmdir /tmp/pulse-s6YhteYQrpJA\ngrep TracerPid /proc/498/status\nps -eo pid,ppid,uid,args | awk '$3 == 20020 || $NF ~ /native-io.github.jark006.energy-island(-camera-validation)?-.*\\/bin\\/energy-island$/ || $4 ~ /^\\/tmp\\/energy-island-camera/ {print; bad=1} END {if (bad) exit 78}'\nfor entry in /tmp/energy-island-camera*; do if test -e \"$entry\"; then echo \"$entry\"; exit 79; fi; done\nif test -e /tmp/energy-island-input.sock || test -e /tmp/energy-island-input.ready; then exit 80; fi\nif test -e /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation; then exit 81; fi\nsha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\ngizlet list | grep 'energy-island' ",
+  "shell": "sh"
+}

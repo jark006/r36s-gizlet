@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:46:15Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\ntail -10 /tmp/energy-island-camera-core-default.log 2>/dev/null || true"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.43536684100399725,
+  "stdout": " 613373  613367 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-613367/bin/energy-island\nVmRSS:\t  102320 kB\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-613367/bin/energy-island\nMemTotal:         975636 kB\nMemFree:          389536 kB\nMemAvailable:     710596 kB\nBuffers:           27648 kB\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+  "stderr": ""
+}

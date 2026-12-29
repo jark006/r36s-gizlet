@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-29T21:47:49Z",
+  "transport": "ssh-cat",
+  "source": "/tmp/energy-island-camera-core-close.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/camera-device-recovery-run-20261229-213535-core-lifecycle.log",
+  "exit_code": 0,
+  "duration_seconds": 0.5267125219979789,
+  "bytes": 1551,
+  "sha256": "c8e3eae7a6780b0d458ea7749a92efca1f1c20c91dfb6c520b7addfe77b2514f",
+  "stderr": ""
+}

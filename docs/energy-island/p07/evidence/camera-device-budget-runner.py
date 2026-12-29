@@ -21,10 +21,13 @@ def progress(case, stage, **extra):
 
 def run_budget(case):
     remote = d.Remote()
+    label = runner.case_label(case)
     samples = []
     try:
-        progress(case, 'starting')
-        runner.start(remote, case, case)
+        progress(label, 'starting')
+        identity = runner.start(remote, case, label)
+        import re
+        app_pid = int(re.search(r'^\s*(\d+)\s+\d+\s+\d+\s+.*native-', identity['stdout'], re.M)[1])
         base = d.PREFIX + '-' + case
         candidate = json.loads((d.EVIDENCE / 'camera-device-candidate.json').read_text())
         sample_command = "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-" + d.APP
@@ -33,26 +36,30 @@ cat /sys/class/devfreq/ff400000.gpu/cur_freq
 head -4 /proc/meminfo
 '''
         sample_command += 'tail -4 ' + base + '.log\n'
+        sample_command += 'if test -r /proc/' + str(app_pid) + '/status; then grep TracerPid /proc/' + str(app_pid) + '/status; fi\n'
         sample_command += 'if test -f ' + base + '.save; then echo CAMERA_SCENE_FINISHED; fi'
         for index in range(90):
-            sample = remote.sh(sample_command, case + '-timed-sample-' + str(index))
+            began = time.monotonic()
+            sample = remote.sh(sample_command, label + '-timed-sample-' + str(index))
             if 'VmHWM:' in sample['stdout']:
                 assert candidate['elf_sha256'] in sample['stdout']
+                assert re.search(r'^\s*' + str(app_pid) + r'\s+', sample['stdout'], re.M)
+                assert re.search(r'TracerPid:\s+0\b', sample['stdout'])
                 samples.append(sample)
-                d.record(case + '-samples', samples)
-            progress(case, 'sampling', samples=len(samples), index=index)
+                d.record(label + '-samples', samples)
+            progress(label, 'sampling', samples=len(samples), index=index, app_pid=app_pid)
             if 'CAMERA_SCENE_FINISHED' in sample['stdout']:
                 break
-            time.sleep(10)
+            time.sleep(max(0, 10 - (time.monotonic() - began)))
         else:
             raise RuntimeError('未在有限采样窗口内结束')
         assert samples
-        d.collect(remote, case, case)
-        progress(case, 'collected', samples=len(samples))
+        d.collect(remote, case, label)
+        progress(label, 'collected', samples=len(samples))
     except Exception as error:
-        d.record(case + '-budget-failure', {'error': repr(error), 'samples': len(samples),
+        d.record(label + '-budget-failure', {'error': repr(error), 'samples': len(samples),
                                           'scope': '未收齐场，不计入成功预算'})
-        progress(case, 'failed', error=repr(error))
+        progress(label, 'failed', error=repr(error))
         raise
     finally:
         remote.close()

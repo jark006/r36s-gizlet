@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-29T21:47:01Z",
+  "transport": "ssh-cat",
+  "source": "/tmp/energy-island-camera-workshop-crossing.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/camera-device-recovery-run-20261229-213535-workshop-orbit.log",
+  "exit_code": 0,
+  "duration_seconds": 0.30945520199020393,
+  "bytes": 1116,
+  "sha256": "979e48cc24f354a9abad18c3a446b25b772612fc09bf9baa07def5f4b3380c14",
+  "stderr": ""
+}

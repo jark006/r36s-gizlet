@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """镜头冻结候选的 Launcher 真机验证；凭据由环境提供，诊断不替代实体体验。"""
 import argparse
+import ast
 import copy
 import hashlib
 import json
@@ -136,16 +137,29 @@ class Remote:
 
 
 def launch_observer(cases):
-    """先收齐首场，再用独立进程保持10秒采样；不会自动清理或正式安装。"""
-    current = EVIDENCE / 'camera-device-replay-first-current.save'
-    final = EVIDENCE / 'camera-device-replay-first-final.save'
-    previous = EVIDENCE / 'camera-device-replay-first-previous.save'
-    launcher = EVIDENCE / 'camera-device-replay-first-launcher.json'
+    """旧场完整保全后另开新场；缺失旧Launcher日志明确保留unknown。"""
+    recovery = (BUILD / 'recovery-prefix').read_text().strip()
+    assert re.fullmatch('[a-z0-9-]+', recovery)
+    protected = json.loads((EVIDENCE / ('camera-device-' + recovery + '-protected.json')).read_text())
+    assert protected['current_equals_final'] and protected['installed_elf_sha256'] == protected['elf_sha256']
+    assert protected['history_launcher_exit'] in ('unknown', '0')
+    current = EVIDENCE / ('camera-device-' + recovery + '-current.save')
+    final = EVIDENCE / ('camera-device-' + recovery + '-final.save')
+    previous = EVIDENCE / ('camera-device-' + recovery + '-previous.save')
     assert current.exists() and final.exists() and current.read_bytes() == final.read_bytes()
     snapshot(final.read_bytes())
     snapshot(previous.read_bytes())
-    assert 'finished with status 0' in json.loads(launcher.read_text())['stdout']
+    assert (EVIDENCE / ('camera-device-' + recovery + '-replay.log')).exists()
+    prefix = os.environ.setdefault('ENERGY_ISLAND_CAMERA_RUN_PREFIX',
+                                   'recovery-run-' + time.strftime('%Y%m%d-%H%M%S-', time.gmtime()))
+    assert re.fullmatch('[a-z0-9-]+', prefix)
+    assert os.environ.get('ENERGY_ISLAND_CAMERA_TRACE_PATH')
     BUILD.mkdir(parents=True, exist_ok=True)
+    (BUILD / 'run-prefix').write_text(prefix + '\n')
+    record('recovery-observer-config', {'prefix': prefix, 'cases': cases,
+                                      'trace_path': os.environ['ENERGY_ISLAND_CAMERA_TRACE_PATH'],
+                                      'preserved_first_prefix': recovery,
+                                      'history_launcher_exit': protected['history_launcher_exit']})
     child = os.fork()
     if child:
         _, status = os.waitpid(child, 0)
@@ -155,7 +169,7 @@ def launch_observer(cases):
     os.setsid()
     if os.fork():
         os._exit(0)
-    with open(os.devnull, 'rb') as source, (BUILD / 'batch.log').open('wb') as output:
+    with open(os.devnull, 'rb') as source, (BUILD / ('batch-' + prefix + '.log')).open('wb') as output:
         os.dup2(source.fileno(), 0)
         os.dup2(output.fileno(), 1)
         os.dup2(output.fileno(), 2)
@@ -297,8 +311,55 @@ def collect(remote, scenario, label):
     record(label + '-camera-totals', camera[0])
     if scenario not in ('replay', 'combined', 'coast', 'wind-load'):
         remote.download(base + '.png', EVIDENCE / ('camera-device-' + label + '.png'), label + '-image')
-    launcher = remote.sh("sed -n '/Gizlet launcher:.*energy-island-camera-validation/p' /run/gizlet-session.log | tail -n 2",
-                         label + '-launcher')
+    trace_path = os.environ.get('ENERGY_ISLAND_CAMERA_TRACE_PATH')
+    if trace_path:
+        identity = json.loads((EVIDENCE / ('camera-device-' + label + '-identity.json')).read_text())
+        match = re.search(r'^\s*(\d+)\s+(\d+)\s+\d+\s+.*native-' + re.escape(APP),
+                          identity['stdout'], re.M)
+        assert match
+        app_pid, supervisor_pid = map(int, match.groups())
+        def console_text(source_lines):
+            return ''.join(ast.literal_eval(value) for line in source_lines
+                           if re.search(r'write(?:v)?\(1,', line)
+                           for value in re.findall(r'"(?:[^"\\]|\\.)*"', line))
+        expected = 'Gizlet launcher: ' + APP + ' finished with status 0'
+        deadline = time.monotonic() + 30
+        attempt = 0
+        while time.monotonic() < deadline:
+            trace = remote.sh('cat -- ' + shlex.quote(trace_path),
+                              label + '-launcher-trace-' + str(attempt),
+                              min(5, max(1, int(deadline - time.monotonic()))))
+            (EVIDENCE / ('camera-device-' + label + '-launcher-trace.log')).write_text(trace['stdout'])
+            lines = trace['stdout'].splitlines()
+            exits = [i for i, line in enumerate(lines)
+                     if 'wait4' in line and 'WEXITSTATUS(s) == 0' in line
+                     and re.search(r'=\s*' + str(supervisor_pid) + r'\s*$', line)]
+            if exits and expected in console_text(lines[exits[-1] + 1:]).split('Gizlet launcher: starting ', 1)[0]:
+                break
+            attempt += 1
+            time.sleep(min(1, max(0, deadline - time.monotonic())))
+        else:
+            raise RuntimeError('本场快照已保全，但30秒内未收齐实际Launcher退出0；不得重开场')
+        assert exits, '缺本场实际Launcher监督PID的wait4退出0'
+        before = console_text(lines[:exits[-1]])
+        starting = 'Gizlet launcher: starting ' + APP
+        assert starting in before, '缺实际Launcher stdout starting'
+        console = []
+        for line in lines[exits[-1] + 1:]:
+            if re.search(r'write(?:v)?\(1,', line):
+                console.extend(ast.literal_eval(value) for value in re.findall(r'"(?:[^"\\]|\\.)*"', line))
+        text = ''.join(console).split('Gizlet launcher: starting ', 1)[0]
+        assert expected in text, '缺本场真实Launcher stdout finished0'
+        launcher = {'source': 'strace session父进程write/writev/wait4/waitid，无-f，无原生附加',
+                    'app_pid': app_pid, 'supervisor_pid': supervisor_pid,
+                    'trace_path': trace_path, 'wait4': lines[exits[-1]], 'stdout': expected + '\n',
+                    'actual_console_after_wait4': text, 'actual_starting': starting,
+                    'finished_trace': [line for line in lines[exits[-1] + 1:]
+                                       if expected in line],
+                    'native_traced': False}
+    else:
+        launcher = remote.sh("sed -n '/Gizlet launcher:.*energy-island-camera-validation/p' /run/gizlet-session.log | tail -n 2",
+                             label + '-launcher')
     record(label + '-launcher', launcher)
     assert 'finished with status 0' in launcher['stdout']
     print(json.dumps(metrics[0]), flush=True)
@@ -456,6 +517,28 @@ printf 'SIGTERM process_and_supervisor_exit_ms=%s\n' "$(((finished_ns-started_ns
             assert installed['stdout'].split()[0] == candidate['elf_sha256']
         elif args.action == 'cleanup':
             candidate = json.loads((EVIDENCE / 'camera-device-candidate.json').read_text())
+            # 只脱离本轮Launcher父进程的strace，保留OS会话及原日志。
+            detach = r'''set -eu
+trace_pid=$(awk '/TracerPid:/ {print $2}' /proc/498/status)
+if test "$trace_pid" != 0; then
+    trace_command=$(tr '\0' ' ' < /proc/$trace_pid/cmdline)
+    case "$trace_command" in
+        /tmp/energy-island-camera-recovery-tools/strace\ *) kill -TERM "$trace_pid" ;;
+        *) echo '存在非本轮tracer，停止清理' >&2; exit 74 ;;
+    esac
+fi
+sleep 1
+grep 'TracerPid:' /proc/498/status
+'''
+            detached = remote.sh(detach, 'recovery-trace-cleanup')
+            record('recovery-trace-cleanup', detached)
+            assert re.search(r'TracerPid:\s+0\b', detached['stdout'])
+            remote.download(PREFIX + '-recovery-batch.trace',
+                            EVIDENCE / 'camera-device-recovery-batch-full.trace',
+                            'recovery-batch-full-trace')
+            remote.download(PREFIX + '-recovery-batch.trace.stderr',
+                            EVIDENCE / 'camera-device-recovery-batch-full.stderr',
+                            'recovery-batch-full-stderr')
             command = 'set -eu\n' + PREFIX + '-input --state /dev/input/event4\n'
             command += "for name in input awake; do\n"
             command += "    helper_pid=$(ps -eo pid,args | awk -v target=\"" + PREFIX + "-$name\" '$2 == target {print $1}')\n"
@@ -468,6 +551,9 @@ printf 'SIGTERM process_and_supervisor_exit_ms=%s\n' "$(((finished_ns-started_ns
             for name in ('input', 'awake'):
                 status = remote.sh('cat ' + PREFIX + '-' + name + '.status', name + '-exit-status')
                 assert status['stdout'].strip() == '0'
+            new_awake = remote.sh('cat ' + PREFIX + '-recovery-awake.status', 'recovery-awake-exit-status')
+            record('recovery-awake-exit-status', new_awake)
+            assert new_awake['stdout'].strip() == '0'
             record('uninstall', remote.sh('gizlet uninstall ' + APP, 'uninstall', 60))
             remote.sh('rm -f ' + SAVE + '/island.save ' + SAVE + '/island.previous', 'clear-test-save')
             final = remote.sh('sha256sum ' + NORMAL + '/island.save ' + NORMAL +
@@ -485,7 +571,12 @@ printf 'SIGTERM process_and_supervisor_exit_ms=%s\n' "$(((finished_ns-started_ns
                               'tide-continue', 'camera-continue'))
             for scenario in sorted(scenarios):
                 paths.extend(PREFIX + '-' + scenario + suffix for suffix in ('.log', '.save', '.png'))
+            paths.extend(PREFIX + suffix for suffix in ('-recovery-probe.trace', '-recovery-probe.trace.stderr',
+                         '-recovery-batch.trace', '-recovery-batch.trace.stderr',
+                         '-recovery-awake.log', '-recovery-awake.status'))
             remote.sh('rm -f ' + ' '.join(shlex.quote(path) for path in paths), 'remove-test-files')
+            remote.sh('rm -f ' + PREFIX + '-recovery-tools/strace\nrmdir ' + PREFIX + '-recovery-tools',
+                      'remove-recovery-tools')
             print('临时身份已清理，原两档未改，正式游戏未启动；正式安装需单独install-original', flush=True)
     finally:
         remote.close()

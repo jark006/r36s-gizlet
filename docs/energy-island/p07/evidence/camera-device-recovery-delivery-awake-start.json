@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"duration_ms\":17,\"exit_code\":0,\"shell\":{\"name\":\"sh\",\"program\":\"/bin/sh\"},\"stderr\":\"\",\"stderr_truncated\":false,\"stdout\":\"621295\\n\",\"stdout_truncated\":false,\"timed_out\":false}"
+    }
+  ],
+  "structuredContent": {
+    "duration_ms": 17,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "621295\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "isError": false
+}

@@ -1,0 +1,24 @@
+{
+  "prefix": "recovery-20261229-212044",
+  "current_equals_final": true,
+  "current": {
+    "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+    "bytes": 1789,
+    "generation": 78,
+    "fnv_verified": true,
+    "body": "player -0.00819153991 10.7153139 -41.3991165 0.0136316409 0 0.379999995 7 22.3999939 100 421.220673 island_core -\ninventory wood 1 stone 0 crystal 0 brace 1 wire 0\nplaces 6\nplace landing_workshop 1 0 0\nplace meadow_camp 1 0 0\nplace sun_garden 1 1 1\nplace wind_crossing 1 1 1\nplace tide_gate 1 1 1\nplace island_core 1 1 0\nboosts - - - -\nnodes 54\nnode bootstrap_wood 90\nnode bootstrap_stone 90\nnode bootstrap_crystal 90\nnode route_0_node_00 90\nnode route_0_node_01 90\nnode route_0_node_02 90\nnode route_0_node_03 90\nnode route_0_node_04 90\nnode route_0_node_05 90\nnode route_0_node_06 90\nnode route_0_node_07 90\nnode route_0_node_08 90\nnode route_0_node_09 90\nnode route_2_node_00 90\nnode route_2_node_01 90\nnode route_2_node_02 90\nnode route_2_node_03 90\nnode route_2_node_04 90\nnode route_2_node_05 90\nnode route_2_node_06 90\nnode route_2_node_07 90\nnode route_2_node_08 90\nnode route_2_node_09 90\nnode route_3_node_00 90\nnode route_3_node_01 90\nnode route_3_node_02 90\nnode route_3_node_03 90\nnode route_3_node_04 90\nnode route_3_node_05 90\nnode route_3_node_06 90\nnode route_3_node_07 90\nnode route_3_node_08 90\nnode route_3_node_09 90\nnode route_4_node_00 90\nnode route_4_node_01 90\nnode route_4_node_02 90\nnode route_4_node_03 90\nnode route_4_node_04 90\nnode route_4_node_05 90\nnode route_4_node_06 90\nnode route_4_node_07 90\nnode route_4_node_08 90\nnode route_4_node_09 90\nnode route_5_node_00 90\nnode route_5_node_01 90\nnode route_5_node_02 90\nnode route_5_node_03 90\nnode route_5_node_04 90\nnode route_5_node_05 90\nnode route_5_node_06 90\nnode route_5_node_07 90\nnode route_5_node_08 90\nnode route_5_node_09 90\nnode wetland_crystal_bonus 90\nrecords 4 memory_seed memory_chime memory_tide memory_home\nupgrades 1 1\nending 1\nsettings 1 0\n"
+  },
+  "previous": {
+    "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7",
+    "bytes": 1775,
+    "generation": 77,
+    "fnv_verified": true,
+    "body": "player -0.0610807166 10.750021 -37.5194855 0.01363168 0 0.379999995 7 9 100 420.070953 island_core -\ninventory wood 1 stone 0 crystal 0 brace 1 wire 0\nplaces 6\nplace landing_workshop 1 0 0\nplace meadow_camp 1 0 0\nplace sun_garden 1 1 1\nplace wind_crossing 1 1 1\nplace tide_gate 1 1 1\nplace island_core 1 1 0\nboosts - - - -\nnodes 54\nnode bootstrap_wood 90\nnode bootstrap_stone 90\nnode bootstrap_crystal 90\nnode route_0_node_00 90\nnode route_0_node_01 90\nnode route_0_node_02 90\nnode route_0_node_03 90\nnode route_0_node_04 90\nnode route_0_node_05 90\nnode route_0_node_06 90\nnode route_0_node_07 90\nnode route_0_node_08 90\nnode route_0_node_09 90\nnode route_2_node_00 90\nnode route_2_node_01 90\nnode route_2_node_02 90\nnode route_2_node_03 90\nnode route_2_node_04 90\nnode route_2_node_05 90\nnode route_2_node_06 90\nnode route_2_node_07 90\nnode route_2_node_08 90\nnode route_2_node_09 90\nnode route_3_node_00 90\nnode route_3_node_01 90\nnode route_3_node_02 90\nnode route_3_node_03 90\nnode route_3_node_04 90\nnode route_3_node_05 90\nnode route_3_node_06 90\nnode route_3_node_07 90\nnode route_3_node_08 90\nnode route_3_node_09 90\nnode route_4_node_00 90\nnode route_4_node_01 90\nnode route_4_node_02 90\nnode route_4_node_03 90\nnode route_4_node_04 90\nnode route_4_node_05 90\nnode route_4_node_06 90\nnode route_4_node_07 90\nnode route_4_node_08 90\nnode route_4_node_09 90\nnode route_5_node_00 90\nnode route_5_node_01 90\nnode route_5_node_02 90\nnode route_5_node_03 90\nnode route_5_node_04 90\nnode route_5_node_05 90\nnode route_5_node_06 90\nnode route_5_node_07 90\nnode route_5_node_08 90\nnode route_5_node_09 90\nnode wetland_crystal_bonus 90\nrecords 4 memory_seed memory_chime memory_tide memory_home\nupgrades 1 1\nending 0\nsettings 1 0\n"
+  },
+  "source_sha256": "801da5049d9e4b8978ab898c148e8826aac8ea260931a78832a5002d877bd599",
+  "elf_sha256": "5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d",
+  "installed_elf_sha256": "5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d",
+  "bundle_remote_sha256": "d6a7694368cdd5822eedb6687077b48fcd29e3963d8cb7afcdce6cf6cfa1b756",
+  "history_launcher_exit": "unknown",
+  "history_reason": "boot-session仅保留首256KiB，已封顶；保全四文件和两代FNV后，旧场unknown不计成功"
+}

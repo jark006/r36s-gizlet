@@ -1,0 +1,16 @@
+{
+  "events": "1 315 1 100\n1 315 0 1200\n1 304 1 100\n1 304 0 600\n1 316 1 100\n1 316 0 1800\n1 545 1 100\n1 545 0 500\n1 304 1 100\n1 304 0 500\n",
+  "result": {
+    "utc": "2026-12-29T21:47:47Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "/tmp/energy-island-camera-input '1 315 1 100\n1 315 0 1200\n1 304 1 100\n1 304 0 600\n1 316 1 100\n1 316 0 1800\n1 545 1 100\n1 545 0 500\n1 304 1 100\n1 304 0 500\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n    count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 6.269749869999941,
+    "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=757\n",
+    "stderr": ""
+  },
+  "terminated_after_input": true
+}

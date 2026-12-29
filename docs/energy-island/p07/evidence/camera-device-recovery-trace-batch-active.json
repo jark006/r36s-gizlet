@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:34:13Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "grep TracerPid /proc/498/status\ncat /tmp/energy-island-camera-recovery-batch.trace.stderr"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.33725406300800387,
+  "stdout": "TracerPid:\t606790\n/tmp/energy-island-camera-recovery-tools/strace: Process 498 attached\n",
+  "stderr": ""
+}

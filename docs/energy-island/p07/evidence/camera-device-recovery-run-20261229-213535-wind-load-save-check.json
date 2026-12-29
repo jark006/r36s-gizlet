@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:44:20Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ncmp /tmp/energy-island-camera-wind-load.save /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.save\nsha256sum /tmp/energy-island-camera-wind-load.save /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.save\nif test -f /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.previous; then sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.previous; fi"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.46722614899044856,
+  "stdout": "8fac9bf8413ebe515aaf7edeade06f896a4e63b88d0537a5bc3f22100db862f9  /tmp/energy-island-camera-wind-load.save\n8fac9bf8413ebe515aaf7edeade06f896a4e63b88d0537a5bc3f22100db862f9  /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.save\n146f98b2b0aa26706a1d36df5e49739fd69382a77632eae13aa7bfb5906cb831  /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.previous\n",
+  "stderr": ""
+}

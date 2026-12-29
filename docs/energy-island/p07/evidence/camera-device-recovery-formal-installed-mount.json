@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"duration_ms\":124,\"exit_code\":0,\"shell\":{\"name\":\"sh\",\"program\":\"/bin/sh\"},\"stderr\":\"\",\"stderr_truncated\":false,\"stdout\":\"5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /tmp/energy-island-camera-delivery-installed/bin/energy-island\\n/dev/loop3 /tmp/energy-island-camera-delivery-installed squashfs ro,relatime,errors=continue 0 0\\n\",\"stdout_truncated\":false,\"timed_out\":false}"
+    }
+  ],
+  "structuredContent": {
+    "duration_ms": 124,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /tmp/energy-island-camera-delivery-installed/bin/energy-island\n/dev/loop3 /tmp/energy-island-camera-delivery-installed squashfs ro,relatime,errors=continue 0 0\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "isError": false,
+  "executed_command": "set -eu\nmkdir -p /tmp/energy-island-camera-delivery-installed\nmount -t squashfs -o loop,ro /media/tf1/apps/io.github.jark006.energy-island/payload.sqfs /tmp/energy-island-camera-delivery-installed\ntrap 'umount /tmp/energy-island-camera-delivery-installed; rmdir /tmp/energy-island-camera-delivery-installed' EXIT\nsha256sum /tmp/energy-island-camera-delivery-installed/bin/energy-island\ngrep 'energy-island-camera-delivery-installed' /proc/mounts",
+  "shell": "sh"
+}

@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-29T21:44:20Z",
+  "transport": "ssh-cat",
+  "source": "/tmp/energy-island-camera-wind-load.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/camera-device-recovery-run-20261229-213535-wind-load.log",
+  "exit_code": 0,
+  "duration_seconds": 0.24079051599255763,
+  "bytes": 4747,
+  "sha256": "37dde89a66f20966ddda9b65f9e75cd030efc422228a4b2123c2124b596ee2d9",
+  "stderr": ""
+}

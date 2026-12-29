@@ -1,0 +1,7 @@
+{
+  "path": "/run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation",
+  "entries_removed": 5,
+  "recursive": true,
+  "kind": "dir",
+  "scope": "RemoteOps remove实际成功，仅删除临时ID的.home/Pulse空配置/符号链接，不跟随外部链接；外部空Pulse目录随后rmdir成功"
+}

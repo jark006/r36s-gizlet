@@ -1,0 +1,31 @@
+{
+  "package_metadata": {
+    "Package": "strace",
+    "Version": "6.13+ds-1",
+    "Installed-Size": "2728",
+    "Maintainer": "Steve McIntyre <93sam@debian.org>",
+    "Architecture": "arm64",
+    "Depends": "libc6 (>= 2.38)",
+    "Description": "System call tracer",
+    "Homepage": "https://strace.io",
+    "Description-md5": "860d84f55078d710e9d264c1ebd8cf34",
+    "Tag": "admin::monitoring, devel::debugger, implemented-in::c,",
+    "Section": "utils",
+    "Priority": "optional",
+    "Filename": "pool/main/s/strace/strace_6.13+ds-1_arm64.deb",
+    "Size": "1295248",
+    "MD5sum": "b4da37caf9ccc91b7284a3023747ed87",
+    "SHA256": "d793af70a104eb0bd5be466c3043b512f549e7cb27971320a7c9b8f4c6165e55"
+  },
+  "sha256": "d793af70a104eb0bd5be466c3043b512f549e7cb27971320a7c9b8f4c6165e55",
+  "binary_sha256": "e4f0c42a07574df2fc6b353f5bc24423099d8c896cee72c605671d878fedeb5a",
+  "official_packages_sha256_verified": true,
+  "url": "https://deb.debian.org/debian/pool/main/s/strace/strace_6.13+ds-1_arm64.deb",
+  "scope": "仅提取临时诊断工具，不安装OS或加入游戏包",
+  "elf_header": "ELF Header:\n  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF64\n  Data:                              2's complement, little endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              DYN (Position-Independent Executable file)\n  Machine:                           AArch64\n  Version:                           0x1\n  Entry point address:               0x79540\n  Start of program headers:          64 (bytes into file)\n  Start of section headers:          1835832 (bytes into file)\n  Flags:                             0x0\n  Size of this header:               64 (bytes)\n  Size of program headers:           56 (bytes)\n  Number of program headers:         12\n  Size of section headers:           64 (bytes)\n  Number of section headers:         28\n  Section header string table index: 27\n",
+  "dynamic_dependencies": [
+    "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+    "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]"
+  ],
+  "os_installed": false
+}

@@ -1,0 +1,30 @@
+{
+  "prefix": "recovery-run-20261229-213535-",
+  "cases": [
+    "replay",
+    "combined",
+    "coast",
+    "wind-load",
+    "workshop-roof",
+    "workshop-crossing",
+    "shelter-diagonal",
+    "shelter-lookdown",
+    "shelter-north",
+    "shelter-east",
+    "shelter-south",
+    "shelter-west",
+    "core-crossing",
+    "core-default",
+    "core-close",
+    "core-side",
+    "workshop-orbit",
+    "shelter-orbit",
+    "core-orbit",
+    "core-lifecycle",
+    "camera-continue",
+    "core-menu-exit"
+  ],
+  "trace_path": "/tmp/energy-island-camera-recovery-batch.trace",
+  "preserved_first_prefix": "recovery-20261229-212044",
+  "history_launcher_exit": "unknown"
+}

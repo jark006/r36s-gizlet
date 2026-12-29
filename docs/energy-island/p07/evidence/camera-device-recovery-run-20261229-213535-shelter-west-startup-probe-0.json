@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:45:48Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\ntail -10 /tmp/energy-island-camera-shelter-west.log 2>/dev/null || true"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.28505265500280075,
+  "stdout": "MemTotal:         975636 kB\nMemFree:          274924 kB\nMemAvailable:     594068 kB\nBuffers:           27520 kB\n",
+  "stderr": ""
+}

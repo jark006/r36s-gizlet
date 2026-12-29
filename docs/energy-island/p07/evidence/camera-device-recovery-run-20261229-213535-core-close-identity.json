@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:46:28Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\ntail -10 /tmp/energy-island-camera-core-close.log 2>/dev/null || true"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.32099061900225934,
+  "stdout": " 613705  613699 20020 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-613699/bin/energy-island\nVmRSS:\t   58668 kB\nNoNewPrivs:\t1\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  /run/gizlet/mnt/native-io.github.jark006.energy-island-camera-validation-613699/bin/energy-island\nMemTotal:         975636 kB\nMemFree:          445672 kB\nMemAvailable:     766692 kB\nBuffers:           27648 kB\n",
+  "stderr": ""
+}

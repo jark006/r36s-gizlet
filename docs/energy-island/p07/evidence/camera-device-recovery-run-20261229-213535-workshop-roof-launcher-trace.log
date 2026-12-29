@@ -1,0 +1,31 @@
+1798580056.541303 wait4(606111, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 606111
+1798580142.298045 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=606111, si_uid=0, si_status=0, si_utime=743 /* 7.43 s */, si_stime=541 /* 5.41 s */} ---
+1798580142.300136 write(1, "Gizlet launcher: starting io.github.jark006.energy-island-camera-validation\n", 76) = 76
+1798580142.305141 wait4(607417, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 607417
+1798580427.423317 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=607417, si_uid=0, si_status=0, si_utime=46 /* 0.46 s */, si_stime=155 /* 1.55 s */} ---
+1798580427.423629 write(1, "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n", 90) = 90
+1798580427.434939 wait4(608484, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 608484
+1798580439.092234 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=608484, si_uid=0, si_status=0, si_utime=298 /* 2.98 s */, si_stime=152 /* 1.52 s */} ---
+1798580439.095252 write(1, "Gizlet launcher: starting io.github.jark006.energy-island-camera-validation\n", 76) = 76
+1798580439.100485 wait4(608770, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 608770
+1798580502.142366 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=608770, si_uid=0, si_status=0, si_utime=13 /* 0.13 s */, si_stime=34 /* 0.34 s */} ---
+1798580502.142683 write(1, "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n", 90) = 90
+1798580502.150185 wait4(609020, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 609020
+1798580517.057727 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=609020, si_uid=0, si_status=0, si_utime=326 /* 3.26 s */, si_stime=165 /* 1.65 s */} ---
+1798580517.059248 write(1, "Gizlet launcher: starting io.github.jark006.energy-island-camera-validation\n", 76) = 76
+1798580517.062261 wait4(609316, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 609316
+1798580579.952372 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=609316, si_uid=0, si_status=0, si_utime=14 /* 0.14 s */, si_stime=34 /* 0.34 s */} ---
+1798580579.952751 write(1, "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n", 90) = 90
+1798580579.963591 wait4(609568, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 609568
+1798580592.696192 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=609568, si_uid=0, si_status=0, si_utime=309 /* 3.09 s */, si_stime=155 /* 1.55 s */} ---
+1798580592.698590 write(1, "Gizlet launcher: starting io.github.jark006.energy-island-camera-validation\n", 76) = 76
+1798580592.701564 wait4(609857, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 609857
+1798580655.607425 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=609857, si_uid=0, si_status=0, si_utime=10 /* 0.10 s */, si_stime=40 /* 0.40 s */} ---
+1798580655.607766 write(1, "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n", 90) = 90
+1798580655.613798 wait4(610109, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 610109
+1798580668.845833 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=610109, si_uid=0, si_status=0, si_utime=288 /* 2.88 s */, si_stime=163 /* 1.63 s */} ---
+1798580668.848165 write(1, "Gizlet launcher: starting io.github.jark006.energy-island-camera-validation\n", 76) = 76
+1798580668.853160 wait4(610398, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 610398
+1798580674.012536 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=610398, si_uid=0, si_status=0, si_utime=0, si_stime=7 /* 0.07 s */} ---
+1798580674.012872 write(1, "Gizlet launcher: io.github.jark006.energy-island-camera-validation finished with status 0\n", 90) = 90
+1798580674.019615 wait4(610459, 

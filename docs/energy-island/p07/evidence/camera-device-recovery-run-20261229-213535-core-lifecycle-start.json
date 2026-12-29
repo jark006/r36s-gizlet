@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:47:36Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nrm -f /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.previous\nrm -f /tmp/energy-island-camera-core-close.log /tmp/energy-island-camera-core-close.save /tmp/energy-island-camera-core-close.png\nprintf \"%s\\n\" core-close > /tmp/energy-island-camera-case\nchmod 644 /tmp/energy-island-camera-case\ngizlet start io.github.jark006.energy-island-camera-validation"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.9553721849952126,
+  "stdout": "the launcher hands the screen to io.github.jark006.energy-island-camera-validation\n",
+  "stderr": ""
+}

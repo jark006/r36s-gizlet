@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:53:41Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ntrace_pid=$(awk '/TracerPid:/ {print $2}' /proc/498/status)\nif test \"$trace_pid\" != 0; then\n    trace_command=$(tr '\\0' ' ' < /proc/$trace_pid/cmdline)\n    case \"$trace_command\" in\n        /tmp/energy-island-camera-recovery-tools/strace\\ *) kill -TERM \"$trace_pid\" ;;\n        *) echo '存在非本轮tracer，停止清理' >&2; exit 74 ;;\n    esac\nfi\nsleep 1\ngrep 'TracerPid:' /proc/498/status\n"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 4.239373654010706,
+  "stdout": "TracerPid:\t0\n",
+  "stderr": ""
+}

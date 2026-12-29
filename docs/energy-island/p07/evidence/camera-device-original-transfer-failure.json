@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-29T21:57:01Z",
+  "transport": "scp",
+  "arguments": [
+    "-l",
+    "1024",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/frozen.gzl",
+    "root@192.168.43.201:/tmp/energy-island-camera-original.gzl"
+  ],
+  "exit_code": 1,
+  "duration_seconds": 36.494680873001926,
+  "stdout": "",
+  "stderr": "Timeout, server 192.168.43.201 not responding.\r\nlost connection\n"
+}

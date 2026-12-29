@@ -1,0 +1,18 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"bytes_transferred\":7586091,\"destination\":\"/tmp/energy-island-camera-original.gzl\",\"mode\":420,\"resumed_from\":0,\"sha256\":\"801da5049d9e4b8978ab898c148e8826aac8ea260931a78832a5002d877bd599\",\"size\":7586091,\"source\":\"/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/frozen.gzl\"}"
+    }
+  ],
+  "structuredContent": {
+    "bytes_transferred": 7586091,
+    "destination": "/tmp/energy-island-camera-original.gzl",
+    "mode": 420,
+    "resumed_from": 0,
+    "sha256": "801da5049d9e4b8978ab898c148e8826aac8ea260931a78832a5002d877bd599",
+    "size": 7586091,
+    "source": "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/frozen.gzl"
+  },
+  "isError": false
+}

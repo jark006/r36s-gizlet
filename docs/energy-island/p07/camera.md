@@ -24,7 +24,29 @@ P07-02.05／03.05，以`8b33d28`与[镜头方案](camera-plan.md)为输入。本
 最终同一wasm通过13项标准功能／3控制／3切片／2音频，另在普通页面和官方无`allow-same-origin`隔离guest各完成13个镜头场，共26场。旧穿透样本均缩距，眼点保留模型／棚顶半径；右双轴反向、26次暂停只读、普通同代保存重载继续与菜单退出成立。隔离guest失焦时即使右轴仍输入，世界和镜头也冻结，恢复后正常。两种模式的2.39米互动场均有真实中枢目标／A条且塔灯可见。见[镜头Web最终结果](evidence/camera-web-results.json)、[标准功能](evidence/camera-web-functional.json)、[控制](evidence/camera-web-controls.json)、[切片](evidence/camera-web-slice.json)和[音频](evidence/camera-web-audio.json)。四份镜头attempt保留，其中最初Gamepad连接时改发键盘START的测试驱动失败，不记为完整通过；较早结果使用中间wasm，身份不混用。
 
 
-## 真机已执行与待验
+
+## 同源真机恢复验收
+
+设备上线后先保全旧场log/current/previous/final，核远端SHA、current=final第78代与previous第77代FNV，正式两档仍为9b520／73c2。旧Launcher退出记录缺失的原因已查明：boot-session仅复制会话前262144字节，随后丢弃输出；旧场保持unknown，不计为完整成功。
+
+本轮以相同801da5原包／5d42 ELF运行独立新批次`recovery-run-20261229-213535-`，22场、50份运行快照、18张真实设备图全部通过独立核对；另一个1帧退出回执probe单列，不混性能。见[新批报告](evidence/camera-device-recovery-run-20261229-213535-report.json)与[独立复核](../reviews/p07-camera.md)。
+
+| 场景 | 帧数 | P99／最长帧（ms） | 采样HWM峰值／运行余量最小（KiB） |
+| --- | --- | --- | --- |
+| 完整自动路线 | 8425，generation78 | 33.6／233.795 | 164320／600476 |
+| combined | 1800 | 33.5／131.999 | 159604／632424 |
+| coast | 1800 | 33.5／40.575 | 159256／625956 |
+| wind-load | 1800 | 33.6／176.784 | 159576／621932 |
+
+完整场29个、每个负载场7个有效10秒采样，均同PID／同ELF、NoNewPrivs=1、原生TracerPid=0。current=final78／previous77、四记录、两升级及结尾事实成立。最长帧未归因；最终镜头仍有约1毫米blocked回退，不能据此宣称全程视线完成。
+
+退出证据由仅附加Launcher session父PID498的临时strace获取，使用官方Debian arm64工具的独立提取副本，不安装OS、不修改原生包；新场starting、实际监督wait4退出0及真实finished0逐场唯一配对。原生进程没有被跟踪，工具来源、采集范围和正常detach均保留。由于wait4行时戳是调用进入时刻，退出时间按SIGCHLD／finished记录判断。
+
+12静镜头、3连续虚拟右轴转动、Pause／FN、普通继续与菜单退出全部完成。FN焦点恢复只差34毫秒，处于一帧量级，没有补1.8秒失焦壁钟；按既有最大模拟步50毫秒验收，原值保留。普通继续的previous逐字节等于生命周期场final，不重播首次修复；757毫秒SIGTERM／743毫秒继续场退出成立，常规菜单场没有发送SIGTERM。真实中枢默认／2.39米互动图塔灯、节点和A条清楚；近工作坊仍满屏墙、棚内人物过大或裁切，不能称全部建筑品质完成。
+
+临时应用、输入、保活、strace及工具文件已清理，session TracerPid=0、输入轴与按键全0，原两档9b520／73c2一致。正式原包经RemoteOps续传后整包SHA801核对成功；SSH安装调用响应丢失保留unknown，随后只读正常manifest／payload及ro挂载实证ELF5d42已安装，没有重装。交付保活退出0、原包／工具／挂载及临时profile残留已删除，最终原档仍9b520／73c2，无临时或正式native进程，正式游戏未启动；当前没有公开发布。下一批[移动碰撞方案](collision-plan.md)与[方案复核](../reviews/p07-collision-plan.md)已备，不改变本批冻结包。
+
+## 历史断连场与待验记录
 
 源实现`8e3c77b`已推送。冻结原包801da5复制全部payload到独立临时ID，实际正常安装并经Launcher启动，首场自然完成8425帧／generation78，P95/P99=33.4/33.6ms、max240.367ms、maxRSS165048KiB；camera峰18次查询／1770节点／959三角／3558.975µs。240ms最长帧未归因，查询峰值不能用作归因证据。最终camera_totals的blocked=true、眼点与目标约1毫米，说明自动路线终点触发了实际起点受阻fallback；不能据8425帧宣称完整路线镜头安全，移动碰撞与交互站位仍须处理。
 

@@ -1,0 +1,22 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"duration_ms\":143,\"exit_code\":0,\"shell\":{\"name\":\"sh\",\"program\":\"/bin/sh\"},\"stderr\":\"\",\"stderr_truncated\":false,\"stdout\":\" 621295       1 sh -c /tmp/energy-island-camera-delivery-awake 1800; printf \\\"%s\\\\n\\\" \\\"$?\\\" > /tmp/energy-island-camera-delivery-awake.status\\n 621296  621295 /tmp/energy-island-camera-delivery-awake 1800\\n 623201     570 /bin/sh -c ps -eo pid,ppid,args | grep -E 'gizlet.*install|mksquashfs|energy-island-camera-delivery-awake' || true unsquashfs -cat /media/tf1/apps/io.github.jark006.energy-island/payload.sqfs bin/energy-island | sha256sum gizlet list sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\\n 623205  623201 grep -E gizlet.*install|mksquashfs|energy-island-camera-delivery-awake\\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  -\\nio.github.jark006.energy-island\\t0.1.0\\tEnergy Island: Returning Tides\\nio.github.jark006.scrap-storm\\t0.2.0\\tScrap Storm\\nio.github.jark006.3d-bench\\t0.2.0\\t3D Bench\\nio.gizlet.hw-info\\t0.1.0\\tHW Info\\nio.gizlet.element\\t0.1.1\\tElements\\nio.github.gizlet-ports.wiliwili\\t0.1.4-dev.5\\twiliwili\\ndev.workbuddy.neon-rift-v2\\t0.11.3-dev.1\\tNeon Rift V2\\nio.gizlet.exit-hunt\\t0.7.2-dev.23\\tBreaking the Siege\\nio.gizlet.rustcraft\\t1.0.5\\tRustcraft\\n9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\\n73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\\n\",\"stdout_truncated\":false,\"timed_out\":false}"
+    }
+  ],
+  "structuredContent": {
+    "duration_ms": 143,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": " 621295       1 sh -c /tmp/energy-island-camera-delivery-awake 1800; printf \"%s\\n\" \"$?\" > /tmp/energy-island-camera-delivery-awake.status\n 621296  621295 /tmp/energy-island-camera-delivery-awake 1800\n 623201     570 /bin/sh -c ps -eo pid,ppid,args | grep -E 'gizlet.*install|mksquashfs|energy-island-camera-delivery-awake' || true unsquashfs -cat /media/tf1/apps/io.github.jark006.energy-island/payload.sqfs bin/energy-island | sha256sum gizlet list sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n 623205  623201 grep -E gizlet.*install|mksquashfs|energy-island-camera-delivery-awake\n5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  -\nio.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\nio.github.jark006.scrap-storm\t0.2.0\tScrap Storm\nio.github.jark006.3d-bench\t0.2.0\t3D Bench\nio.gizlet.hw-info\t0.1.0\tHW Info\nio.gizlet.element\t0.1.1\tElements\nio.github.gizlet-ports.wiliwili\t0.1.4-dev.5\twiliwili\ndev.workbuddy.neon-rift-v2\t0.11.3-dev.1\tNeon Rift V2\nio.gizlet.exit-hunt\t0.7.2-dev.23\tBreaking the Siege\nio.gizlet.rustcraft\t1.0.5\tRustcraft\n9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "isError": false
+}

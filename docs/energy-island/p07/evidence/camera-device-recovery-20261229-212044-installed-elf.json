@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:21:27Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "unsquashfs -cat /media/tf1/apps/io.github.jark006.energy-island-camera-validation/payload.sqfs bin/energy-island | sha256sum"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.4467557039897656,
+  "stdout": "5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d  -\n",
+  "stderr": ""
+}

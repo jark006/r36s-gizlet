@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-29T21:41:49Z",
+  "transport": "ssh-cat",
+  "source": "/run/gizlet/profile/apps/io.github.jark006.energy-island-camera-validation/island.previous",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/camera-device-recovery-run-20261229-213535-combined-previous.save",
+  "exit_code": 0,
+  "duration_seconds": 0.4072109850094421,
+  "bytes": 1730,
+  "sha256": "12526a83c4a80f0761f1b3ff9ec983a65a8305a75742bc525c748b745cd4d930",
+  "stderr": ""
+}

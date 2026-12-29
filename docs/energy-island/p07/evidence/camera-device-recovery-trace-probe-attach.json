@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T21:32:02Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "nohup /tmp/energy-island-camera-recovery-tools/strace -p 498 -e trace=write,writev,wait4,waitid -s 1024 -ttt -o /tmp/energy-island-camera-recovery-probe.trace > /tmp/energy-island-camera-recovery-probe.trace.stderr 2>&1 < /dev/null &\necho $!"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.3982266019884264,
+  "stdout": "605751\n",
+  "stderr": ""
+}
