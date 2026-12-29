@@ -16,7 +16,7 @@
 | `include/gizlet/` | 公共头文件；总入口 `gizlet.hpp` |
 | `src/` | 实现；内部文件 `font_store.*` 不对外暴露 |
 | `tests/` | 主机测试：`core_test`（纯逻辑）与 `render_test`（真实 raylib 渲染/截图） |
-| `scripts/build.sh` | 编译 `build/host/` 或 `build/aarch64/` 的 `libgizlet-sdk.a` |
+| `scripts/build.sh` | 编译 `build/host/`、`build/aarch64/` 或 `build/web/` 的 `libgizlet-sdk.a` |
 | `scripts/test.sh` | 主机测试 + aarch64 交叉编译检查 |
 | `third_party/raylib/` | raylib 6.0 头文件、arm64 链接库（2.1 MB）与主机测试用 amd64 库 |
 | `third_party/device-input/` | 官方 device-input v2.1.0 源码、C ABI 头文件、spec 与许可证 |
@@ -29,6 +29,7 @@
 cd sdk
 ./scripts/build.sh host      # build/host/libgizlet-sdk.a
 ./scripts/build.sh aarch64   # build/aarch64/libgizlet-sdk.a（定义 GIZLET_DEVICE_BUILD）
+./scripts/build.sh web       # build/web/libgizlet-sdk.a（需要Emscripten与raylib Web库）
 ./scripts/test.sh            # 运行 core_test、render_test 与交叉编译检查
 ```
 
@@ -178,6 +179,6 @@ SDK 自有 `include/`、`src/`、`tests/`、`scripts/` 代码使用 [MIT](LICENS
 
 ## 已知限制
 
-- 暂不包含 WebAssembly / 桌面跨平台打包；主机开发路径以 Linux（X11/Wayland + OpenGL 3.3）验证。
+- 已支持WebAssembly静态库与官方guest输入桥接；应用仍须提供官方ready/active/storage宿主适配与自己的Web打包。完整示例及实际隔离宿主验证见 [能源岛](../games/energy-island/README.md)。Windows/macOS原生打包尚未提供，主机开发以Linux（X11/Wayland + OpenGL 3.3）验证。
 - 字体图集单页 1024×1024；极端字号或大量字符会清空图集并按需重新栅格化。
 - 未封装媒体会话（`GizletMedia*`）、共享下载目录与自定义 Launcher 权限接口，后续可按需扩展。

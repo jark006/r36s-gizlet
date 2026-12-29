@@ -1,0 +1,34 @@
+{
+  "platform": "WSL Linux主机，非R36S性能证据",
+  "metrics": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 50,
+    "frames": 8425,
+    "startup_ms": 425.141,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.4,
+    "max_ms": 36.714,
+    "max_rss_kib": 194760,
+    "peak_draw_calls": 181,
+    "triangles": 19944,
+    "world_digest": "32ef6c947c70b941",
+    "audio_ok": true,
+    "generation": 78,
+    "replay_complete": true,
+    "screenshot_ok": true
+  },
+  "binary_sha256": "dddbdb51542b56a5f0987309f94e5790a5d969be2bd648dc3b95783ee42d0efb",
+  "save_equal_final": true,
+  "final_generation": 78,
+  "previous_generation": 77,
+  "screenshot_requested": false,
+  "scenario": "AUTOPLAY；部分事务API／强制关闭面板，非玩家完整菜单路线",
+  "files": {
+    "host-30-replay.log": "e912c0bab3b68902c90ccc844bf3af85c65aa1a7542bea0cc4af189b1336d828",
+    "host-30-final.save": "55e6638b19978e5bf17b1e808aee240107801c74d2e8d0330ba906c2b2bcf9f2",
+    "host-30-current.save": "55e6638b19978e5bf17b1e808aee240107801c74d2e8d0330ba906c2b2bcf9f2",
+    "host-30-previous.save": "367ea3c69a9eb0a48fe4961d5460a04abc57fd85f30f0ea5cedd44ca154dbbde"
+  }
+}

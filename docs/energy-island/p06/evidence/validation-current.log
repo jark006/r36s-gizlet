@@ -1,0 +1,8 @@
+能源岛自测：1276项检查，0失败；六种主线顺序、事务、供能、输入、恢复与快照。
+资产校验通过：10 项音频、OFL 字体、全出血图标与封面
+/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+sha256 714d12e5fbe57d8211ba2810d6fbbeb75e03e55b2d69673743c8a2bd4d82d57a
+/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl
+sha256 3699e9900bd363db2c2bb63189f9cf4be475c26715a5c3985ca54bf21e41b8d8
+校验通过: io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+校验通过: io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl

@@ -1,0 +1,22 @@
+{
+  "platform": "Chromium /home/jark006/.cache/energy-island-tools/browsers/chromium_headless_shell-1194/chrome-linux/headless_shell",
+  "artifact": "dist/web/game.wasm",
+  "wasm_sha256": "1dbb61c795fde9ebbafcc27a6d840a9a2201b6dceed27050fb24dd559a37746d",
+  "target_fps": 30,
+  "checks": [
+    "普通页真实输入/移动/暂停/笔记/保存/刷新恢复",
+    "隔离宿主/CSP/官方输入/保存消息/iframe重建恢复/失焦恢复",
+    "官方隔离宿主超限主档拒绝保存，显式新档确认才解除",
+    "oversize-main 原始存档保留/保存拒绝/显式新档解除",
+    "oversize-backup 原始存档保留/保存拒绝/显式新档解除",
+    "future-main 原始存档保留/保存拒绝/显式新档解除",
+    "medium-main-valid-backup 原始存档保留/保存拒绝/显式新档解除",
+    "large-future-valid-backup 原始存档保留/保存拒绝/显式新档解除",
+    "future-main-valid-backup 原始存档保留/保存拒绝/显式新档解除",
+    "medium-backup 原始存档保留/保存拒绝/显式新档解除",
+    "read-error 原始存档保留/保存拒绝/显式新档解除",
+    "copy-race 原始存档保留/保存拒绝/显式新档解除",
+    "Web 音频设备初始化与纯键盘手势解锁"
+  ],
+  "errors": []
+}

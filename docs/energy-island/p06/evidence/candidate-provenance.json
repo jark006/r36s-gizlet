@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "base_version": "0.1.0",
+  "target_fps": 30,
+  "official_skill_commit": "662b75076cebcbc89ce2a69692c6822e8fbb6a76",
+  "files": {
+    "games/energy-island/src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "games/energy-island/src/game.cpp": "7d3297a9d6effbfde13f7fb378705ce934894ff85425248fbe6be017c1530854",
+    "games/energy-island/src/main.cpp": "6b16daf76dbdf2a5e83885ffd0d3dd710c1ad1c816f089779bae7af88975a22d",
+    "games/energy-island/src/platform_web.cpp": "1f9ff8a94ca0442009409a82a8595cb1a7c95a3f2a73bd50d17201a29d5ab7f8",
+    "games/energy-island/src/scene.cpp": "4478570f2a885697674e5767916b2bb575693ff17b769bbcd25153d5ca338e44",
+    "games/energy-island/src/self_test.cpp": "9e7972fe81e3ba39d3f0a40281d97eb553089c4aac9da843efb8fb2c59d48fc1",
+    "games/energy-island/src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "games/energy-island/src/game.hpp": "bfd7888e185160d3f5b0968d7e984edb75330a6d923a73cc6e7f0bde2c652a30",
+    "games/energy-island/src/platform_web.hpp": "478b9d59123964aad59df30048af0027878307425f038744f0b7a117e20bb144",
+    "games/energy-island/src/scene.hpp": "a4585185064c203e28cd16dfe05355a7d53a87268bbae2dda309886018ddfefc",
+    "games/energy-island/gizlet.toml": "419646cfc39f8bc6c94f85ee7b789c7e42aab3f5a34878ff16243ee4468135bf",
+    "games/energy-island/scripts/build.sh": "5a56114ba43e73bc9e415bb5a84b7a4495be02a408b83ecfdbda522f24669d86",
+    "games/energy-island/scripts/package-device-test.py": "42a600a4b42456afd2b86f2a8db411437bd67a1500986b96156d94a7f04ace73",
+    "games/energy-island/assets/fonts/fallback.otf": "5cde84fe25b464d73a4aa46f0385b98dc32883b289a54f6709a00c8611065382",
+    "games/energy-island/assets/fonts/font-report.json": "6a6c7d2510ddf92639b75832fa86c5455f544f602201f333a670791d4de117d2",
+    "games/energy-island/packaging/platform-browser-results-current.json": "9cae9e3384493a84db7a376ffae0165ee28d02a99c9cde3aaf449dcdfbd59716",
+    "games/energy-island/build/host/energy-island": "dddbdb51542b56a5f0987309f94e5790a5d969be2bd648dc3b95783ee42d0efb",
+    "games/energy-island/build/aarch64/energy-island": "dec1d6b236074749cb2e8862e08190dffa7ca723f257c79ec131b8b2629e866c",
+    "games/energy-island/dist/web/game.wasm": "1dbb61c795fde9ebbafcc27a6d840a9a2201b6dceed27050fb24dd559a37746d",
+    "games/energy-island/dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl": "714d12e5fbe57d8211ba2810d6fbbeb75e03e55b2d69673743c8a2bd4d82d57a",
+    "games/energy-island/dist/io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl": "3699e9900bd363db2c2bb63189f9cf4be475c26715a5c3985ca54bf21e41b8d8"
+  },
+  "checks": {
+    "rule_assertions": 1276,
+    "rule_failures": 0,
+    "browser_scenarios": 13,
+    "browser_errors": [],
+    "official_errors": 0,
+    "official_warnings": 0
+  },
+  "native_device_status": "离线；当前候选未上传、未安装、未启动；G06未通过"
+}

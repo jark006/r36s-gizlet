@@ -453,7 +453,8 @@ class App
         config.title = game.chinese ? "能源岛：回澜" : "Energy Island: Returning Tides";
         config.width = options.window_width;
         config.height = options.window_height;
-        config.target_fps = gizlet::env_int("ENERGY_ISLAND_TARGET_FPS", 30, 1, 1000);
+        target_fps = gizlet::env_int("ENERGY_ISLAND_TARGET_FPS", 30, 1, 1000);
+        config.target_fps = target_fps;
         if (!display.open(config))
         {
             std::fprintf(stderr, "能源岛：无法打开显示\n");
@@ -769,8 +770,8 @@ class App
     }
     static bool save_enabled(const gizlet::RunOptions &options)
     {
-        return !options.autoplay && (options.persist_saves || web_build() ||
-                                     gizlet::env_flag("ENERGY_ISLAND_TEST_SAVE"));
+        return gizlet::env_flag("ENERGY_ISLAND_TEST_SAVE") ||
+               (!options.autoplay && (options.persist_saves || web_build()));
     }
     void init_audio()
     {
@@ -908,8 +909,9 @@ class App
         }
 #endif
         std::printf(
-            "{\"version\":\"%s\",\"frames\":%d,\"startup_ms\":%.3f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"max_ms\":%.3f,\"max_rss_kib\":%ld,\"peak_draw_calls\":%d,\"triangles\":%d,\"world_digest\":\"%016llx\",\"audio_ok\":%s,\"generation\":%llu,\"replay_complete\":%s,\"screenshot_ok\":%s}\n",
-            ENERGY_ISLAND_VERSION, frame_count, startup_ms, percentile(0.5), percentile(0.95),
+            "{\"version\":\"%s\",\"target_fps\":%d,\"fixed_delta_ms\":%d,\"frames\":%d,\"startup_ms\":%.3f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"max_ms\":%.3f,\"max_rss_kib\":%ld,\"peak_draw_calls\":%d,\"triangles\":%d,\"world_digest\":\"%016llx\",\"audio_ok\":%s,\"generation\":%llu,\"replay_complete\":%s,\"screenshot_ok\":%s}\n",
+            ENERGY_ISLAND_VERSION, target_fps, options.fixed_delta_ms, frame_count,
+            startup_ms, percentile(0.5), percentile(0.95),
             percentile(0.99), maximum_frame_ms, rss_kib, peak_calls, scene.triangles(),
             static_cast<unsigned long long>(scene.world_digest()), audio_ok ? "true" : "false",
             static_cast<unsigned long long>(game.state.generation),
@@ -930,7 +932,7 @@ class App
     std::array<gizlet::Sound, 7> sounds;
     bool replay_enabled{}, was_inactive{}, was_active{true}, logged_active{true}, play_started{},
         audio_attempted{}, audio_ok{}, audio_paused{};
-    int frame_count{}, peak_calls{}, music_index{};
+    int frame_count{}, peak_calls{}, music_index{}, target_fps{30};
     float crossfade{};
     double startup_ms{}, last_save{}, last_attempt{-2}, maximum_frame_ms{};
     std::array<std::uint64_t, 10001> frame_histogram{};
