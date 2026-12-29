@@ -170,6 +170,11 @@ float Game::ground_height(float x, float z) const
     return world_height(state, x, z);
 }
 
+gizlet::Vec3 Game::facing_direction() const
+{
+    return {std::sin(state.facing), 0, -std::cos(state.facing)};
+}
+
 gizlet::Vec3 Game::safe_position(int index) const
 {
     index = std::clamp(index, 0, kPlaceCount - 1);
@@ -678,12 +683,12 @@ Events Game::update(const gizlet::Input &input, float delta)
     { return std::isfinite(value) ? std::clamp(value, -1.0f, 1.0f) : 0; };
     state.camera_yaw = std::remainder(
         state.camera_yaw +
-            (axis(input.look_x) * 1.8f +
+            (-axis(input.look_x) * 1.8f +
              (input.down(gizlet::Button::R1) - input.down(gizlet::Button::L1)) * 1.5f) *
                 dt,
         2 * kPi);
     state.camera_pitch =
-        std::clamp(state.camera_pitch + axis(input.look_y) * 1.2f * dt, 0.315f, 0.96f);
+        std::clamp(state.camera_pitch - axis(input.look_y) * 1.2f * dt, 0.315f, 0.96f);
     state.camera_distance = std::clamp(
         state.camera_distance +
             (input.down(gizlet::Button::R2) - input.down(gizlet::Button::L2)) * 4.0f * dt,

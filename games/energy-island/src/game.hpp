@@ -103,6 +103,7 @@ class Game
     int energy_capacity() const;
     int crafted_quantity() const;
     float maximum_stamina() const;
+    gizlet::Vec3 facing_direction() const;
     float ground_height(float x, float z) const;
     gizlet::Vec3 safe_position(int index) const;
     std::string objective() const;

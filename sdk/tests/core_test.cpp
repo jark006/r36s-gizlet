@@ -168,17 +168,18 @@ TEST(input_samples_and_actions)
     CHECK(device.input().move_y == -0.25f);
     CHECK(device.input().look_x == 0.75f);
 
-    // Start + Select 与 Start + guide 都触发退出。
+    // 退出由菜单决定，Start + Select 与系统guide均不产生游戏退出动作。
     device.apply_sample(sample_with(gizlet::button_bit(gizlet::Button::Start) |
                                     gizlet::button_bit(gizlet::Button::Select)));
-    CHECK(gizlet::action_down(device.input(), gizlet::Action::Quit));
-    CHECK(gizlet::action_pressed(device.input(), gizlet::Action::Quit));
+    CHECK(!gizlet::action_down(device.input(), gizlet::Action::Quit));
+    CHECK(!gizlet::action_pressed(device.input(), gizlet::Action::Quit));
 
     device.apply_sample(sample_with(0, 0));
     sample = sample_with(gizlet::button_bit(gizlet::Button::Start));
     sample.guide = true;
     device.apply_sample(sample);
-    CHECK(gizlet::action_pressed(device.input(), gizlet::Action::Quit));
+    CHECK(!gizlet::action_down(device.input(), gizlet::Action::Quit));
+    CHECK(!gizlet::action_pressed(device.input(), gizlet::Action::Quit));
     CHECK(device.input().guide_pressed);
 
     // 按钮标签遵循默认映射。

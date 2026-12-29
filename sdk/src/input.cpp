@@ -383,8 +383,7 @@ bool action_down(const Input &input, Action action)
     case Action::ShoulderR: return input.down(Button::R1);
     case Action::TriggerL: return input.down(Button::L2);
     case Action::TriggerR: return input.down(Button::R2);
-    case Action::Quit: return input.down(Button::Start) &&
-                               (input.down(Button::Select) || input.guide);
+    case Action::Quit: return false;
     case Action::Count: break;
     }
     return false;
@@ -406,10 +405,7 @@ bool action_pressed(const Input &input, Action action)
     case Action::TriggerL: return input.pressed(Button::L2);
     case Action::TriggerR: return input.pressed(Button::R2);
     case Action::Quit:
-        return (input.down(Button::Start) && input.down(Button::Select) &&
-                (input.pressed(Button::Start) || input.pressed(Button::Select))) ||
-               (input.down(Button::Start) && input.guide &&
-                (input.pressed(Button::Start) || input.guide_pressed));
+        return false;
     case Action::Count: break;
     }
     return false;

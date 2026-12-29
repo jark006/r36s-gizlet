@@ -114,7 +114,7 @@ int main()
 - 由 `gizlet_input_new` 读取 `GIZLET_INPUT_CONFIG`、默认映射与 `GIZLET_SWAP_AB`；不要自己写键位表。
 - **Gizlet OS 交叉构建**（`GIZLET_DEVICE_BUILD`）调用 `gizlet_input_read`，经 evdev 读取掌机按键、摇杆与音量/电源键，并沿用官方 2 秒热插拔扫描的 mtime 缓存避免卡顿。
 - **主机构建**读取 raylib 键盘与手柄后调用 `gizlet_input_resolve`，规则与设备端一致；有手柄时键盘只作文本输入。
-- 语义动作：Confirm=A、Back=B、Pause=Start、Menu=Select、Shoulder=L1/R1、Trigger=L2/R2；退出组合为 `Start + Select` 或 `Start + guide`。方向键 Escape/Tab 等保留键不会被映射。
+- 语义动作：Confirm=A、Back=B、Pause=Start、Menu=Select、Shoulder=L1/R1、Trigger=L2/R2；Quit不绑定任何按键／组合，游戏从常规菜单退出。FN／guide属于系统。方向键 Escape/Tab 等保留键不会被映射。
 - 屏幕按键提示请使用 `InputDevice::button_label` 或 `swap_ab()`，保证与玩家设置一致。
 
 ### 字体与屏幕

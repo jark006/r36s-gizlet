@@ -25,8 +25,8 @@ zh-CN = "store/about.zh-CN.md"
 
 [[controls]]
 button = "dpad"
-action = "D-pad / left stick: move and navigate; right stick: look"
-actions = { zh-CN = "方向键/左摇杆移动与选菜单；右摇杆转镜头" }
+action = "D-pad / left stick: move and navigate; right stick: inverted look"
+actions = { zh-CN = "方向键/左摇杆移动与选菜单；右摇杆双轴反向转镜头" }
 
 [[controls]]
 button = "a"
@@ -60,8 +60,8 @@ actions = { zh-CN = "R1镜头右转或下一标签；R2拉远镜头" }
 
 [[controls]]
 button = "start"
-action = "Pause and resume; hold with Select to quit"
-actions = { zh-CN = "暂停、继续；与 Select 同时按退出" }
+action = "Pause and resume; quit through the pause menu"
+actions = { zh-CN = "暂停、继续；通过暂停菜单退出" }
 
 [[controls]]
 button = "select"

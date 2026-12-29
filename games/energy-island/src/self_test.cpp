@@ -88,6 +88,53 @@ bool game_self_test()
     CHECK(std::abs(initial.state.camera_pitch - 0.38f) < 0.001f);
     CHECK(!initial.encode_snapshot().empty());
 
+    // 双轴反向只作用于右摇杆；肩键、实际移动正面和常规菜单退出保持明确。
+    Game look;
+    look.new_game();
+    gizlet::Input right_stick;
+    right_stick.look_x = right_stick.look_y = 1;
+    const float original_pitch = look.state.camera_pitch;
+    look.update(right_stick, 0.03f);
+    CHECK(look.state.camera_yaw < 0 && look.state.camera_pitch < original_pitch);
+    look.new_game();
+    right_stick.look_x = right_stick.look_y = -1;
+    look.update(right_stick, 0.03f);
+    CHECK(look.state.camera_yaw > 0 && look.state.camera_pitch > original_pitch);
+    look.new_game();
+    look.update(press(gizlet::Button::R1), 0.03f);
+    CHECK(look.state.camera_yaw > 0);
+    for (float yaw : {0.0f, 0.8f, 1.5707963f})
+    {
+        for (const auto movement : {gizlet::Vec3{1, 0, 0}, gizlet::Vec3{-1, 0, 0},
+                                    gizlet::Vec3{0, 0, 1}, gizlet::Vec3{0, 0, -1}})
+        {
+            Game walking;
+            walking.new_game();
+            at_place(walking, 1);
+            walking.state.camera_yaw = yaw;
+            const auto start = walking.state.player;
+            gizlet::Input stick;
+            stick.move_x = movement.x;
+            stick.move_y = movement.z;
+            walking.update(stick, 0.03f);
+            const auto displacement = walking.state.player - start;
+            const auto horizontal = gizlet::normalized(gizlet::Vec3{displacement.x, 0,
+                                                                  displacement.z});
+            CHECK(gizlet::dot(horizontal, walking.facing_direction()) > 0.999f);
+        }
+    }
+    Game exit_menu;
+    exit_menu.new_game();
+    auto combination = press(gizlet::Button::Start);
+    combination.held_mask |= gizlet::button_bit(gizlet::Button::Select);
+    combination.pressed_mask |= gizlet::button_bit(gizlet::Button::Select);
+    combination.guide = combination.guide_pressed = true;
+    exit_menu.update(combination, 0.03f);
+    CHECK(exit_menu.panel == Panel::Pause && !exit_menu.quit_requested);
+    exit_menu.selection = 4;
+    exit_menu.update(press(gizlet::Button::A), 0.03f);
+    CHECK(exit_menu.quit_requested && exit_menu.save_requested);
+
     // 从零背包取得基础材料，六种主线顺序均能到结尾。
     std::array<int, 3> order{2, 3, 4};
     int permutations = 0;

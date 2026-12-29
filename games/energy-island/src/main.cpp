@@ -609,8 +609,7 @@ class App
 #else
         const bool window_closed = display.should_close();
 #endif
-        const bool manual_exit =
-            game.quit_requested || gizlet::action_pressed(controls, gizlet::Action::Quit);
+        const bool manual_exit = game.quit_requested;
         const bool external_exit = stop_requested || window_closed ||
                                    (options.frames > 0 && frame_count + 1 >= options.frames) ||
                                    (replay_enabled && replay.complete());

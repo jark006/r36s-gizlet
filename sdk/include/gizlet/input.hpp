@@ -36,7 +36,7 @@ constexpr std::uint32_t button_bit(Button button)
 }
 
 /* 语义化动作，方便菜单和旧代码使用。Confirm 对应 A，Back 对应 B，Pause 对应 Start，
- * Menu 对应 Select，Quit 为 Start + Select 或 Start + guide。 */
+ * Menu 对应 Select。Quit保留枚举但不绑定按键；退出由常规菜单发出。FN/guide属于系统。 */
 enum class Action {
     Up,
     Down,

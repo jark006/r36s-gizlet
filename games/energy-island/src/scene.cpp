@@ -424,12 +424,13 @@ void Scene::rebuild_world(const Game &game)
 void Scene::draw_character(const Game &game)
 {
     const auto p = game.state.player;
-    const float facing = -game.state.facing;
+    const auto forward = game.facing_direction();
+    const Vec3 right{-forward.z, 0, forward.x};
+    const float facing = std::atan2(-forward.x, -forward.z);
     const float swing = std::sin(game.walk_phase) * 0.45f;
     const auto relative = [&](Vec3 q)
     {
-        return p + Vec3{q.x * std::cos(facing) + q.z * std::sin(facing), q.y,
-                        -q.x * std::sin(facing) + q.z * std::cos(facing)};
+        return p + right * q.x + Vec3{0, q.y, 0} - forward * q.z;
     };
     model(cylinder_, p + Vec3{0, 0.025f, 0}, {0.9f, 0.03f, 0.7f}, gizlet::rgb(0x5b705c));
     model(cube_, relative({0, 0.93f, 0}), {0.5f, 0.64f, 0.3f}, gizlet::rgb(0xd9904c), facing);
@@ -437,6 +438,13 @@ void Scene::draw_character(const Game &game)
           facing);
     model(cube_, relative({0, 1.56f, 0.025f}), {0.42f, 0.16f, 0.42f}, gizlet::rgb(0x344e61),
           facing);
+    model(cube_, relative({0, 1.43f, -0.22f}), {0.08f, 0.10f, 0.07f}, gizlet::rgb(0xe4c1a0),
+          facing);
+    for (float side : {-1.0f, 1.0f})
+    {
+        model(cube_, relative({side * 0.09f, 1.50f, -0.215f}), {0.04f, 0.04f, 0.02f},
+              gizlet::rgb(0x344e61), facing);
+    }
     model(cube_, relative({0, 1.17f, -0.18f}), {0.35f, 0.11f, 0.07f}, gizlet::rgb(0x46a4a2),
           facing);
     model(cube_, relative({0.1f, 1.0f, -0.19f}), {0.09f, 0.32f, 0.06f}, gizlet::rgb(0x46a4a2),

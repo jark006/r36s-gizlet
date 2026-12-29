@@ -12,6 +12,7 @@
 
 - 公共接口位于 `include/gizlet/`，命名空间 `gizlet`；实现位于 `src/`。C++23、4 空格缩进、大括号另起一行、`PascalCase` 类型、`snake_case` 函数与变量、`k` 前缀常量，保持 `-Wall -Wextra -Wpedantic -Werror`。
 - 输入规则必须通过 `third_party/device-input` 的 C ABI 解析，不要在 SDK 或应用中复制键位映射。主机读取 raylib 键盘/手柄后调用 `gizlet_input_resolve`；Gizlet OS 构建调用 `gizlet_input_read`（evdev）。
+- FN／guide为系统专用键；默认Quit动作不绑定任何按键或组合，游戏由常规菜单发出退出命令，保留系统失焦／终止处理。
 - 公共头文件可包含 `<raylib.h>`；内部实现可使用 `rlgl.h`。新增源文件时同步更新 `scripts/build.sh`，新增行为时补充 `tests/`。
 - `GIZLET_DEVICE_BUILD` 下 `Display::close()` 不得调用 raylib 的 `CloseWindow`（Runtime 1 的 raylib 6.0 在 DRM 清理阶段可能触发 SIGBUS）；从 `main` 返回后由进程退出释放 DRM master。
 - 截图使用 `LoadImageFromScreen` + `ExportImage`，并允许绝对路径，避免写入只读包目录。
