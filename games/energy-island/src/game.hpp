@@ -30,6 +30,11 @@ struct State
     bool shelter{}, press{}, ending_seen{};
     bool hints{true}, muted{};
 };
+// 仅用于分件姿势；暂停冻结，不进入权威世界或任何存档。
+struct MotionState
+{
+    float gait{}, sprint{}, tool{}, jump{}, landing{}, tool_phase{};
+};
 enum class Panel
 {
     None,
@@ -116,8 +121,13 @@ class Game
     std::vector<std::string> panel_lines() const;
     std::string encode_snapshot() const;
     LoadStatus restore_snapshot(std::string_view text);
+    bool repair_feedback_pending() const
+    {
+        return repair_pending_;
+    }
 
     State state;
+    MotionState motion;
     bool chinese{true}, has_save{}, save_requested{}, quit_requested{};
     Panel panel{Panel::Title};
     int selection{}, tab{}, page{}, text_scroll{};
@@ -135,6 +145,7 @@ class Game
     void recover();
     void clear_presentation();
     void begin_repair_feedback();
+    void update_motion(float delta, bool moved, bool sprinting, bool landed);
     void show_companion(std::string text);
     std::string companion_place_line(int index) const;
     bool can_craft() const;

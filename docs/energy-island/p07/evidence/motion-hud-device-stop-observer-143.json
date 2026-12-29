@@ -1,0 +1,9 @@
+{
+  "observer_exit_code": 143,
+  "scope": "本机观察器在首次stop已SIGTERM结束并下载current/final后终止，未收齐metrics/Launcher，不计成功场。重测已单独收齐，未移填首次结果。",
+  "initial_current_final_sha256": "f16273816ae39ae3aee291b7929e54da3154db299ff0c444e0aa2d6e36514af2",
+  "initial_sigterm_ms": 692,
+  "initial_raw_calls_retained": "motion-hud-device-calls.jsonl",
+  "initial_save_files": "因随后重测复用了stop文件名，首场快照原字节未单独保留；仅保留当时远端cmp/SHA及调用记录",
+  "retry_current_final_sha256": "79025d4b25453d9bc5b46d6e66218b11ba6ba4ef42e00a545a44f29fe8b57c02"
+}

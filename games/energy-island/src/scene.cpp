@@ -1,4 +1,6 @@
 #include "scene.hpp"
+#include "scene_hud.hpp"
+#include "scene_pose.hpp"
 
 #include "gizlet/color.hpp"
 #include "gizlet/env.hpp"
@@ -110,11 +112,16 @@ void beam(Vertices &vertices, Vec3 begin, Vec3 end, float width, Color color)
     const Vec3 forward = gizlet::normalized(end - begin);
     const Vec3 right = gizlet::normalized(gizlet::cross(forward, {0, 1, 0})) * (width * 0.5f);
     const Vec3 up = gizlet::normalized(gizlet::cross(right, forward)) * (width * 0.5f);
-    quad(vertices, begin - right - up, end - right - up, end + right - up, begin + right - up, color);
-    quad(vertices, begin + right + up, end + right + up, end - right + up, begin - right + up, color);
-    quad(vertices, begin + right - up, end + right - up, end + right + up, begin + right + up, color);
-    quad(vertices, begin - right + up, end - right + up, end - right - up, begin - right - up, color);
-    quad(vertices, begin - right - up, begin + right - up, begin + right + up, begin - right + up, color);
+    quad(vertices, begin - right - up, end - right - up, end + right - up, begin + right - up,
+         color);
+    quad(vertices, begin + right + up, end + right + up, end - right + up, begin - right + up,
+         color);
+    quad(vertices, begin + right - up, end + right - up, end + right + up, begin + right + up,
+         color);
+    quad(vertices, begin - right + up, end - right + up, end - right - up, begin - right - up,
+         color);
+    quad(vertices, begin - right - up, begin + right - up, begin + right + up, begin - right + up,
+         color);
     quad(vertices, end + right - up, end - right - up, end - right + up, end + right + up, color);
 }
 
@@ -575,7 +582,8 @@ void Scene::draw_decor(const Game &game, Vec3 eye, Vec3 shoulder)
         {
             const Vec3 offset = point - decor.position;
             return Vec3{offset.x * cosine - offset.z * sine, offset.y,
-                        offset.x * sine + offset.z * cosine} * (1 / decor.scale);
+                        offset.x * sine + offset.z * cosine} *
+                   (1 / decor.scale);
         };
         const float margin = 0.35f / decor.scale;
         const Vec3 padding{margin, margin, margin};
@@ -594,7 +602,7 @@ void Scene::draw_character(const Game &game)
     const auto forward = game.facing_direction();
     const float yaw = std::atan2(-forward.x, -forward.z);
     const auto root = gizlet::Mat4::translation(game.state.player) * gizlet::Mat4::rotation_y(yaw);
-    const float swing = std::sin(game.walk_phase) * 0.42f;
+    const auto pose = character_pose(game);
     model(cylinder_, game.state.player + Vec3{0, 0.025f, 0}, {0.9f, 0.03f, 0.7f},
           gizlet::rgb(0x5b705c));
     for (const auto &part : lin_.parts())
@@ -605,15 +613,13 @@ void Scene::draw_character(const Game &game)
         {
             const float side = part.name == "left_arm" ? -1.0f : 1.0f;
             pivot = {side * 0.245f, 1.28f, 0};
-            angle = game.collect_progress > 0 || game.repair_flash > 0
-                        ? -0.8f + std::sin((game.collect_progress + game.repair_flash) * 13) * 0.25f
-                        : -side * swing;
+            angle = side < 0 ? pose.left_arm : pose.right_arm;
         }
         else if (part.name == "left_leg" || part.name == "right_leg")
         {
             const float side = part.name == "left_leg" ? -1.0f : 1.0f;
             pivot = {side * 0.108f, 0.83f, 0};
-            angle = side * swing;
+            angle = side < 0 ? pose.left_leg : pose.right_leg;
         }
         const auto transform = root * gizlet::Mat4::translation(pivot) *
                                gizlet::Mat4::rotation_x(angle) *
@@ -634,7 +640,7 @@ void Scene::draw_character(const Game &game)
         {
             const float side = part.name == "left_leg" ? -1.0f : 1.0f;
             pivot = {side * 0.126f, 0.195f, 0};
-            angle = side * swing;
+            angle = side * pose.robot_swing;
         }
         renderer_.draw_mesh(part.mesh, robot_root * gizlet::Mat4::translation(pivot) *
                                            gizlet::Mat4::rotation_x(angle) *
@@ -674,8 +680,7 @@ void Scene::draw_places(const Game &game)
                 const Vec3 pivot = i == 3   ? Vec3{0, 4.6f, -0.25f}
                                    : i == 2 ? Vec3{0, 2.1f, 1.1f}
                                             : Vec3{0, 3, 0};
-                const float angle =
-                    repaired ? (i == 3 ? time * 0.21f : std::sin(time * 0.3f) * 0.12f) : -0.45f;
+                const float angle = facility_rotor_angle(game, i);
                 const auto rotation = i == 3   ? gizlet::Mat4::rotation_z(angle)
                                       : i == 2 ? gizlet::Mat4::rotation_x(angle)
                                                : gizlet::Mat4::rotation_y(angle);
@@ -684,7 +689,8 @@ void Scene::draw_places(const Game &game)
             }
             else if (part.name == "gate")
             {
-                transform = root * gizlet::Mat4::translation({0, repaired ? 1.0f : 0.0f, 0});
+                transform =
+                    root * gizlet::Mat4::translation({0, facility_restore_progress(game, i), 0});
             }
             renderer_.draw_mesh(part.mesh, transform, repaired ? WHITE : gizlet::rgb(0xb4b8b0));
             submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
@@ -722,12 +728,8 @@ void Scene::draw_places(const Game &game)
             model(cube_, p + Vec3{0.3f, 1.9f, 0}, {0.7f, 0.1f, 0.1f}, gizlet::rgb(0x9a714f));
             const float sway = game.state.places[3].repaired ? std::sin(time * 1.4f) * 0.09f : 0;
             const auto hanging = [&](float length)
-            {
-                return p + Vec3{0.5f + std::sin(sway) * length,
-                                1.9f - std::cos(sway) * length, 0};
-            };
-            model(ring_, hanging(0.3f), {0.5f, 0.5f, 0.5f}, record_color,
-                  0, kPi * 0.5f + sway);
+            { return p + Vec3{0.5f + std::sin(sway) * length, 1.9f - std::cos(sway) * length, 0}; };
+            model(ring_, hanging(0.3f), {0.5f, 0.5f, 0.5f}, record_color, 0, kPi * 0.5f + sway);
             model(cylinder_, hanging(0.7f), {0.12f, 0.65f, 0.12f}, record_color, 0, sway);
         }
         else if (i == 2)
@@ -785,8 +787,7 @@ void Scene::draw_activity(const Game &game)
             const float x = -6.4f + phase * (6.8f / 7);
             const float z = 6.1f + std::sin(time * 0.8f + i) * 0.015f;
             quad(vertices, sun + Vec3{x - 0.04f, 0.217f, z + 0.16f},
-                 sun + Vec3{x + 0.04f, 0.217f, z + 0.16f},
-                 sun + Vec3{x + 0.04f, 0.217f, z - 0.16f},
+                 sun + Vec3{x + 0.04f, 0.217f, z + 0.16f}, sun + Vec3{x + 0.04f, 0.217f, z - 0.16f},
                  sun + Vec3{x - 0.04f, 0.217f, z - 0.16f}, gizlet::rgb(0xa5ceca));
         }
     }
@@ -795,20 +796,21 @@ void Scene::draw_activity(const Game &game)
     {
         core.y = game.ground_height(core.x, core.z);
         const bool repaired = game.state.places[5].repaired;
-        const float turn = repaired ? std::sin(time * 0.3f) * 0.12f : -0.45f;
+        const float turn = facility_rotor_angle(game, 5);
         const float cycle = std::fmod(time, 6.0f);
         const float weak_pulse = cycle < 1.2f ? std::sin(cycle * kPi / 1.2f) * 0.2f : 0;
         for (int i = 0; i < 4; ++i)
         {
             const float phase = static_cast<float>(i) * kPi * 0.5f;
-            const float brightness = repaired ? 0.65f + 0.3f * (0.5f + 0.5f * std::cos(time * 0.9f - phase))
-                                              : 0.06f + weak_pulse;
+            const float brightness =
+                repaired ? 0.65f + 0.3f * (0.5f + 0.5f * std::cos(time * 0.9f - phase))
+                         : 0.06f + weak_pulse;
             const float angle = phase + turn;
             box(vertices, core + Vec3{std::sin(angle) * 1.58f, 3.17f, std::cos(angle) * 1.58f},
-                {0.44f, 0.07f, 0.28f}, gizlet::mix(gizlet::rgb(0x344e61), kGold, brightness), angle);
+                {0.44f, 0.07f, 0.28f}, gizlet::mix(gizlet::rgb(0x344e61), kGold, brightness),
+                angle);
         }
-        const float beacon = repaired ? 0.78f + 0.12f * std::sin(time * 0.9f)
-                                      : 0.06f + weak_pulse;
+        const float beacon = repaired ? 0.78f + 0.12f * std::sin(time * 0.9f) : 0.06f + weak_pulse;
         box(vertices, core + Vec3{0, 5.99f, 1.07f}, {0.25f, 0.25f, 0.25f},
             gizlet::mix(gizlet::rgb(0x344e61), kGold, beacon));
     }
@@ -1002,7 +1004,7 @@ void Scene::draw_panel(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &
     }
 }
 
-void Scene::draw_companion_notice(const Game &game, gizlet::Gfx &gfx)
+void Scene::draw_companion_notice(const Game &game, gizlet::Gfx &gfx, const HudRect &bounds)
 {
     if (game.panel != Panel::None || !game.state.hints || game.companion_notice.empty() ||
         game.companion_notice_time <= 0 || game.repair_flash > 0 ||
@@ -1014,12 +1016,14 @@ void Scene::draw_companion_notice(const Game &game, gizlet::Gfx &gfx)
     const auto lines = wrap_text(gfx, game.companion_notice, width - 24, scale);
     const float height = 34 + static_cast<float>(lines.size()) * 22;
     // 留出画面中央给人物与设施，修复／重要通知结束后再呈现砾的完整回应。
-    gfx.rect(18, 108, width, height, gizlet::rgba(24, 49, 61, 224));
-    gfx.rect(18, 108, 3, height, gizlet::rgb(0xa5ceca));
-    gfx.text(30, 115, 0.8f, gizlet::rgb(0xa5ceca), game.chinese ? "砾的观察" : "Li's observation");
+    gfx.rect(bounds.x, bounds.y, width, height, gizlet::rgba(24, 49, 61, 224));
+    gfx.rect(bounds.x, bounds.y, 3, height, gizlet::rgb(0xa5ceca));
+    gfx.text(bounds.x + 12, bounds.y + 7, 0.8f, gizlet::rgb(0xa5ceca),
+             game.chinese ? "砾的观察" : "Li's observation");
     for (std::size_t i = 0; i < lines.size(); ++i)
     {
-        gfx.text(30, 138 + static_cast<float>(i) * 22, scale, kPaper, lines[i]);
+        gfx.text(bounds.x + 12, bounds.y + 30 + static_cast<float>(i) * 22, scale, kPaper,
+                 lines[i]);
     }
 }
 
@@ -1093,9 +1097,8 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
         {
             const float angle = i * 2 * kPi / 24;
             const float radius = (1.3f - game.repair_flash) * 2;
-            const auto p =
-                center +
-                Vec3{std::sin(angle) * radius, 0.4f + game.repair_flash, std::cos(angle) * radius};
+            const auto p = center + Vec3{std::sin(angle) * radius, 0.4f + game.repair_flash,
+                                         std::cos(angle) * radius};
             triangle(sparkles, p + up * 0.12f, p - right * 0.07f - up * 0.05f,
                      p + right * 0.07f - up * 0.05f, kGold);
         }
@@ -1108,14 +1111,77 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     gfx.clear(kInk);
     gfx.draw_target(target_.get(), 0, 0, 640, 480);
     gfx.letterbox(kInk);
+    std::vector<HudRect> landmarks;
+    if (!title && distance_xz(places()[5].position, game.state.player) <= 34)
+    {
+        Vec3 core = places()[5].position;
+        core.y = game.ground_height(core.x, core.z);
+        const auto right = gizlet::normalized(gizlet::cross(shoulder - eye, {0, 1, 0}));
+        const auto up = gizlet::normalized(gizlet::cross(right, shoulder - eye));
+        const auto protect = [&](Vec3 point, float radius)
+        {
+            const auto center = project_to_canvas(point, eye, shoulder, width, height);
+            if (!center)
+            {
+                return;
+            }
+            float horizontal = 12, vertical = 12;
+            if (const auto edge =
+                    project_to_canvas(point + right * radius, eye, shoulder, width, height))
+            {
+                horizontal += std::abs(edge->x - center->x);
+            }
+            if (const auto edge =
+                    project_to_canvas(point + up * radius, eye, shoulder, width, height))
+            {
+                vertical += std::abs(edge->y - center->y);
+            }
+            landmarks.push_back(
+                {center->x - horizontal, center->y - vertical, horizontal * 2, vertical * 2});
+        };
+        protect(core + Vec3{0, 5.99f, 1.07f}, 0.22f);
+        const float turn = facility_rotor_angle(game, 5);
+        for (int i = 0; i < 4; ++i)
+        {
+            const float angle = static_cast<float>(i) * kPi * 0.5f + turn;
+            protect(core + Vec3{std::sin(angle) * 1.58f, 3.17f, std::cos(angle) * 1.58f}, 0.3f);
+        }
+        // 移下的目标栏也要让开人物和砾，不能用另一处遮挡代替塔灯遮挡。
+        protect(game.state.player + Vec3{0, 1.65f, 0}, 0.4f);
+        protect(game.state.player + Vec3{0, 0.45f, 0}, 0.4f);
+        const auto facing = game.facing_direction();
+        const Vec3 companion_right{-facing.z, 0, facing.x};
+        Vec3 companion = game.state.player - facing * 1.1f - companion_right * 0.8f;
+        const float ground = game.ground_height(companion.x, companion.z);
+        companion.y = (ground > 0.2f ? ground : game.state.player.y) + 0.3f;
+        protect(companion, 0.4f);
+    }
+    const bool important_notice = !game.notice.empty() && game.notice_time > 0;
+    const bool landmark_notice =
+        important_notice && game.panel == Panel::None && !landmarks.empty();
+    const auto compact_notice =
+        landmark_notice ? wrap_text(gfx, game.notice, 218, 0.95f) : std::vector<std::string>{};
+    float companion_height = 0;
+    if (game.panel == Panel::None && game.state.hints && !game.companion_notice.empty() &&
+        game.companion_notice_time > 0 && game.repair_flash == 0 && !important_notice)
+    {
+        companion_height =
+            34 + static_cast<float>(wrap_text(gfx, game.companion_notice, 218, 0.9f).size()) * 22;
+    }
+    // 中枢旁的重要通知占用砾栏的侧边位置，保留完整正文与修复优先级。
+    const float side_height =
+        landmark_notice ? static_cast<float>(compact_notice.size()) * 24 + 16 : companion_height;
+    const auto hud =
+        choose_hud_layout(landmarks, side_height, important_notice && !landmark_notice);
     float notice_bottom = 378;
     if (game.panel != Panel::Title)
     {
-        gfx.rect(18, 16, 314, 64, gizlet::rgba(24, 49, 61, 212));
+        gfx.rect(hud.goal.x, hud.goal.y, 314, 64, gizlet::rgba(24, 49, 61, 212));
         const auto goal = wrap_text(gfx, game.objective(), 292);
         for (std::size_t i = 0; i < std::min<std::size_t>(goal.size(), 2); ++i)
         {
-            gfx.text(28, 23 + static_cast<float>(i) * 24, 1, kPaper, goal[i]);
+            gfx.text(hud.goal.x + 10, hud.goal.y + 7 + static_cast<float>(i) * 24, 1, kPaper,
+                     goal[i]);
         }
         int repaired = 0;
         for (int i = 2; i <= 4; ++i)
@@ -1126,8 +1192,8 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
         std::snprintf(summary, sizeof(summary),
                       game.chinese ? "修复 %d/3   余量 %d" : "Restored %d/3  Reserve %d", repaired,
                       game.energy_capacity());
-        gfx.rect(402, 16, 220, 38, gizlet::rgba(24, 49, 61, 212));
-        gfx.text(412, 24, 1, kGold, summary);
+        gfx.rect(hud.summary.x, hud.summary.y, 220, 38, gizlet::rgba(24, 49, 61, 212));
+        gfx.text(hud.summary.x + 10, hud.summary.y + 8, 1, kGold, summary);
         gfx.rect(18, 387, 155, 54, gizlet::rgba(24, 49, 61, 200));
         gfx.text(27, 392, 0.82f, kPaper, game.chinese ? "体力   稳定度" : "Stamina   Stability");
         gfx.rect(28, 416, 60, 7, gizlet::rgb(0x476069));
@@ -1178,20 +1244,33 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
             }
         }
     }
-    draw_companion_notice(game, gfx);
+    draw_companion_notice(game, gfx, hud.companion);
     if (game.panel != Panel::None)
     {
         draw_panel(game, gfx, input);
     }
     if (!game.notice.empty() && game.notice_time > 0)
     {
-        const auto message = wrap_text(gfx, game.notice, 450, 0.95f);
-        const auto count = std::min<std::size_t>(message.size(), 3);
-        const float top = notice_bottom - static_cast<float>(count) * 24 - 16;
-        gfx.rect(82, top, 476, static_cast<float>(count) * 24 + 16, gizlet::rgba(24, 49, 61, 242));
+        const auto message =
+            landmark_notice ? compact_notice : wrap_text(gfx, game.notice, 450, 0.95f);
+        const auto count =
+            landmark_notice ? message.size() : std::min<std::size_t>(message.size(), 3);
+        const float top =
+            landmark_notice ? hud.companion.y : notice_bottom - static_cast<float>(count) * 24 - 16;
+        const float left = landmark_notice ? hud.companion.x : 82;
+        gfx.rect(left, top, landmark_notice ? 242 : 476, static_cast<float>(count) * 24 + 16,
+                 gizlet::rgba(24, 49, 61, 242));
         for (std::size_t i = 0; i < count; ++i)
         {
-            gfx.text_centered(320, top + 8 + static_cast<float>(i) * 24, 0.95f, kGold, message[i]);
+            if (landmark_notice)
+            {
+                gfx.text(left + 12, top + 8 + static_cast<float>(i) * 24, 0.95f, kGold, message[i]);
+            }
+            else
+            {
+                gfx.text_centered(320, top + 8 + static_cast<float>(i) * 24, 0.95f, kGold,
+                                  message[i]);
+            }
         }
     }
     if (debug)

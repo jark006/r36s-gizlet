@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T20:06:22Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nmkdir -p /tmp/energy-island-motion-hud-installed\nmount -t squashfs -o loop,ro /media/tf1/apps/io.github.jark006.energy-island/payload.sqfs /tmp/energy-island-motion-hud-installed\nsha256sum /tmp/energy-island-motion-hud-installed/bin/energy-island\numount /tmp/energy-island-motion-hud-installed\nrmdir /tmp/energy-island-motion-hud-installed"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.4278076519985916,
+  "stdout": "4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /tmp/energy-island-motion-hud-installed/bin/energy-island\n",
+  "stderr": ""
+}

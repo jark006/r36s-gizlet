@@ -1,0 +1,14 @@
+{
+  "wasm_sha256": "a3f58f2caf1dad63c6e93fd5e8da13acaa2179439f802493eeb849b3bb5c8b82",
+  "functional_checks": 13,
+  "control_cases": 3,
+  "slice_cases": 3,
+  "audio_cases": 2,
+  "status": "passed",
+  "initial_dev_test_web_exit": 143,
+  "initial_functional_report_completed": true,
+  "remaining_scripts_retested_individually": true,
+  "audio_output_redirected_in_memory": true,
+  "historical_packaging_report_preserved": true,
+  "listening_verified": false
+}

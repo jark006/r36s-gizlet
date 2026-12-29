@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T19:42:22Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-wind.log"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.3384907940053381,
+  "stdout": " 561573  561567 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-561567/bin/energy-island\nVmRSS:\t  157420 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-561567/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+  "stderr": ""
+}

@@ -191,6 +191,7 @@ int main()
     {
         game.state.facing = static_cast<float>(direction) * 1.57079632679f;
         game.walk_phase = 0.7f;
+        game.motion.gait = 1;
         draws.clear(); scene.submitted_triangles_ = 0;
         scene.draw_character(game);
         assert(draws.size() == 1 + scene.lin_.parts().size() + scene.li_.parts().size());

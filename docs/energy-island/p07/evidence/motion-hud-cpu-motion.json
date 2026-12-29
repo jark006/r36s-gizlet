@@ -1,0 +1,16 @@
+{
+  "scope": "实际Game与纯姿势辅助，不含GPU、音频、实体按键或体验",
+  "rules": {
+    "checks": 292,
+    "facility_workflows": 4,
+    "passed": true
+  },
+  "input_sha256": {
+    "/home/jark006/r36s-gizlet/games/energy-island/src/game.cpp": "2edb5041586def19d0dd808a9e3501702f4aa1d35501e861638309cb34769823",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/game.hpp": "323e7fec09617e9b757803dc40eb1adfcfc929641fe42aec9e3ee83911d90bde",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/scene_pose.hpp": "c74cd027a5b98eb1d338fa375e41accc8ffe8c903f90bf83bfede0e1d8b82853",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "/home/jark006/r36s-gizlet/sdk/src/math3d.cpp": "9cdd1d9d793676f653d475fc16fc54a98c154df5b24fdc4f29f95c74155ce5be"
+  }
+}

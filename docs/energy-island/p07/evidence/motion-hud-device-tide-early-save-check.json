@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T19:46:38Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ncmp /tmp/energy-island-motion-hud-tide.save /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save\nsha256sum /tmp/energy-island-motion-hud-tide.save /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save\nif test -f /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.previous; then sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.previous; fi"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.048802927005454,
+  "stdout": "4eb1751d4c54c8d866eccc9d3ee1385acf5fba4b49ba4c3a27dbcf39c8f2e454  /tmp/energy-island-motion-hud-tide.save\n4eb1751d4c54c8d866eccc9d3ee1385acf5fba4b49ba4c3a27dbcf39c8f2e454  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save\ndfdc666ee5e04d4db04d6b4df6b45d016fd3c3216ace757fc7da019d2c46e433  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.previous\n",
+  "stderr": ""
+}

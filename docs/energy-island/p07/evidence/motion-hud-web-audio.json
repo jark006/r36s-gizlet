@@ -1,0 +1,169 @@
+{
+  "recorded_utc": "2026-12-29T19:36:37.264818+00:00",
+  "scope": "当前已构建Web产物的隔离宿主音频检查；产物改变后重新构建复测",
+  "artifact": "dist/web/game.wasm",
+  "wasm_sha256": "a3f58f2caf1dad63c6e93fd5e8da13acaa2179439f802493eeb849b3bb5c8b82",
+  "script_sha256": "513ccc8b6998e6f53493ea0ac84126cd0a8dfe5071d80d0e73ce0d8d75b55852",
+  "shared_test_script_sha256": "c0bea7b2bb2cb4613133da16cff9caebcc6eafd4f1f0e82291217da00e2d6142",
+  "original_probe_sha256": "2460ad933064b135ae2fb5d6ad19534b90e107bb6dd57c0e733d1402a5d242a8",
+  "browser": "/home/jark006/.cache/energy-island-tools/browsers/chromium_headless_shell-1194/chrome-linux/headless_shell",
+  "browser_args": [
+    "--no-sandbox",
+    "--enable-unsafe-swiftshader"
+  ],
+  "autoplay_policy_override": false,
+  "audio_observer": "现有miniaudio scriptNode旁接Analyser，FFT2048，五次真实时间域采样",
+  "listening_verified": false,
+  "cases": [
+    {
+      "name": "host-keyboard-only",
+      "cold_context": true,
+      "gestures": [
+        "宿主KeyK按下/抬起：新档进入Intro",
+        "宿主KeyK按下/抬起：关闭Intro进入Game"
+      ],
+      "pageerrors": [],
+      "child_url": "http://127.0.0.1:44687/isolated/index.html?debug=1&audio=1&window=640x480",
+      "sandbox": "allow-scripts",
+      "csp": "sandbox allow-scripts; default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:",
+      "local_storage": {
+        "denied": true,
+        "error_name": "SecurityError"
+      },
+      "before_gestures": [],
+      "intro_game_seconds": 0.0,
+      "game_seconds": 0.180099994,
+      "running_contexts": [
+        {
+          "state": "running",
+          "current_time": 0.7082086167800453,
+          "script_node": true
+        }
+      ],
+      "audio_samples": [
+        {
+          "state": "running",
+          "current_time": 1.172607709750567,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.00925037416612895,
+          "peak": 0.019455529749393463
+        },
+        {
+          "state": "running",
+          "current_time": 1.4048072562358276,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.008947171691722058,
+          "peak": 0.019124135375022888
+        },
+        {
+          "state": "running",
+          "current_time": 1.6370068027210884,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.00850428210324266,
+          "peak": 0.021923188120126724
+        },
+        {
+          "state": "running",
+          "current_time": 1.8924263038548752,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.013701909769509007,
+          "peak": 0.035347722470760345
+        },
+        {
+          "state": "running",
+          "current_time": 2.124625850340136,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.01110378730401517,
+          "peak": 0.029346313327550888
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "canvas-then-host-keyboard",
+      "cold_context": true,
+      "gestures": [
+        "真实点击子画面canvas",
+        "真实点击宿主空白恢复宿主键盘焦点",
+        "宿主KeyK按下/抬起：新档进入Intro",
+        "宿主KeyK按下/抬起：关闭Intro进入Game"
+      ],
+      "pageerrors": [],
+      "child_url": "http://127.0.0.1:44687/isolated/index.html?debug=1&audio=1&window=640x480",
+      "sandbox": "allow-scripts",
+      "csp": "sandbox allow-scripts; default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:",
+      "local_storage": {
+        "denied": true,
+        "error_name": "SecurityError"
+      },
+      "before_gestures": [],
+      "after_canvas_click": [],
+      "intro_game_seconds": 0.0,
+      "game_seconds": 0.231999993,
+      "running_contexts": [
+        {
+          "state": "running",
+          "current_time": 0.615328798185941,
+          "script_node": true
+        }
+      ],
+      "audio_samples": [
+        {
+          "state": "running",
+          "current_time": 1.0565079365079366,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.01007583897132005,
+          "peak": 0.01994175836443901
+        },
+        {
+          "state": "running",
+          "current_time": 1.2887074829931973,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.00916572493508359,
+          "peak": 0.018844828009605408
+        },
+        {
+          "state": "running",
+          "current_time": 1.5209070294784581,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.008922975937203929,
+          "peak": 0.019150886684656143
+        },
+        {
+          "state": "running",
+          "current_time": 1.7298866213151927,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.008307400528378054,
+          "peak": 0.021514693275094032
+        },
+        {
+          "state": "running",
+          "current_time": 1.9620861678004535,
+          "sample_count": 2048,
+          "finite": true,
+          "rms": 0.012726214581701117,
+          "peak": 0.03578108176589012
+        }
+      ],
+      "status": "passed"
+    }
+  ],
+  "status": "passed",
+  "host_html_sha256": "81ad4512c68091aa602946946466a97851167f3ec7dd31a9ba22432c1d709137",
+  "browser_version": "141.0.7390.37",
+  "browser_audio_flags": [
+    "/home/jark006/.cache/energy-island-tools/browsers/chromium_headless_shell-1194/chrome-linux/headless_shell",
+    "--headless",
+    "--mute-audio",
+    "--ozone-platform=headless"
+  ]
+}

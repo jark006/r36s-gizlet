@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T19:33:35Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /tmp/energy-island-motion-hud-bundle.gzl"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.2229319230100373,
+  "stdout": "649de3c61d1050034f199b31991a56952958b984c1d4a53893d45b010b9aec43  /tmp/energy-island-motion-hud-bundle.gzl\n",
+  "stderr": ""
+}

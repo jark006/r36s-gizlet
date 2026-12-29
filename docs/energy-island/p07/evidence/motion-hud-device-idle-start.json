@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T19:47:14Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nrm -f /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.previous\nrm -f /tmp/energy-island-motion-hud-idle.log /tmp/energy-island-motion-hud-idle.save /tmp/energy-island-motion-hud-idle.png\nprintf \"%s\\n\" idle > /tmp/energy-island-motion-hud-case\nchmod 644 /tmp/energy-island-motion-hud-case\ngizlet start io.github.jark006.energy-island-validation"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.1286383459955687,
+  "stdout": "the launcher hands the screen to io.github.jark006.energy-island-validation\n",
+  "stderr": ""
+}

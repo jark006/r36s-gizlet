@@ -1,0 +1,16 @@
+{
+  "events": "1 305 1 100\n1 305 0 800\n",
+  "result": {
+    "utc": "2026-12-29T19:52:53Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.0660584500001278,
+    "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=690\n",
+    "stderr": ""
+  },
+  "terminated_after_input": true
+}

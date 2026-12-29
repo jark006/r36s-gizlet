@@ -1,0 +1,4916 @@
+{
+  "source_sha256": "99214a3445a692314eafd7e23b220ad496f1a4cf44c023589d2fd28b401edffc",
+  "elf_sha256": "4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11",
+  "bundle_sha256": "649de3c61d1050034f199b31991a56952958b984c1d4a53893d45b010b9aec43",
+  "cases": {
+    "replay": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 50,
+        "frames": 8425,
+        "startup_ms": 1768.119,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.5,
+        "max_ms": 135.252,
+        "max_rss_kib": 159724,
+        "peak_draw_calls": 124,
+        "triangles": 20208,
+        "peak_submitted_triangles": 95472,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "0b133608d6cc3ac7",
+        "audio_ok": true,
+        "generation": 78,
+        "replay_complete": true,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+        "bytes": 1789,
+        "generation": 78,
+        "fnv_verified": true,
+        "player": [
+          -0.00819153991,
+          10.7153139,
+          -41.3991165,
+          0.0136316409,
+          0.0,
+          0.379999995,
+          7.0,
+          22.3999939,
+          100.0,
+          421.220673
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 1,
+          "stone": 0,
+          "crystal": 0,
+          "brace": 1,
+          "wire": 0
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "4",
+          "memory_seed",
+          "memory_chime",
+          "memory_tide",
+          "memory_home"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "1"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 6,
+        "warning": 3,
+        "ambient": 18,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 0.371,
+          "z": 10.212,
+          "target_kind": 1,
+          "target_index": 3
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.295,
+          "z": 13.649,
+          "target_kind": 1,
+          "target_index": 6
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.584,
+          "z": 5.031,
+          "target_kind": 1,
+          "target_index": 13
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.366,
+          "z": 8.774,
+          "target_kind": 1,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.064,
+          "z": -2.332,
+          "target_kind": 1,
+          "target_index": 14
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -11.586,
+          "z": 4.439,
+          "target_kind": 1,
+          "target_index": 15
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -2.768,
+          "z": -2.155,
+          "target_kind": 1,
+          "target_index": 43
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.361,
+          "z": -5.537,
+          "target_kind": 1,
+          "target_index": 44
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 5.915,
+          "z": 11.275,
+          "target_kind": 1,
+          "target_index": 34
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 10.222,
+          "z": 1.274,
+          "target_kind": 1,
+          "target_index": 24
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 6.508,
+          "z": 4.293,
+          "target_kind": 1,
+          "target_index": 33
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 12.205,
+          "z": 5.071,
+          "target_kind": 1,
+          "target_index": 35
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.51,
+          "z": -2.168,
+          "target_kind": 1,
+          "target_index": 23
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -10.496,
+          "z": -3.906,
+          "target_kind": 1,
+          "target_index": 16
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 2.87,
+          "z": -11.327,
+          "target_kind": 1,
+          "target_index": 46
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -1.105,
+          "z": 17.794,
+          "target_kind": 1,
+          "target_index": 7
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.612,
+          "z": 9.409,
+          "target_kind": 1,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 1.21,
+          "z": 14.117,
+          "target_kind": 1,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.937,
+          "z": 3.773,
+          "target_kind": 1,
+          "target_index": 13
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -11.428,
+          "z": 4.047,
+          "target_kind": 1,
+          "target_index": 15
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.774,
+          "z": -2.629,
+          "target_kind": 1,
+          "target_index": 14
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.671,
+          "z": -5.239,
+          "target_kind": 1,
+          "target_index": 44
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 6.664,
+          "z": 3.761,
+          "target_kind": 1,
+          "target_index": 33
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 1.009,
+          "z": 9.278,
+          "target_kind": 1,
+          "target_index": 3
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -6.307,
+          "z": 13.607,
+          "target_kind": 1,
+          "target_index": 6
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.802,
+          "z": 9.047,
+          "target_kind": 1,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 5.784,
+          "z": 11.63,
+          "target_kind": 1,
+          "target_index": 34
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 10.173,
+          "z": 1.244,
+          "target_kind": 1,
+          "target_index": 24
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 1.347,
+          "z": 14.005,
+          "target_kind": 1,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.92,
+          "z": -2.204,
+          "target_kind": 1,
+          "target_index": 23
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -5.689,
+          "z": -2.743,
+          "target_kind": 1,
+          "target_index": 14
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 3.745,
+          "z": -5.369,
+          "target_kind": 1,
+          "target_index": 44
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -3.768,
+          "z": -14.355,
+          "target_kind": 1,
+          "target_index": 47
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 6.524,
+          "z": 4.012,
+          "target_kind": 1,
+          "target_index": 33
+        }
+      ],
+      "previous": {
+        "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7",
+        "bytes": 1775,
+        "generation": 77,
+        "fnv_verified": true,
+        "player": [
+          -0.0610807166,
+          10.750021,
+          -37.5194855,
+          0.01363168,
+          0.0,
+          0.379999995,
+          7.0,
+          9.0,
+          100.0,
+          420.070953
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 1,
+          "stone": 0,
+          "crystal": 0,
+          "brace": 1,
+          "wire": 0
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "4",
+          "memory_seed",
+          "memory_chime",
+          "memory_tide",
+          "memory_home"
+        ],
+        "upgrades": [
+          "1",
+          "1"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "utc": "2026-12-29T19:34:48Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-replay.log"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.1831042419944424,
+          "stdout": "2026-12-29T19:34:52Z\n 559191  559183 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\nVmHWM:\t  157468 kB\nVmRSS:\t  157468 kB\nThreads:\t6\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\n300000000\nMemTotal:         975636 kB\nMemFree:          291480 kB\nMemAvailable:     616676 kB\nBuffers:           25644 kB\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.295,\"z\":13.649,\"target_kind\":1,\"target_index\":6}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.584,\"z\":5.031,\"target_kind\":1,\"target_index\":13}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.366,\"z\":8.774,\"target_kind\":1,\"target_index\":4}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.064,\"z\":-2.332,\"target_kind\":1,\"target_index\":14}\n",
+          "stderr": ""
+        },
+        {
+          "utc": "2026-12-29T19:36:05Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-replay.log"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.1931344929907937,
+          "stdout": "2026-12-29T19:36:09Z\n 559191  559183 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\nVmHWM:\t  159904 kB\nVmRSS:\t  159904 kB\nThreads:\t6\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\n480000000\nMemTotal:         975636 kB\nMemFree:          292980 kB\nMemAvailable:     618300 kB\nBuffers:           25760 kB\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":2.870,\"z\":-11.327,\"target_kind\":1,\"target_index\":46}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-1.105,\"z\":17.794,\"target_kind\":1,\"target_index\":7}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-5.612,\"z\":9.409,\"target_kind\":1,\"target_index\":4}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":1.210,\"z\":14.117,\"target_kind\":1,\"target_index\":5}\n",
+          "stderr": ""
+        },
+        {
+          "utc": "2026-12-29T19:37:29Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-replay.log"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.266037517998484,
+          "stdout": "2026-12-29T19:37:33Z\n 559191  559183 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\nVmHWM:\t  160064 kB\nVmRSS:\t  160064 kB\nThreads:\t6\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\n200000000\nMemTotal:         975636 kB\nMemFree:          280388 kB\nMemAvailable:     607912 kB\nBuffers:           25900 kB\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":10.173,\"z\":1.244,\"target_kind\":1,\"target_index\":24}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":1.347,\"z\":14.005,\"target_kind\":1,\"target_index\":5}\n{\"event\":\"feedback\",\"frame\":5086,\"game_seconds\":254.361,\"repair_started\":true,\"repair_place\":4,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":5137,\"game_seconds\":256.911,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n",
+          "stderr": ""
+        },
+        {
+          "utc": "2026-12-29T19:38:32Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-replay.log"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.150432425987674,
+          "stdout": "2026-12-29T19:38:36Z\n 559191  559183 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\nVmHWM:\t  160068 kB\nVmRSS:\t  160068 kB\nThreads:\t6\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-559183/bin/energy-island\n300000000\nMemTotal:         975636 kB\nMemFree:          281520 kB\nMemAvailable:     609152 kB\nBuffers:           26008 kB\n{\"event\":\"feedback\",\"frame\":6750,\"game_seconds\":337.541,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"feedback\",\"frame\":6801,\"game_seconds\":340.090,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"feedback\",\"frame\":7129,\"game_seconds\":356.486,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":7140,\"game_seconds\":357.036,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":true,\"ambient_place\":-1}\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "wind-early-retry": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 188,
+        "startup_ms": 1773.993,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 136.0,
+        "max_ms": 278.009,
+        "max_rss_kib": 160844,
+        "peak_draw_calls": 110,
+        "triangles": 19384,
+        "peak_submitted_triangles": 89188,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "a6f2b3e863b502f7",
+        "audio_ok": true,
+        "generation": 1,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "421c15cb7e425da8e3cb1a0331fdf13bc91bdacaecd5a6fee0b87a9163d7db8f",
+        "bytes": 1710,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          2.77662897
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 97,
+          "stone": 96,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 1,
+        "warning": 0,
+        "ambient": 1,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": 38.0,
+          "z": -24.0,
+          "target_kind": 2,
+          "target_index": 3
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": 38.0,
+          "z": -24.0,
+          "target_kind": 2,
+          "target_index": 3
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": 38.0,
+          "z": -24.0,
+          "target_kind": 2,
+          "target_index": 3
+        }
+      ],
+      "previous": {
+        "sha256": "4111cf795202fe93d383dc8d0a963ae0491a2c7dfa00436e1310f0d8745d3219",
+        "bytes": 1710,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          2.40990925
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 97,
+          "stone": 96,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "sigterm": {
+        "utc": "2026-12-29T19:42:27Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 5.121636963012861,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=813\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:42:22Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-wind.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.3384907940053381,
+        "stdout": " 561573  561567 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-561567/bin/energy-island\nVmRSS:\t  157420 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-561567/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 150\n",
+        "result": {
+          "utc": "2026-12-29T19:42:27Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 5.121636963012861,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=813\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "wind-continue": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 106,
+        "startup_ms": 1741.384,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 108.9,
+        "max_ms": 391.62,
+        "max_rss_kib": 158224,
+        "peak_draw_calls": 109,
+        "triangles": 19384,
+        "peak_submitted_triangles": 89164,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "a6f2b3e863b502f7",
+        "audio_ok": true,
+        "generation": 1,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "27f135c99ae62c051abe58d05bf89ecfc745c309f5860d09487864921e1354d7",
+        "bytes": 1710,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          3.76025844
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 97,
+          "stone": 96,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 1,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "421c15cb7e425da8e3cb1a0331fdf13bc91bdacaecd5a6fee0b87a9163d7db8f",
+        "bytes": 1710,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          2.77662897
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 97,
+          "stone": 96,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "sigterm": {
+        "utc": "2026-12-29T19:46:19Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.3578788610029733,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=929\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:46:17Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-wind-continue.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.3537865310063353,
+        "stdout": " 563233  563227 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-563227/bin/energy-island\nVmRSS:\t  157400 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-563227/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 800\n",
+        "result": {
+          "utc": "2026-12-29T19:46:19Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 2.3578788610029733,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=929\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      },
+      "ordinary_load_previous_equals_source_final": true
+    },
+    "tide-early": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 202,
+        "startup_ms": 1762.647,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 73.1,
+        "max_ms": 404.457,
+        "max_rss_kib": 160828,
+        "peak_draw_calls": 89,
+        "triangles": 19224,
+        "peak_submitted_triangles": 75940,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "131d7a1751998cae",
+        "audio_ok": true,
+        "generation": 1,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "4eb1751d4c54c8d866eccc9d3ee1385acf5fba4b49ba4c3a27dbcf39c8f2e454",
+        "bytes": 1705,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          26.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          3.24853802
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 98,
+          "stone": 95,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 1,
+        "warning": 0,
+        "ambient": 1,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": 38.0,
+          "z": 26.0,
+          "target_kind": 2,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": 38.0,
+          "z": 26.0,
+          "target_kind": 2,
+          "target_index": 4
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": 38.0,
+          "z": 26.0,
+          "target_kind": 2,
+          "target_index": 4
+        }
+      ],
+      "previous": {
+        "sha256": "dfdc666ee5e04d4db04d6b4df6b45d016fd3c3216ace757fc7da019d2c46e433",
+        "bytes": 1704,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          26.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          2.84853315
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 98,
+          "stone": 95,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "sigterm": {
+        "utc": "2026-12-29T19:46:37Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 5.817221816992969,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=925\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:46:32Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-tide.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.307933834992582,
+        "stdout": " 563559  563551 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-563551/bin/energy-island\nVmRSS:\t  157416 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-563551/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 150\n",
+        "result": {
+          "utc": "2026-12-29T19:46:37Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 5.817221816992969,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=925\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "tide-continue": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 103,
+        "startup_ms": 1741.585,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 83.7,
+        "max_ms": 259.986,
+        "max_rss_kib": 158376,
+        "peak_draw_calls": 88,
+        "triangles": 19224,
+        "peak_submitted_triangles": 72652,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "131d7a1751998cae",
+        "audio_ok": true,
+        "generation": 1,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "657685346bfb505e6b5b09823ddabebae39b3baddfae767e188bbf6ca83beee6",
+        "bytes": 1704,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          26.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          4.24754763
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 98,
+          "stone": 95,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 1,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "4eb1751d4c54c8d866eccc9d3ee1385acf5fba4b49ba4c3a27dbcf39c8f2e454",
+        "bytes": 1705,
+        "generation": 1,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          26.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          3.24853802
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 98,
+          "stone": 95,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 98
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "sigterm": {
+        "utc": "2026-12-29T19:46:53Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.4609060759976273,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=759\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:46:50Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-tide-continue.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.26541981800983194,
+        "stdout": " 563933  563927 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-563927/bin/energy-island\nVmRSS:\t  157388 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-563927/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 800\n",
+        "result": {
+          "utc": "2026-12-29T19:46:53Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 2.4609060759976273,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=759\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      },
+      "ordinary_load_previous_equals_source_final": true
+    },
+    "idle": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 84,
+        "startup_ms": 1825.226,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 242.5,
+        "max_ms": 242.471,
+        "max_rss_kib": 158488,
+        "peak_draw_calls": 100,
+        "triangles": 18804,
+        "peak_submitted_triangles": 72944,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "b55b2a8cbb2eb67463c0e2302161af2f557d2328695284dfafe8659a0b1393db",
+        "bytes": 1708,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          2.01219964,
+          6.0,
+          0.0,
+          0.0,
+          0.379999995,
+          4.0,
+          100.0,
+          100.0,
+          2.77325296
+        ],
+        "player_ids": [
+          "meadow_camp",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "utc": "2026-12-29T19:47:20Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '0 0 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 1.308512903007795,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=701\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:47:19Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-idle.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.33191231000819243,
+        "stdout": " 564368  564362 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-564362/bin/energy-island\nVmRSS:\t  157416 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-564362/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "0 0 0 150\n",
+        "result": {
+          "utc": "2026-12-29T19:47:20Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '0 0 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.308512903007795,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=701\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "walk": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 98,
+        "startup_ms": 1822.572,
+        "p50_ms": 33.4,
+        "p95_ms": 34.0,
+        "p99_ms": 242.4,
+        "max_ms": 242.358,
+        "max_rss_kib": 157944,
+        "peak_draw_calls": 100,
+        "triangles": 18804,
+        "peak_submitted_triangles": 72944,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "2e5f0b604bd74a3bc4bacf1533c7dcc00238d146f4ac895ed77171c65676b705",
+        "bytes": 1725,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          2.01211238,
+          8.02958679,
+          3.14159274,
+          0.0,
+          0.379999995,
+          4.0,
+          100.0,
+          100.0,
+          3.24868989
+        ],
+        "player_ids": [
+          "meadow_camp",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "utc": "2026-12-29T19:47:34Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '3 1 32767 600\n3 1 0 0\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.367952618005802,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=930\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:47:32Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-walk.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.31784263301233295,
+        "stdout": " 564683  564677 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-564677/bin/energy-island\nVmRSS:\t  156984 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-564677/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "3 1 32767 600\n3 1 0 0\n",
+        "result": {
+          "utc": "2026-12-29T19:47:34Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '3 1 32767 600\n3 1 0 0\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 2.367952618005802,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=930\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "sprint": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 95,
+        "startup_ms": 1791.766,
+        "p50_ms": 33.4,
+        "p95_ms": 33.7,
+        "p99_ms": 236.4,
+        "max_ms": 236.394,
+        "max_rss_kib": 157980,
+        "peak_draw_calls": 100,
+        "triangles": 18804,
+        "peak_submitted_triangles": 72944,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "b0ebeebe38cd94a12aecb8be4baf04d00e46ea211b48079c46bf311cdc260d40",
+        "bytes": 1730,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          2.0089314,
+          9.00071335,
+          3.14159274,
+          0.0,
+          0.379999995,
+          4.0,
+          91.9971313,
+          100.0,
+          3.13909268
+        ],
+        "player_ids": [
+          "meadow_camp",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 0.0,
+          "z": 6.167,
+          "target_kind": 2,
+          "target_index": 1
+        }
+      ],
+      "sigterm": {
+        "utc": "2026-12-29T19:47:48Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 304 1 0\n3 1 32767 600\n3 1 0 0\n1 304 0 0\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 1.8823294439935125,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=813\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:47:46Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-sprint.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.3338873320026323,
+        "stdout": " 565004  564998 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-564998/bin/energy-island\nVmRSS:\t  156972 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-564998/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 304 1 0\n3 1 32767 600\n3 1 0 0\n1 304 0 0\n",
+        "result": {
+          "utc": "2026-12-29T19:47:48Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 304 1 0\n3 1 32767 600\n3 1 0 0\n1 304 0 0\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.8823294439935125,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=813\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "stop": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 119,
+        "startup_ms": 1783.47,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 44.7,
+        "max_ms": 271.624,
+        "max_rss_kib": 158364,
+        "peak_draw_calls": 100,
+        "triangles": 18804,
+        "peak_submitted_triangles": 72944,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "79025d4b25453d9bc5b46d6e66218b11ba6ba4ef42e00a545a44f29fe8b57c02",
+        "bytes": 1726,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          2.01219964,
+          7.92010498,
+          3.14159274,
+          0.0,
+          0.379999995,
+          4.0,
+          100.0,
+          100.0,
+          3.94585609
+        ],
+        "player_ids": [
+          "meadow_camp",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "utc": "2026-12-29T19:48:55Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '3 1 32767 600\n3 1 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.762682421991485,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=757\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:48:52Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-stop.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.39527132399962284,
+        "stdout": " 565877  565871 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-565871/bin/energy-island\nVmRSS:\t  157400 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-565871/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "3 1 32767 600\n3 1 0 800\n",
+        "result": {
+          "utc": "2026-12-29T19:48:55Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '3 1 32767 600\n3 1 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 2.762682421991485,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=757\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "hop": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 86,
+        "startup_ms": 1800.788,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 253.0,
+        "max_ms": 252.926,
+        "max_rss_kib": 158228,
+        "peak_draw_calls": 100,
+        "triangles": 18804,
+        "peak_submitted_triangles": 72944,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "797b8da48dc103dc7fc1dca0e1651616dcc9e2691449df6a6f28a173825dd165",
+        "bytes": 1715,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          2.73444819,
+          6.0,
+          0.0,
+          0.0,
+          0.379999995,
+          4.0,
+          92.1975174,
+          100.0,
+          2.83528519
+        ],
+        "player_ids": [
+          "meadow_camp",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            1,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 64,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": 0.0,
+          "z": 6.0,
+          "target_kind": 2,
+          "target_index": 1
+        }
+      ],
+      "sigterm": {
+        "utc": "2026-12-29T19:49:07Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 307 1 100\n1 307 0 100\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 1.7068247130082455,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=867\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:49:05Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-hop.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.3148952960036695,
+        "stdout": " 566195  566187 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-566187/bin/energy-island\nVmRSS:\t  157360 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-566187/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 307 1 100\n1 307 0 100\n",
+        "result": {
+          "utc": "2026-12-29T19:49:07Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 307 1 100\n1 307 0 100\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.7068247130082455,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=867\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "collect": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 103,
+        "startup_ms": 1795.327,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 45.7,
+        "max_ms": 274.287,
+        "max_rss_kib": 158344,
+        "peak_draw_calls": 68,
+        "triangles": 18804,
+        "peak_submitted_triangles": 61248,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "29a97eb596038edb",
+        "audio_ok": true,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "0dca3473fc7588bf0e9e4ba443f99f250e378ff8696b347d71510e02876d77ca",
+        "bytes": 1722,
+        "generation": 0,
+        "fnv_verified": true,
+        "player": [
+          -16.0,
+          2.30099225,
+          35.2999992,
+          0.0,
+          0.0,
+          0.379999995,
+          4.0,
+          100.0,
+          100.0,
+          3.4126811
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 100,
+          "stone": 100,
+          "crystal": 100,
+          "brace": 100,
+          "wire": 100
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            0,
+            0,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 0,
+          "x": -16.0,
+          "z": 35.3,
+          "target_kind": 1,
+          "target_index": 0
+        }
+      ],
+      "sigterm": {
+        "utc": "2026-12-29T19:49:23Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 500\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.0446004810073646,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=751\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:49:21Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-collect.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.5402564139949391,
+        "stdout": " 566517  566511 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-566511/bin/energy-island\nVmRSS:\t  157416 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-566511/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 500\n",
+        "result": {
+          "utc": "2026-12-29T19:49:23Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 500\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 2.0446004810073646,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=751\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "beacon": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 91,
+        "startup_ms": 1821.715,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 254.4,
+        "max_ms": 254.348,
+        "max_rss_kib": 158248,
+        "peak_draw_calls": 88,
+        "triangles": 20136,
+        "peak_submitted_triangles": 77936,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 4,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "eca5f75b4c276ce30f946ebc78e2f645089ef14ea1f8b52fefe5b328dc0f2780",
+        "bytes": 1714,
+        "generation": 4,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.7583237,
+          -36.5,
+          0.0,
+          0.0,
+          0.314999998,
+          10.0,
+          100.0,
+          100.0,
+          3.00109982
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "sigterm": {
+        "utc": "2026-12-29T19:49:43Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '0 0 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 1.5340703149995534,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=696\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:49:42Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-beacon.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.34273540700087324,
+        "stdout": " 566862  566856 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-566856/bin/energy-island\nVmRSS:\t  157416 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-566856/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "0 0 0 150\n",
+        "result": {
+          "utc": "2026-12-29T19:49:43Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '0 0 0 150\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.5340703149995534,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=696\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "garden-lifecycle": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 635,
+        "startup_ms": 1821.856,
+        "p50_ms": 33.4,
+        "p95_ms": 33.5,
+        "p99_ms": 40.1,
+        "max_ms": 321.378,
+        "max_rss_kib": 164876,
+        "peak_draw_calls": 109,
+        "triangles": 19068,
+        "peak_submitted_triangles": 93432,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "03f4887ccff9fb37",
+        "audio_ok": true,
+        "generation": 2,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "774475bcf5b6a084be819ff9a917439d3cde77a5c90b1e3973ec50f23a41ad79",
+        "bytes": 1723,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21888244,
+          -2.63430619,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          8.36124325
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 1,
+        "warning": 0,
+        "ambient": 3,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [
+        {
+          "event": "focus",
+          "active": false,
+          "game_seconds": 7.328
+        },
+        {
+          "event": "focus",
+          "active": true,
+          "game_seconds": 7.361
+        }
+      ],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 8192,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 2,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -10.0,
+          "target_kind": 2,
+          "target_index": 2
+        },
+        {
+          "event": "input",
+          "buttons": 4096,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 512,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 13,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 13,
+          "panel_after": 3,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 3,
+          "panel_after": 0,
+          "x": -36.0,
+          "z": -2.634,
+          "target_kind": 0,
+          "target_index": -1
+        }
+      ],
+      "previous": {
+        "sha256": "c675cc5854bbbd6f3a02e66b9181a9c6942146ae57c841f0baf800168f0d93e7",
+        "bytes": 1723,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21888244,
+          -2.63430619,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          7.32788944
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "sigterm": {
+        "utc": "2026-12-29T19:51:09Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 304 1 100\n1 304 0 100\n1 315 1 100\n1 315 0 1500\n1 304 1 100\n1 304 0 1600\n1 305 1 100\n1 305 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 180\n1 304 1 100\n1 304 0 180\n3 1 32767 2300\n3 1 0 150\n1 316 1 100\n1 316 0 1800\n1 545 1 100\n1 545 0 500\n1 304 1 100\n1 304 0 500\n1 314 1 100\n1 314 0 180\n1 311 1 100\n1 311 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 1000\n1 304 1 100\n1 304 0 180\n1 304 1 100\n1 304 0 180\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 15.554445371002657,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=754\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:50:49Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-garden.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.36947532699559815,
+        "stdout": " 567465  567459 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-567459/bin/energy-island\nVmRSS:\t  157396 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-567459/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 304 1 100\n1 304 0 100\n1 315 1 100\n1 315 0 1500\n1 304 1 100\n1 304 0 1600\n1 305 1 100\n1 305 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 180\n1 304 1 100\n1 304 0 180\n3 1 32767 2300\n3 1 0 150\n1 316 1 100\n1 316 0 1800\n1 545 1 100\n1 545 0 500\n1 304 1 100\n1 304 0 500\n1 314 1 100\n1 314 0 180\n1 311 1 100\n1 311 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 1000\n1 304 1 100\n1 304 0 180\n1 304 1 100\n1 304 0 180\n",
+        "result": {
+          "utc": "2026-12-29T19:51:09Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 304 1 100\n1 304 0 100\n1 315 1 100\n1 315 0 1500\n1 304 1 100\n1 304 0 1600\n1 305 1 100\n1 305 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 180\n1 304 1 100\n1 304 0 180\n3 1 32767 2300\n3 1 0 150\n1 316 1 100\n1 316 0 1800\n1 545 1 100\n1 545 0 500\n1 304 1 100\n1 304 0 500\n1 314 1 100\n1 314 0 180\n1 311 1 100\n1 311 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 1000\n1 304 1 100\n1 304 0 180\n1 304 1 100\n1 304 0 180\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 15.554445371002657,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=754\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      }
+    },
+    "garden-continue": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 105,
+        "startup_ms": 1792.244,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 93.0,
+        "max_ms": 309.058,
+        "max_rss_kib": 158344,
+        "peak_draw_calls": 106,
+        "triangles": 19068,
+        "peak_submitted_triangles": 89408,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "03f4887ccff9fb37",
+        "audio_ok": true,
+        "generation": 2,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "6d00fc249a2fe34fcf1ad440f3d42ac23184c64983bd393d4eba42460cb9ae52",
+        "bytes": 1723,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21888244,
+          -2.63430619,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          9.34983921
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 1,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "774475bcf5b6a084be819ff9a917439d3cde77a5c90b1e3973ec50f23a41ad79",
+        "bytes": 1723,
+        "generation": 2,
+        "fnv_verified": true,
+        "player": [
+          -36.0,
+          1.21888244,
+          -2.63430619,
+          3.14159274,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          8.36124325
+        ],
+        "player_ids": [
+          "sun_garden",
+          "-"
+        ],
+        "inventory": {
+          "wood": 96,
+          "stone": 98,
+          "crystal": 100,
+          "brace": 99,
+          "wire": 99
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            0
+          ],
+          "wind_crossing": [
+            0,
+            0,
+            0
+          ],
+          "tide_gate": [
+            0,
+            0,
+            0
+          ],
+          "island_core": [
+            0,
+            0,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "sigterm": {
+        "utc": "2026-12-29T19:51:33Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.2344939690083265,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=939\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:51:31Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-garden-continue.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.33171928400406614,
+        "stdout": " 567897  567891 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-567891/bin/energy-island\nVmRSS:\t  157388 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-567891/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 800\n",
+        "result": {
+          "utc": "2026-12-29T19:51:33Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 2.2344939690083265,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=939\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      },
+      "ordinary_load_previous_equals_source_final": true
+    },
+    "core-ending": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 347,
+        "startup_ms": 1790.416,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 76.2,
+        "max_ms": 297.483,
+        "max_rss_kib": 165128,
+        "peak_draw_calls": 87,
+        "triangles": 20136,
+        "peak_submitted_triangles": 77124,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 5,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "b5fbbfff7dbeeb6e9f69858f1cfe5661fb4519e18b623b622acfc651a437558f",
+        "bytes": 1705,
+        "generation": 5,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.7153139,
+          -40.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          5.11911631
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 1,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 1
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 8,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 8,
+          "panel_after": 8,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 8,
+          "panel_after": 4,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 32,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 4,
+          "panel_after": 0,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 8192,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 0,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 2,
+          "move_x": 0.0,
+          "move_y": 1.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        },
+        {
+          "event": "input",
+          "buttons": 16,
+          "move_x": 0.0,
+          "move_y": 0.0,
+          "active": true,
+          "panel_before": 2,
+          "panel_after": 2,
+          "x": 0.0,
+          "z": -40.0,
+          "target_kind": 2,
+          "target_index": 5
+        }
+      ],
+      "previous": {
+        "sha256": "182c5095ec58dffc5e770bf56ebeb9fe4ee2247a99a9e67912f083a5b82ef7fd",
+        "bytes": 1706,
+        "generation": 5,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.7153139,
+          -40.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          4.85246038
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "identity": {
+        "utc": "2026-12-29T19:51:46Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-core.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.5746692649991019,
+        "stdout": " 568223  568215 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-568215/bin/energy-island\nVmRSS:\t  157408 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-568215/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 1500\n1 305 1 100\n1 305 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 180\n1 304 1 100\n1 304 0 180\n1 315 1 100\n1 315 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 1000\n",
+        "result": {
+          "utc": "2026-12-29T19:51:57Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 3200\n1 304 1 100\n1 304 0 1500\n1 305 1 100\n1 305 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 180\n1 305 1 100\n1 305 0 180\n1 304 1 100\n1 304 0 180\n1 315 1 100\n1 315 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 1000\n'"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 10.584297597000841,
+          "stdout": "OK\n",
+          "stderr": ""
+        },
+        "terminated_after_input": false
+      }
+    },
+    "core-continue": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 118,
+        "startup_ms": 1764.029,
+        "p50_ms": 33.4,
+        "p95_ms": 33.6,
+        "p99_ms": 97.6,
+        "max_ms": 252.515,
+        "max_rss_kib": 158436,
+        "peak_draw_calls": 81,
+        "triangles": 20136,
+        "peak_submitted_triangles": 77060,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 5,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "fac6b75a3d63c89fbb359beae08658462b01cc7697c02c840ab96cab80d817c2",
+        "bytes": 1707,
+        "generation": 5,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.7153139,
+          -40.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          6.06916571
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "b5fbbfff7dbeeb6e9f69858f1cfe5661fb4519e18b623b622acfc651a437558f",
+        "bytes": 1705,
+        "generation": 5,
+        "fnv_verified": true,
+        "player": [
+          0.0,
+          10.7153139,
+          -40.0,
+          0.0,
+          0.0,
+          0.379999995,
+          10.0,
+          100.0,
+          100.0,
+          5.11911631
+        ],
+        "player_ids": [
+          "island_core",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "1"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "sigterm": {
+        "utc": "2026-12-29T19:52:53Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 2.0660584500001278,
+        "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=690\n",
+        "stderr": ""
+      },
+      "identity": {
+        "utc": "2026-12-29T19:52:51Z",
+        "transport": "ssh",
+        "arguments": [
+          "root@192.168.43.201",
+          "ps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ntail -10 /tmp/energy-island-motion-hud-core-continue.log"
+        ],
+        "exit_code": 0,
+        "duration_seconds": 0.5596224869950674,
+        "stdout": " 568838  568831 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-568831/bin/energy-island\nVmRSS:\t  157384 kB\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-568831/bin/energy-island\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+        "stderr": ""
+      },
+      "input-actions": {
+        "events": "1 305 1 100\n1 305 0 800\n",
+        "result": {
+          "utc": "2026-12-29T19:52:53Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "/tmp/energy-island-motion-hud-input '1 305 1 100\n1 305 0 800\n'\napp_pid=$(ps -eo pid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print $1}')\n[ -n \"$app_pid\" ] || exit 71\nsupervisor_pid=$(ps -o ppid= -p \"$app_pid\" | tr -d ' ')\nstarted_ns=$(date +%s%N)\nkill -TERM \"$app_pid\"\ncount=0\nwhile kill -0 \"$app_pid\" 2>/dev/null || kill -0 \"$supervisor_pid\" 2>/dev/null; do\n count=$((count+1)); [ \"$count\" -le 100 ] || exit 72; sleep 0.05\ndone\nprintf 'SIGTERM process_and_supervisor_exit_ms=%s\\n' \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 2.0660584500001278,
+          "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=690\n",
+          "stderr": ""
+        },
+        "terminated_after_input": true
+      },
+      "ordinary_load_previous_equals_source_final": true
+    },
+    "combined": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 1800,
+        "startup_ms": 1853.844,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.6,
+        "max_ms": 35.828,
+        "max_rss_kib": 157692,
+        "peak_draw_calls": 87,
+        "triangles": 20136,
+        "peak_submitted_triangles": 73472,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 8,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "8fc31ee54e8ee18a5aade2a9193681b7ff3412c327d6690e5e79287601766211",
+        "bytes": 1730,
+        "generation": 8,
+        "fnv_verified": true,
+        "player": [
+          -18.0,
+          6.77775192,
+          -27.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          59.9810066
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "workshop",
+          "garden",
+          "wind",
+          "tide"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 0,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "3b5682e20199aebf49a973e3c75c26558ed0e9f7c10c71601188228aa86f5e77",
+        "bytes": 1731,
+        "generation": 8,
+        "fnv_verified": true,
+        "player": [
+          -18.0,
+          6.77775192,
+          -27.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          50.0124626
+        ],
+        "player_ids": [
+          "landing_workshop",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "workshop",
+          "garden",
+          "wind",
+          "tide"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "utc": "2026-12-29T19:56:27Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-combined.log"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 3.1982905190088786,
+          "stdout": "2026-12-29T19:56:30Z\n 570293  570287 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-570287/bin/energy-island\nVmHWM:\t  157880 kB\nVmRSS:\t  157880 kB\nThreads:\t6\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-570287/bin/energy-island\n200000000\nMemTotal:         975636 kB\nMemFree:          308276 kB\nMemAvailable:     634068 kB\nBuffers:           26136 kB\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "coast": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 1800,
+        "startup_ms": 1827.156,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.6,
+        "max_ms": 189.665,
+        "max_rss_kib": 157580,
+        "peak_draw_calls": 98,
+        "triangles": 20136,
+        "peak_submitted_triangles": 75024,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 9,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "2807efaefb8f7f548535f886110c7abb7f9c2ca86506e70a5de334dfb89ad639",
+        "bytes": 1721,
+        "generation": 9,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          59.9934235
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "tide",
+          "workshop",
+          "garden",
+          "wind"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 24,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "abf0904224fccc6bd85fbc4d350d20445a49a7bdfbfbf7c118ba51d3cecd20af",
+        "bytes": 1722,
+        "generation": 9,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          2.18560529,
+          24.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          50.0238228
+        ],
+        "player_ids": [
+          "tide_gate",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "tide",
+          "workshop",
+          "garden",
+          "wind"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "utc": "2026-12-29T19:59:57Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-coast.log"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 29.26291973699699,
+          "stdout": "2026-12-29T19:59:58Z\n200000000\nMemTotal:         975636 kB\nMemFree:          296372 kB\nMemAvailable:     612512 kB\nBuffers:           26068 kB\n{\"event\":\"feedback\",\"frame\":1650,\"game_seconds\":55.025,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":1725,\"game_seconds\":57.526,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback_totals\",\"repair_started\":0,\"warning\":0,\"ambient\":24,\"ending\":0}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":1800,\"startup_ms\":1827.156,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.600,\"max_ms\":189.665,\"max_rss_kib\":157580,\"peak_draw_calls\":98,\"triangles\":20136,\"peak_submitted_triangles\":75024,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"4d414a03b8baf82b\",\"audio_ok\":true,\"generation\":9,\"replay_complete\":false,\"screenshot_ok\":true}\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "wind-load": {
+      "metrics": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 1800,
+        "startup_ms": 1792.434,
+        "p50_ms": 33.4,
+        "p95_ms": 33.4,
+        "p99_ms": 33.5,
+        "max_ms": 41.882,
+        "max_rss_kib": 157008,
+        "peak_draw_calls": 111,
+        "triangles": 20136,
+        "peak_submitted_triangles": 92536,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "4d414a03b8baf82b",
+        "audio_ok": true,
+        "generation": 9,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final": {
+        "sha256": "a100652eac938ee1ec6a9b9d4c2a58439d7f22f44a0f9cfe6432670abd63dee6",
+        "bytes": 1727,
+        "generation": 9,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -26.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          59.9849472
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "wind",
+          "tide",
+          "workshop",
+          "garden"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "current_equals_final": true,
+      "feedback_totals": {
+        "event": "feedback_totals",
+        "repair_started": 0,
+        "warning": 0,
+        "ambient": 24,
+        "ending": 0
+      },
+      "launcher_exit0": true,
+      "focus": [],
+      "input": [],
+      "previous": {
+        "sha256": "da76ff4a0b5c4854698cf0071afeadefe340b37bb4258d27ea452253dc97876d",
+        "bytes": 1726,
+        "generation": 9,
+        "fnv_verified": true,
+        "player": [
+          38.0,
+          5.23924017,
+          -26.0,
+          0.0,
+          0.0,
+          0.379999995,
+          7.0,
+          100.0,
+          100.0,
+          50.0166473
+        ],
+        "player_ids": [
+          "wind_crossing",
+          "-"
+        ],
+        "inventory": {
+          "wood": 91,
+          "stone": 83,
+          "crystal": 100,
+          "brace": 95,
+          "wire": 92
+        },
+        "places": {
+          "landing_workshop": [
+            1,
+            0,
+            0
+          ],
+          "meadow_camp": [
+            0,
+            0,
+            0
+          ],
+          "sun_garden": [
+            1,
+            1,
+            1
+          ],
+          "wind_crossing": [
+            1,
+            1,
+            1
+          ],
+          "tide_gate": [
+            1,
+            1,
+            1
+          ],
+          "island_core": [
+            1,
+            1,
+            0
+          ]
+        },
+        "boosts": [
+          "wind",
+          "tide",
+          "workshop",
+          "garden"
+        ],
+        "records": [
+          "0"
+        ],
+        "upgrades": [
+          "0",
+          "0"
+        ],
+        "ending": [
+          "0"
+        ],
+        "settings": [
+          "1",
+          "0"
+        ]
+      },
+      "samples": [
+        {
+          "utc": "2026-12-29T20:02:12Z",
+          "transport": "ssh",
+          "arguments": [
+            "root@192.168.43.201",
+            "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-wind-load.log"
+          ],
+          "exit_code": 0,
+          "duration_seconds": 1.5589252990030218,
+          "stdout": "2026-12-29T20:02:15Z\n 572307  572295 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-572295/bin/energy-island\nVmHWM:\t  157420 kB\nVmRSS:\t  157420 kB\nThreads:\t6\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-572295/bin/energy-island\n300000000\nMemTotal:         975636 kB\nMemFree:          302936 kB\nMemAvailable:     628964 kB\nBuffers:           26240 kB\n{\"event\":\"feedback\",\"frame\":1425,\"game_seconds\":47.516,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":1500,\"game_seconds\":50.017,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":1575,\"game_seconds\":52.517,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":1650,\"game_seconds\":55.018,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "successful_cases": 19,
+  "verified_runtime_snapshots": 50,
+  "device_images": 15,
+  "excluded": [
+    "wind-early: no A/repair event",
+    "stop observer 143: incomplete first collection"
+  ],
+  "scope": "工程/实际虚拟输入与同源设备渲染；诊断前置、自动事务和静止负载不代表玩家完整闭环或实体体验"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "utc": "2026-12-29T19:56:27Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-motion-hud-combined.log"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 3.1982905190088786,
+    "stdout": "2026-12-29T19:56:30Z\n 570293  570287 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-570287/bin/energy-island\nVmHWM:\t  157880 kB\nVmRSS:\t  157880 kB\nThreads:\t6\nNoNewPrivs:\t1\n4257e9201fa42521af7f1cd7a7b0c4d035b01eafb1ebc487b41842631e23ae11  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-570287/bin/energy-island\n200000000\nMemTotal:         975636 kB\nMemFree:          308276 kB\nMemAvailable:     634068 kB\nBuffers:           26136 kB\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n",
+    "stderr": ""
+  }
+]

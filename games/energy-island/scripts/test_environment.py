@@ -85,6 +85,10 @@ void repair_all(energy_island::Game &game)
         assert(game.perform({energy_island::CommandType::Repair, place}));
     }
     assert(game.valid_state(game.state));
+    // 本组检查稳定修后环境；当次机械归位由motion探针单独验证。
+    const auto snapshot = game.encode_snapshot();
+    assert(game.restore_snapshot(snapshot) == energy_island::LoadStatus::Ok);
+    game.panel = energy_island::Panel::None;
 }
 void stop_exports(energy_island::Game &game)
 {

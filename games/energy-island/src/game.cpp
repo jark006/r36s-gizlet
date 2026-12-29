@@ -164,6 +164,7 @@ void Game::new_game()
 
 void Game::clear_presentation()
 {
+    motion = {};
     companion_notice.clear();
     companion_notice_time = 0;
     repair_flash = 0;
@@ -193,6 +194,28 @@ void Game::begin_repair_feedback()
     }
 }
 
+void Game::update_motion(float delta, bool moved, bool sprinting, bool landed)
+{
+    const auto approach = [delta](float value, float target, float rate)
+    {
+        const float step = rate * delta;
+        return value < target ? std::min(target, value + step) : std::max(target, value - step);
+    };
+    const bool airborne = vertical_speed != 0 ||
+                          state.player.y > ground_height(state.player.x, state.player.z) + 0.03f;
+    motion.gait = approach(motion.gait, moved && !airborne ? 1.0f : 0.0f, 7.0f);
+    motion.sprint = approach(motion.sprint, moved && sprinting ? 1.0f : 0.0f, 8.0f);
+    const bool working = collect_progress > 0 || repair_flash > 0;
+    motion.tool = approach(motion.tool, working ? 1.0f : 0.0f, 8.0f);
+    if (working || motion.tool > 0)
+    {
+        // 采集与修复共享前进时钟，不随一个进度递增、另一个递减而反向摆动。
+        motion.tool_phase = std::remainder(motion.tool_phase + delta * 13, 2 * kPi);
+    }
+    motion.jump = approach(motion.jump, airborne ? 1.0f : 0.0f, 10.0f);
+    motion.landing = landed ? 1.0f : std::max(0.0f, motion.landing - delta * 5);
+}
+
 std::string Game::companion_place_line(int index) const
 {
     if (index < 0 || index >= kPlaceCount || !state.places[index].discovered)
@@ -205,32 +228,40 @@ std::string Game::companion_place_line(int index) const
         return localized(*this, "手摇台还能用。先把工具晾干，再决定往哪边走。",
                          "The hand bench still works. Dry your tools, then choose a path.");
     case 1:
-        return localized(*this, "草甸连着三条地方路。我们可以自己选择先照顾哪一处。",
-                         "Three local paths meet here. We can choose which place to care for first.");
+        return localized(
+            *this, "草甸连着三条地方路。我们可以自己选择先照顾哪一处。",
+            "Three local paths meet here. We can choose which place to care for first.");
     case 2:
         return state.places[index].repaired
-                   ? localized(*this, "水渠回来了。苗床有自己的余量，补给停供也不会断掉灌溉。",
-                               "The channel flows again. The seedbeds keep their own reserve, even without surplus supply.")
-                   : localized(*this, "阳光还在，水渠却安静了。先看看采光器和储备装置。",
-                               "There is sunlight, but the channel is quiet. Check the collector and reserve.");
+                   ? localized(
+                         *this, "水渠回来了。苗床有自己的余量，补给停供也不会断掉灌溉。",
+                         "The channel flows again. The seedbeds keep their own reserve, even without surplus supply.")
+                   : localized(
+                         *this, "阳光还在，水渠却安静了。先看看采光器和储备装置。",
+                         "There is sunlight, but the channel is quiet. Check the collector and reserve.");
     case 3:
         return state.places[index].repaired
-                   ? localized(*this, "轮片转起来了，渡桥也稳了。停掉接驳供能，回家的路仍然在。",
-                               "The blades turn and the bridge is safe. The way home remains without transit supply.")
-                   : localized(*this, "风没有离开。轮片卡住了，桥的安全锁还没打开。",
-                               "The wind never left. The blades are jammed and the bridge is still locked.");
+                   ? localized(
+                         *this, "轮片转起来了，渡桥也稳了。停掉接驳供能，回家的路仍然在。",
+                         "The blades turn and the bridge is safe. The way home remains without transit supply.")
+                   : localized(
+                         *this, "风没有离开。轮片卡住了，桥的安全锁还没打开。",
+                         "The wind never left. The blades are jammed and the bridge is still locked.");
     case 4:
         return state.places[index].repaired
-                   ? localized(*this, "泵轮在工作，低水步道能走了。勘测只是便利，不是水道的开关。",
-                               "The pump turns and the low path is safe. Survey supply is a comfort, not a switch for the waterway.")
-                   : localized(*this, "先照顾眼前的水。修好泵轮和本地储备，水道才会安稳。",
-                               "Care for this water first. Repair the pump and local reserve to make the waterway safe.");
+                   ? localized(
+                         *this, "泵轮在工作，低水步道能走了。勘测只是便利，不是水道的开关。",
+                         "The pump turns and the low path is safe. Survey supply is a comfort, not a switch for the waterway.")
+                   : localized(
+                         *this, "先照顾眼前的水。修好泵轮和本地储备，水道才会安稳。",
+                         "Care for this water first. Repair the pump and local reserve to make the waterway safe.");
     case 5:
         return state.places[index].repaired
                    ? localized(*this, "塔上的灯稳下来了。去听听远方的回应吧。",
                                "The tower light is steady. Let's listen for a reply.")
-                   : localized(*this, "旧干线断开了。先让三处地方有自己的余量，再来连接它们。",
-                               "The old line is disconnected. Give each local source a reserve before linking them.");
+                   : localized(
+                         *this, "旧干线断开了。先让三处地方有自己的余量，再来连接它们。",
+                         "The old line is disconnected. Give each local source a reserve before linking them.");
     default:
         return {};
     }
@@ -240,8 +271,9 @@ std::vector<std::string> Game::companion_lines() const
 {
     std::vector<std::string> lines{
         localized(*this, "砾的巡路笔记", "Li's trail notes"),
-        localized(*this, "我会陪你观察已经走过的地方。手动工具不依赖电力，失误也不会带走材料和成果。",
-                  "I'll help you observe the places we know. Hand tools need no electricity, and mistakes keep materials and progress.")};
+        localized(
+            *this, "我会陪你观察已经走过的地方。手动工具不依赖电力，失误也不会带走材料和成果。",
+            "I'll help you observe the places we know. Hand tools need no electricity, and mistakes keep materials and progress.")};
     for (int index = 0; index < kPlaceCount; ++index)
     {
         const auto text = companion_place_line(index);
@@ -253,13 +285,15 @@ std::vector<std::string> Game::companion_lines() const
     }
     if ((state.read_records & (1u << 2)) != 0)
     {
-        lines.push_back(localized(*this, "你读到的水位记录说明：旧中枢曾抽走本地储备。我们这次先保护眼前的地方。",
-                                  "The water-level record you read says the old core drained local reserves. This time we protect each place first."));
+        lines.push_back(localized(
+            *this, "你读到的水位记录说明：旧中枢曾抽走本地储备。我们这次先保护眼前的地方。",
+            "The water-level record you read says the old core drained local reserves. This time we protect each place first."));
     }
     if (state.ending_seen)
     {
-        lines.push_back(localized(*this, "云岚与岛民都平安。灯会等回来的人，岛上还有值得慢慢照顾的地方。",
-                                  "Yun Lan and the islanders are safe. The lights will welcome them, and there is still room to care for the island."));
+        lines.push_back(localized(
+            *this, "云岚与岛民都平安。灯会等回来的人，岛上还有值得慢慢照顾的地方。",
+            "Yun Lan and the islanders are safe. The lights will welcome them, and there is still room to care for the island."));
     }
     return lines;
 }
@@ -667,16 +701,19 @@ bool Game::perform(Command command)
         repair_place = command.type == CommandType::Repair ? index : 0;
         repair_flash = 0;
         repair_pending_ = true;
-        show_companion(command.type == CommandType::Shelter
-                           ? localized(*this, "棚屋挡住了风。需要歇一歇的时候，我们就回这里。",
-                                       "The shelter keeps out the wind. We can come back when we need a rest.")
-                       : command.type == CommandType::Press
-                           ? localized(*this, "压机能省下重复加工的力气。工具也需要被照顾。",
-                                       "The press saves repeated work. Tools need care too.")
-                           : companion_place_line(index));
+        show_companion(
+            command.type == CommandType::Shelter
+                ? localized(*this, "棚屋挡住了风。需要歇一歇的时候，我们就回这里。",
+                            "The shelter keeps out the wind. We can come back when we need a rest.")
+            : command.type == CommandType::Press
+                ? localized(*this, "压机能省下重复加工的力气。工具也需要被照顾。",
+                            "The press saves repeated work. Tools need care too.")
+                : companion_place_line(index));
     }
     if (command.type == CommandType::Return)
     {
+        motion = {};
+        walk_phase = 0;
         repair_pending_ = false;
         repair_flash = 0;
         repair_place = -1;
@@ -685,13 +722,15 @@ bool Game::perform(Command command)
     }
     if (command.type == CommandType::Rest)
     {
-        show_companion(localized(*this, "工具和人都缓过来了。成果还在，不必急着赶路。",
-                                 "You and your tools have recovered. Our progress stays; there is no need to rush."));
+        show_companion(localized(
+            *this, "工具和人都缓过来了。成果还在，不必急着赶路。",
+            "You and your tools have recovered. Our progress stays; there is no need to rush."));
     }
     if (ending)
     {
-        show_companion(localized(*this, "远方终于回答了。我们给每一处留下的余量，会等他们回来。",
-                                 "At last, a reply. The reserves we left will welcome everyone home."));
+        show_companion(
+            localized(*this, "远方终于回答了。我们给每一处留下的余量，会等他们回来。",
+                      "At last, a reply. The reserves we left will welcome everyone home."));
     }
     notice = std::move(success);
     notice_time = 3.5f;
@@ -713,6 +752,8 @@ void Game::suspend_input()
 
 void Game::recover()
 {
+    motion = {};
+    walk_phase = 0;
     repair_pending_ = false;
     repair_flash = 0;
     repair_place = -1;
@@ -920,6 +961,7 @@ Events Game::update(const gizlet::Input &input, float delta)
         state.stamina = std::min(maximum_stamina(), state.stamina + (moving ? 18 : 24) * dt);
     }
     const float old_ground = ground_height(state.player.x, state.player.z);
+    bool displaced = false;
     if (moving)
     {
         const float vx = mx * std::cos(state.camera_yaw) + my * std::sin(state.camera_yaw);
@@ -928,10 +970,11 @@ Events Game::update(const gizlet::Input &input, float delta)
         const float rise = ground_height(x, z) - old_ground;
         if (rise <= std::hypot(x - state.player.x, z - state.player.z) * 0.8f + 0.02f)
         {
+            displaced = dt > 0 && std::hypot(x - state.player.x, z - state.player.z) > 0.00001f;
             state.player.x = x;
             state.player.z = z;
             state.facing = std::atan2(vx, -vz);
-            walk_phase += speed * dt * 2.4f;
+            walk_phase = std::remainder(walk_phase + speed * dt * 2.4f, 2 * kPi);
             step_time_ += dt;
             if (step_time_ >= (sprinting ? 0.26f : 0.4f))
             {
@@ -942,6 +985,7 @@ Events Game::update(const gizlet::Input &input, float delta)
         cancel_collect();
     }
     const float ground = ground_height(state.player.x, state.player.z);
+    const bool was_airborne = vertical_speed != 0 || state.player.y > ground + 0.03f;
     if (input.pressed(gizlet::Button::X) && vertical_speed == 0 && state.stamina >= 15)
     {
         vertical_speed = 4;
@@ -1073,6 +1117,8 @@ Events Game::update(const gizlet::Input &input, float delta)
             }
         }
     }
+    update_motion(dt, displaced, sprinting,
+                  was_airborne && vertical_speed == 0 && state.player.y <= ground + 0.03f);
     return events_;
 }
 
@@ -1080,9 +1126,9 @@ void Game::update_panel(const gizlet::Input &input, float delta)
 {
     const auto back = [&]()
     {
-        const int return_selection = panel == Panel::Companion ? 5
+        const int return_selection = panel == Panel::Companion               ? 5
                                      : panel == Panel::Record && page == 100 ? target.index + 1
-                                                                           : 0;
+                                                                             : 0;
         if (panel == Panel::Help || panel == Panel::NewGame)
         {
             panel = Panel::Title;

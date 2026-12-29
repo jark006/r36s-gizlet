@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T19:34:00Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "gizlet install /tmp/energy-island-motion-hud-bundle.gzl"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 10.219887152998126,
+  "stdout": "installed io.github.jark006.energy-island-validation 0.1.0 (Energy Island Validation) in /media/tf1/apps/io.github.jark006.energy-island-validation\n",
+  "stderr": ""
+}

@@ -1,6 +1,7 @@
 // 使用实际规则文案与Scene捕获诊断界面；合成状态不作为商店截图或试玩证据。
 #include "game.hpp"
 #include "scene.hpp"
+#include "scene_pose.hpp"
 #include "gizlet/gizlet.hpp"
 
 #include <cstdio>
@@ -41,35 +42,118 @@ int main(int argc, char **argv)
     {
         return 1;
     }
-    const char *cases[] = {"intro",          "help",          "brace",        "wire",
-                           "shelter",        "press",         "garden",       "wind",
-                           "tide",           "core",          "energy-empty", "energy-full",
-                           "record",         "ending-0",      "ending-1",     "save-failed",
-                           "map-discovered", "energy-garden", "energy-wind",  "energy-tide",
-                           "face-north",     "face-east",     "face-south",   "face-west",
-                           "scene-garden-raw", "scene-garden-restored", "scene-wind-raw",
-                           "scene-wind-restored", "scene-tide-raw", "scene-tide-restored",
-                           "scene-core-raw", "scene-core-restored",
-                           "interaction-new", "interaction-collect", "interaction-notice",
-                           "companion-new", "companion-restored", "companion-priority",
-                           "companion-page-new", "companion-page-restored", "companion-page-scroll",
-                           "repair-pending", "repair-world", "repair-paused", "repair-camp",
-                           "interaction-facility", "companion-hints-off", "interaction-record",
-                           "repair-view-0", "repair-view-90", "repair-view-180", "repair-view-270",
-                           "repair-view-late-0", "repair-view-late-90",
-                           "repair-view-late-180", "repair-view-late-270",
-                           "route-home-front", "route-home-back", "route-home-read", "landing-blue-rope",
-                           "chime-still", "chime-restored", "chime-export-off",
-                           "channel-dry", "channel-restored", "channel-flow", "channel-export-off",
-                           "channel-revisit", "core-dim", "core-pulse", "core-steady",
-                           "core-sequence", "core-export-off", "core-ending",
-                           "core-beacon-dim", "core-beacon-steady"};
+    const char *cases[] = {"intro",
+                           "help",
+                           "brace",
+                           "wire",
+                           "shelter",
+                           "press",
+                           "garden",
+                           "wind",
+                           "tide",
+                           "core",
+                           "energy-empty",
+                           "energy-full",
+                           "record",
+                           "ending-0",
+                           "ending-1",
+                           "save-failed",
+                           "map-discovered",
+                           "energy-garden",
+                           "energy-wind",
+                           "energy-tide",
+                           "face-north",
+                           "face-east",
+                           "face-south",
+                           "face-west",
+                           "scene-garden-raw",
+                           "scene-garden-restored",
+                           "scene-wind-raw",
+                           "scene-wind-restored",
+                           "scene-tide-raw",
+                           "scene-tide-restored",
+                           "scene-core-raw",
+                           "scene-core-restored",
+                           "interaction-new",
+                           "interaction-collect",
+                           "interaction-notice",
+                           "companion-new",
+                           "companion-restored",
+                           "companion-priority",
+                           "companion-page-new",
+                           "companion-page-restored",
+                           "companion-page-scroll",
+                           "repair-pending",
+                           "repair-world",
+                           "repair-paused",
+                           "repair-camp",
+                           "interaction-facility",
+                           "companion-hints-off",
+                           "interaction-record",
+                           "repair-view-0",
+                           "repair-view-90",
+                           "repair-view-180",
+                           "repair-view-270",
+                           "repair-view-late-0",
+                           "repair-view-late-90",
+                           "repair-view-late-180",
+                           "repair-view-late-270",
+                           "route-home-front",
+                           "route-home-back",
+                           "route-home-read",
+                           "landing-blue-rope",
+                           "chime-still",
+                           "chime-restored",
+                           "chime-export-off",
+                           "channel-dry",
+                           "channel-restored",
+                           "channel-flow",
+                           "channel-export-off",
+                           "channel-revisit",
+                           "core-dim",
+                           "core-pulse",
+                           "core-steady",
+                           "core-sequence",
+                           "core-export-off",
+                           "core-ending",
+                           "core-beacon-dim",
+                           "core-beacon-steady",
+                           "motion-idle",
+                           "motion-walk",
+                           "motion-sprint",
+                           "motion-stop",
+                           "motion-collect",
+                           "motion-jump",
+                           "motion-landing",
+                           "motion-garden-pending",
+                           "motion-garden-early",
+                           "motion-garden-late",
+                           "motion-wind-early",
+                           "motion-wind-late",
+                           "motion-tide-early",
+                           "motion-tide-late",
+                           "motion-core-early",
+                           "motion-core-late",
+                           "hud-core-front",
+                           "hud-core-side",
+                           "hud-core-companion",
+                           "hud-core-notice",
+                           "hud-core-default",
+                           "hud-core-default-notice"};
+    const bool motion_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_MOTION_ONLY");
     const bool environment_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_ENVIRONMENT_ONLY");
     const bool p07_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_P07_ONLY");
     const bool scene_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_SCENE_ONLY");
-    const int first_case = environment_only ? 56 : p07_only ? 32 : scene_only ? 24 : 0;
-    const int last_case = environment_only ? static_cast<int>(std::size(cases))
-                                          : p07_only ? 56 : scene_only ? 32 : static_cast<int>(std::size(cases));
+    const int first_case = motion_only        ? 76
+                           : environment_only ? 56
+                           : p07_only         ? 32
+                           : scene_only       ? 24
+                                              : 0;
+    const int last_case = motion_only        ? static_cast<int>(std::size(cases))
+                          : environment_only ? 76
+                          : p07_only         ? 56
+                          : scene_only       ? 32
+                                             : static_cast<int>(std::size(cases));
     for (const bool chinese : {true, false})
     {
         for (int index = first_case; index < last_case; ++index)
@@ -151,6 +235,7 @@ int main(int argc, char **argv)
                     game.state.camera_distance = 4;
                     const float headings[] = {0, 1.5707963f, 3.1415927f, -1.5707963f};
                     game.state.facing = headings[index - 20];
+                    game.motion.gait = 1;
                     game.state.hints = false;
                 }
                 else if (index >= 24 && index < 32)
@@ -171,7 +256,8 @@ int main(int argc, char **argv)
                     }
                     game.state.places[place].discovered = true;
                     game.state.player = places()[place].position + gizlet::Vec3{0, 0, -8};
-                    game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                    game.state.player.y =
+                        game.ground_height(game.state.player.x, game.state.player.z);
                     game.state.camera_yaw = game.state.facing = 3.1415927f;
                     game.state.camera_pitch = 0.38f;
                     game.state.camera_distance = 10;
@@ -187,7 +273,8 @@ int main(int argc, char **argv)
                 const auto view_place = [&](int place)
                 {
                     game.state.player = places()[place].position + gizlet::Vec3{0, 0, -8};
-                    game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                    game.state.player.y =
+                        game.ground_height(game.state.player.x, game.state.player.z);
                     game.state.camera_yaw = game.state.facing = 3.1415927f;
                     game.state.camera_pitch = 0.38f;
                     game.state.camera_distance = 10;
@@ -214,7 +301,8 @@ int main(int argc, char **argv)
                 if (index == 33 || index == 34)
                 {
                     game.state.player = nodes()[0].position;
-                    game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                    game.state.player.y =
+                        game.ground_height(game.state.player.x, game.state.player.z);
                     game.target = {TargetKind::Node, 0};
                     game.collect_progress = 1.2f;
                 }
@@ -258,8 +346,9 @@ int main(int argc, char **argv)
                     view_place(2);
                     game.target = {TargetKind::Place, 2};
                     game.repair_place = 2;
-                    game.panel = index == 41 ? Panel::Facility
-                                            : index == 43 ? Panel::Pause : Panel::None;
+                    game.panel = index == 41   ? Panel::Facility
+                                 : index == 43 ? Panel::Pause
+                                               : Panel::None;
                     game.repair_flash = index == 41 ? 0 : 0.9f;
                 }
                 else if (index == 44)
@@ -282,7 +371,8 @@ int main(int argc, char **argv)
                 else if (index == 47)
                 {
                     game.state.player = records()[0].position;
-                    game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                    game.state.player.y =
+                        game.ground_height(game.state.player.x, game.state.player.z);
                     game.target = {TargetKind::Record, 0};
                 }
                 else if (index >= 48 && index < 56)
@@ -298,6 +388,7 @@ int main(int argc, char **argv)
                     game.state.hints = false;
                     game.repair_place = 2;
                     game.repair_flash = index < 52 ? 0.9f : 0.5f;
+                    game.motion.tool = 1;
                     game.notice.clear();
                     game.notice_time = 0;
                     game.companion_notice.clear();
@@ -306,9 +397,10 @@ int main(int argc, char **argv)
                 }
                 if (index == 34 || index == 37)
                 {
-                    game.notice = chinese
-                                      ? "原存档无法读取，已保留；确认新游戏后才能写入"
-                                      : "Original save unreadable and kept. Confirm a new game before writing.";
+                    game.notice =
+                        chinese
+                            ? "原存档无法读取，已保留；确认新游戏后才能写入"
+                            : "Original save unreadable and kept. Confirm a new game before writing.";
                     game.notice_time = 12;
                 }
             }
@@ -320,7 +412,7 @@ int main(int argc, char **argv)
                         : "Original save unreadable and kept. Confirm a new game before writing.";
                 game.notice_time = 12;
             }
-            if (index >= 56)
+            if (index >= 56 && index < 76)
             {
                 game.new_game();
                 game.chinese = chinese;
@@ -337,6 +429,7 @@ int main(int argc, char **argv)
                         return false;
                     }
                     game.repair_flash = 0;
+                    game.repair_place = -1;
                     game.notice.clear();
                     return true;
                 };
@@ -350,7 +443,8 @@ int main(int argc, char **argv)
                 };
                 if (index <= 58)
                 {
-                    const auto direction = gizlet::normalized(places()[0].position - records()[3].position);
+                    const auto direction =
+                        gizlet::normalized(places()[0].position - records()[3].position);
                     const gizlet::Vec3 side{direction.z, 0, -direction.x};
                     const float sign = index == 57 ? -1.0f : 1.0f;
                     view(records()[3].position + side * (3 * sign),
@@ -411,11 +505,107 @@ int main(int argc, char **argv)
                             }
                         }
                     }
-                    game.state.game_seconds = index == 69 || index == 74 ? 0.6f : index == 71 ? 2.0f : 0;
+                    game.state.game_seconds = index == 69 || index == 74 ? 0.6f
+                                              : index == 71              ? 2.0f
+                                                                         : 0;
                     game.state.ending_seen = index == 73;
-                    view(places()[5].position + gizlet::Vec3{0, 0, 5.5f}, index >= 74 ? 0.35f : 0, 10);
+                    view(places()[5].position + gizlet::Vec3{0, 0, 5.5f}, index >= 74 ? 0.35f : 0,
+                         10);
                     game.state.camera_pitch = 0.22f;
                 }
+            }
+            if (index >= 76)
+            {
+                game.new_game();
+                game.chinese = chinese;
+                game.panel = Panel::None;
+                game.notice.clear();
+                game.notice_time = 0;
+                game.state.player = game.safe_position(1);
+                game.state.camera_yaw = 0.35f;
+                game.state.camera_distance = 4;
+                game.walk_phase = 0.9f;
+                if (index <= 82)
+                {
+                    game.motion.gait = index == 77 || index == 78 ? 1 : index == 79 ? 0.12f : 0;
+                    game.motion.sprint = index == 78 ? 1 : 0;
+                    game.motion.tool = index == 80 ? 1 : 0;
+                    game.motion.tool_phase = 0.8f;
+                    game.motion.jump = index == 81 ? 1 : 0;
+                    game.motion.landing = index == 82 ? 1 : 0;
+                    if (index == 81)
+                    {
+                        game.state.player.y += 0.65f;
+                    }
+                }
+                else
+                {
+                    const int place = index < 86 ? 2 : index < 88 ? 3 : index < 90 ? 4 : 5;
+                    game.state.inventory.fill(100);
+                    for (int restored = 2; restored <= place; ++restored)
+                    {
+                        game.state.player = places()[restored].position;
+                        if (!game.perform({CommandType::Repair, restored}))
+                        {
+                            return 1;
+                        }
+                    }
+                    if (index == 83)
+                    {
+                        game.panel = Panel::Facility;
+                        game.target = {TargetKind::Place, 2};
+                    }
+                    else
+                    {
+                        // 实际B路径开始一次反馈；其后仅合成时间采样，不模拟玩家取得材料。
+                        game.panel = Panel::Facility;
+                        game.target = {TargetKind::Place, place};
+                        gizlet::Input back;
+                        back.held_mask = back.pressed_mask = gizlet::button_bit(gizlet::Button::B);
+                        game.update(back, 0);
+                        const float elapsed = index >= 92 ? 1.3f : index % 2 == 0 ? 0.18f : 1.02f;
+                        for (int frame = 0; frame < static_cast<int>(elapsed / 0.03f); ++frame)
+                        {
+                            game.update({}, 0.03f);
+                        }
+                    }
+                    game.state.player =
+                        places()[place].position + gizlet::Vec3{0, 0, place == 5 ? 5.5f : -7};
+                    game.state.player.y =
+                        game.ground_height(game.state.player.x, game.state.player.z);
+                    game.state.camera_yaw = place == 5 ? 0 : 3.1415927f;
+                    game.state.camera_distance = 10;
+                    game.state.camera_pitch = place == 5 ? 0.315f : 0.38f;
+                    game.notice.clear();
+                    game.notice_time = 0;
+                    game.companion_notice.clear();
+                    game.companion_notice_time = 0;
+                    if (index == 93)
+                    {
+                        game.state.camera_yaw = 0.35f;
+                    }
+                    if (index >= 96)
+                    {
+                        game.state.camera_pitch = 0.38f;
+                        game.state.camera_distance = 7;
+                    }
+                    if (index == 94)
+                    {
+                        game.companion_notice = game.companion_lines().back();
+                        game.companion_notice_time = 10;
+                    }
+                    if (index == 95 || index == 97)
+                    {
+                        game.notice = chinese ? "中枢已恢复，去接听云岚的回答。"
+                                              : "The core is restored. Receive Yun Lan's reply.";
+                        game.notice_time = 10;
+                    }
+                }
+            }
+            if (index >= 76 && !game.valid_state(game.state))
+            {
+                std::fprintf(stderr, "动作诊断输入不是合法世界状态：%s\n", cases[index]);
+                return 1;
             }
             scene.prepare(game, display.width());
             if (!scene.ready())

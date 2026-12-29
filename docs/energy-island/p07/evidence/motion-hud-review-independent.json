@@ -1,0 +1,18 @@
+{
+  "checks": 166,
+  "passed": true,
+  "wind_phases": 5,
+  "slope_fixture_found": false,
+  "maximum_sampled_rise": 0.071465,
+  "cpu_only": true,
+  "sources": {
+    "build/visual-review-motion/probe.cpp": "0d8ebaed32db728a3970921dd5de4fef2830762cc03d8b533fbba648c589fc29",
+    "src/game.cpp": "2edb5041586def19d0dd808a9e3501702f4aa1d35501e861638309cb34769823",
+    "src/game.hpp": "323e7fec09617e9b757803dc40eb1adfcfc929641fe42aec9e3ee83911d90bde",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "src/scene_pose.hpp": "c74cd027a5b98eb1d338fa375e41accc8ffe8c903f90bf83bfede0e1d8b82853"
+  },
+  "command": "g++ -std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -ffunction-sections -fdata-sections -Wl,--gc-sections -I src -I ../../sdk/include -isystem ../../sdk/third_party/raylib build/visual-review-motion/probe.cpp src/game.cpp src/content.cpp -o build/visual-review-motion/probe",
+  "scope": "独立CPU动作与风轮相位检查，不含GPU、真机、实体按键或听感"
+}

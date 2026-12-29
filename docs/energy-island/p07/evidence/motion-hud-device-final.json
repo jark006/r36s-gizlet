@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T20:06:23Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\ngizlet list\nps -eo pid,ppid,uid,args | sed -n '/native-io.github.jark006.energy-island\\|energy-island-motion-hud/p'"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.278044630002114,
+  "stdout": "9b520d287a11dd42d266ee2348b43dcdd98d674848a002073e525e8d2a815f3d  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n73c2e3f6da93114f1eec08a2baa9b0b921de2c797d434a389e84c8182e088f14  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\nio.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\nio.github.jark006.scrap-storm\t0.2.0\tScrap Storm\nio.github.jark006.3d-bench\t0.2.0\t3D Bench\nio.gizlet.hw-info\t0.1.0\tHW Info\nio.gizlet.element\t0.1.1\tElements\nio.github.gizlet-ports.wiliwili\t0.1.4-dev.5\twiliwili\ndev.workbuddy.neon-rift-v2\t0.11.3-dev.1\tNeon Rift V2\nio.gizlet.exit-hunt\t0.7.2-dev.23\tBreaking the Siege\nio.gizlet.rustcraft\t1.0.5\tRustcraft\n 574222  573397     0 bash -c sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous gizlet list ps -eo pid,ppid,uid,args | sed -n '/native-io.github.jark006.energy-island\\|energy-island-motion-hud/p'\n 574230  574222     0 sed -n /native-io.github.jark006.energy-island\\|energy-island-motion-hud/p\n",
+  "stderr": ""
+}

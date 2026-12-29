@@ -1,0 +1,12 @@
+{
+  "scope": "本轮首次RemoteOps只读请求，未发送；SSH后续基线成功另记",
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"error\":{\"kind\":\"connection_unavailable\",\"message\":\"could not establish remote connection; request was not sent: I/O error: Host is unreachable (os error 113)\",\"outcome\":\"not_sent\",\"prior_requests\":0,\"request_started\":false,\"source\":\"transport\"}}"
+      }
+    ],
+    "isError": true
+  }
+}

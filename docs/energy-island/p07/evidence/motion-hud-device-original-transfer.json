@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-29T20:06:15Z",
+  "transport": "scp",
+  "arguments": [
+    "-l",
+    "512",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/device-motion-hud/frozen.gzl",
+    "root@192.168.43.201:/tmp/energy-island-motion-hud-original.gzl"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 116.0198673959967,
+  "stdout": "",
+  "stderr": ""
+}

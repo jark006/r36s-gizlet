@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T19:34:09Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "chmod 755 /tmp/energy-island-motion-hud-awake\nnohup sh -c '/tmp/energy-island-motion-hud-awake 1800; printf \"%s\\n\" \"$?\" > /tmp/energy-island-motion-hud-awake.status' > /tmp/energy-island-motion-hud-awake.log 2>&1 < /dev/null &\necho $!"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.1439002679981058,
+  "stdout": "559022\n",
+  "stderr": ""
+}

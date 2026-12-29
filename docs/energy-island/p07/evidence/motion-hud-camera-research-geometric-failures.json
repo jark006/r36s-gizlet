@@ -1,0 +1,138 @@
+[
+  {
+    "name": "workshop-roof",
+    "root": [
+      -12.0,
+      2.300247,
+      36.0
+    ],
+    "player": [
+      -8.7,
+      2.098298,
+      30.4
+    ],
+    "shoulder": [
+      -8.7,
+      3.198298,
+      30.4
+    ],
+    "eye": [
+      -8.7,
+      4.437564,
+      34.203186
+    ],
+    "ground_clearance": 2.137317,
+    "valid_state": true,
+    "mesh_segment_hits": 0,
+    "first_fraction": null,
+    "eye_nearest_surface_m": 0.21760984818479034
+  },
+  {
+    "name": "workshop-crossing",
+    "root": [
+      -12.0,
+      2.300247,
+      36.0
+    ],
+    "player": [
+      -11.0,
+      2.300247,
+      36.0
+    ],
+    "shoulder": [
+      -11.0,
+      3.400247,
+      36.0
+    ],
+    "eye": [
+      -6.633512,
+      5.568962,
+      30.977007
+    ],
+    "ground_clearance": 3.509788,
+    "valid_state": true,
+    "mesh_segment_hits": 2,
+    "first_fraction": 0.48726433534194236,
+    "eye_nearest_surface_m": 2.249908004390931
+  },
+  {
+    "name": "shelter-diagonal",
+    "root": [
+      -12.0,
+      2.300247,
+      36.0
+    ],
+    "player": [
+      -7.1,
+      2.279404,
+      39.5
+    ],
+    "shoulder": [
+      -7.1,
+      3.379404,
+      39.5
+    ],
+    "eye": [
+      -2.069047,
+      5.975847,
+      43.616795
+    ],
+    "ground_clearance": 3.870519,
+    "valid_state": true,
+    "roof_segment_hit": 0.28532996873029753
+  },
+  {
+    "name": "shelter-lookdown",
+    "root": [
+      -12.0,
+      2.300247,
+      36.0
+    ],
+    "player": [
+      -7.1,
+      2.279404,
+      39.5
+    ],
+    "shoulder": [
+      -7.1,
+      3.379404,
+      39.5
+    ],
+    "eye": [
+      -7.1,
+      9.113745,
+      43.514641
+    ],
+    "ground_clearance": 6.765062,
+    "valid_state": true,
+    "roof_segment_hit": 0.12919409571213153
+  },
+  {
+    "name": "core-crossing",
+    "root": [
+      0.0,
+      10.715314,
+      -42.0
+    ],
+    "player": [
+      0.0,
+      10.715314,
+      -46.0
+    ],
+    "shoulder": [
+      0.0,
+      11.815314,
+      -46.0
+    ],
+    "eye": [
+      0.0,
+      14.411757,
+      -39.499348
+    ],
+    "ground_clearance": 3.696444,
+    "valid_state": true,
+    "mesh_segment_hits": 5,
+    "first_fraction": 0.7583854676657905,
+    "eye_nearest_surface_m": 0.9656434464199254
+  }
+]

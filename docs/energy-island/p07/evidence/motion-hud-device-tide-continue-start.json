@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T19:46:45Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nrm -f /tmp/energy-island-motion-hud-tide-continue.log /tmp/energy-island-motion-hud-tide-continue.save /tmp/energy-island-motion-hud-tide-continue.png\nprintf \"%s\\n\" tide-continue > /tmp/energy-island-motion-hud-case\nchmod 644 /tmp/energy-island-motion-hud-case\ngizlet start io.github.jark006.energy-island-validation"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.8061755720118526,
+  "stdout": "the launcher hands the screen to io.github.jark006.energy-island-validation\n",
+  "stderr": ""
+}

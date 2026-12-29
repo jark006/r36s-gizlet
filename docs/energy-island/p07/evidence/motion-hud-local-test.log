@@ -1,0 +1,17 @@
+能源岛自测：1316项检查，0失败；六种主线顺序、事务、供能、输入、恢复与快照。
+Bob回归通过：330项坏EIM读取保护，13项坏GLB保护，11模型重复导出／加载，四向关节与短距边界，27项装饰遮挡及2项苗圃状态检查；CPU mock，不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/results.json
+环境回归通过：蓝绳／双面归家箭头、修复／停供／读档、水纹／灯／风铃计时、6项距离边界、合批成本与只读快照；CPU mock，不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/environment-validation.json
+P07独立规则通过：1847项检查，2语言／6修复流程／2危险／3地方；不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/slice-current-review/results.json
+P07动作／归位通过：292项，4设施；不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/motion-review/results.json
+{"checks": 157, "failures": 0, "default_core_lights": 5, "viewports": 3, "state_preserved": true, "cpu_only": true, "sources": {"src/scene_hud.hpp": "2605963d0873b8b0b4419614f9039942b53e424116fcace0017a073cc2f0c08e", "src/scene.cpp": "08db91f6892ac72bec530e36c07ceb52e9c1dd5398da540433642624f2e468a5", "src/game.hpp": "323e7fec09617e9b757803dc40eb1adfcfc929641fe42aec9e3ee83911d90bde", "src/game.cpp": "2edb5041586def19d0dd808a9e3501702f4aa1d35501e861638309cb34769823", "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4", "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa", "scripts/test_hud.py": "6c5010ab5ef499ddf396fb169a23fd2e88e2c3675241accd53f5fad104fd71a4"}}
+资产校验通过：15 项音频、OFL 字体、全出血图标与封面
+/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+sha256 99214a3445a692314eafd7e23b220ad496f1a4cf44c023589d2fd28b401edffc
+/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl
+sha256 5f1f1613e9b45f7bf887b16d793f767a9989e0affe5b3525876f7f55d089219c
+校验通过: io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+校验通过: io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl

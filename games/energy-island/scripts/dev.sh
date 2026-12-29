@@ -18,6 +18,8 @@ test)
     python3 scripts/test_models.py
     python3 scripts/test_environment.py
     python3 scripts/test_slice.py
+    python3 scripts/test_motion.py
+    python3 scripts/test_hud.py
     python3 scripts/validate_assets.py
     ./scripts/package.sh
     python3 scripts/verify.py

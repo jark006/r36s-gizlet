@@ -11,6 +11,8 @@
 namespace energy_island
 {
 
+struct HudRect;
+
 class Scene
 {
   public:
@@ -48,7 +50,7 @@ class Scene
     void bob(const BobModel &model, gizlet::Vec3 position, float yaw = 0, float scale = 1);
     void draw_map(const Game &game, gizlet::Gfx &gfx);
     void draw_panel(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input);
-    void draw_companion_notice(const Game &game, gizlet::Gfx &gfx);
+    void draw_companion_notice(const Game &game, gizlet::Gfx &gfx, const HudRect &bounds);
 
     gizlet::Render3d renderer_;
     gizlet::Mesh3d cube_, cone_, stone_, cylinder_, ring_, arrow_, world_, near_world_, sea_;
