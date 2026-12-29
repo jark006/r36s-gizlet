@@ -1,0 +1,1325 @@
+{
+  "scope": "实际Scene、有效诊断状态及只读快照检查；非玩家闭环或商店截图",
+  "images": [
+    {
+      "case": "zh-route-home-front",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "236a8e206667c063e6db90bd37b256183c9d658791ab14ddd30fbffa18e02efe",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-route-home-front.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "zh-route-home-back",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "60fe7cbb32a0dba78c90ab9c5952ea831500871389853121cdb4d0331d3b8b09",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-route-home-back.png",
+      "metrics": "calls=89 submitted=80176 static=18804"
+    },
+    {
+      "case": "zh-route-home-read",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "ab4f16b679d90d4cb89d2f592deedd027e4e2a4b3053a9232445a5e63333e6a0",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-route-home-read.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "zh-landing-blue-rope",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "f393d9ca6da5eb830c5a240371371338e4c115df188c445d61b57dfca8cb6b34",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-landing-blue-rope.png",
+      "metrics": "calls=76 submitted=68960 static=18804"
+    },
+    {
+      "case": "zh-chime-still",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "6662adaa9c0953fcf8a1629305d2b998db70f12c4790d2b6b00b9a6411d6dfc3",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-chime-still.png",
+      "metrics": "calls=82 submitted=72780 static=18804"
+    },
+    {
+      "case": "zh-chime-restored",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "2e4d0f793c67609e80886839eee843dd55cc732a8eeacc82b7adc0cccea0270a",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-chime-restored.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "zh-chime-export-off",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "efffeaa6a1090cf27a65d146ea5e0664163fba4032e185d212c07ff51d2cbb59",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-chime-export-off.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "zh-channel-dry",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "5c00d01529770b6fc97235e2e05dfc2fa38f7453042410c9e7383f378369ebe3",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-channel-dry.png",
+      "metrics": "calls=107 submitted=91588 static=18804"
+    },
+    {
+      "case": "zh-channel-restored",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "7f0646a82a5a1bf9fe5e39fcf425e7c4357096de3a566c287607e99479e00112",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-channel-restored.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-flow",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "0f78157fc002c43d2aadfd19ac61309e6df966d24f677fa1543978db8d333a48",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-channel-flow.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-export-off",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "e0473c860b52de8685e0f19f9d6baa33b5e085d19def1bee3ae6a48fa67cc598",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-channel-export-off.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-revisit",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "7f0646a82a5a1bf9fe5e39fcf425e7c4357096de3a566c287607e99479e00112",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-channel-revisit.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-core-dim",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "cef38437b6a55ff2fce57689a842ceecaa4157e5d70a1a6a3097c2ce6b3199db",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-pulse",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "c465b62e3684b2113cbfc322c5849512ff6063dec6f6e148c0740790d1c63424",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-pulse.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-steady",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "56354a2c2a859b976f3cfac0c318ad6d5ae9db0fee8e7253dc064cfc7381b87e",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-sequence",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "d59d61c948681121aa8fe16051dc42de219e3f3307c51c6265ff2312d1b1b150",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-sequence.png",
+      "metrics": "calls=88 submitted=77936 static=20136"
+    },
+    {
+      "case": "zh-core-export-off",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "982bdf3df9956b4a5411e92b08439713f0f51c7928d407c110d6fe778961ddd4",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-export-off.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-ending",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "552db0e53fe670cd48cd3ecba38cffe5f060ab01f96fc448eac9cfb8c7dd1acc",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-ending.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-beacon-dim",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "e30930cc9694ebebd86e6538892045214a22efa952aca02bd6afeacf895468a0",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-beacon-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-beacon-steady",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "42f5d27f638f8da0092e1d21ac3e3654edb64c94c009c5a9e28e4b558c42fa28",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/zh-core-beacon-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-route-home-front",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "55de1f812b20362c60668a46734aee85b4addb66a922a2328fc42e91853a336b",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-route-home-front.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "en-route-home-back",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "a3a3de6ed33dd9e4725e78eb9dcaf2d3b3783165813cb69c18afc1dd5795f1cc",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-route-home-back.png",
+      "metrics": "calls=89 submitted=80176 static=18804"
+    },
+    {
+      "case": "en-route-home-read",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "072b05a213b377febf0832658316997bf0123da293d04bb7112678a1a0383de2",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-route-home-read.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "en-landing-blue-rope",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "a0b7348a17d44b01cc992225c27bb533521985baecd96eef67a73b5c98f3cc47",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-landing-blue-rope.png",
+      "metrics": "calls=76 submitted=68960 static=18804"
+    },
+    {
+      "case": "en-chime-still",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "3788a0c2de0b45c3a3cae726aa81f7c4fad058c4f78c6830ac2ed7c6248f3b57",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-chime-still.png",
+      "metrics": "calls=82 submitted=72780 static=18804"
+    },
+    {
+      "case": "en-chime-restored",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "5ac412dfc9eb71052f2e1ab28be6b7e26a25a3bec5b979d0d02dd593b17f6a7a",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-chime-restored.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "en-chime-export-off",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "024b9053fb173396c2f2843ca5ab9752ecd318ec8defca3e24ba6d5943c96939",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-chime-export-off.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "en-channel-dry",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "134cf40bd8cc379cea5bb9cfeac97ccc9883d998842ab111b14804a7af75b136",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-channel-dry.png",
+      "metrics": "calls=107 submitted=91588 static=18804"
+    },
+    {
+      "case": "en-channel-restored",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "da0a17bfdd6546abf03349deca749933d29d2ad6850684cac4ee9705fc50ccde",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-channel-restored.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-flow",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "11f3c7b37276a82d80cfedb0f7f3e00c50710721a01f6d3091a87da099c51dce",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-channel-flow.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-export-off",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "6f55ba87580fa03e7e1a234952e72e56db5e95c6dc0378b747e4a9508445c1bf",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-channel-export-off.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-revisit",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "da0a17bfdd6546abf03349deca749933d29d2ad6850684cac4ee9705fc50ccde",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-channel-revisit.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-core-dim",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "9fd46fa2d2f44b4272023f0aa1a53f5221a889db00b7fdb8a56f92412fac1a41",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-pulse",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "2b2bb5decbd22b7cfe0d05d84a30ef4b7245c1b9e62dac3840e587ec428835f7",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-pulse.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-steady",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "6ad0407421361bf2af2195f8a0780e803531f334efa905576f96434a005e02ee",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-sequence",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "dc82997c3c4833316f21512c4c4ee92ae69b8e10f8fdb449286e0dcc0ec4682d",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-sequence.png",
+      "metrics": "calls=88 submitted=77936 static=20136"
+    },
+    {
+      "case": "en-core-export-off",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "e88171ea521ad41978719d80906c555238f6a70ce0c4712433c9287d8cde827d",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-export-off.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-ending",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "10272476dac0d5c38b88e64749730b26c7984376722d94cdff1732fae97318f6",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-ending.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-beacon-dim",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "687ab320bd6c3ede32d0fc063bdd534b91b51d3af07808230ae17995f9173900",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-beacon-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-beacon-steady",
+      "viewport": [
+        640,
+        480
+      ],
+      "sha256": "41c470bb874b696db99bbc5d0bbc768d092744f17d35f9f066b634c116624953",
+      "archived": true,
+      "path": "environment-ui/ui-640-480/en-core-beacon-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-route-home-front",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "c3c1dbd5ed2e95c85537a5a932c3ef0c1381169c777606b836bb1c3f88a2bb80",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-route-home-front.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "zh-route-home-back",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "1fe833904f325d868d989586db45f72cd3817e40592858410aafa15f7027b452",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/zh-route-home-back.png",
+      "metrics": "calls=89 submitted=80176 static=18804"
+    },
+    {
+      "case": "zh-route-home-read",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "cda3625b994e7a336a9a573122deacf0ead80ad21eb792f7c7a6d8fac9d6a9a9",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-route-home-read.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "zh-landing-blue-rope",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "254f7d042ae2d45fb78f94c8a63c28ff70d7fc3c1d2c4f6ef75c9412c7ad21ea",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-landing-blue-rope.png",
+      "metrics": "calls=76 submitted=68960 static=18804"
+    },
+    {
+      "case": "zh-chime-still",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "10168ec27935e527b4feea46990ef84e3e10781e9ee54dc8276d44aac40f3625",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-chime-still.png",
+      "metrics": "calls=82 submitted=72780 static=18804"
+    },
+    {
+      "case": "zh-chime-restored",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "e2b28bcc290e0bb3f9c38e32a3ce9dce302dbd322abd6284739ef83613eb6904",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-chime-restored.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "zh-chime-export-off",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "223bc41ee7e4a7d697f44eaa675b2e1040c0093292fd1d571b5884329b554249",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-chime-export-off.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "zh-channel-dry",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "952635f021db94a9056a510ade1afe96926ca2dafda05af7d412a17561332eff",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-channel-dry.png",
+      "metrics": "calls=107 submitted=91588 static=18804"
+    },
+    {
+      "case": "zh-channel-restored",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "8491a60b80a98e02e8153fcdb8aba82c4200068383cef8222def0a972f92c786",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-channel-restored.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-flow",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "4f067e2c17b049f6d28d56885ff0d7cce10c56c36d877cc76b412ce801ce1a5f",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-channel-flow.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-export-off",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "fbff2c8ce15b47dcd8642d9d2c94cfaee9dbd9dcf243bae74a057878259ed541",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/zh-channel-export-off.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-revisit",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "8491a60b80a98e02e8153fcdb8aba82c4200068383cef8222def0a972f92c786",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/zh-channel-revisit.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-core-dim",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "bf80956b542272c60ca968f08c82a1974af56ee77e40a46c4fc0a7e8cfe42d65",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-core-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-pulse",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "73842fccff853c0c146552d25fb17857516e6c0fdb68df658ba337fd62f48c25",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-core-pulse.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-steady",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "fb69cb71c912c1c0d12180204c708decf43c89ad760938bb78b40521439a82a4",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-core-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-sequence",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "ac9491420faf02adb36af44889039ff78d5f56363bfaedd99b6025c025a78767",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-core-sequence.png",
+      "metrics": "calls=88 submitted=77936 static=20136"
+    },
+    {
+      "case": "zh-core-export-off",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "b68654c0e6288a1205049f1d977b40c7af4b13c19f9eee5388bdb9b38517dcff",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-core-export-off.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-ending",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "2a8d988878bf4e20f6f0d0a91b98e9ba5267227ca806cc51d83e22ee858aab82",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-core-ending.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-beacon-dim",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "ff96f9a5a9dc772a3b33896293bf66016618bcf3c930861f3e48af581aa01c21",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/zh-core-beacon-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-beacon-steady",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "9c1108fcb46f1e328dbbe565991202a3add80686f7d7094be361c28f598de5e4",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/zh-core-beacon-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-route-home-front",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "fa1c5e87e746495cb581602bbd1fddcc47ece0f4e999dc1723b5c7e1ad154d8a",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-route-home-front.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "en-route-home-back",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "95b5138f7776aa2f329c127799b89053a4c6056ec139bd0645620ce3a5fc89e1",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/en-route-home-back.png",
+      "metrics": "calls=89 submitted=80176 static=18804"
+    },
+    {
+      "case": "en-route-home-read",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "7167c7f6594ec437f91437b447625f7e27fa3e07affba65973f83cb0cd38b90b",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-route-home-read.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "en-landing-blue-rope",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "568b453af0abe18e9f40c8120d6920aa76e7976f3769ec43016b21f05b8b56a9",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-landing-blue-rope.png",
+      "metrics": "calls=76 submitted=68960 static=18804"
+    },
+    {
+      "case": "en-chime-still",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "f859c0d0a1bd3559105cd7df5c148100df314a43ce45ff783e6459b424f395f5",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-chime-still.png",
+      "metrics": "calls=82 submitted=72780 static=18804"
+    },
+    {
+      "case": "en-chime-restored",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "cb43646cf72b2ca9ba517c4a19db30a8fc65a0a22d5740dd1052e3486be120c5",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-chime-restored.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "en-chime-export-off",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "2aec33ac616b051170ae647e07d66e564bacb7dd20655620c93cade4f2c0cb8a",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-chime-export-off.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "en-channel-dry",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "1f973564e8f4fdcd4c66098f093a56bd6268e133e74398acdb63ad31f0efc28f",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-channel-dry.png",
+      "metrics": "calls=107 submitted=91588 static=18804"
+    },
+    {
+      "case": "en-channel-restored",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "5605897605b2d9393215ed73ebf2cca919d729e8d4df1c90490ffbda9cde7dea",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-channel-restored.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-flow",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "21bde87c548189c5cc000acf55d42800fbb05eb7382711b123e75bccd91c2959",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-channel-flow.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-export-off",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "5b940d579f1cd59de4c318b5cb08ced669d96cbd8e0825f6e7b40e93c38f8cb9",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/en-channel-export-off.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-revisit",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "5605897605b2d9393215ed73ebf2cca919d729e8d4df1c90490ffbda9cde7dea",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/en-channel-revisit.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-core-dim",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "db16ec4306606fe4ccebdc7e714e8473d87af46edc1f2671a12cdf3b27a84fa8",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-core-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-pulse",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "fb02cecce9997aebffccb5509ae5e1f68f0bbe5aa1fc8c0734513350db6a7230",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-core-pulse.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-steady",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "1e98b9e59474d06e7d1e2ea70a6b0c265411e5d4c2effd47c19f76f52385f23b",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-core-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-sequence",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "1e7da791b91bbb8431eafba28740e93369cf4d5a3822b1b819b63f91b6a69c29",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-core-sequence.png",
+      "metrics": "calls=88 submitted=77936 static=20136"
+    },
+    {
+      "case": "en-core-export-off",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "db55785026756715fedbc9dbf990127c3efd3e524ba868347ade8717d81c8e7a",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-core-export-off.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-ending",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "1cd04604c0d4d7d62c03b73f1df577f2e6931fc500001823b86a7e42516e966f",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-core-ending.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-beacon-dim",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "256f84d1b659709e64493c5055fcb547e97f19374938f81040ba6290af075304",
+      "archived": false,
+      "path": "games/energy-island/build/ui-1024-768/en-core-beacon-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-beacon-steady",
+      "viewport": [
+        1024,
+        768
+      ],
+      "sha256": "025d24c3b59dc3e77d967b850ecb156cef6ec7f46a499ad3d8cad92b4788a122",
+      "archived": true,
+      "path": "environment-ui/ui-1024-768/en-core-beacon-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-route-home-front",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "1b80edc927bc20c9c230cde2e0ac36effc880d7f5f2b78ee91019436e4be0bab",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-route-home-front.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "zh-route-home-back",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "17b48afab2b31e906462556f78a0bf84fa8f448b937a2ece057803e3f996407b",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/zh-route-home-back.png",
+      "metrics": "calls=89 submitted=80176 static=18804"
+    },
+    {
+      "case": "zh-route-home-read",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "e3100bc1fea79bababa91d893b91dd7153b7f05c30d3adbb4ef4f8a145ecf29e",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-route-home-read.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "zh-landing-blue-rope",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "62e1358a92ef9e047a7606724398c0c6da768e916fb801300efd9d1b62df74a5",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-landing-blue-rope.png",
+      "metrics": "calls=76 submitted=68960 static=18804"
+    },
+    {
+      "case": "zh-chime-still",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "750f34ebfcb47a53f6a39acc11d799c17c884b33e1cd45556e65c9edae6aa029",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-chime-still.png",
+      "metrics": "calls=82 submitted=72780 static=18804"
+    },
+    {
+      "case": "zh-chime-restored",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "bf55ec60a25b8f0fdace57586384a9f6820aaa578bbb47e28c9c19158703e801",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-chime-restored.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "zh-chime-export-off",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "fd867ab89e8b41b24bf53f8120155710f97663b5d652f3a32c585daa9da5cb62",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-chime-export-off.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "zh-channel-dry",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "47da023a42d790e0e3f989f22223cbc7543d132f442143d31f670fddc5ece5c4",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-channel-dry.png",
+      "metrics": "calls=107 submitted=91588 static=18804"
+    },
+    {
+      "case": "zh-channel-restored",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "c252eacdc77679ffe820146613da11d8fbdc35ed927ec85eda51443a33754789",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-channel-restored.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-flow",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "c6d7a2964ec342ec03672f0cadf7869eaad5aadf9dba36352e15ea616fbdab1e",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-channel-flow.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-export-off",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "c1f68137d8d77c92cedad33a3f5f6435e0ca8cc94d9fc5c784562619d03a0feb",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/zh-channel-export-off.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-channel-revisit",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "c252eacdc77679ffe820146613da11d8fbdc35ed927ec85eda51443a33754789",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/zh-channel-revisit.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "zh-core-dim",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "22c1aadf7f3727d44004fb8e7b00e61630c46da584ff36a6205b06c3d8b9b73f",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-core-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-pulse",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "b2be21795ca5f9fe8dc438c9864c2fb6caa16592febdf2cb3292366c88894d81",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-core-pulse.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-steady",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "a008511797f31aac83c02fb0a79fbeccaabf51e82dd287b73f544f1eb5b7ce9e",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-core-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-sequence",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "0b37bf9eafb039d5229cba7cc8c9a530431865bd62790a1045ae2b765c6b61f4",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-core-sequence.png",
+      "metrics": "calls=88 submitted=77936 static=20136"
+    },
+    {
+      "case": "zh-core-export-off",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "45883221ab4b3bda4203113b9df3adbaf64aa33e3a7780c119b97b4f3539e616",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-core-export-off.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-ending",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "48e9e422207a15b0ab70ec111c88d1451454be0806880f25792cd85369d16136",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-core-ending.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "zh-core-beacon-dim",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "e7cfa181b7210731c347ca56d25d627148f87501f9ab0d380539489ff41f5334",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/zh-core-beacon-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "zh-core-beacon-steady",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "a9c90d21d4a6445a05baf5f51cfc4bd1ce5d257a26928308da48ccfea4c46efc",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/zh-core-beacon-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-route-home-front",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "ea11f987f00dc21bddd06f89cbe6d6c8d9d463c14664a23cc39b7a0b3e9af615",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-route-home-front.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "en-route-home-back",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "5c3f4e4c88bf109c17d208a5cd04dc72effea229dbc674fca3cd78b31cea34f9",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/en-route-home-back.png",
+      "metrics": "calls=89 submitted=80176 static=18804"
+    },
+    {
+      "case": "en-route-home-read",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "db9a494938e947b5cba697966a95b0b705c8011b6a6303ed1441617f72faa295",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-route-home-read.png",
+      "metrics": "calls=91 submitted=79800 static=18804"
+    },
+    {
+      "case": "en-landing-blue-rope",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "51c98e2b6ec45663937da604a341475dd4b63646a9a30bca46961f60aa5b3a2b",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-landing-blue-rope.png",
+      "metrics": "calls=76 submitted=68960 static=18804"
+    },
+    {
+      "case": "en-chime-still",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "e69b7175979761726a8744a7db62b3abf3c8e38e6673532b7f2c775be3c0b8f7",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-chime-still.png",
+      "metrics": "calls=82 submitted=72780 static=18804"
+    },
+    {
+      "case": "en-chime-restored",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "5393236d24fd080510b143c346973bc27a27781ee2938ffa788bb8685b45c7ff",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-chime-restored.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "en-chime-export-off",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "39151ff4abd5dfb0c96dca10c0b96e0bf388dc44426fc5e4afd61a1e34dc3710",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-chime-export-off.png",
+      "metrics": "calls=85 submitted=75924 static=19384"
+    },
+    {
+      "case": "en-channel-dry",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "40431f4ef1625eb8f4639edfa96978714c18e49ccd2d0eab6d79b770d51e4e44",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-channel-dry.png",
+      "metrics": "calls=107 submitted=91588 static=18804"
+    },
+    {
+      "case": "en-channel-restored",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "7838c40a71a381948f16480b0e0170fd0453bc55473d09d511586ef475be00f1",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-channel-restored.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-flow",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "7527bfd1b37c038275ce69a72e3bfea724c6fc579adc94ca7377d2de0e2ffc6f",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-channel-flow.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-export-off",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "73e1953f060cb0cc06808ed9338b53c58ab99e6f90c731dc34a6f6b629702f42",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/en-channel-export-off.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-channel-revisit",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "7838c40a71a381948f16480b0e0170fd0453bc55473d09d511586ef475be00f1",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/en-channel-revisit.png",
+      "metrics": "calls=109 submitted=91904 static=19068"
+    },
+    {
+      "case": "en-core-dim",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "1fbf6fd9f98c014c0ce2384e80146556357a5e074ea4391be234f3da83067bc5",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-core-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-pulse",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "90745c6a4a3b290f1b5a6110727180c4031db2424eaa8b04887edd536bafe927",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-core-pulse.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-steady",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "bf93d86df81472ab3769e02abf30b7d317c96fb91a6a3be73e3b52ebb417cebd",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-core-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-sequence",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "ea0e48a81ea3a2cf1bb265b9653cc87c810067937703d84e5ea573a94cd5d122",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-core-sequence.png",
+      "metrics": "calls=88 submitted=77936 static=20136"
+    },
+    {
+      "case": "en-core-export-off",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "75ae14c4947cbd0a5eedb8b1f6906a016a16ae8e6f5be18ab1c99a60e445ade4",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-core-export-off.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-ending",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "1ed83f388e24ee61ecb9fcf9dac12b9d80e2501492128d2d0367ae4333902227",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-core-ending.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    },
+    {
+      "case": "en-core-beacon-dim",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "246d1eb8984f8f4d463a9dcfe8f347a408224c82638dfd36e2c22fb2cc89e100",
+      "archived": false,
+      "path": "games/energy-island/build/ui-720-720/en-core-beacon-dim.png",
+      "metrics": "calls=70 submitted=63424 static=18804"
+    },
+    {
+      "case": "en-core-beacon-steady",
+      "viewport": [
+        720,
+        720
+      ],
+      "sha256": "2306c937cb5f9f9cd39f348f0ffb9eecea29f1578af4bc3e03d6a13998c8195d",
+      "archived": true,
+      "path": "environment-ui/ui-720-720/en-core-beacon-steady.png",
+      "metrics": "calls=83 submitted=77896 static=20136"
+    }
+  ]
+}

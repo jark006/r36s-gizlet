@@ -1,0 +1,26 @@
+{
+  "scope": "实际C++ Game/Content规则，不含Scene、真实音频或设备",
+  "rules": {
+    "checks": 1847,
+    "companion_languages": 2,
+    "repair_workflows": 6,
+    "warning_hazards": 2,
+    "ambient_places": 3,
+    "passed": true,
+    "companion_texts": {
+      "zh_unread": "砾的巡路笔记\n我会陪你观察已经走过的地方。手动工具不依赖电力，失误也不会带走材料和成果。\n旧渡口：手摇台还能用。先把工具晾干，再决定往哪边走。\n",
+      "zh_read": "砾的巡路笔记\n我会陪你观察已经走过的地方。手动工具不依赖电力，失误也不会带走材料和成果。\n旧渡口：手摇台还能用。先把工具晾干，再决定往哪边走。\n你读到的水位记录说明：旧中枢曾抽走本地储备。我们这次先保护眼前的地方。\n",
+      "en_unread": "Li's trail notes\nI'll help you observe the places we know. Hand tools need no electricity, and mistakes keep materials and progress.\nLanding workshop: The hand bench still works. Dry your tools, then choose a path.\n",
+      "en_read": "Li's trail notes\nI'll help you observe the places we know. Hand tools need no electricity, and mistakes keep materials and progress.\nLanding workshop: The hand bench still works. Dry your tools, then choose a path.\nThe water-level record you read says the old core drained local reserves. This time we protect each place first.\n"
+    }
+  },
+  "input_sha256": {
+    "src/game.cpp": "18afcdaae1039f4eb1ea42b3bd35866e4cbca6985e8c62d4327c0012d7f0e06d",
+    "src/game.hpp": "26a564a677813ae8ac596b012901e75affb7f17047eadbaeb8f04c9a0f766faa",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "src/main.cpp": "fa24439976d98aecf172df2ae674ca20ebe1afe299e8805517c256365956bfbf",
+    "scripts/test_slice.py": "483d3a73beb2395827fd81a7a218afc87b24330e28bb5d8b7fec07a0fc404d54"
+  },
+  "audio_integration_requires_separate_review": true
+}

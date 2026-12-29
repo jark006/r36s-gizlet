@@ -1,0 +1,34 @@
+{
+  "geometry_binary_unchanged": true,
+  "only_gltf_changes": [
+    {
+      "table": "nodes",
+      "index": 11,
+      "before_name": "core__water",
+      "after_name": "water__surface"
+    },
+    {
+      "table": "meshes",
+      "index": 11,
+      "before_name": "core__water",
+      "after_name": "water__surface"
+    }
+  ],
+  "groups": {
+    "core": 2876,
+    "water": 28,
+    "rotor": 1016
+  },
+  "triangles": 3920,
+  "hashes": {
+    "models/bob/sun-garden.pipe": "e9ddd54828698a1bde6b87a98737a3a4f641d974f2094a785c05e8020332c827",
+    "assets/models/sun-garden.glb": "791b59ca59c11f6aeff2a22ef33a979b95df556ae05c99ad766b76f392b56acd",
+    "assets/models/sun-garden.eim": "c914a0c835ec0a67abb67eec6f7fe80ed74a7c2a57167b77b3cc2481d17bde0d"
+  },
+  "bob_checks": {
+    "all_watertight": true,
+    "components_each": 1,
+    "warnings": 0
+  },
+  "preview": "build/environment-model/sun-garden-preview.png"
+}
