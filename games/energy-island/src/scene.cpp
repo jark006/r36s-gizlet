@@ -9,6 +9,7 @@
 #include <array>
 #include <bit>
 #include <cmath>
+#include <chrono>
 #include <cstdio>
 #include <numbers>
 #include <string>
@@ -24,6 +25,48 @@ constexpr float kPi = std::numbers::pi_v<float>;
 constexpr Color kInk{24, 49, 61, 255};
 constexpr Color kPaper{244, 237, 221, 255};
 constexpr Color kGold{241, 184, 79, 255};
+
+Vec3 transformed_point(const gizlet::Mat4 &matrix, Vec3 point)
+{
+    const auto &m = matrix.m;
+    return {m[0] * point.x + m[4] * point.y + m[8] * point.z + m[12],
+            m[1] * point.x + m[5] * point.y + m[9] * point.z + m[13],
+            m[2] * point.x + m[6] * point.y + m[10] * point.z + m[14]};
+}
+
+// 设施没有非均匀缩放；查询使用同一刚体变换的逆，不重建动态网格。
+Vec3 inverse_rigid_point(const gizlet::Mat4 &matrix, Vec3 point)
+{
+    const auto &m = matrix.m;
+    point = point - Vec3{m[12], m[13], m[14]};
+    return {m[0] * point.x + m[1] * point.y + m[2] * point.z,
+            m[4] * point.x + m[5] * point.y + m[6] * point.z,
+            m[8] * point.x + m[9] * point.y + m[10] * point.z};
+}
+
+gizlet::Mat4 facility_part_transform(const Game &game, int place, const std::string &part)
+{
+    Vec3 p = places()[place].position;
+    p.y = game.ground_height(p.x, p.z);
+    const auto root = gizlet::Mat4::translation(p);
+    if (part == "rotor")
+    {
+        const Vec3 pivot = place == 3   ? Vec3{0, 4.6f, -0.25f}
+                           : place == 2 ? Vec3{0, 2.1f, 1.1f}
+                                        : Vec3{0, 3, 0};
+        const float angle = facility_rotor_angle(game, place);
+        const auto rotation = place == 3   ? gizlet::Mat4::rotation_z(angle)
+                              : place == 2 ? gizlet::Mat4::rotation_x(angle)
+                                           : gizlet::Mat4::rotation_y(angle);
+        return root * gizlet::Mat4::translation(pivot) * rotation *
+               gizlet::Mat4::translation(pivot * -1);
+    }
+    if (part == "gate")
+    {
+        return root * gizlet::Mat4::translation({0, facility_restore_progress(game, place), 0});
+    }
+    return root;
+}
 
 bool segment_hits_box(Vec3 begin, Vec3 end, Vec3 minimum, Vec3 maximum)
 {
@@ -303,6 +346,7 @@ bool Scene::init()
 
 void Scene::prepare(const Game &game, int screen_width)
 {
+    camera_cached_ = false;
     target_width_ = std::clamp(screen_width, 320, 1280);
     target_height_ = std::max(240, target_width_ * 3 / 4);
     target_ = renderer_.create_target(target_width_, target_height_, true);
@@ -553,7 +597,191 @@ void Scene::rebuild_world(const Game &game)
     world_digest_ = digest;
     near_triangles_ = static_cast<int>(near_vertices.size() / 3);
     decor_ = std::move(decor);
+    rebuild_camera_geometry(game, near_vertices);
     world_revision_ = revision(game);
+}
+
+void Scene::rebuild_camera_geometry(const Game &game, const Vertices &vertices)
+{
+    std::vector<CameraTriangle> triangles;
+    const auto append = [&](const Vertices &source, const gizlet::Mat4 &transform,
+                            std::vector<CameraTriangle> &destination)
+    {
+        for (std::size_t i = 0; i + 2 < source.size(); i += 3)
+        {
+            const auto point = [&](std::size_t offset)
+            {
+                const auto &v = source[i + offset];
+                return transformed_point(transform, {v.x, v.y, v.z});
+            };
+            destination.push_back({point(0), point(1), point(2)});
+        }
+    };
+    // near_world不含按视线隐藏的树石；营地与地形沿用绘制的真实三角。
+    append(vertices, gizlet::Mat4::identity(), triangles);
+    std::vector<CameraObstacle> obstacles;
+    for (int i = 0; i < kPlaceCount; ++i)
+    {
+        Vec3 p = places()[i].position;
+        p.y = game.ground_height(p.x, p.z);
+        if (i < 2)
+        {
+            const auto transform =
+                gizlet::Mat4::translation(p + Vec3{3.3f, 0, -1.8f}) * gizlet::Mat4::rotation_y(kPi);
+            for (const auto &part : workshop_.parts())
+            {
+                append(part.vertices, transform, triangles);
+            }
+            continue;
+        }
+        for (const auto &part : facilities_[i - 2].parts())
+        {
+            if (part.name == "water" && !game.state.places[i].repaired)
+            {
+                continue;
+            }
+            if (part.name == "rotor" || part.name == "gate")
+            {
+                CameraObstacle obstacle;
+                obstacle.place = i;
+                obstacle.part = part.name;
+                std::vector<CameraTriangle> local;
+                append(part.vertices, gizlet::Mat4::identity(), local);
+                obstacle.geometry.build(std::move(local));
+                obstacles.push_back(std::move(obstacle));
+            }
+            else
+            {
+                append(part.vertices, gizlet::Mat4::translation(p), triangles);
+            }
+        }
+    }
+    camera_geometry_.build(std::move(triangles));
+    camera_obstacles_ = std::move(obstacles);
+}
+
+float Scene::sweep_camera(const Game &game, Vec3 begin, Vec3 end, float radius)
+{
+    const auto started = std::chrono::steady_clock::now();
+    CameraSweepStats stats;
+    float fraction = camera_geometry_.sweep(begin, end, radius, stats);
+    for (const auto &obstacle : camera_obstacles_)
+    {
+        const auto matrix = facility_part_transform(game, obstacle.place, obstacle.part);
+        fraction = std::min(fraction, obstacle.geometry.sweep(inverse_rigid_point(matrix, begin),
+                                                              inverse_rigid_point(matrix, end),
+                                                              radius, stats));
+    }
+    ++camera_stats_.queries;
+    camera_stats_.nodes += stats.nodes;
+    camera_stats_.triangles += stats.triangles;
+    camera_stats_.query_us +=
+        std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - started)
+            .count();
+    return fraction;
+}
+
+CameraView Scene::resolve_camera(const Game &game)
+{
+    camera_stats_ = {};
+    const Vec3 shoulder = game.state.player + Vec3{0, 1.1f, 0};
+    const float yaw = game.state.camera_yaw, pitch = game.state.camera_pitch;
+    const Vec3 direction{std::sin(yaw) * std::cos(pitch), std::sin(pitch),
+                         std::cos(yaw) * std::cos(pitch)};
+    const float requested = game.state.camera_distance;
+    constexpr float radius = 0.25f, margin = 0.05f;
+    const auto safe_distance = [&](float distance)
+    {
+        const float fraction =
+            sweep_camera(game, shoulder, shoulder + direction * distance, radius);
+        return fraction < 1 ? std::max(0.001f, distance * fraction - margin) : distance;
+    };
+    float extra = 0, lift = 0;
+    Vec3 core = places()[5].position;
+    core.y = game.ground_height(core.x, core.z);
+    const float core_distance = distance_xz(core, game.state.player);
+    const bool facing_core =
+        gizlet::dot(gizlet::normalized(core - shoulder), direction * -1) > 0.6f;
+    if (game.state.places[5].discovered && core_distance >= 2 && core_distance <= 12 && facing_core)
+    {
+        float best = 1000;
+        // 距离最多+2米、总距不超过10米、目标最多+1.2米；固定12组候选。
+        for (float increase : {0.0f, 1.0f, 2.0f})
+        {
+            const float distance = std::min(10.0f, requested + increase);
+            const float safe = safe_distance(distance);
+            if (safe < distance - 0.001f)
+            {
+                continue;
+            }
+            for (float height : {0.0f, 0.4f, 0.8f, 1.2f})
+            {
+                const Vec3 eye = shoulder + direction * distance;
+                const Vec3 target = shoulder + Vec3{0, height, 0};
+                if (sweep_camera(game, target, eye, radius) < 1)
+                {
+                    continue;
+                }
+                const auto fits = [&](Vec3 point)
+                {
+                    const auto projected = project_to_canvas(point, eye, target, 640, 480);
+                    return projected && projected->x >= 24 && projected->x <= 616 &&
+                           projected->y >= 22 && projected->y <= 418;
+                };
+                bool visible = fits(core + Vec3{0, 6.21f, 1.07f}) &&
+                               fits(game.state.player + Vec3{0, 0.05f, 0}) &&
+                               fits(game.state.player + Vec3{0, 1.8f, 0});
+                const float turn = facility_rotor_angle(game, 5);
+                for (int i = 0; i < 4 && visible; ++i)
+                {
+                    const float angle = turn + static_cast<float>(i) * kPi * 0.5f;
+                    const Vec3 node =
+                        core + Vec3{std::sin(angle) * 1.58f, 3.17f, std::cos(angle) * 1.58f};
+                    visible = fits(node + Vec3{0, 0.22f, 0}) && fits(node - Vec3{0, 0.22f, 0});
+                }
+                const float score =
+                    (distance - requested) * (distance - requested) + height * height;
+                if (visible && score < best)
+                {
+                    best = score;
+                    extra = distance - requested;
+                    lift = height;
+                }
+            }
+        }
+    }
+    const float time = game.state.game_seconds;
+    const bool reset = !camera_cached_ || camera_epoch_ != game.presentation_epoch() ||
+                       time < camera_time_ ||
+                       gizlet::length(game.state.player - camera_player_) > 3;
+    const float delta = reset ? 0 : std::clamp(time - camera_time_, 0.0f, 0.1f);
+    const float blend = 1 - std::exp(-8 * delta);
+    camera_extra_ = reset ? extra : camera_extra_ + (extra - camera_extra_) * blend;
+    camera_lift_ = reset ? lift : camera_lift_ + (lift - camera_lift_) * blend;
+    const float safe = safe_distance(std::min(10.0f, requested + camera_extra_));
+    // 碰撞立即向内；向外按世界时间恢复。平滑后的距离再次球扫验证。
+    const float distance = reset || safe <= camera_distance_
+                               ? safe
+                               : camera_distance_ + (safe - camera_distance_) * blend;
+    camera_distance_ = safe_distance(distance);
+    camera_time_ = time;
+    camera_player_ = game.state.player;
+    camera_epoch_ = game.presentation_epoch();
+    camera_cached_ = true;
+    const Vec3 target = shoulder + Vec3{0, camera_lift_, 0};
+    Vec3 eye = shoulder + direction * camera_distance_;
+    // 抬高目标和滤波后复查真实渲染线段；沿该线段截到首接触之前。
+    const float final_fraction = sweep_camera(game, target, eye, radius);
+    if (final_fraction < 1)
+    {
+        const float length = gizlet::length(eye - target);
+        const float fraction = std::max(0.001f / std::max(length, 0.001f),
+                                        final_fraction - margin / std::max(length, 0.001f));
+        eye = target + (eye - target) * fraction;
+    }
+    camera_view_ = {eye, target, camera_lift_ > 0.001f || camera_extra_ > 0.001f,
+                    camera_distance_ <= 0.0011f || final_fraction <= 0};
+    return camera_view_;
 }
 
 void Scene::bob(const BobModel &model, Vec3 position, float yaw, float scale)
@@ -667,31 +895,13 @@ void Scene::draw_places(const Game &game)
             continue;
         }
         const bool repaired = game.state.places[i].repaired;
-        const auto root = gizlet::Mat4::translation(p);
         for (const auto &part : facilities_[i - 2].parts())
         {
             if (part.name == "water" && !repaired)
             {
                 continue;
             }
-            auto transform = root;
-            if (part.name == "rotor")
-            {
-                const Vec3 pivot = i == 3   ? Vec3{0, 4.6f, -0.25f}
-                                   : i == 2 ? Vec3{0, 2.1f, 1.1f}
-                                            : Vec3{0, 3, 0};
-                const float angle = facility_rotor_angle(game, i);
-                const auto rotation = i == 3   ? gizlet::Mat4::rotation_z(angle)
-                                      : i == 2 ? gizlet::Mat4::rotation_x(angle)
-                                               : gizlet::Mat4::rotation_y(angle);
-                transform = root * gizlet::Mat4::translation(pivot) * rotation *
-                            gizlet::Mat4::translation(pivot * -1);
-            }
-            else if (part.name == "gate")
-            {
-                transform =
-                    root * gizlet::Mat4::translation({0, facility_restore_progress(game, i), 0});
-            }
+            const auto transform = facility_part_transform(game, i, part.name);
             renderer_.draw_mesh(part.mesh, transform, repaired ? WHITE : gizlet::rgb(0xb4b8b0));
             submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
         }
@@ -1043,23 +1253,12 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         rebuild_world(game);
     }
-    Vec3 shoulder = game.state.player + Vec3{0, 1.1f, 0};
-    const float yaw = game.state.camera_yaw, pitch = game.state.camera_pitch;
-    float distance = game.state.camera_distance;
-    Vec3 eye;
-    for (int attempt = 0; attempt < 8; ++attempt)
-    {
-        eye =
-            shoulder + Vec3{std::sin(yaw) * std::cos(pitch) * distance, std::sin(pitch) * distance,
-                            std::cos(yaw) * std::cos(pitch) * distance};
-        if (eye.y >= game.ground_height(eye.x, eye.z) + 0.4f || distance < 2)
-        {
-            break;
-        }
-        distance *= 0.8f;
-    }
+    const Vec3 shoulder = game.state.player + Vec3{0, 1.1f, 0};
+    const auto view = resolve_camera(game);
+    const Vec3 eye = view.eye, target = view.target;
+    const float yaw = game.state.camera_yaw;
     const auto camera =
-        gizlet::Render3d::make_camera(gizlet::to_raylib(eye), gizlet::to_raylib(shoulder), 55);
+        gizlet::Render3d::make_camera(gizlet::to_raylib(eye), gizlet::to_raylib(target), 55);
     const bool title = game.panel == Panel::Title;
     const auto title_camera = gizlet::Render3d::make_camera({95, 75, 115}, {0, 5, 0}, 52);
     submitted_triangles_ = 2 + (title ? triangles_ : near_triangles_);
@@ -1088,7 +1287,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         Vec3 center = places()[game.repair_place].position;
         center.y = game.ground_height(center.x, center.z) + 1.8f;
-        const Vec3 view = gizlet::normalized(eye - shoulder);
+        const Vec3 view = gizlet::normalized(eye - target);
         const Vec3 right{std::cos(yaw), 0, -std::sin(yaw)};
         const Vec3 up = gizlet::normalized(gizlet::cross(view, right));
         Vertices sparkles;
@@ -1116,23 +1315,23 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         Vec3 core = places()[5].position;
         core.y = game.ground_height(core.x, core.z);
-        const auto right = gizlet::normalized(gizlet::cross(shoulder - eye, {0, 1, 0}));
-        const auto up = gizlet::normalized(gizlet::cross(right, shoulder - eye));
+        const auto right = gizlet::normalized(gizlet::cross(target - eye, {0, 1, 0}));
+        const auto up = gizlet::normalized(gizlet::cross(right, target - eye));
         const auto protect = [&](Vec3 point, float radius)
         {
-            const auto center = project_to_canvas(point, eye, shoulder, width, height);
+            const auto center = project_to_canvas(point, eye, target, width, height);
             if (!center)
             {
                 return;
             }
             float horizontal = 12, vertical = 12;
             if (const auto edge =
-                    project_to_canvas(point + right * radius, eye, shoulder, width, height))
+                    project_to_canvas(point + right * radius, eye, target, width, height))
             {
                 horizontal += std::abs(edge->x - center->x);
             }
             if (const auto edge =
-                    project_to_canvas(point + up * radius, eye, shoulder, width, height))
+                    project_to_canvas(point + up * radius, eye, target, width, height))
             {
                 vertical += std::abs(edge->y - center->y);
             }

@@ -20,6 +20,7 @@ test)
     python3 scripts/test_slice.py
     python3 scripts/test_motion.py
     python3 scripts/test_hud.py
+    python3 scripts/test_camera.py
     python3 scripts/validate_assets.py
     ./scripts/package.sh
     python3 scripts/verify.py
@@ -32,6 +33,7 @@ test-web)
     "$python" scripts/test_web.py "$@"
     "$python" scripts/test_controls.py
     "$python" scripts/test_slice_web.py
+    "$python" scripts/test_camera_web.py
     exec "$python" scripts/test_hosted_audio.py
     ;;
 *) echo "用法: scripts/dev.sh build|run|test|package|web|test-web" >&2; exit 2 ;;

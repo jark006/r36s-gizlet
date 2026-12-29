@@ -121,6 +121,10 @@ class Game
     std::vector<std::string> panel_lines() const;
     std::string encode_snapshot() const;
     LoadStatus restore_snapshot(std::string_view text);
+    std::uint64_t presentation_epoch() const
+    {
+        return presentation_epoch_;
+    }
     bool repair_feedback_pending() const
     {
         return repair_pending_;
@@ -144,6 +148,7 @@ class Game
     void cancel_collect();
     void recover();
     void clear_presentation();
+    std::uint64_t presentation_epoch_{};
     void begin_repair_feedback();
     void update_motion(float delta, bool moved, bool sprinting, bool landed);
     void show_companion(std::string text);

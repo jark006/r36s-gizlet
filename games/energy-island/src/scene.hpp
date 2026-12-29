@@ -2,6 +2,7 @@
 
 #include "game.hpp"
 #include "bob_model.hpp"
+#include "camera_geometry.hpp"
 #include "gizlet/gfx.hpp"
 #include "gizlet/render3d.hpp"
 
@@ -13,6 +14,18 @@ namespace energy_island
 
 struct HudRect;
 
+struct CameraView
+{
+    gizlet::Vec3 eye{}, target{};
+    bool framed{}, blocked{};
+};
+
+struct CameraFrameStats
+{
+    std::size_t queries{}, nodes{}, triangles{};
+    double query_us{};
+};
+
 class Scene
 {
   public:
@@ -21,6 +34,14 @@ class Scene
     void draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input, int screen_width,
               int screen_height, float fps, bool debug);
     int draw_calls() const;
+    CameraView camera_view() const
+    {
+        return camera_view_;
+    }
+    CameraFrameStats camera_stats() const
+    {
+        return camera_stats_;
+    }
     bool ready() const
     {
         return world_.valid() && near_world_.valid() && bob_ready_ && target_ && target_->valid();
@@ -40,6 +61,9 @@ class Scene
 
   private:
     void rebuild_world(const Game &game);
+    void rebuild_camera_geometry(const Game &game, const std::vector<gizlet::Vertex3d> &vertices);
+    float sweep_camera(const Game &game, gizlet::Vec3 begin, gizlet::Vec3 end, float radius);
+    CameraView resolve_camera(const Game &game);
     void model(const gizlet::Mesh3d &mesh, gizlet::Vec3 position, gizlet::Vec3 size, Color color,
                float yaw = 0, float roll = 0, float pitch = 0);
     void draw_character(const Game &game);
@@ -68,6 +92,20 @@ class Scene
     int target_width_{}, target_height_{}, world_revision_{-1}, triangles_{};
     int near_triangles_{}, submitted_triangles_{};
     std::uint64_t world_digest_{};
+    CameraGeometry camera_geometry_;
+    struct CameraObstacle
+    {
+        int place{};
+        std::string part;
+        CameraGeometry geometry;
+    };
+    std::vector<CameraObstacle> camera_obstacles_;
+    CameraView camera_view_;
+    CameraFrameStats camera_stats_;
+    bool camera_cached_{};
+    float camera_time_{}, camera_distance_{}, camera_extra_{}, camera_lift_{};
+    gizlet::Vec3 camera_player_{};
+    std::uint64_t camera_epoch_{};
 };
 
 } // namespace energy_island

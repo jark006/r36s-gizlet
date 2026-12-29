@@ -139,17 +139,36 @@ int main(int argc, char **argv)
                            "hud-core-companion",
                            "hud-core-notice",
                            "hud-core-default",
-                           "hud-core-default-notice"};
+                           "hud-core-default-notice",
+                           "camera-core-default",
+                           "camera-core-interaction",
+                           "camera-core-side",
+                           "camera-core-continue",
+                           "camera-core-notice",
+                           "camera-core-companion",
+                           "camera-workshop-crossing",
+                           "camera-workshop-near",
+                           "camera-shelter-0",
+                           "camera-shelter-90",
+                           "camera-shelter-180",
+                           "camera-shelter-270",
+                           "camera-core-back",
+                           "camera-shelter-high",
+                           "camera-core-raw",
+                           "camera-workshop-open"};
+    const bool camera_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_CAMERA_ONLY");
     const bool motion_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_MOTION_ONLY");
     const bool environment_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_ENVIRONMENT_ONLY");
     const bool p07_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_P07_ONLY");
     const bool scene_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_SCENE_ONLY");
-    const int first_case = motion_only        ? 76
+    const int first_case = camera_only        ? 98
+                           : motion_only      ? 76
                            : environment_only ? 56
                            : p07_only         ? 32
                            : scene_only       ? 24
                                               : 0;
-    const int last_case = motion_only        ? static_cast<int>(std::size(cases))
+    const int last_case = camera_only        ? static_cast<int>(std::size(cases))
+                          : motion_only      ? 98
                           : environment_only ? 76
                           : p07_only         ? 56
                           : scene_only       ? 32
@@ -514,7 +533,7 @@ int main(int argc, char **argv)
                     game.state.camera_pitch = 0.22f;
                 }
             }
-            if (index >= 76)
+            if (index >= 76 && index < 98)
             {
                 game.new_game();
                 game.chinese = chinese;
@@ -602,6 +621,82 @@ int main(int argc, char **argv)
                     }
                 }
             }
+            if (index >= 98)
+            {
+                game.new_game();
+                game.chinese = chinese;
+                game.panel = Panel::None;
+                game.state.inventory.fill(100);
+                if (index <= 103 || index == 110 || index == 112)
+                {
+                    for (int place = 2; place <= 5; ++place)
+                    {
+                        game.state.player = places()[place].position;
+                        if (index != 112 && !game.perform({CommandType::Repair, place}))
+                        {
+                            return 1;
+                        }
+                    }
+                    game.state.places[5].discovered = true;
+                    game.state.player = places()[5].position + gizlet::Vec3{0, 0,
+                                                                            index == 110  ? -4.0f
+                                                                            : index == 99 ? 2.39f
+                                                                                          : 5.5f};
+                    game.state.camera_yaw = index == 100 ? 0.35f : 0;
+                    game.state.camera_distance = 7;
+                    if (index == 101)
+                    {
+                        if (game.restore_snapshot(game.encode_snapshot()) != LoadStatus::Ok)
+                        {
+                            return 1;
+                        }
+                        game.panel = Panel::None;
+                    }
+                }
+                else
+                {
+                    game.state.player = places()[0].position;
+                    if (!game.perform({CommandType::Shelter, 0}))
+                    {
+                        return 1;
+                    }
+                    game.state.player =
+                        places()[0].position + (index == 104   ? gizlet::Vec3{1, 0, 0}
+                                                : index == 105 ? gizlet::Vec3{3.3f, 0, -5.6f}
+                                                : index == 113 ? gizlet::Vec3{0, 0, 5}
+                                                               : gizlet::Vec3{4.9f, 0, 3.5f});
+                    game.state.camera_yaw = index == 104 ? 2.426f
+                                            : index == 105 || index >= 111
+                                                ? 0
+                                                : static_cast<float>(index - 106) * 1.57079632679f;
+                    game.state.camera_distance = index == 105 ? 4 : 7;
+                    game.state.camera_pitch = index == 111                   ? 0.96f
+                                              : index == 104 || index == 105 ? 0.315f
+                                                                             : 0.38f;
+                }
+                game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
+                if (game.restore_snapshot(game.encode_snapshot()) != LoadStatus::Ok)
+                {
+                    return 1;
+                }
+                game.panel = Panel::None;
+                game.update({}, 0);
+                game.notice.clear();
+                game.notice_time = 0;
+                game.companion_notice.clear();
+                game.companion_notice_time = 0;
+                if (index == 102)
+                {
+                    game.notice = chinese ? "中枢已恢复，去接听云岚的回答。"
+                                          : "The core is restored. Receive Yun Lan's reply.";
+                    game.notice_time = 10;
+                }
+                if (index == 103)
+                {
+                    game.companion_notice = game.companion_lines().back();
+                    game.companion_notice_time = 10;
+                }
+            }
             if (index >= 76 && !game.valid_state(game.state))
             {
                 std::fprintf(stderr, "动作诊断输入不是合法世界状态：%s\n", cases[index]);
@@ -629,6 +724,16 @@ int main(int argc, char **argv)
             {
                 std::fprintf(stderr, "诊断绘制改变了世界快照：%s\n", name.c_str());
                 return 1;
+            }
+            if (index >= 98)
+            {
+                const auto view = scene.camera_view();
+                const auto stats = scene.camera_stats();
+                std::printf(
+                    "{\"case\":\"%s\",\"eye\":[%.6f,%.6f,%.6f],\"target\":[%.6f,%.6f,%.6f],\"framed\":%s,\"blocked\":%s,\"queries\":%zu,\"nodes\":%zu,\"triangles\":%zu,\"query_us\":%.3f}\n",
+                    name.c_str(), view.eye.x, view.eye.y, view.eye.z, view.target.x, view.target.y,
+                    view.target.z, view.framed ? "true" : "false", view.blocked ? "true" : "false",
+                    stats.queries, stats.nodes, stats.triangles, stats.query_us);
             }
             std::printf("UI %s %dx%d captured calls=%d submitted=%d static=%d\n", name.c_str(),
                         display.width(), display.height(), scene.draw_calls(),

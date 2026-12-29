@@ -714,6 +714,12 @@ class App
         maximum_frame_ms = std::max(maximum_frame_ms, frame_ms);
         peak_calls = std::max(peak_calls, scene.draw_calls());
         peak_submitted_triangles = std::max(peak_submitted_triangles, scene.submitted_triangles());
+        const auto camera_stats = scene.camera_stats();
+        camera_queries += camera_stats.queries;
+        camera_frame_queries_peak = std::max(camera_frame_queries_peak, camera_stats.queries);
+        camera_nodes_peak = std::max(camera_nodes_peak, camera_stats.nodes);
+        camera_triangles_peak = std::max(camera_triangles_peak, camera_stats.triangles);
+        camera_query_us_peak = std::max(camera_query_us_peak, camera_stats.query_us);
         ++frame_count;
         if (quit)
         {
@@ -728,6 +734,24 @@ class App
 
     Game game;
     bool debug{}, screenshot_ok{true};
+
+    std::string camera_debug() const
+    {
+        if (!debug)
+        {
+            return {};
+        }
+        const auto view = scene.camera_view();
+        const auto stats = scene.camera_stats();
+        char buffer[512];
+        std::snprintf(
+            buffer, sizeof(buffer),
+            "{\"eye\":[%.6f,%.6f,%.6f],\"target\":[%.6f,%.6f,%.6f],\"framed\":%s,\"blocked\":%s,\"queries\":%zu,\"nodes\":%zu,\"triangles\":%zu}",
+            view.eye.x, view.eye.y, view.eye.z, view.target.x, view.target.y, view.target.z,
+            view.framed ? "true" : "false", view.blocked ? "true" : "false", stats.queries,
+            stats.nodes, stats.triangles);
+        return buffer;
+    }
 
   private:
 #if !defined(__EMSCRIPTEN__)
@@ -807,9 +831,9 @@ class App
         load("music-explore.wav", music[0]);
         load("music-restored.wav", music[1]);
         load("sea.wav", sea);
-        constexpr std::array<std::string_view, 12> names{
-            "collect", "craft", "repair", "hurt", "rescue", "step", "ui",
-            "garden", "wind", "tide", "warning", "ending"};
+        constexpr std::array<std::string_view, 12> names{"collect", "craft", "repair",  "hurt",
+                                                         "rescue",  "step",  "ui",      "garden",
+                                                         "wind",    "tide",  "warning", "ending"};
         for (std::size_t i = 0; i < names.size(); ++i)
         {
             const auto path =
@@ -917,8 +941,8 @@ class App
             }
             if (!important && events.ambient_place >= 2 && events.ambient_place <= 4)
             {
-                const float distance = distance_xz(
-                    game.state.player, places()[events.ambient_place].position);
+                const float distance =
+                    distance_xz(game.state.player, places()[events.ambient_place].position);
                 const float gain = 0.14f * std::clamp(1 - distance / 14, 0.0f, 1.0f);
                 sounds[events.ambient_place + 5].play(gain);
             }
@@ -953,6 +977,12 @@ class App
         std::printf(
             "{\"event\":\"feedback_totals\",\"repair_started\":%d,\"warning\":%d,\"ambient\":%d,\"ending\":%d}\n",
             event_totals[0], event_totals[1], event_totals[2], event_totals[3]);
+        const auto view = scene.camera_view();
+        std::printf(
+            "{\"event\":\"camera_totals\",\"queries\":%zu,\"frame_queries_peak\":%zu,\"nodes_peak\":%zu,\"triangles_peak\":%zu,\"query_us_peak\":%.3f,\"eye\":[%.6f,%.6f,%.6f],\"target\":[%.6f,%.6f,%.6f],\"framed\":%s,\"blocked\":%s}\n",
+            camera_queries, camera_frame_queries_peak, camera_nodes_peak, camera_triangles_peak,
+            camera_query_us_peak, view.eye.x, view.eye.y, view.eye.z, view.target.x, view.target.y,
+            view.target.z, view.framed ? "true" : "false", view.blocked ? "true" : "false");
         std::printf(
             "{\"version\":\"%s\",\"target_fps\":%d,\"fixed_delta_ms\":%d,\"frames\":%d,\"startup_ms\":%.3f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"max_ms\":%.3f,\"max_rss_kib\":%ld,\"peak_draw_calls\":%d,\"triangles\":%d,\"peak_submitted_triangles\":%d,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"%016llx\",\"audio_ok\":%s,\"generation\":%llu,\"replay_complete\":%s,\"screenshot_ok\":%s}\n",
             ENERGY_ISLAND_VERSION, target_fps, options.fixed_delta_ms, frame_count, startup_ms,
@@ -979,6 +1009,9 @@ class App
         audio_attempted{}, audio_ok{}, audio_paused{};
     int frame_count{}, peak_calls{}, music_index{}, target_fps{30};
     int peak_submitted_triangles{};
+    std::size_t camera_queries{}, camera_frame_queries_peak{}, camera_nodes_peak{},
+        camera_triangles_peak{};
+    double camera_query_us_peak{};
     float crossfade{};
     double startup_ms{}, last_save{}, last_attempt{-2}, maximum_frame_ms{};
     std::array<std::uint64_t, 10001> frame_histogram{};
@@ -994,6 +1027,12 @@ std::unique_ptr<App> app;
 } // namespace energy_island
 
 #if defined(__EMSCRIPTEN__)
+extern "C" EMSCRIPTEN_KEEPALIVE const char *energy_island_debug_camera()
+{
+    static std::string result;
+    result = energy_island::app ? energy_island::app->camera_debug() : "";
+    return result.c_str();
+}
 extern "C" EMSCRIPTEN_KEEPALIVE const char *energy_island_debug_snapshot()
 {
     static std::string snapshot;

@@ -164,6 +164,7 @@ void Game::new_game()
 
 void Game::clear_presentation()
 {
+    ++presentation_epoch_;
     motion = {};
     companion_notice.clear();
     companion_notice_time = 0;
@@ -752,6 +753,7 @@ void Game::suspend_input()
 
 void Game::recover()
 {
+    ++presentation_epoch_;
     motion = {};
     walk_phase = 0;
     repair_pending_ = false;

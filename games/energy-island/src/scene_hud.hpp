@@ -106,7 +106,8 @@ inline HudLayout choose_hud_layout(std::span<const HudRect> landmarks, float com
     };
     constexpr std::array goal_positions{HudPoint{18, 16},   HudPoint{18, 108},  HudPoint{18, 196},
                                         HudPoint{308, 16},  HudPoint{308, 108}, HudPoint{308, 196},
-                                        HudPoint{308, 292}, HudPoint{18, 292}};
+                                        HudPoint{308, 292}, HudPoint{18, 292},  HudPoint{18, 84},
+                                        HudPoint{308, 84}};
     constexpr std::array summary_positions{HudPoint{402, 16},  HudPoint{402, 88},
                                            HudPoint{18, 16},   HudPoint{18, 88},
                                            HudPoint{402, 196}, HudPoint{18, 196}};
