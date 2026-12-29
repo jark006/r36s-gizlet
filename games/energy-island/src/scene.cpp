@@ -1,6 +1,7 @@
 #include "scene.hpp"
 
 #include "gizlet/color.hpp"
+#include "gizlet/env.hpp"
 
 #include <algorithm>
 #include <array>
@@ -145,10 +146,10 @@ std::vector<std::string> wrap_text(gizlet::Gfx &gfx, std::string_view source, fl
             if (!line.empty() && gfx.text_width(scale, next) > width)
             {
                 const auto space = line.find_last_of(" \t");
-                const bool closing_punctuation =
-                    cp == 0x3001 || cp == 0x3002 || cp == 0xff0c || cp == 0xff01 ||
-                    cp == 0xff1f || cp == 0xff1a || cp == 0xff1b || cp == 0xff09 ||
-                    cp == 0x300b || cp == 0x300d || cp == 0x201d;
+                const bool closing_punctuation = cp == 0x3001 || cp == 0x3002 || cp == 0xff0c ||
+                                                 cp == 0xff01 || cp == 0xff1f || cp == 0xff1a ||
+                                                 cp == 0xff1b || cp == 0xff09 || cp == 0x300b ||
+                                                 cp == 0x300d || cp == 0x201d;
                 const bool word_boundary =
                     cp > 32 && cp < 127 && space != std::string::npos && space > 0 &&
                     std::all_of(line.begin() + static_cast<std::ptrdiff_t>(space + 1), line.end(),
@@ -210,8 +211,26 @@ bool Scene::init()
     cone(conical, {}, 0.5f, 1, WHITE);
     quad(ocean, {-500, 0.12f, 500}, {500, 0.12f, 500}, {500, 0.12f, -500}, {-500, 0.12f, -500},
          gizlet::rgb(0x267f8b));
-    return renderer_.upload_mesh(cube, cube_) && renderer_.upload_mesh(conical, cone_) &&
-           renderer_.upload_mesh(make_stone(), stone_) &&
+    const auto load = [&](BobModel &model, const char *name)
+    {
+        const auto path = gizlet::asset_path(std::string{"assets/models/"} + name + ".eim");
+        if (!model.load(renderer_, path))
+        {
+            std::fprintf(stderr, "能源岛：Bob模型读取失败 %s\n", name);
+            return false;
+        }
+        return true;
+    };
+    bob_ready_ = load(lin_, "lin-zhou") && load(li_, "li") && load(pine_, "pine") &&
+                 load(rock_, "rock") && load(wood_, "wood-bundle") && load(crystal_, "crystal") &&
+                 load(workshop_, "workshop");
+    const std::array names{"sun-garden", "windmill", "tide-gate", "island-core"};
+    for (std::size_t i = 0; i < names.size(); ++i)
+    {
+        bob_ready_ &= load(facilities_[i], names[i]);
+    }
+    return bob_ready_ && renderer_.upload_mesh(cube, cube_) &&
+           renderer_.upload_mesh(conical, cone_) && renderer_.upload_mesh(make_stone(), stone_) &&
            renderer_.upload_mesh(make_cylinder(false), cylinder_) &&
            renderer_.upload_mesh(make_cylinder(true), ring_) && renderer_.upload_mesh(ocean, sea_);
 }
@@ -231,6 +250,11 @@ void Scene::model(const gizlet::Mesh3d &mesh, Vec3 position, Vec3 size, Color co
                            gizlet::Mat4::rotation_z(roll) * gizlet::Mat4::rotation_x(pitch) *
                            gizlet::Mat4::scale(size.x, size.y, size.z);
     renderer_.draw_mesh(mesh, transform, color);
+    submitted_triangles_ += &mesh == &cube_       ? 12
+                            : &mesh == &stone_    ? 8
+                            : &mesh == &ring_     ? 128
+                            : &mesh == &cylinder_ ? 64
+                                                  : 14;
 }
 
 void Scene::rebuild_world(const Game &game)
@@ -272,6 +296,8 @@ void Scene::rebuild_world(const Game &game)
                  point(fx, fz), color);
         }
     }
+    const auto terrain_end = vertices.size();
+    std::vector<Decor> decor;
     std::uint32_t seed = 0x71deca23u;
     for (int i = 0; i < 420; ++i)
     {
@@ -303,11 +329,14 @@ void Scene::rebuild_world(const Game &game)
         const float size = 0.8f + random_unit(seed) * 1.1f;
         if (i % 5 == 0)
         {
+            const float yaw = random_unit(seed) * kPi;
+            decor.push_back({position, size * 0.7f, yaw, true});
             box(vertices, position + Vec3{0, size * 0.4f, 0}, {size * 1.4f, size * 0.8f, size},
-                gizlet::rgb(0xc49572), random_unit(seed) * kPi);
+                gizlet::rgb(0xc49572), yaw);
         }
         else
         {
+            decor.push_back({position, 0.65f + size * 0.3f, x + z, false});
             box(vertices, position + Vec3{0, size, 0}, {0.22f * size, 2 * size, 0.22f * size},
                 gizlet::rgb(0x816849));
             cone(vertices, position + Vec3{0, size * 2, 0}, size, size * 2, gizlet::rgb(0x54846d));
@@ -315,6 +344,7 @@ void Scene::rebuild_world(const Game &game)
                  gizlet::rgb(0x7fa378));
         }
     }
+    const auto decor_end = vertices.size();
     // 预设营地模型不占住手动台的交互点与三种自举入口。
     for (int place_index : {0, 1})
     {
@@ -330,12 +360,12 @@ void Scene::rebuild_world(const Game &game)
         box(vertices, p + Vec3{-2.8f, 2.7f, -1.8f}, {1.1f, 0.32f, 0.15f}, gizlet::rgb(0x344e61));
         if (place_index == 1 || game.state.shelter)
         {
-            box(vertices, p + Vec3{1.5f, 1.9f, 3.5f}, {3.3f, 0.16f, 2.7f}, gizlet::rgb(0x344e61));
-            for (float dx : {0.1f, 2.9f})
+            box(vertices, p + Vec3{4.9f, 1.9f, 3.5f}, {3.3f, 0.16f, 2.7f}, gizlet::rgb(0x344e61));
+            for (float dx : {3.5f, 6.3f})
             {
                 box(vertices, p + Vec3{dx, 0.9f, 3.5f}, {0.12f, 1.8f, 2.4f}, wood);
             }
-            box(vertices, p + Vec3{1.5f, 0.18f, 3.5f}, {2.3f, 0.18f, 1.6f}, gizlet::rgb(0xd2b28b));
+            box(vertices, p + Vec3{4.9f, 0.18f, 3.5f}, {2.3f, 0.18f, 1.6f}, gizlet::rgb(0xd2b28b));
         }
         if (place_index == 0 && game.state.press)
         {
@@ -411,72 +441,97 @@ void Scene::rebuild_world(const Game &game)
             return;
         }
     }
-    if (!renderer_.upload_mesh(vertices, world_))
+    Vertices near_vertices(vertices.begin(),
+                           vertices.begin() + static_cast<std::ptrdiff_t>(terrain_end));
+    near_vertices.insert(near_vertices.end(),
+                         vertices.begin() + static_cast<std::ptrdiff_t>(decor_end), vertices.end());
+    if (!renderer_.upload_mesh(vertices, world_) ||
+        !renderer_.upload_mesh(near_vertices, near_world_))
     {
         std::fprintf(stderr, "能源岛：模型上传失败\n");
         return;
     }
     triangles_ = static_cast<int>(vertices.size() / 3);
     world_digest_ = digest;
+    near_triangles_ = static_cast<int>(near_vertices.size() / 3);
+    decor_ = std::move(decor);
     world_revision_ = revision(game);
+}
+
+void Scene::bob(const BobModel &model, Vec3 position, float yaw, float scale)
+{
+    const auto transform = gizlet::Mat4::translation(position) * gizlet::Mat4::rotation_y(yaw) *
+                           gizlet::Mat4::scale(scale, scale, scale);
+    for (const auto &part : model.parts())
+    {
+        renderer_.draw_mesh(part.mesh, transform);
+        submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
+    }
+}
+
+void Scene::draw_decor(const Game &game)
+{
+    for (const auto &decor : decor_)
+    {
+        if (distance_xz(decor.position, game.state.player) <= 34)
+        {
+            bob(decor.rock ? rock_ : pine_, decor.position, decor.yaw, decor.scale);
+        }
+    }
 }
 
 void Scene::draw_character(const Game &game)
 {
-    const auto p = game.state.player;
     const auto forward = game.facing_direction();
+    const float yaw = std::atan2(-forward.x, -forward.z);
+    const auto root = gizlet::Mat4::translation(game.state.player) * gizlet::Mat4::rotation_y(yaw);
+    const float swing = std::sin(game.walk_phase) * 0.42f;
+    model(cylinder_, game.state.player + Vec3{0, 0.025f, 0}, {0.9f, 0.03f, 0.7f},
+          gizlet::rgb(0x5b705c));
+    for (const auto &part : lin_.parts())
+    {
+        Vec3 pivot{};
+        float angle = 0;
+        if (part.name == "left_arm" || part.name == "right_arm")
+        {
+            const float side = part.name == "left_arm" ? -1.0f : 1.0f;
+            pivot = {side * 0.245f, 1.28f, 0};
+            angle = game.collect_progress > 0 || game.repair_flash > 0
+                        ? -0.8f + std::sin((game.collect_progress + game.repair_flash) * 13) * 0.25f
+                        : -side * swing;
+        }
+        else if (part.name == "left_leg" || part.name == "right_leg")
+        {
+            const float side = part.name == "left_leg" ? -1.0f : 1.0f;
+            pivot = {side * 0.108f, 0.83f, 0};
+            angle = side * swing;
+        }
+        const auto transform = root * gizlet::Mat4::translation(pivot) *
+                               gizlet::Mat4::rotation_x(angle) *
+                               gizlet::Mat4::translation(pivot * -1);
+        renderer_.draw_mesh(part.mesh, transform);
+        submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
+    }
     const Vec3 right{-forward.z, 0, forward.x};
-    const float facing = std::atan2(-forward.x, -forward.z);
-    const float swing = std::sin(game.walk_phase) * 0.45f;
-    const auto relative = [&](Vec3 q)
+    auto position = game.state.player - forward * 1.1f - right * 0.8f;
+    const float ground = game.ground_height(position.x, position.z);
+    position.y = ground > 0.2f ? ground : game.state.player.y;
+    const auto robot_root = gizlet::Mat4::translation(position) * gizlet::Mat4::rotation_y(yaw);
+    for (const auto &part : li_.parts())
     {
-        return p + right * q.x + Vec3{0, q.y, 0} - forward * q.z;
-    };
-    model(cylinder_, p + Vec3{0, 0.025f, 0}, {0.9f, 0.03f, 0.7f}, gizlet::rgb(0x5b705c));
-    model(cube_, relative({0, 0.93f, 0}), {0.5f, 0.64f, 0.3f}, gizlet::rgb(0xd9904c), facing);
-    model(stone_, relative({0, 1.46f, -0.01f}), {0.4f, 0.44f, 0.42f}, gizlet::rgb(0xe4c1a0),
-          facing);
-    model(cube_, relative({0, 1.56f, 0.025f}), {0.42f, 0.16f, 0.42f}, gizlet::rgb(0x344e61),
-          facing);
-    model(cube_, relative({0, 1.43f, -0.22f}), {0.08f, 0.10f, 0.07f}, gizlet::rgb(0xe4c1a0),
-          facing);
-    for (float side : {-1.0f, 1.0f})
-    {
-        model(cube_, relative({side * 0.09f, 1.50f, -0.215f}), {0.04f, 0.04f, 0.02f},
-              gizlet::rgb(0x344e61), facing);
+        Vec3 pivot{};
+        float angle = 0;
+        if (part.name == "left_leg" || part.name == "right_leg")
+        {
+            const float side = part.name == "left_leg" ? -1.0f : 1.0f;
+            pivot = {side * 0.126f, 0.195f, 0};
+            angle = side * swing;
+        }
+        renderer_.draw_mesh(part.mesh, robot_root * gizlet::Mat4::translation(pivot) *
+                                           gizlet::Mat4::rotation_x(angle) *
+                                           gizlet::Mat4::translation(pivot * -1));
+        submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
     }
-    model(cube_, relative({0, 1.17f, -0.18f}), {0.35f, 0.11f, 0.07f}, gizlet::rgb(0x46a4a2),
-          facing);
-    model(cube_, relative({0.1f, 1.0f, -0.19f}), {0.09f, 0.32f, 0.06f}, gizlet::rgb(0x46a4a2),
-          facing, 0.1f);
-    model(cube_, relative({0, 0.98f, 0.25f}), {0.34f, 0.4f, 0.22f}, gizlet::rgb(0x715b48), facing);
-    for (float side : {-1.0f, 1.0f})
-    {
-        model(cube_, relative({side * 0.15f, 0.36f, 0}), {0.18f, 0.55f, 0.19f},
-              gizlet::rgb(0x344e61), facing, 0, side * swing);
-        model(cube_, relative({side * 0.15f, 0.08f, -0.04f}), {0.21f, 0.16f, 0.32f},
-              gizlet::rgb(0x4c4940), facing);
-        const float arm = game.collect_progress > 0
-                              ? -0.8f + std::sin(game.collect_progress * 13) * 0.3f
-                              : -side * swing;
-        model(cube_, relative({side * 0.35f, 0.94f, 0}), {0.16f, 0.5f, 0.17f},
-              gizlet::rgb(0xd9904c), facing, side * 0.07f, arm);
-        model(cube_, relative({side * 0.35f, 0.66f, -0.015f}), {0.15f, 0.13f, 0.16f},
-              gizlet::rgb(0xdeddd0), facing);
-    }
-    const float rx = p.x - 1.0f, rz = p.z + 1.1f;
-    const float ground = game.ground_height(rx, rz);
-    const Vec3 robot{rx, ground > 0.2f ? ground : p.y, rz};
-    model(stone_, robot + Vec3{0, 0.39f, 0}, {0.65f, 0.43f, 0.55f}, gizlet::rgb(0xdfded0), facing);
-    model(cube_, robot + Vec3{-0.18f, 0.14f, 0}, {0.09f, 0.26f, 0.14f}, gizlet::rgb(0x344e61),
-          facing, 0, swing);
-    model(cube_, robot + Vec3{0.18f, 0.14f, 0}, {0.09f, 0.26f, 0.14f}, gizlet::rgb(0x344e61),
-          facing, 0, -swing);
-    model(stone_,
-          robot +
-              Vec3{std::sin(game.state.facing) * 0.22f, 0.4f, -std::cos(game.state.facing) * 0.22f},
-          {0.16f, 0.17f, 0.07f}, gizlet::rgb(0x46a4a2), facing);
-    model(ring_, robot + Vec3{0, 0.66f, 0}, {0.25f, 0.25f, 0.25f}, kGold, 0, kPi * 0.5f);
 }
 
 void Scene::draw_places(const Game &game)
@@ -485,78 +540,47 @@ void Scene::draw_places(const Game &game)
     const float time = game.state.game_seconds;
     for (int i = 0; i < kPlaceCount; ++i)
     {
-        const auto &place = places()[i];
-        if (distance_xz(place.position, game.state.player) > 85)
+        Vec3 p = places()[i].position;
+        if (game.panel != Panel::Title && distance_xz(p, game.state.player) > 34)
         {
             continue;
         }
-        Vec3 p = place.position;
         p.y = game.ground_height(p.x, p.z);
+        if (i < 2)
+        {
+            bob(workshop_, p + Vec3{3.3f, 0, -1.8f}, kPi);
+            continue;
+        }
         const bool repaired = game.state.places[i].repaired;
-        const Color frame = gizlet::rgb(0x344e61), shell = gizlet::rgb(0xdfded0);
-        model(ring_, p + Vec3{0, 0.06f, 0}, {1.5f, 1, 1.5f},
-              game.state.places[i].discovered ? kGold : shell);
-        if (i == 2)
+        const auto root = gizlet::Mat4::translation(p);
+        for (const auto &part : facilities_[i - 2].parts())
         {
-            for (int leaf = 0; leaf < 3; ++leaf)
+            auto transform = root;
+            if (part.name == "rotor")
             {
-                const Vec3 q = p + Vec3{static_cast<float>(leaf - 1) * 2, 1.7f, -2.5f};
-                model(cylinder_, q + Vec3{0, -0.7f, 0}, {0.18f, 1.4f, 0.18f}, frame);
+                const Vec3 pivot = i == 3   ? Vec3{0, 4.6f, -0.25f}
+                                   : i == 2 ? Vec3{0, 2.1f, 1.1f}
+                                            : Vec3{0, 3, 0};
                 const float angle =
-                    repaired ? 0.35f + std::sin(time * 0.3f + leaf) * 0.12f : -0.7f + leaf * 0.4f;
-                model(cube_, q, {1.75f, 0.12f, 1.8f}, repaired ? shell : gizlet::rgb(0xa4a596), 0,
-                      angle);
-                model(stone_, q + Vec3{0, -0.1f, 0}, {0.32f, 0.32f, 0.32f},
-                      repaired ? kGold : frame);
+                    repaired ? (i == 3 ? time * 0.21f : std::sin(time * 0.3f) * 0.12f) : -0.45f;
+                const auto rotation = i == 3   ? gizlet::Mat4::rotation_z(angle)
+                                      : i == 2 ? gizlet::Mat4::rotation_x(angle)
+                                               : gizlet::Mat4::rotation_y(angle);
+                transform = root * gizlet::Mat4::translation(pivot) * rotation *
+                            gizlet::Mat4::translation(pivot * -1);
             }
-        }
-        else if (i == 3)
-        {
-            const Vec3 tower = p + Vec3{2.7f, 3, -1};
-            model(cylinder_, tower, {0.5f, 6, 0.5f}, shell);
-            const Vec3 hub = tower + Vec3{0, 2.4f, -0.4f};
-            model(stone_, hub, {0.6f, 0.6f, 0.6f}, kGold);
-            for (int blade = 0; blade < 3; ++blade)
+            else if (part.name == "gate")
             {
-                const float angle = blade * 2 * kPi / 3 + (repaired ? time * 0.21f : 0.45f);
-                const Vec3 q =
-                    hub + Vec3{-std::sin(angle) * 1.25f, std::cos(angle) * 1.25f, -0.05f};
-                model(cube_, q, {0.28f, 2.3f, 0.18f}, shell, 0, angle);
+                transform = root * gizlet::Mat4::translation({0, repaired ? 1.0f : 0.0f, 0});
             }
-            model(cube_, p + Vec3{-2, 0.15f, -1}, {2, 0.2f, 2.5f}, frame);
-            model(ring_, p + Vec3{-2, 0.29f, -1}, {1.6f, 1, 1.6f}, active[2] ? kGold : shell);
+            renderer_.draw_mesh(part.mesh, transform, repaired ? WHITE : gizlet::rgb(0xb4b8b0));
+            submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
         }
-        else if (i == 4)
+        model(ring_, p + Vec3{0, 0.05f, 0}, {2.2f, 0.4f, 2.2f},
+              repaired ? kGold : gizlet::rgb(0x9aa998));
+        if (i == 3)
         {
-            model(cube_, p + Vec3{2.2f, 1.3f, -1}, {0.35f, 2.6f, 0.35f}, shell);
-            model(cube_, p + Vec3{-2.2f, 1.3f, -1}, {0.35f, 2.6f, 0.35f}, shell);
-            model(cube_, p + Vec3{0, 2.6f, -1}, {4.8f, 0.28f, 0.5f}, frame);
-            model(cube_, p + Vec3{0, repaired ? 1.9f : 1.0f, -1}, {4, 1.3f, 0.18f}, shell);
-            model(ring_, p + Vec3{3, 1.6f, 0}, {1.7f, 1.7f, 1.7f}, kGold, 0, kPi * 0.5f,
-                  repaired ? time * 0.15f : 0);
-            for (int mark = 0; mark < 5; ++mark)
-            {
-                model(cube_, p + Vec3{-2.4f, 0.5f + mark * 0.35f, -0.7f}, {0.25f, 0.05f, 0.12f},
-                      frame);
-            }
-        }
-        else if (i == 5)
-        {
-            model(cylinder_, p + Vec3{2.5f, 4.0f, -2}, {0.65f, 8, 0.65f}, shell);
-            model(stone_, p + Vec3{2.5f, 8, -2}, {1, 1.3f, 1}, repaired ? kGold : frame);
-            model(ring_, p + Vec3{-1.3f, 1.8f, -2}, {3.3f, 3.3f, 3.3f}, shell, 0, kPi * 0.5f);
-            for (int dot = 0; dot < 6; ++dot)
-            {
-                const float angle = dot * kPi / 3;
-                const Vec3 q =
-                    p + Vec3{-1.3f + std::sin(angle) * 1.4f, 1.8f + std::cos(angle) * 1.4f, -2.1f};
-                model(stone_, q, {0.32f, 0.32f, 0.32f}, repaired ? kGold : gizlet::rgb(0x91aaa6));
-            }
-        }
-        if (i >= 2 && i <= 4)
-        {
-            model(stone_, p + Vec3{0, 0.6f, 0}, {0.45f, 0.45f, 0.45f},
-                  repaired ? kGold : gizlet::rgb(0x9aa998));
+            model(ring_, p + Vec3{-2, 0.1f, -1}, {1.6f, 0.4f, 1.6f}, active[2] ? kGold : kPaper);
         }
     }
     for (std::size_t i = 0; i < records().size(); ++i)
@@ -632,8 +656,7 @@ void Scene::draw_nodes(const Game &game)
     {
         const auto &node = nodes()[i];
         const float distance = distance_xz(node.position, game.state.player);
-        if (distance > 35 || (i < game.state.node_progress.size() &&
-                              game.state.node_progress[i] < 90 && !node.bootstrap))
+        if (distance > 28 || (game.state.node_progress[i] < 90 && !node.bootstrap))
         {
             continue;
         }
@@ -643,28 +666,23 @@ void Scene::draw_nodes(const Game &game)
             game.target.kind == TargetKind::Node && game.target.index == static_cast<int>(i);
         if (selected || node.bootstrap)
         {
-            model(ring_, p + Vec3{0, 0.03f, 0}, {1.2f, 0.5f, 1.2f},
-                  selected ? kGold : gizlet::rgb(0xa7be78));
+            model(ring_, p + Vec3{0, 0.03f, 0}, {1.2f, 0.5f, 1.2f}, selected ? kGold : kPaper);
         }
         if (node.item == Item::Wood)
         {
-            model(cylinder_, p + Vec3{0, 0.22f, 0}, {0.27f, 1.25f, 0.27f}, gizlet::rgb(0x936c47),
-                  0.35f, kPi * 0.5f);
-            model(cylinder_, p + Vec3{0.2f, 0.4f, 0.15f}, {0.23f, 1.05f, 0.23f},
-                  gizlet::rgb(0xb59062), -0.3f, kPi * 0.5f);
+            bob(wood_, p, 0, 0.55f);
         }
         else if (node.item == Item::Stone)
         {
-            model(stone_, p + Vec3{-0.2f, 0.2f, 0}, {0.9f, 0.46f, 0.7f}, gizlet::rgb(0xb9bba7));
-            model(stone_, p + Vec3{0.25f, 0.34f, 0.1f}, {0.65f, 0.7f, 0.6f}, gizlet::rgb(0xdeddd0));
+            bob(rock_, p, 0, 0.38f);
         }
         else
         {
-            const Color color =
-                active[3] && node.region == Place::Tide ? kGold : gizlet::rgb(0x76c5bc);
-            model(stone_, p + Vec3{0, 0.65f, 0}, {0.55f, 1.3f, 0.5f}, color, 0, 0.15f);
-            model(stone_, p + Vec3{-0.3f, 0.35f, 0.1f}, {0.36f, 0.7f, 0.34f}, gizlet::rgb(0x46a4a2),
-                  0, -0.35f);
+            bob(crystal_, p);
+            if (active[3] && node.region == Place::Tide && distance <= 24)
+            {
+                model(ring_, p + Vec3{0, 1.6f, 0}, {0.7f, 0.7f, 0.7f}, kGold, 0, kPi * 0.5f);
+            }
         }
     }
 }
@@ -845,15 +863,23 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
         gizlet::Render3d::make_camera(gizlet::to_raylib(eye), gizlet::to_raylib(shoulder), 55);
     const bool title = game.panel == Panel::Title;
     const auto title_camera = gizlet::Render3d::make_camera({95, 75, 115}, {0, 5, 0}, 52);
+    submitted_triangles_ = 2 + (title ? triangles_ : near_triangles_);
     renderer_.begin_target(target_.get(), title ? title_camera : camera, {0.45f, 0.85f, 0.4f});
     renderer_.clear(gizlet::rgb(0xb5dad7));
-    renderer_.set_fog(gizlet::rgb(0xa5ceca), title ? 100 : 42, title ? 260 : 105);
+    renderer_.set_fog(gizlet::rgb(0xa5ceca), title ? 100 : 18, title ? 260 : 42);
     renderer_.set_blend(gizlet::Blend::Opaque);
     renderer_.draw_mesh(sea_, gizlet::Mat4::identity());
-    renderer_.draw_mesh(world_, gizlet::Mat4::identity());
+    renderer_.draw_mesh(title ? world_ : near_world_, gizlet::Mat4::identity());
+    if (!title)
+    {
+        draw_decor(game);
+    }
     draw_places(game);
     draw_nodes(game);
-    draw_character(game);
+    if (!title)
+    {
+        draw_character(game);
+    }
     if (game.repair_flash > 0)
     {
         Vertices sparkles;
@@ -869,6 +895,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
         }
         renderer_.set_blend(gizlet::Blend::Additive);
         renderer_.draw_triangles(sparkles, gizlet::Mat4::identity(), WHITE, false);
+        submitted_triangles_ += static_cast<int>(sparkles.size() / 3);
     }
     renderer_.end();
     gfx.begin();
@@ -939,8 +966,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
         const auto message = wrap_text(gfx, game.notice, 450, 0.95f);
         const auto count = std::min<std::size_t>(message.size(), 3);
         const float top = 378 - static_cast<float>(count) * 24 - 16;
-        gfx.rect(82, top, 476, static_cast<float>(count) * 24 + 16,
-                 gizlet::rgba(24, 49, 61, 242));
+        gfx.rect(82, top, 476, static_cast<float>(count) * 24 + 16, gizlet::rgba(24, 49, 61, 242));
         for (std::size_t i = 0; i < count; ++i)
         {
             gfx.text_centered(320, top + 8 + static_cast<float>(i) * 24, 0.95f, kGold, message[i]);
@@ -950,7 +976,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         char metrics[96];
         std::snprintf(metrics, sizeof(metrics), "%.1f FPS · %d calls · %d tris", fps,
-                      renderer_.draw_calls(), triangles_);
+                      renderer_.draw_calls(), submitted_triangles_);
         gfx.text(20, 83, 0.75f, kInk, metrics);
     }
     gfx.end();

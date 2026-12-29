@@ -15,6 +15,7 @@ test)
     for script in scripts/*.sh; do sh -n "$script"; done
     ./scripts/build.sh host >/dev/null
     ./build/host/energy-island --self-test
+    python3 scripts/test_models.py
     python3 scripts/validate_assets.py
     ./scripts/package.sh
     python3 scripts/verify.py
@@ -24,7 +25,9 @@ test-web)
     ./scripts/build.sh web >/dev/null
     python=${GIZLET_BROWSER_PYTHON:-/home/jark006/.cache/energy-island-tools/venv/bin/python}
     [ -x "$python" ] || { echo "缺少 Playwright venv；设置 GIZLET_BROWSER_PYTHON" >&2; exit 1; }
-    exec "$python" scripts/test_web.py "$@"
+    "$python" scripts/test_web.py "$@"
+    "$python" scripts/test_controls.py
+    exec "$python" scripts/test_hosted_audio.py
     ;;
 *) echo "用法: scripts/dev.sh build|run|test|package|web|test-web" >&2; exit 2 ;;
 esac

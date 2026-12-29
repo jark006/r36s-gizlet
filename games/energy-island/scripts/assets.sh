@@ -16,3 +16,4 @@ fi
 if "$python" -c 'import pathlib,sys; root=pathlib.Path("."); font=root/"assets/fonts/fallback.otf"; sys.exit(0 if not font.exists() or any(p.stat().st_mtime>font.stat().st_mtime for p in list((root/"src").glob("*"))+[root/"tools/gen_fonts.py"] if p.is_file()) else 1)'; then
     "$font_python" tools/gen_fonts.py
 fi
+"$python" tools/convert_models.py

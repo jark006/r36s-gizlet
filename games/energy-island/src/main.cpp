@@ -700,6 +700,7 @@ class App
         ++frame_histogram[bucket];
         maximum_frame_ms = std::max(maximum_frame_ms, frame_ms);
         peak_calls = std::max(peak_calls, scene.draw_calls());
+        peak_submitted_triangles = std::max(peak_submitted_triangles, scene.submitted_triangles());
         ++frame_count;
         if (quit)
         {
@@ -908,10 +909,10 @@ class App
         }
 #endif
         std::printf(
-            "{\"version\":\"%s\",\"target_fps\":%d,\"fixed_delta_ms\":%d,\"frames\":%d,\"startup_ms\":%.3f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"max_ms\":%.3f,\"max_rss_kib\":%ld,\"peak_draw_calls\":%d,\"triangles\":%d,\"world_digest\":\"%016llx\",\"audio_ok\":%s,\"generation\":%llu,\"replay_complete\":%s,\"screenshot_ok\":%s}\n",
-            ENERGY_ISLAND_VERSION, target_fps, options.fixed_delta_ms, frame_count,
-            startup_ms, percentile(0.5), percentile(0.95),
-            percentile(0.99), maximum_frame_ms, rss_kib, peak_calls, scene.triangles(),
+            "{\"version\":\"%s\",\"target_fps\":%d,\"fixed_delta_ms\":%d,\"frames\":%d,\"startup_ms\":%.3f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"max_ms\":%.3f,\"max_rss_kib\":%ld,\"peak_draw_calls\":%d,\"triangles\":%d,\"peak_submitted_triangles\":%d,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"%016llx\",\"audio_ok\":%s,\"generation\":%llu,\"replay_complete\":%s,\"screenshot_ok\":%s}\n",
+            ENERGY_ISLAND_VERSION, target_fps, options.fixed_delta_ms, frame_count, startup_ms,
+            percentile(0.5), percentile(0.95), percentile(0.99), maximum_frame_ms, rss_kib,
+            peak_calls, scene.triangles(), peak_submitted_triangles,
             static_cast<unsigned long long>(scene.world_digest()), audio_ok ? "true" : "false",
             static_cast<unsigned long long>(game.state.generation),
             replay.complete() ? "true" : "false", screenshot_ok ? "true" : "false");
@@ -932,6 +933,7 @@ class App
     bool replay_enabled{}, was_inactive{}, was_active{true}, logged_active{true}, play_started{},
         audio_attempted{}, audio_ok{}, audio_paused{};
     int frame_count{}, peak_calls{}, music_index{}, target_fps{30};
+    int peak_submitted_triangles{};
     float crossfade{};
     double startup_ms{}, last_save{}, last_attempt{-2}, maximum_frame_ms{};
     std::array<std::uint64_t, 10001> frame_histogram{};

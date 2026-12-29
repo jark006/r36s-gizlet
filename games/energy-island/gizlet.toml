@@ -25,7 +25,7 @@ zh-CN = "store/about.zh-CN.md"
 
 [[controls]]
 button = "dpad"
-action = "D-pad / left stick: move and navigate; right stick: inverted look"
+action = "D-pad / left stick: move; right stick: inverted look"
 actions = { zh-CN = "方向键/左摇杆移动与选菜单；右摇杆双轴反向转镜头" }
 
 [[controls]]

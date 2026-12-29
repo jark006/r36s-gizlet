@@ -1,0 +1,1842 @@
+{
+  "crystal": {
+    "source": "crystal.glb",
+    "source_sha256": "3df6beb95a6167d3553770b0c2a7f98889f8606cb970a64b18f88a15b5b1a1a2",
+    "output": "crystal.eim",
+    "sha256": "2df064c44efdfaada8d8f708d00243a171c2bce11325cb92a40d4dd785e76ccf",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 384
+    },
+    "triangles": 384,
+    "parts": [
+      {
+        "name": "core__base",
+        "triangles": 60
+      },
+      {
+        "name": "core__main",
+        "triangles": 44
+      },
+      {
+        "name": "core__west",
+        "triangles": 44
+      },
+      {
+        "name": "core__east",
+        "triangles": 44
+      },
+      {
+        "name": "core__front_small",
+        "triangles": 44
+      },
+      {
+        "name": "core__back_small",
+        "triangles": 44
+      },
+      {
+        "name": "core__side_small",
+        "triangles": 44
+      },
+      {
+        "name": "core__copper_seal",
+        "triangles": 60
+      }
+    ]
+  },
+  "island-core": {
+    "source": "island-core.glb",
+    "source_sha256": "99d8e6f9dd8692972e515cff474a459dabbeae5bb8975a3b5cd36f017275eab7",
+    "output": "island-core.eim",
+    "sha256": "ba12cd9dfbd6e6f51313cb43e78e339e394d42fa2168976bdfb37732b168e932",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 2524,
+      "rotor": 1296
+    },
+    "triangles": 3820,
+    "parts": [
+      {
+        "name": "core__side_plinth_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__side_plinth_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__rear_plinth",
+        "triangles": 44
+      },
+      {
+        "name": "core__back_column_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_column_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__right_strut",
+        "triangles": 44
+      },
+      {
+        "name": "core__left_strut",
+        "triangles": 44
+      },
+      {
+        "name": "core__cap",
+        "triangles": 44
+      },
+      {
+        "name": "core__cap_inlay",
+        "triangles": 44
+      },
+      {
+        "name": "core__rear_brace",
+        "triangles": 28
+      },
+      {
+        "name": "core__rear_brace_b",
+        "triangles": 28
+      },
+      {
+        "name": "core__buffer_box",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_panel",
+        "triangles": 76
+      },
+      {
+        "name": "core__service_handle",
+        "triangles": 60
+      },
+      {
+        "name": "core__service_vent_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_vent_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_vent_2",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_vent_3",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_rivet_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__service_rivet_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__service_rivet_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__service_rivet_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__service_dial",
+        "triangles": 76
+      },
+      {
+        "name": "core__service_needle",
+        "triangles": 12
+      },
+      {
+        "name": "core__shaft",
+        "triangles": 60
+      },
+      {
+        "name": "core__shaft_band_0",
+        "triangles": 160
+      },
+      {
+        "name": "core__shaft_band_1",
+        "triangles": 160
+      },
+      {
+        "name": "core__shaft_band_2",
+        "triangles": 160
+      },
+      {
+        "name": "core__ring_mount_right",
+        "triangles": 28
+      },
+      {
+        "name": "core__ring_mount_left",
+        "triangles": 28
+      },
+      {
+        "name": "core__ring_mount_back",
+        "triangles": 28
+      },
+      {
+        "name": "core__coil_right",
+        "triangles": 240
+      },
+      {
+        "name": "core__coil_left",
+        "triangles": 240
+      },
+      {
+        "name": "core__coil_feed_right",
+        "triangles": 60
+      },
+      {
+        "name": "core__coil_feed_left",
+        "triangles": 60
+      },
+      {
+        "name": "core__antenna_mast",
+        "triangles": 44
+      },
+      {
+        "name": "core__antenna_top",
+        "triangles": 80
+      },
+      {
+        "name": "core__antenna_arm",
+        "triangles": 44
+      },
+      {
+        "name": "core__antenna_prong_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__antenna_prong_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__antenna_prong_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__antenna_prong_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__top_conduit",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__buffer_ring",
+        "triangles": 512
+      },
+      {
+        "name": "rotor__outer_inlay",
+        "triangles": 256
+      },
+      {
+        "name": "rotor__segment_base_0",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__segment_base_1",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__segment_base_2",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__segment_base_3",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__light_segment_0",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__light_segment_1",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__light_segment_2",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__light_segment_3",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__buffer_link_0",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__buffer_link_1",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__buffer_link_2",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__buffer_link_3",
+        "triangles": 44
+      }
+    ]
+  },
+  "li": {
+    "source": "li.glb",
+    "source_sha256": "9ccff8a49b1eacc218b9c7431b9c5c3334e494c70dde3c4689f0463f80d2ce3d",
+    "output": "li.eim",
+    "sha256": "f0d2799da9d7c7f057259062467b4955986e20dd09d27e93cbc12838470f66ee",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 908,
+      "left_leg": 172,
+      "right_leg": 172
+    },
+    "triangles": 1252,
+    "parts": [
+      {
+        "name": "core__shell",
+        "triangles": 320
+      },
+      {
+        "name": "core__lens_guard",
+        "triangles": 128
+      },
+      {
+        "name": "core__observation_lens",
+        "triangles": 60
+      },
+      {
+        "name": "core__lens_glint",
+        "triangles": 80
+      },
+      {
+        "name": "core__handle",
+        "triangles": 192
+      },
+      {
+        "name": "core__handle_mount",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_panel",
+        "triangles": 44
+      },
+      {
+        "name": "core__left_fastener",
+        "triangles": 20
+      },
+      {
+        "name": "core__right_fastener",
+        "triangles": 20
+      },
+      {
+        "name": "left_leg__foot",
+        "triangles": 128
+      },
+      {
+        "name": "right_leg__foot",
+        "triangles": 128
+      },
+      {
+        "name": "left_leg__sole",
+        "triangles": 44
+      },
+      {
+        "name": "right_leg__sole",
+        "triangles": 44
+      }
+    ]
+  },
+  "lin-zhou": {
+    "source": "lin-zhou.glb",
+    "source_sha256": "3564b9082bdbd6a41839e3af5d86ccd8f633f0f5a1bb710e7cb3275e24becbdd",
+    "output": "lin-zhou.eim",
+    "sha256": "0061873f33a21753b38380d77c4e4b998444cae4319d058cc64822aac049ede9",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 1960,
+      "left_arm": 296,
+      "right_arm": 402,
+      "left_leg": 284,
+      "right_leg": 284
+    },
+    "triangles": 3226,
+    "parts": [
+      {
+        "name": "core__jacket",
+        "triangles": 44
+      },
+      {
+        "name": "core__waist",
+        "triangles": 60
+      },
+      {
+        "name": "core__neck",
+        "triangles": 44
+      },
+      {
+        "name": "core__head",
+        "triangles": 320
+      },
+      {
+        "name": "core__cap",
+        "triangles": 188
+      },
+      {
+        "name": "core__cap_brim",
+        "triangles": 60
+      },
+      {
+        "name": "core__cap_badge",
+        "triangles": 44
+      },
+      {
+        "name": "core__left_eye_white",
+        "triangles": 80
+      },
+      {
+        "name": "core__right_eye_white",
+        "triangles": 80
+      },
+      {
+        "name": "core__left_eye",
+        "triangles": 80
+      },
+      {
+        "name": "core__right_eye",
+        "triangles": 80
+      },
+      {
+        "name": "core__nose",
+        "triangles": 80
+      },
+      {
+        "name": "core__mouth",
+        "triangles": 44
+      },
+      {
+        "name": "core__left_brow",
+        "triangles": 44
+      },
+      {
+        "name": "core__right_brow",
+        "triangles": 44
+      },
+      {
+        "name": "core__scarf_collar",
+        "triangles": 256
+      },
+      {
+        "name": "core__scarf_tail",
+        "triangles": 60
+      },
+      {
+        "name": "core__zipper",
+        "triangles": 12
+      },
+      {
+        "name": "core__left_pocket",
+        "triangles": 44
+      },
+      {
+        "name": "core__right_pocket",
+        "triangles": 44
+      },
+      {
+        "name": "core__bag",
+        "triangles": 60
+      },
+      {
+        "name": "core__bag_flap",
+        "triangles": 60
+      },
+      {
+        "name": "core__left_strap",
+        "triangles": 44
+      },
+      {
+        "name": "core__right_strap",
+        "triangles": 44
+      },
+      {
+        "name": "core__bag_buckle",
+        "triangles": 44
+      },
+      {
+        "name": "left_arm__sleeve",
+        "triangles": 44
+      },
+      {
+        "name": "right_arm__sleeve",
+        "triangles": 44
+      },
+      {
+        "name": "left_arm__cuff",
+        "triangles": 144
+      },
+      {
+        "name": "right_arm__cuff",
+        "triangles": 144
+      },
+      {
+        "name": "left_arm__glove",
+        "triangles": 108
+      },
+      {
+        "name": "right_arm__glove",
+        "triangles": 108
+      },
+      {
+        "name": "right_arm__tool",
+        "triangles": 106
+      },
+      {
+        "name": "left_leg__trouser",
+        "triangles": 60
+      },
+      {
+        "name": "right_leg__trouser",
+        "triangles": 60
+      },
+      {
+        "name": "left_leg__knee",
+        "triangles": 44
+      },
+      {
+        "name": "right_leg__knee",
+        "triangles": 44
+      },
+      {
+        "name": "left_leg__boot",
+        "triangles": 136
+      },
+      {
+        "name": "right_leg__boot",
+        "triangles": 136
+      },
+      {
+        "name": "left_leg__sole",
+        "triangles": 44
+      },
+      {
+        "name": "right_leg__sole",
+        "triangles": 44
+      }
+    ]
+  },
+  "pine": {
+    "source": "pine.glb",
+    "source_sha256": "3af7ecd27ea57b48523aded5e1078d8116332affff8e413d5b78346fe34f348c",
+    "output": "pine.eim",
+    "sha256": "09e825b28c19bb623b6437b8946162356ac86ca67795c0067e7f118a6c3e779b",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 1092
+    },
+    "triangles": 1092,
+    "parts": [
+      {
+        "name": "core__trunk",
+        "triangles": 36
+      },
+      {
+        "name": "core__root_north",
+        "triangles": 20
+      },
+      {
+        "name": "core__root_south",
+        "triangles": 20
+      },
+      {
+        "name": "core__root_east",
+        "triangles": 20
+      },
+      {
+        "name": "core__root_west",
+        "triangles": 20
+      },
+      {
+        "name": "core__branch_north",
+        "triangles": 32
+      },
+      {
+        "name": "core__branch_south",
+        "triangles": 32
+      },
+      {
+        "name": "core__branch_east",
+        "triangles": 32
+      },
+      {
+        "name": "core__branch_west",
+        "triangles": 32
+      },
+      {
+        "name": "core__crown_lower",
+        "triangles": 212
+      },
+      {
+        "name": "core__crown_middle",
+        "triangles": 212
+      },
+      {
+        "name": "core__crown_upper",
+        "triangles": 212
+      },
+      {
+        "name": "core__crown_tip",
+        "triangles": 212
+      }
+    ]
+  },
+  "rock": {
+    "source": "rock.glb",
+    "source_sha256": "f01699f7b361e7d621bbbafe9e12c0032801806d61694458c103126790c8a85d",
+    "output": "rock.eim",
+    "sha256": "3b90d9cac03bf874fa3a1f94e4bb9121e49808871c10652938b7f29c57f0ae08",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 312
+    },
+    "triangles": 312,
+    "parts": [
+      {
+        "name": "core__rock_body",
+        "triangles": 192
+      },
+      {
+        "name": "core__rock_shelf",
+        "triangles": 108
+      },
+      {
+        "name": "core__rock_chip",
+        "triangles": 12
+      }
+    ]
+  },
+  "sun-garden": {
+    "source": "sun-garden.glb",
+    "source_sha256": "151c846eb9978d945433104d5db98e8e7d290a8babb93b025cc4143a3a0afd50",
+    "output": "sun-garden.eim",
+    "sha256": "a7c8d9dc5db2a560db3f8307dd8ea7e90214ad971edd0fff83e5560b1c8fd384",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 2904,
+      "rotor": 1016
+    },
+    "triangles": 3920,
+    "parts": [
+      {
+        "name": "core__bed_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__bed_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__soil_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__soil_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__bed_band_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__bed_band_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__bed_band_2",
+        "triangles": 44
+      },
+      {
+        "name": "core__bed_band_3",
+        "triangles": 44
+      },
+      {
+        "name": "core__channel_floor",
+        "triangles": 28
+      },
+      {
+        "name": "core__channel_wall_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__channel_wall_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__water",
+        "triangles": 28
+      },
+      {
+        "name": "core__water_outlet_0",
+        "triangles": 68
+      },
+      {
+        "name": "core__water_outlet_1",
+        "triangles": 68
+      },
+      {
+        "name": "core__mirror_support_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__mirror_support_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__mirror_cross",
+        "triangles": 44
+      },
+      {
+        "name": "core__copper_axle",
+        "triangles": 76
+      },
+      {
+        "name": "core__bearing_0",
+        "triangles": 160
+      },
+      {
+        "name": "core__bearing_1",
+        "triangles": 160
+      },
+      {
+        "name": "core__crank",
+        "triangles": 240
+      },
+      {
+        "name": "core__crank_spoke",
+        "triangles": 44
+      },
+      {
+        "name": "core__crank_handle",
+        "triangles": 28
+      },
+      {
+        "name": "core__instrument_box",
+        "triangles": 44
+      },
+      {
+        "name": "core__instrument_dial",
+        "triangles": 76
+      },
+      {
+        "name": "core__instrument_needle",
+        "triangles": 12
+      },
+      {
+        "name": "core__copper_feed",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__central_plate",
+        "triangles": 92
+      },
+      {
+        "name": "rotor__central_lens",
+        "triangles": 76
+      },
+      {
+        "name": "rotor__mirror_0",
+        "triangles": 68
+      },
+      {
+        "name": "rotor__mirror_1",
+        "triangles": 68
+      },
+      {
+        "name": "rotor__mirror_2",
+        "triangles": 68
+      },
+      {
+        "name": "rotor__mirror_3",
+        "triangles": 68
+      },
+      {
+        "name": "rotor__mirror_4",
+        "triangles": 68
+      },
+      {
+        "name": "rotor__mirror_5",
+        "triangles": 68
+      },
+      {
+        "name": "rotor__outer_rim",
+        "triangles": 300
+      },
+      {
+        "name": "rotor__rib_0",
+        "triangles": 20
+      },
+      {
+        "name": "rotor__rib_1",
+        "triangles": 20
+      },
+      {
+        "name": "rotor__rib_2",
+        "triangles": 20
+      },
+      {
+        "name": "rotor__rib_3",
+        "triangles": 20
+      },
+      {
+        "name": "rotor__rib_4",
+        "triangles": 20
+      },
+      {
+        "name": "rotor__rib_5",
+        "triangles": 20
+      },
+      {
+        "name": "rotor__rib_6",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_0",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_1",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_2",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_3",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_4",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_5",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_6",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_7",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_8",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_9",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_10",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_stem_11",
+        "triangles": 20
+      },
+      {
+        "name": "core__plant_leaf_0",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_1",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_2",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_3",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_4",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_5",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_6",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_7",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_8",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_9",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_10",
+        "triangles": 80
+      },
+      {
+        "name": "core__plant_leaf_11",
+        "triangles": 80
+      },
+      {
+        "name": "core__seed_label_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__seed_label_1",
+        "triangles": 44
+      }
+    ]
+  },
+  "tide-gate": {
+    "source": "tide-gate.glb",
+    "source_sha256": "0165c627c64af7d40ff0d573a996d007737ab5f29753d849d9183f8b862ff979",
+    "output": "tide-gate.eim",
+    "sha256": "d8d3e8f7e8f5ba66411b0a9a4c8deaa4bd25f4bb2d96e51c43032654ec20806b",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 2844,
+      "gate": 628
+    },
+    "triangles": 3472,
+    "parts": [
+      {
+        "name": "core__stone_plinth_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__stone_plinth_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__stone_column_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__stone_column_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__column_cap_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__column_cap_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__top_beam",
+        "triangles": 44
+      },
+      {
+        "name": "core__upper_arch",
+        "triangles": 76
+      },
+      {
+        "name": "core__gate_guide_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__gate_guide_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__guide_bracket_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__guide_bracket_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__guide_bracket_2",
+        "triangles": 44
+      },
+      {
+        "name": "core__guide_bracket_3",
+        "triangles": 44
+      },
+      {
+        "name": "core__guide_bracket_4",
+        "triangles": 44
+      },
+      {
+        "name": "core__guide_bracket_5",
+        "triangles": 44
+      },
+      {
+        "name": "core__waterlevel_board",
+        "triangles": 44
+      },
+      {
+        "name": "core__waterlevel_mark_0",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_1",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_2",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_3",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_4",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_5",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_6",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_7",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_8",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_9",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_10",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_11",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_mark_12",
+        "triangles": 12
+      },
+      {
+        "name": "core__waterlevel_float",
+        "triangles": 44
+      },
+      {
+        "name": "core__guide_bolt_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__guide_bolt_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__guide_bolt_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__guide_bolt_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__guide_bolt_4",
+        "triangles": 28
+      },
+      {
+        "name": "core__guide_bolt_5",
+        "triangles": 28
+      },
+      {
+        "name": "core__pump_base",
+        "triangles": 44
+      },
+      {
+        "name": "core__pump_body",
+        "triangles": 156
+      },
+      {
+        "name": "core__pump_cap",
+        "triangles": 76
+      },
+      {
+        "name": "core__pump_band_0",
+        "triangles": 160
+      },
+      {
+        "name": "core__pump_band_1",
+        "triangles": 160
+      },
+      {
+        "name": "core__outflow_pipe",
+        "triangles": 92
+      },
+      {
+        "name": "core__intake_pipe",
+        "triangles": 68
+      },
+      {
+        "name": "core__pump_gauge_back",
+        "triangles": 76
+      },
+      {
+        "name": "core__pump_gauge_face",
+        "triangles": 76
+      },
+      {
+        "name": "core__pump_gauge_needle",
+        "triangles": 12
+      },
+      {
+        "name": "core__wheel",
+        "triangles": 288
+      },
+      {
+        "name": "core__wheel_axle",
+        "triangles": 60
+      },
+      {
+        "name": "core__wheel_spoke_h",
+        "triangles": 44
+      },
+      {
+        "name": "core__wheel_spoke_a",
+        "triangles": 44
+      },
+      {
+        "name": "core__wheel_spoke_b",
+        "triangles": 44
+      },
+      {
+        "name": "core__lift_drum",
+        "triangles": 76
+      },
+      {
+        "name": "core__drum_rim_0",
+        "triangles": 76
+      },
+      {
+        "name": "core__drum_rim_1",
+        "triangles": 76
+      },
+      {
+        "name": "core__lift_chain_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__lift_chain_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__chain_guard",
+        "triangles": 44
+      },
+      {
+        "name": "gate__frame",
+        "triangles": 64
+      },
+      {
+        "name": "gate__slat_0",
+        "triangles": 44
+      },
+      {
+        "name": "gate__slat_1",
+        "triangles": 44
+      },
+      {
+        "name": "gate__slat_2",
+        "triangles": 44
+      },
+      {
+        "name": "gate__slat_3",
+        "triangles": 44
+      },
+      {
+        "name": "gate__slat_4",
+        "triangles": 44
+      },
+      {
+        "name": "gate__slat_5",
+        "triangles": 44
+      },
+      {
+        "name": "gate__cross_band_0",
+        "triangles": 44
+      },
+      {
+        "name": "gate__cross_band_1",
+        "triangles": 44
+      },
+      {
+        "name": "gate__bolt_0",
+        "triangles": 28
+      },
+      {
+        "name": "gate__bolt_1",
+        "triangles": 28
+      },
+      {
+        "name": "gate__bolt_2",
+        "triangles": 28
+      },
+      {
+        "name": "gate__bolt_3",
+        "triangles": 28
+      },
+      {
+        "name": "gate__bolt_4",
+        "triangles": 28
+      },
+      {
+        "name": "gate__bolt_5",
+        "triangles": 28
+      },
+      {
+        "name": "gate__lift_bracket",
+        "triangles": 44
+      }
+    ]
+  },
+  "windmill": {
+    "source": "windmill.glb",
+    "source_sha256": "db4c982df8a108f98f6b55d912bf65311c4f77add3739c990ad97ffe94ad11d8",
+    "output": "windmill.eim",
+    "sha256": "38143c76dcbc50e4d9b56d6da261d012fc7b9adddfbe774af88476414bb59f61",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 2496,
+      "rotor": 708
+    },
+    "triangles": 3204,
+    "parts": [
+      {
+        "name": "core__stone_foot_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__stone_foot_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__leg_right_back",
+        "triangles": 28
+      },
+      {
+        "name": "core__leg_left_back",
+        "triangles": 28
+      },
+      {
+        "name": "core__leg_right_front",
+        "triangles": 28
+      },
+      {
+        "name": "core__leg_left_front",
+        "triangles": 28
+      },
+      {
+        "name": "core__stretcher_low",
+        "triangles": 44
+      },
+      {
+        "name": "core__stretcher_high",
+        "triangles": 44
+      },
+      {
+        "name": "core__brace_right",
+        "triangles": 28
+      },
+      {
+        "name": "core__brace_left",
+        "triangles": 28
+      },
+      {
+        "name": "core__gearbox",
+        "triangles": 44
+      },
+      {
+        "name": "core__gearbox_cap",
+        "triangles": 28
+      },
+      {
+        "name": "core__axle",
+        "triangles": 60
+      },
+      {
+        "name": "core__bearing",
+        "triangles": 192
+      },
+      {
+        "name": "core__mast",
+        "triangles": 28
+      },
+      {
+        "name": "core__mast_tip",
+        "triangles": 80
+      },
+      {
+        "name": "core__service_box",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_face",
+        "triangles": 76
+      },
+      {
+        "name": "core__service_vent_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_vent_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_vent_2",
+        "triangles": 44
+      },
+      {
+        "name": "core__service_vent_3",
+        "triangles": 44
+      },
+      {
+        "name": "core__cable",
+        "triangles": 60
+      },
+      {
+        "name": "core__large_gear_ring",
+        "triangles": 288
+      },
+      {
+        "name": "core__large_gear_center",
+        "triangles": 60
+      },
+      {
+        "name": "core__gear_spoke_h",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_spoke_a",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_spoke_b",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_00",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_01",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_02",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_03",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_04",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_05",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_06",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_07",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_08",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_09",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_10",
+        "triangles": 44
+      },
+      {
+        "name": "core__gear_tooth_11",
+        "triangles": 44
+      },
+      {
+        "name": "core__small_gear",
+        "triangles": 192
+      },
+      {
+        "name": "core__gauge_back",
+        "triangles": 76
+      },
+      {
+        "name": "core__gauge_face",
+        "triangles": 76
+      },
+      {
+        "name": "core__gauge_needle",
+        "triangles": 12
+      },
+      {
+        "name": "rotor__hub",
+        "triangles": 92
+      },
+      {
+        "name": "rotor__hub_cap",
+        "triangles": 76
+      },
+      {
+        "name": "rotor__blade_0",
+        "triangles": 92
+      },
+      {
+        "name": "rotor__blade_1",
+        "triangles": 92
+      },
+      {
+        "name": "rotor__blade_2",
+        "triangles": 92
+      },
+      {
+        "name": "rotor__rib_0",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__rib_1",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__rib_2",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__tip_0",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__tip_1",
+        "triangles": 44
+      },
+      {
+        "name": "rotor__tip_2",
+        "triangles": 44
+      }
+    ]
+  },
+  "wood-bundle": {
+    "source": "wood-bundle.glb",
+    "source_sha256": "825580feade7a53a3871c28dc4446f575697248e99dda54ef9a0baff630185c7",
+    "output": "wood-bundle.eim",
+    "sha256": "15ac9591301d9c092fbbb196946f2c23c79d189d4b1ec4b5fe680302e0db443f",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 452
+    },
+    "triangles": 452,
+    "parts": [
+      {
+        "name": "core__log_left",
+        "triangles": 28
+      },
+      {
+        "name": "core__log_right",
+        "triangles": 28
+      },
+      {
+        "name": "core__log_top",
+        "triangles": 28
+      },
+      {
+        "name": "core__end_left_front",
+        "triangles": 28
+      },
+      {
+        "name": "core__end_left_back",
+        "triangles": 28
+      },
+      {
+        "name": "core__end_right_front",
+        "triangles": 28
+      },
+      {
+        "name": "core__end_right_back",
+        "triangles": 28
+      },
+      {
+        "name": "core__end_top_front",
+        "triangles": 28
+      },
+      {
+        "name": "core__end_top_back",
+        "triangles": 28
+      },
+      {
+        "name": "core__fork_left",
+        "triangles": 20
+      },
+      {
+        "name": "core__fork_right",
+        "triangles": 20
+      },
+      {
+        "name": "core__fork_top",
+        "triangles": 32
+      },
+      {
+        "name": "core__binding_left",
+        "triangles": 64
+      },
+      {
+        "name": "core__binding_right",
+        "triangles": 64
+      }
+    ]
+  },
+  "workshop": {
+    "source": "workshop.glb",
+    "source_sha256": "4cc907352b3454cae7819afdf5bb5c963acf1961b40d9719165bf57c7b4f997b",
+    "output": "workshop.eim",
+    "sha256": "542f290e2da894968505e14d819771665fbb6a5196fa240e3d66b7e917a5b932",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 2268
+    },
+    "triangles": 2268,
+    "parts": [
+      {
+        "name": "core__deck_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__deck_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__deck_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__deck_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__deck_4",
+        "triangles": 28
+      },
+      {
+        "name": "core__deck_5",
+        "triangles": 28
+      },
+      {
+        "name": "core__deck_6",
+        "triangles": 28
+      },
+      {
+        "name": "core__deck_7",
+        "triangles": 28
+      },
+      {
+        "name": "core__post_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__post_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__post_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__post_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__cross_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__cross_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__side_beam_0",
+        "triangles": 44
+      },
+      {
+        "name": "core__side_beam_1",
+        "triangles": 44
+      },
+      {
+        "name": "core__brace_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__brace_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__brace_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__brace_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_front_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_front_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_front_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_front_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_front_4",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_front_5",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_back_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_back_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_back_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_back_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_back_4",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_back_5",
+        "triangles": 28
+      },
+      {
+        "name": "core__ridge",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_4",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_5",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_6",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_7",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_board_8",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_rail",
+        "triangles": 44
+      },
+      {
+        "name": "core__blue_back_rope",
+        "triangles": 44
+      },
+      {
+        "name": "core__blue_left_rope",
+        "triangles": 32
+      },
+      {
+        "name": "core__bench_top",
+        "triangles": 44
+      },
+      {
+        "name": "core__bench_leg_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__bench_leg_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__bench_leg_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__bench_leg_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__bench_shelf",
+        "triangles": 28
+      },
+      {
+        "name": "core__press_frame",
+        "triangles": 44
+      },
+      {
+        "name": "core__press_jaw",
+        "triangles": 44
+      },
+      {
+        "name": "core__crank_axle",
+        "triangles": 28
+      },
+      {
+        "name": "core__crank_wheel",
+        "triangles": 80
+      },
+      {
+        "name": "core__crank_spoke_h",
+        "triangles": 28
+      },
+      {
+        "name": "core__crank_spoke_a",
+        "triangles": 28
+      },
+      {
+        "name": "core__crank_spoke_b",
+        "triangles": 28
+      },
+      {
+        "name": "core__crank_handle",
+        "triangles": 20
+      },
+      {
+        "name": "core__hammer_head",
+        "triangles": 44
+      },
+      {
+        "name": "core__hammer_handle",
+        "triangles": 20
+      },
+      {
+        "name": "core__wrench_handle",
+        "triangles": 28
+      },
+      {
+        "name": "core__wrench_head",
+        "triangles": 64
+      },
+      {
+        "name": "core__driver_handle",
+        "triangles": 20
+      },
+      {
+        "name": "core__driver_shaft",
+        "triangles": 20
+      },
+      {
+        "name": "core__tool_board",
+        "triangles": 20
+      },
+      {
+        "name": "core__tool_hook_0",
+        "triangles": 32
+      },
+      {
+        "name": "core__tool_hook_1",
+        "triangles": 32
+      },
+      {
+        "name": "core__tool_hook_2",
+        "triangles": 32
+      },
+      {
+        "name": "core__parts_box",
+        "triangles": 44
+      },
+      {
+        "name": "core__parts_lid",
+        "triangles": 28
+      },
+      {
+        "name": "core__copper_stud_left",
+        "triangles": 20
+      },
+      {
+        "name": "core__copper_stud_right",
+        "triangles": 20
+      }
+    ]
+  }
+}
