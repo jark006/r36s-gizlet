@@ -1,0 +1,647 @@
+{
+  "schema": 1,
+  "kind": "实际Scene渲染的合成诊断状态",
+  "logical_canvas": [
+    640,
+    480
+  ],
+  "sources": {
+    "games/energy-island/tools/capture_ui.cpp": "2c275db71991b339b37df9a3e7a4912562eb103a53554b66f60a5ec76fbd765b",
+    "games/energy-island/src/scene.cpp": "4478570f2a885697674e5767916b2bb575693ff17b769bbcd25153d5ca338e44",
+    "games/energy-island/src/game.cpp": "7d3297a9d6effbfde13f7fb378705ce934894ff85425248fbe6be017c1530854",
+    "games/energy-island/assets/fonts/fallback.otf": "5cde84fe25b464d73a4aa46f0385b98dc32883b289a54f6709a00c8611065382",
+    "games/energy-island/build/host/capture-ui": "68a11727e8ce421dea9566024e191e0ed48844920271dd73fbe2f6c7da77fb44"
+  },
+  "groups": {
+    "ui-640-480": {
+      "files": [
+        {
+          "file": "en-brace.png",
+          "bytes": 59174,
+          "sha256": "8d0f86ddfa475c69d024fce86878d94b1920cbb3f0f4d4aaba87b1b33ab02c55",
+          "archived": true
+        },
+        {
+          "file": "en-core.png",
+          "bytes": 63547,
+          "sha256": "d0c5bd69830431b23cbb95790a132be7e3a988195608c4ae754517d6f1313f07",
+          "archived": true
+        },
+        {
+          "file": "en-ending-0.png",
+          "bytes": 55674,
+          "sha256": "f1ebca076c8956ff0cac183b41ba31b6df322cf00b6ad9f5f8227929d7aa4f55",
+          "archived": true
+        },
+        {
+          "file": "en-ending-1.png",
+          "bytes": 56362,
+          "sha256": "373d08c31fd6b774cb411c76b914cc5c8520ebff5ecbe1b575dabd59a9321a5f",
+          "archived": true
+        },
+        {
+          "file": "en-energy-empty.png",
+          "bytes": 79042,
+          "sha256": "37e1ac5d5d352c3a3b000bb035d9b3f0fd30819804bc54ad68e1242c7b0120db",
+          "archived": true
+        },
+        {
+          "file": "en-energy-full.png",
+          "bytes": 65662,
+          "sha256": "035b6f7b8b4ddcd73f6e389bdc2f04d7646a272ade282e14c6d9d62f8bf4f048",
+          "archived": true
+        },
+        {
+          "file": "en-garden.png",
+          "bytes": 60460,
+          "sha256": "a99c6b26f8823a8ea20c1b907955b7851b197a96fed6f68d6558b45817137306",
+          "archived": true
+        },
+        {
+          "file": "en-help.png",
+          "bytes": 78296,
+          "sha256": "bc12f39f148bcd44fcba75888ad6152212e6682a7440698546bbae99e2f2a59f",
+          "archived": true
+        },
+        {
+          "file": "en-intro.png",
+          "bytes": 93015,
+          "sha256": "bdd17c096a1cb092867c27cf1046a92babb6fb4d04ccb661e56a9862ddf01202",
+          "archived": true
+        },
+        {
+          "file": "en-map-discovered.png",
+          "bytes": 69847,
+          "sha256": "c8f63abe7cc9bd60c1a3d1c79e505331ada81f38c47ee0b28abfc7d925d36dac",
+          "archived": true
+        },
+        {
+          "file": "en-press.png",
+          "bytes": 66019,
+          "sha256": "9d36b171eb5edc4cb92ff3024f2027809144e7945745dee1ee1973313850deae",
+          "archived": true
+        },
+        {
+          "file": "en-record.png",
+          "bytes": 60537,
+          "sha256": "7f98f0439d2d19c35f7e4246592ea124b62e03e5923b5022acbc6aa3e6ddf7de",
+          "archived": true
+        },
+        {
+          "file": "en-save-failed.png",
+          "bytes": 72150,
+          "sha256": "46496116aa4b2f7d9de1b6dc241f473266cd172351ed358a410ea65b130e5c58",
+          "archived": true
+        },
+        {
+          "file": "en-shelter.png",
+          "bytes": 61446,
+          "sha256": "2b6081e17f6c0c86792765bea0f30debf125d320dfa8f012f898e852d9931fda",
+          "archived": true
+        },
+        {
+          "file": "en-tide.png",
+          "bytes": 60487,
+          "sha256": "e9c3d25830580216fb4cd21625e94c893a18a24ba2cf9c3a7de15e6110f82114",
+          "archived": true
+        },
+        {
+          "file": "en-wind.png",
+          "bytes": 61748,
+          "sha256": "3b81ecf1a0d21a23f6521b890547e211b54b4dcde2735e886c79e4fc9e0b5008",
+          "archived": true
+        },
+        {
+          "file": "en-wire.png",
+          "bytes": 57765,
+          "sha256": "9f3c18467bd41bc18097cd1ce02413d85366b7d96a8192f1ffe92e38c9f01ec8",
+          "archived": true
+        },
+        {
+          "file": "zh-brace.png",
+          "bytes": 59006,
+          "sha256": "a0d2f83f7e736a20365e35eac5923e0517baa7e2e685609ebfb4c17eea30a62d",
+          "archived": true
+        },
+        {
+          "file": "zh-core.png",
+          "bytes": 67312,
+          "sha256": "a95377bf5ab7ce58ee72f954e974e7bbd39d13e38ba55707b9dac8fd48ab0ff5",
+          "archived": true
+        },
+        {
+          "file": "zh-ending-0.png",
+          "bytes": 66061,
+          "sha256": "ab26023b501e1672d9fdb43f9ebd5d2a03cb5f8bdaec10e1e88b5f6d125d72a3",
+          "archived": true
+        },
+        {
+          "file": "zh-ending-1.png",
+          "bytes": 61399,
+          "sha256": "f658380da6dcecc7a89d0cf24c94235ab6e5f1398087426662eee1088e2e39da",
+          "archived": true
+        },
+        {
+          "file": "zh-energy-empty.png",
+          "bytes": 83035,
+          "sha256": "0a63b69a87ccbfb7e576a013d1e2717237c8c8579f8f0a39ce44d8fa7331c933",
+          "archived": true
+        },
+        {
+          "file": "zh-energy-full.png",
+          "bytes": 72214,
+          "sha256": "d3e0517d6df82ebfb165725ace723e8fddd2c380618720490e9de5f6b60f5515",
+          "archived": true
+        },
+        {
+          "file": "zh-garden.png",
+          "bytes": 65332,
+          "sha256": "5565dcb3086e745cb0b7ad795e7ca7f209b4244478b66d3957024ac4ce680b51",
+          "archived": true
+        },
+        {
+          "file": "zh-help.png",
+          "bytes": 91835,
+          "sha256": "d772914c6fb122a84fadb1325fdfe66b037eff8ece719b1d0fafbd5f5c63fff3",
+          "archived": true
+        },
+        {
+          "file": "zh-intro.png",
+          "bytes": 113244,
+          "sha256": "78ae8f046b3e18095d52f4da6da680b32b1ea09c65d0dd05ee7354a4ef5694cf",
+          "archived": true
+        },
+        {
+          "file": "zh-map-discovered.png",
+          "bytes": 70348,
+          "sha256": "3440e39e55083fde792a3219ac65ea96c85ca4971dedf79f8b0f501d1bb77a4b",
+          "archived": true
+        },
+        {
+          "file": "zh-press.png",
+          "bytes": 62540,
+          "sha256": "d5b122cef4d95923b16250d0b567c0adec40c8435cf83086c76c3a29fcd1f498",
+          "archived": true
+        },
+        {
+          "file": "zh-record.png",
+          "bytes": 66155,
+          "sha256": "813cb75b81b5dfadb017a47245c391a90b6988df4cf67151d00eab606ae63ba7",
+          "archived": true
+        },
+        {
+          "file": "zh-save-failed.png",
+          "bytes": 71355,
+          "sha256": "8601d4a67e415f2a56e5bb65616920d21aaf0cefa0dc86c475d8d4bb724f87e4",
+          "archived": true
+        },
+        {
+          "file": "zh-shelter.png",
+          "bytes": 59495,
+          "sha256": "78d1b8866fdb1fabbf0f712ecf0e55d1bf2d8c73b002ec5c752ec26252f6f75e",
+          "archived": true
+        },
+        {
+          "file": "zh-tide.png",
+          "bytes": 65639,
+          "sha256": "768cc64c2b716ce2818d31011378aa66f329db0bf45d68bee4ccf2c9c54631d0",
+          "archived": true
+        },
+        {
+          "file": "zh-wind.png",
+          "bytes": 66187,
+          "sha256": "8575983930b3a9c16b16715281534579cc8adf77007e7a780b8affa4547e6b9b",
+          "archived": true
+        },
+        {
+          "file": "zh-wire.png",
+          "bytes": 57704,
+          "sha256": "96df71875a5158b2be0f15b48e7b0b2a828b215152c6a16baf891a560656f09f",
+          "archived": true
+        }
+      ],
+      "listing_sha256": "84af9bf9989f38cc330c55849c4a2190a8f73f9bbf89fb5728ca8ddbebc201e2",
+      "swap_ab": false
+    },
+    "ui-800-450": {
+      "files": [
+        {
+          "file": "en-brace.png",
+          "bytes": 71167,
+          "sha256": "27bc43365620ac57233269b85944d3f1d003c58eadd02f5b0bab243da0f3286d",
+          "archived": false
+        },
+        {
+          "file": "en-core.png",
+          "bytes": 81015,
+          "sha256": "fb7b26bcf8d31ef3b95604b60913d152cafa88e680f77b3448782b26c340e0d9",
+          "archived": false
+        },
+        {
+          "file": "en-ending-0.png",
+          "bytes": 81652,
+          "sha256": "6866ffacea31c08e20222da82ad93e718ecbf294412423d348099ed17ca1d591",
+          "archived": false
+        },
+        {
+          "file": "en-ending-1.png",
+          "bytes": 78720,
+          "sha256": "5a3aebe078d602e946cdeb6dca377f2a5669ed5ad8f92c1c72ea61c95da35d4b",
+          "archived": false
+        },
+        {
+          "file": "en-energy-empty.png",
+          "bytes": 102056,
+          "sha256": "9caff6663b2650684ce0ee6337d11ae9ffe7ac1c5489256e8719281a591a33e9",
+          "archived": false
+        },
+        {
+          "file": "en-energy-full.png",
+          "bytes": 86560,
+          "sha256": "d4b006a2ac3906205f59abff2dfbc0c8539cdd6011deb2a96819448d147645c7",
+          "archived": true
+        },
+        {
+          "file": "en-garden.png",
+          "bytes": 74577,
+          "sha256": "c465ca44e9104af8ac05cc187c732f4f566fdda180ae6874d105aae18be86c57",
+          "archived": false
+        },
+        {
+          "file": "en-help.png",
+          "bytes": 105155,
+          "sha256": "e36e7b96f9e8a646c0add3609106f2104a10eb0aebba3a565cccbb987cec1ce9",
+          "archived": false
+        },
+        {
+          "file": "en-intro.png",
+          "bytes": 140239,
+          "sha256": "0ffd094d8890bf158ad04ebbba81d6da96421c30572914985a972ddb91dd890b",
+          "archived": true
+        },
+        {
+          "file": "en-map-discovered.png",
+          "bytes": 73692,
+          "sha256": "8252bd35c566c0f3cd2277bb8a2b55df2506d99a2eecac93c76c84185ec149bb",
+          "archived": true
+        },
+        {
+          "file": "en-press.png",
+          "bytes": 80505,
+          "sha256": "062c04cc943241d9cbcec68e26d7007bf7197beb88a59dfbe7d464bc303dbf97",
+          "archived": true
+        },
+        {
+          "file": "en-record.png",
+          "bytes": 78815,
+          "sha256": "bf4e522b2902c3d92e7afce05a7cd6e34aa14a14b7eddf4458dfb7223e512146",
+          "archived": false
+        },
+        {
+          "file": "en-save-failed.png",
+          "bytes": 82938,
+          "sha256": "b2902ef93eb4c3be8e51d18341ece0f7a0a3715d0cbed06bed9ce356542f8b56",
+          "archived": false
+        },
+        {
+          "file": "en-shelter.png",
+          "bytes": 74812,
+          "sha256": "68969c3018e1f93fdee062f5cf8505a40e0e8dad7d8e7041fec6362af57ed520",
+          "archived": false
+        },
+        {
+          "file": "en-tide.png",
+          "bytes": 74254,
+          "sha256": "93b55359c6a233805670754038cb0af5e0a3e461e8d8f93f8058f9cc4ab0dcc6",
+          "archived": false
+        },
+        {
+          "file": "en-wind.png",
+          "bytes": 75445,
+          "sha256": "c90316d6faef92208ef0e930de03745011d6ced60d58c3f72595a4a60a31393c",
+          "archived": false
+        },
+        {
+          "file": "en-wire.png",
+          "bytes": 69218,
+          "sha256": "62b9682fadcd87669e5713ef772c26411dbda253b7c734548483f73001d9e462",
+          "archived": false
+        },
+        {
+          "file": "zh-brace.png",
+          "bytes": 69676,
+          "sha256": "80d9713208e85f791f7479d53980a32af6269eb933f0c7d315b637a2b1579e58",
+          "archived": false
+        },
+        {
+          "file": "zh-core.png",
+          "bytes": 79678,
+          "sha256": "0b8c91cb5fa8c7e217b32e76ccf33657e3eababa068b367025982b856339c8a1",
+          "archived": true
+        },
+        {
+          "file": "zh-ending-0.png",
+          "bytes": 78411,
+          "sha256": "fce5e43ce208a02a4f3c107a220f1ad482fab18429d2f8cd4cbff9458d8ea396",
+          "archived": false
+        },
+        {
+          "file": "zh-ending-1.png",
+          "bytes": 71177,
+          "sha256": "109904b521863ef21334253599112f3dac4f4ff9b11d6d0457dfa6f629fcd558",
+          "archived": false
+        },
+        {
+          "file": "zh-energy-empty.png",
+          "bytes": 97731,
+          "sha256": "aaf62cb878f141f36dc30c2354cd98342a637d6d76e984bd4d693128e045279d",
+          "archived": false
+        },
+        {
+          "file": "zh-energy-full.png",
+          "bytes": 84328,
+          "sha256": "b1059fa5c2be00b37580045c2b361f95f1ba505ce34b2ad46dbc0903cc69c213",
+          "archived": false
+        },
+        {
+          "file": "zh-garden.png",
+          "bytes": 77032,
+          "sha256": "695295fa5e79cd1293920e5fb9ee6baf7330f5653868611c7e58f12267b2caf2",
+          "archived": false
+        },
+        {
+          "file": "zh-help.png",
+          "bytes": 108745,
+          "sha256": "d69e88671ec7b782ce14dac0b50c0b1a53f3491d6542397cfa9368bd1ac9f662",
+          "archived": false
+        },
+        {
+          "file": "zh-intro.png",
+          "bytes": 133938,
+          "sha256": "6af59bccb807e165c045c88a56f97a616db484fc1c7fde3c299a70bd60904848",
+          "archived": true
+        },
+        {
+          "file": "zh-map-discovered.png",
+          "bytes": 71968,
+          "sha256": "fe2f74d2e6ce9b8f25e1ff7a0078c7b733fc9ce7e0d1eaa1a4636dad7ff70ec9",
+          "archived": false
+        },
+        {
+          "file": "zh-press.png",
+          "bytes": 74545,
+          "sha256": "0159d53b5ce7db6110a74f3f7a420e67c92f0ad06f183b8ceab3aea862cae7bd",
+          "archived": false
+        },
+        {
+          "file": "zh-record.png",
+          "bytes": 78382,
+          "sha256": "598cd122eba9de2554c4b5f8a1b9e6826b4cadbbc62d7b087f55deec2a445db2",
+          "archived": false
+        },
+        {
+          "file": "zh-save-failed.png",
+          "bytes": 81521,
+          "sha256": "697991bd11e380414c895ae4e5e2695d10b1cc9f586496b12abec7d1947b3674",
+          "archived": false
+        },
+        {
+          "file": "zh-shelter.png",
+          "bytes": 70883,
+          "sha256": "872f275b4acb5bb55f1cb7f7a576d1a4f4db136c9086b3b6ccb7c1eec99c13ca",
+          "archived": false
+        },
+        {
+          "file": "zh-tide.png",
+          "bytes": 77177,
+          "sha256": "85fcb79f742544589ba8e2978f94abfb7d7d117d5ea4c6fb4c857a15eb101d9d",
+          "archived": false
+        },
+        {
+          "file": "zh-wind.png",
+          "bytes": 77723,
+          "sha256": "a5f82567febe1445281c4bcfc1a5ab0aed9f8bcc3d81dbab756b74c0cf4b141f",
+          "archived": false
+        },
+        {
+          "file": "zh-wire.png",
+          "bytes": 67725,
+          "sha256": "0283f65d656d605e98840f2abbbd4ff6dd8f1ab32acf3611599ea4ee3dd02ee7",
+          "archived": false
+        }
+      ],
+      "listing_sha256": "3f3ae8a07d7e34f9164450230b16388972bb904af6667502f5fe0d0da16cf92f",
+      "swap_ab": false
+    },
+    "ui-720-720-swap": {
+      "files": [
+        {
+          "file": "en-brace.png",
+          "bytes": 78061,
+          "sha256": "b7d40bd2cecdf97c2a6f0f1cac550ffb46be71b7f5091b5527102d1c636f0b17",
+          "archived": false
+        },
+        {
+          "file": "en-core.png",
+          "bytes": 84666,
+          "sha256": "f4177eaecb9994700234951505d4cc3d7179968c9f123f8e11706ec15a9264e4",
+          "archived": false
+        },
+        {
+          "file": "en-ending-0.png",
+          "bytes": 79104,
+          "sha256": "5350a1f0ecac5b638a6a0d4c3e5981d7cf165f3ef2bff6204a18627035c90711",
+          "archived": false
+        },
+        {
+          "file": "en-ending-1.png",
+          "bytes": 78683,
+          "sha256": "65b73b5410a560c7c9e657ba9e907232fa7be46c59a4120e1b6875c01294bdf8",
+          "archived": false
+        },
+        {
+          "file": "en-energy-empty.png",
+          "bytes": 105303,
+          "sha256": "16808aeea032a9dcb45d3a1a2335d019446acdf446e8412ca3dabb65c8c49fd2",
+          "archived": false
+        },
+        {
+          "file": "en-energy-full.png",
+          "bytes": 91454,
+          "sha256": "45d62734249347a1ab371549cb0f22ddd3d546f0b9e3c348ac8b7a316a4bbb41",
+          "archived": false
+        },
+        {
+          "file": "en-garden.png",
+          "bytes": 80612,
+          "sha256": "fedd1b5cc45b069c2124d5a45d31224548683c0ecf5a5fb908c6365f8ca90017",
+          "archived": false
+        },
+        {
+          "file": "en-help.png",
+          "bytes": 105418,
+          "sha256": "8e47e5d1c57b1064de7ccac5424ec3494147d6d0fb1e1ba6278f756143138d24",
+          "archived": false
+        },
+        {
+          "file": "en-intro.png",
+          "bytes": 127486,
+          "sha256": "72a12875e3ac8ef5b31c07dcb0b8e316be556e7ade36b6ca08bf018b01c53366",
+          "archived": false
+        },
+        {
+          "file": "en-map-discovered.png",
+          "bytes": 89221,
+          "sha256": "9ee6e0b7d16efa9e0f425642a6c89925f04806c538ad553bed08d02693c45b02",
+          "archived": false
+        },
+        {
+          "file": "en-press.png",
+          "bytes": 88021,
+          "sha256": "1c79e6323b8a14959054701286e14fb51846a3552225c0ca39ddbdc7eedd0377",
+          "archived": false
+        },
+        {
+          "file": "en-record.png",
+          "bytes": 80822,
+          "sha256": "18347b084bbb2111039d8619b5f4dfd1feed2ad8ec2a0ed6682943bcf0923adc",
+          "archived": false
+        },
+        {
+          "file": "en-save-failed.png",
+          "bytes": 92374,
+          "sha256": "e063890dc3f2ff42ebb1bcdb6fc0982d9b06cb705866f065b99b29d5569c60e4",
+          "archived": true
+        },
+        {
+          "file": "en-shelter.png",
+          "bytes": 81251,
+          "sha256": "9492ce1dcebc3cce0e65604f32a96e9cbe4335c862b451267b4a84b1925cee05",
+          "archived": false
+        },
+        {
+          "file": "en-tide.png",
+          "bytes": 80392,
+          "sha256": "bb34be48ae0655a28eb6eef62b1292f4a0005a7d0e2c0d830f5d2247736baf4a",
+          "archived": false
+        },
+        {
+          "file": "en-wind.png",
+          "bytes": 82142,
+          "sha256": "df75a98477b03244f44b082f57f309d13244a52f744d85f28b0e53e5efd7d6b8",
+          "archived": false
+        },
+        {
+          "file": "en-wire.png",
+          "bytes": 76477,
+          "sha256": "021c0744576ad9c30fb926c1b4baa788e66c3a7fc72570c1cd4ba9f987a8db3b",
+          "archived": false
+        },
+        {
+          "file": "zh-brace.png",
+          "bytes": 78021,
+          "sha256": "eeda019c64289ee934fdbf056c1eb89f8c9ab976e59452f385573e43e3f9e869",
+          "archived": false
+        },
+        {
+          "file": "zh-core.png",
+          "bytes": 90640,
+          "sha256": "b0c46fb16fb47c7cda05b8b8d70076ae259193580ea77dfd56ca36a28f85a216",
+          "archived": false
+        },
+        {
+          "file": "zh-ending-0.png",
+          "bytes": 93807,
+          "sha256": "31ee856c6d67b53de92c3ce8d27817d823a3251cdc7781fe4664aeeda7769855",
+          "archived": false
+        },
+        {
+          "file": "zh-ending-1.png",
+          "bytes": 87712,
+          "sha256": "a107a88fccaf77335f96dfa1408a0d0689e56032b8e941047b4cfdf55ddef226",
+          "archived": false
+        },
+        {
+          "file": "zh-energy-empty.png",
+          "bytes": 111219,
+          "sha256": "ff683d322100789696df6cd9c5605992f87a82c732fac50c90236e5560905b3a",
+          "archived": false
+        },
+        {
+          "file": "zh-energy-full.png",
+          "bytes": 100590,
+          "sha256": "5de5be44f97219d67b7c94e33b62c4218a2ec2217721b28138e83bcbd85e5c7f",
+          "archived": false
+        },
+        {
+          "file": "zh-garden.png",
+          "bytes": 87462,
+          "sha256": "2df754d9f7567d8183ab0d3368dff1043460eaa2e44ba0a0cc5efb9608a97d28",
+          "archived": false
+        },
+        {
+          "file": "zh-help.png",
+          "bytes": 125404,
+          "sha256": "759cfaae0bebef6e2d6e53a56a4a6329070d5a914adc0e4e2b75be250e6b7703",
+          "archived": false
+        },
+        {
+          "file": "zh-intro.png",
+          "bytes": 155636,
+          "sha256": "1645698fb06caa39dc10585cdc06f67f78ce3a3c683fa163459d89b3cc209f91",
+          "archived": true
+        },
+        {
+          "file": "zh-map-discovered.png",
+          "bytes": 89473,
+          "sha256": "8a7f3a51d860040beaec8e213d67410c141808f308e997ecb44a463f01ff1e7f",
+          "archived": false
+        },
+        {
+          "file": "zh-press.png",
+          "bytes": 85267,
+          "sha256": "972b421b1a81842e147dcfe31b96a55c27d24206bd6df5236387c5beb9c8ecb8",
+          "archived": false
+        },
+        {
+          "file": "zh-record.png",
+          "bytes": 89635,
+          "sha256": "b877edece5c62ca166f391ba26b3ba2a660fcea04a1b9f519e285717684a57cd",
+          "archived": false
+        },
+        {
+          "file": "zh-save-failed.png",
+          "bytes": 92331,
+          "sha256": "903aced9d102bda6cdf5a6b34e135977673de9f4098a4848f2d38386aa1faeee",
+          "archived": false
+        },
+        {
+          "file": "zh-shelter.png",
+          "bytes": 79963,
+          "sha256": "61e7681e0adc0f043440802c79d07ad390617b6767ddf8de45c0ad1694dced7e",
+          "archived": false
+        },
+        {
+          "file": "zh-tide.png",
+          "bytes": 87896,
+          "sha256": "2cfcb11789393ce13cd5382f392e70368c2aa00a9aab8a761a0c99362790513d",
+          "archived": false
+        },
+        {
+          "file": "zh-wind.png",
+          "bytes": 88661,
+          "sha256": "cabd5d0c9e9e29c7f72e4cad2c108d568206c18fa074b031c299d12468090961",
+          "archived": false
+        },
+        {
+          "file": "zh-wire.png",
+          "bytes": 76752,
+          "sha256": "90e16f6dd827201e63154556561e80ed6cfecbdb520ea085b467fcf82b16f710",
+          "archived": false
+        }
+      ],
+      "listing_sha256": "32e11c729d15f844471827a102eb155c238138089c1ae49c3cab389a172cf696",
+      "swap_ab": true
+    }
+  }
+}

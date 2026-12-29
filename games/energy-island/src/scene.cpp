@@ -144,8 +144,35 @@ std::vector<std::string> wrap_text(gizlet::Gfx &gfx, std::string_view source, fl
             const std::string next = line + std::string{bytes};
             if (!line.empty() && gfx.text_width(scale, next) > width)
             {
-                result.push_back(line);
-                line.assign(bytes);
+                const auto space = line.find_last_of(" \t");
+                const bool closing_punctuation =
+                    cp == 0x3001 || cp == 0x3002 || cp == 0xff0c || cp == 0xff01 ||
+                    cp == 0xff1f || cp == 0xff1a || cp == 0xff1b || cp == 0xff09 ||
+                    cp == 0x300b || cp == 0x300d || cp == 0x201d;
+                const bool word_boundary =
+                    cp > 32 && cp < 127 && space != std::string::npos && space > 0 &&
+                    std::all_of(line.begin() + static_cast<std::ptrdiff_t>(space + 1), line.end(),
+                                [](unsigned char c) { return c > 32 && c < 127; });
+                if (closing_punctuation && line.size() > 3)
+                {
+                    auto last = line.size() - 1;
+                    while (last > 0 && (static_cast<unsigned char>(line[last]) & 0xc0) == 0x80)
+                    {
+                        --last;
+                    }
+                    result.push_back(line.substr(0, last));
+                    line = line.substr(last) + std::string{bytes};
+                }
+                else if (word_boundary)
+                {
+                    result.push_back(line.substr(0, space));
+                    line = line.substr(space + 1) + std::string{bytes};
+                }
+                else
+                {
+                    result.push_back(line);
+                    line = cp == ' ' || cp == '\t' ? "" : std::string{bytes};
+                }
             }
             else
             {
@@ -901,9 +928,15 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     }
     if (!game.notice.empty() && game.notice_time > 0)
     {
-        gfx.rect(82, 334, 476, 44, gizlet::rgba(24, 49, 61, 242));
         const auto message = wrap_text(gfx, game.notice, 450, 0.95f);
-        gfx.text_centered(320, 344, 0.95f, kGold, message[0]);
+        const auto count = std::min<std::size_t>(message.size(), 3);
+        const float top = 378 - static_cast<float>(count) * 24 - 16;
+        gfx.rect(82, top, 476, static_cast<float>(count) * 24 + 16,
+                 gizlet::rgba(24, 49, 61, 242));
+        for (std::size_t i = 0; i < count; ++i)
+        {
+            gfx.text_centered(320, top + 8 + static_cast<float>(i) * 24, 0.95f, kGold, message[i]);
+        }
     }
     if (debug)
     {
