@@ -504,6 +504,38 @@ bool game_self_test()
     nonfinite.state.inventory = {2, 1, 0, 0, 0};
     CHECK(nonfinite.perform({CommandType::Craft, 0}));
 
+    // 开场可关闭/回看，阅读滚动只改变显示，不改变成果。
+    Game intro;
+    intro.new_game();
+    CHECK(intro.panel == Panel::None);
+    intro.panel = Panel::Intro;
+    before = intro.encode_snapshot();
+    CHECK(intro.panel_action_count() == 0 && intro.panel_lines().size() >= 5);
+    intro.update(press(gizlet::Button::Down), 0.01f);
+    CHECK(intro.text_scroll == 1 && intro.encode_snapshot() == before);
+    intro.update(press(gizlet::Button::B), 0.01f);
+    CHECK(intro.panel == Panel::None && intro.text_scroll == 0 &&
+          intro.encode_snapshot() == before);
+    intro.panel = Panel::Journal;
+    intro.tab = 1;
+    CHECK(intro.panel_action_count() == 5);
+    intro.update(press(gizlet::Button::A), 0.01f);
+    CHECK(intro.panel == Panel::Intro && intro.page == 100 && intro.encode_snapshot() == before);
+    intro.update(press(gizlet::Button::A), 0.01f);
+    CHECK(intro.panel == Panel::Journal && intro.tab == 1 && intro.selection == 0);
+    intro.selection = 1;
+    intro.update(press(gizlet::Button::A), 0.01f);
+    CHECK(intro.panel == Panel::Journal && intro.state.read_records == 0);
+    intro.state.read_records = 1u << 2;
+    intro.selection = 3;
+    before = intro.encode_snapshot();
+    intro.update(press(gizlet::Button::A), 0.01f);
+    CHECK(intro.panel == Panel::Record && intro.target.index == 2 && intro.page == 100);
+    intro.update(press(gizlet::Button::Down), 0.01f);
+    CHECK(intro.text_scroll == 1 && intro.encode_snapshot() == before);
+    intro.update(press(gizlet::Button::B), 0.01f);
+    CHECK(intro.panel == Panel::Journal && intro.selection == 3 && intro.text_scroll == 0);
+
     Game ending_game;
     ending_game.new_game();
     ending_game.state.inventory.fill(100);
@@ -513,8 +545,12 @@ bool game_self_test()
         CHECK(ending_game.perform({CommandType::Repair, i}));
     }
     ending_game.panel = Panel::Ending;
+    const auto pending_ending = ending_game.encode_snapshot();
+    ending_game.update(press(gizlet::Button::Down), 0.01f);
+    CHECK(ending_game.text_scroll == 1 && ending_game.page == 0 &&
+          ending_game.encode_snapshot() == pending_ending);
     ending_game.update(press(gizlet::Button::A), 0.01f);
-    CHECK(ending_game.page == 1 && !ending_game.state.ending_seen);
+    CHECK(ending_game.page == 1 && !ending_game.state.ending_seen && ending_game.text_scroll == 0);
     ending_game.update(press(gizlet::Button::B), 0.01f);
     CHECK(!ending_game.state.ending_seen);
     ending_game.panel = Panel::Ending;

@@ -43,7 +43,8 @@ enum class Panel
     Ending,
     NewGame,
     Settings,
-    Help
+    Help,
+    Intro
 };
 enum class TargetKind
 {
@@ -114,7 +115,7 @@ class Game
     State state;
     bool chinese{true}, has_save{}, save_requested{}, quit_requested{};
     Panel panel{Panel::Title};
-    int selection{}, tab{}, page{};
+    int selection{}, tab{}, page{}, text_scroll{};
     Target target;
     std::string notice;
     float notice_time{}, collect_progress{}, repair_flash{}, walk_phase{}, vertical_speed{};

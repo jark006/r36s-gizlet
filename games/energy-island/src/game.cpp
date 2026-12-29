@@ -147,6 +147,7 @@ void Game::new_game()
     state.player = safe_position(0);
     panel = Panel::None;
     selection = tab = page = 0;
+    text_scroll = 0;
     target = {};
     collecting_ = {};
     collect_progress = repair_flash = vertical_speed = walk_phase = 0;
@@ -870,6 +871,7 @@ void Game::update_panel(const gizlet::Input &input, float delta)
 {
     const auto back = [&]()
     {
+        const int return_selection = panel == Panel::Record && page == 100 ? target.index + 1 : 0;
         if (panel == Panel::Help || panel == Panel::NewGame)
         {
             panel = Panel::Title;
@@ -889,6 +891,11 @@ void Game::update_panel(const gizlet::Input &input, float delta)
             panel = Panel::Journal;
             tab = 1;
         }
+        else if (panel == Panel::Intro && page == 100)
+        {
+            panel = Panel::Journal;
+            tab = 1;
+        }
         else if (panel == Panel::Record && page >= 0)
         {
             panel = Panel::Facility;
@@ -904,7 +911,8 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         {
             panel = Panel::None;
         }
-        selection = 0;
+        selection = return_selection;
+        text_scroll = 0;
         cancel_collect();
     };
     if (input.pressed(gizlet::Button::B) || input.pressed(gizlet::Button::Y))
@@ -944,7 +952,7 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         count = 2;
         break;
     case Panel::Journal:
-        count = tab == 0 ? 6 : tab == 2 ? 5 : 4;
+        count = tab == 0 ? 6 : tab == 1 || tab == 2 ? 5 : 4;
         break;
     case Panel::Facility:
         count = facility_place(*this) == 0 ? 4 : facility_place(*this) == 1 ? 2 : 3;
@@ -956,6 +964,19 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         break;
     }
     selection = std::clamp(selection, 0, count - 1);
+    const bool text_only = panel == Panel::Intro || panel == Panel::Help ||
+                           panel == Panel::Record || panel == Panel::Ending;
+    const auto move_focus = [&](int direction)
+    {
+        if (text_only)
+        {
+            text_scroll = std::clamp(text_scroll + direction, 0, 200);
+        }
+        else
+        {
+            selection = (selection + direction + count) % count;
+        }
+    };
     const int direction = (input.move_y > 0.4f || input.down(gizlet::Button::Down))  ? 1
                           : (input.move_y < -0.4f || input.down(gizlet::Button::Up)) ? -1
                                                                                      : 0;
@@ -967,16 +988,16 @@ void Game::update_panel(const gizlet::Input &input, float delta)
     else if (direction != held_direction_ || input.pressed(gizlet::Button::Down) ||
              input.pressed(gizlet::Button::Up))
     {
-        selection = (selection + direction + count) % count;
+        move_focus(direction);
         held_direction_ = direction;
-        repeat_time_ = 0.35f;
+        repeat_time_ = text_only ? 0.12f : 0.35f;
     }
     else
     {
         repeat_time_ -= delta;
         if (repeat_time_ <= 0)
         {
-            selection = (selection + direction + count) % count;
+            move_focus(direction);
             repeat_time_ = 0.12f;
         }
     }
@@ -1084,6 +1105,9 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         break;
     }
     case Panel::Help:
+        back();
+        break;
+    case Panel::Intro:
         back();
         break;
     case Panel::Facility:
@@ -1196,11 +1220,18 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         }
         else if (tab == 1)
         {
-            if ((state.read_records & (1u << selection)) != 0)
+            if (selection == 0)
             {
-                target = {TargetKind::Record, selection};
+                panel = Panel::Intro;
+                page = 100;
+                text_scroll = 0;
+            }
+            else if ((state.read_records & (1u << (selection - 1))) != 0)
+            {
+                target = {TargetKind::Record, selection - 1};
                 panel = Panel::Record;
                 page = 100;
+                text_scroll = 0;
             }
             else
             {
@@ -1232,6 +1263,7 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         if (page == 0)
         {
             ++page;
+            text_scroll = 0;
         }
         else
         {
@@ -1319,7 +1351,7 @@ int Game::panel_action_count() const
     case Panel::Facility:
         return facility_place(*this) == 0 ? 4 : facility_place(*this) == 1 ? 2 : 3;
     case Panel::Journal:
-        return tab == 0 ? 6 : tab == 2 ? 5 : 4;
+        return tab == 0 ? 6 : tab == 1 || tab == 2 ? 5 : 4;
     case Panel::Return:
         return static_cast<int>(return_targets(*this).size());
     default:
@@ -1374,6 +1406,19 @@ std::vector<std::string> Game::panel_lines() const
                        "Repair local sources in any order, then restore the core."),
                     tr("失误不丢材料；能源余量只影响可选便利",
                        "Mistakes retain materials. Surplus powers optional comforts.")};
+        case Panel::Intro:
+            return {
+                tr("渡口与砾", "The landing and Li"),
+                tr("你是维修员林舟。离岛学艺后，你收到家乡回澜岛的自动求援，回来确认导师云岚与岛民的情况。",
+                   "You are Lin Zhou, a repairer returning from training. An automatic call brought you home to check on Yun Lan and the islanders."),
+                tr("砾：我叫砾，是巡路机。灯不亮了，路还在。蓝绳通向救援船；我们留下工具，等回来的人。",
+                   "Li: I am Li, the trail guide. The lights are out, but the paths remain. Blue rope led to the rescue boat. We left tools for whoever came home."),
+                tr("自然的阳光、风和潮汐仍在。手动台可以制造支架与导线，普通采集不需要电力。",
+                   "Sunlight, wind and tides remain. The hand bench makes braces and wire. Basic gathering needs no electricity."),
+                tr("自行选择先修育苗场、风轮或潮闸，完成地方安全改造后再修中枢。失误保留材料与成果。",
+                   "Choose the garden, windmill or tide gate first. Make local sources safe, then restore the core. Mistakes keep materials and progress."),
+                tr("这份说明随时可在笔记重看；确认/返回立即开始探索。",
+                   "Revisit this introduction in your journal. Confirm/Back leaves you free to explore.")};
         case Panel::Craft:
             lines = {tr("手动制造 · 本次产出", "Crafting · Batch yield"),
                      std::string(item_name(Item::Brace, chinese)) + " ×" +
@@ -1526,6 +1571,7 @@ std::vector<std::string> Game::panel_lines() const
             }
             else if (current_tab == 1)
             {
+                lines.push_back(tr("渡口与砾 · 随时重看", "The landing and Li · revisit"));
                 for (int i = 0; i < 4; ++i)
                 {
                     lines.push_back(
@@ -2009,6 +2055,7 @@ LoadStatus Game::restore_snapshot(std::string_view text)
     save_requested = content == 0;
     panel = Panel::Title;
     selection = tab = page = 0;
+    text_scroll = 0;
     vertical_speed = 0;
     hurt_cooldown_ = peaceful_seconds_ = repeat_time_ = step_time_ = 0;
     held_direction_ = 0;
