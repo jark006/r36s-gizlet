@@ -8,10 +8,15 @@
 #include <string_view>
 #include <vector>
 
-namespace energy_island {
+namespace energy_island
+{
 
-struct PlaceState { bool discovered{}, repaired{}, export_enabled{}; };
-struct State {
+struct PlaceState
+{
+    bool discovered{}, repaired{}, export_enabled{};
+};
+struct State
+{
     std::uint64_t generation{};
     gizlet::Vec3 player{};
     float facing{}, camera_yaw{}, camera_pitch{0.38f}, camera_distance{7.0f};
@@ -25,20 +30,68 @@ struct State {
     bool shelter{}, press{}, ending_seen{};
     bool hints{true}, muted{};
 };
-enum class Panel { None, Title, Pause, Journal, Facility, Craft, Record, Return, Ending,
-                   NewGame, Settings, Help };
-enum class TargetKind { None, Node, Place, Record };
-struct Target { TargetKind kind{TargetKind::None}; int index{-1}; };
-enum class CommandType { Collect, Craft, Repair, Shelter, Press, Export, BoostToggle,
-                         BoostMoveUp, Rest, Return, ReadRecord, Ending };
-struct Command { CommandType type; int index{}; };
-struct Events {
+enum class Panel
+{
+    None,
+    Title,
+    Pause,
+    Journal,
+    Facility,
+    Craft,
+    Record,
+    Return,
+    Ending,
+    NewGame,
+    Settings,
+    Help
+};
+enum class TargetKind
+{
+    None,
+    Node,
+    Place,
+    Record
+};
+struct Target
+{
+    TargetKind kind{TargetKind::None};
+    int index{-1};
+};
+enum class CommandType
+{
+    Collect,
+    Craft,
+    Repair,
+    Shelter,
+    Press,
+    Export,
+    BoostToggle,
+    BoostMoveUp,
+    Rest,
+    Return,
+    ReadRecord,
+    Ending
+};
+struct Command
+{
+    CommandType type;
+    int index{};
+};
+struct Events
+{
     bool changed{}, collected{}, crafted{}, repaired{}, hurt{}, rescued{}, ending{}, step{};
 };
-enum class LoadStatus { Ok, Migrated, Corrupt, Future };
+enum class LoadStatus
+{
+    Ok,
+    Migrated,
+    Corrupt,
+    Future
+};
 
-class Game {
-public:
+class Game
+{
+  public:
     Game();
     void new_game();
     void suspend_input();
@@ -66,7 +119,7 @@ public:
     std::string notice;
     float notice_time{}, collect_progress{}, repair_flash{}, walk_phase{}, vertical_speed{};
 
-private:
+  private:
     void update_target();
     void update_panel(const gizlet::Input &input, float delta);
     void cancel_collect();

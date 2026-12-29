@@ -8,27 +8,35 @@
 #include <locale>
 #include <sstream>
 
-namespace energy_island {
-namespace {
+namespace energy_island
+{
+namespace
+{
 
 constexpr float kPi = 3.14159265358979323846f;
-constexpr std::array<std::string_view, kItemCount> kItemIds{
-    "wood", "stone", "crystal", "brace", "wire"};
-constexpr std::array<std::string_view, kBoostCount> kBoostIds{
-    "workshop", "garden", "wind", "tide"};
+constexpr std::array<std::string_view, kItemCount> kItemIds{"wood", "stone", "crystal", "brace",
+                                                            "wire"};
+constexpr std::array<std::string_view, kBoostCount> kBoostIds{"workshop", "garden", "wind", "tide"};
 
 std::string localized(const Game &game, std::string_view zh, std::string_view en)
 {
     return std::string(game.chinese ? zh : en);
 }
 
-bool source(int index) { return index >= 2 && index <= 4; }
+bool source(int index)
+{
+    return index >= 2 && index <= 4;
+}
 float world_height(const State &state, float x, float z)
 {
     if (!state.places[3].repaired && x >= 14 && x <= 27 && z >= -38 && z <= -28)
+    {
         return -2.0f;
+    }
     if (!state.places[4].repaired && x >= 6 && x <= 22 && z >= 28 && z <= 35)
+    {
         return -1.8f;
+    }
     return base_height(x, z);
 }
 bool boost_available(const State &state, int index)
@@ -44,7 +52,10 @@ bool commit_state(Game &game, State candidate)
         return false;
     }
     candidate.generation = game.state.generation + 1;
-    if (!game.valid_state(candidate)) return false;
+    if (!game.valid_state(candidate))
+    {
+        return false;
+    }
     game.state = std::move(candidate);
     game.save_requested = true;
     return true;
@@ -83,8 +94,7 @@ std::uint64_t checksum(std::string_view text)
     return value;
 }
 
-std::string checksum_input(int schema, int content, std::uint64_t generation,
-                           std::string_view body)
+std::string checksum_input(int schema, int content, std::uint64_t generation, std::string_view body)
 {
     return std::to_string(schema) + " " + std::to_string(content) + " " +
            std::to_string(generation) + "\n" + std::string(body);
@@ -111,8 +121,11 @@ bool take_unsigned(std::istream &input, std::uint64_t &result)
 {
     std::string token;
     if (!(input >> token) || token.empty() ||
-        !std::all_of(token.begin(), token.end(), [](char value) { return value >= '0' && value <= '9'; }))
+        !std::all_of(token.begin(), token.end(),
+                     [](char value) { return value >= '0' && value <= '9'; }))
+    {
         return false;
+    }
     const auto parsed = std::from_chars(token.data(), token.data() + token.size(), result);
     return parsed.ec == std::errc{} && parsed.ptr == token.data() + token.size();
 }
@@ -147,8 +160,14 @@ void Game::new_game()
     events_ = {};
 }
 
-float Game::maximum_stamina() const { return state.shelter ? 140.0f : 100.0f; }
-float Game::ground_height(float x, float z) const { return world_height(state, x, z); }
+float Game::maximum_stamina() const
+{
+    return state.shelter ? 140.0f : 100.0f;
+}
+float Game::ground_height(float x, float z) const
+{
+    return world_height(state, x, z);
+}
 
 gizlet::Vec3 Game::safe_position(int index) const
 {
@@ -186,8 +205,8 @@ std::array<bool, kBoostCount> Game::active_boosts() const
     int capacity = energy_capacity();
     for (const int index : state.boost_order)
     {
-        if (index >= 0 && index < kBoostCount && capacity > 0 &&
-            !result[index] && boost_available(state, index))
+        if (index >= 0 && index < kBoostCount && capacity > 0 && !result[index] &&
+            boost_available(state, index))
         {
             result[index] = true;
             --capacity;
@@ -204,9 +223,7 @@ int Game::crafted_quantity() const
 bool Game::valid_state(const State &candidate) const
 {
     const auto finite_range = [](float value, float lower, float upper)
-    {
-        return std::isfinite(value) && value >= lower && value <= upper;
-    };
+    { return std::isfinite(value) && value >= lower && value <= upper; };
     if (!finite_range(candidate.player.x, -2048, 2048) ||
         !finite_range(candidate.player.z, -2048, 2048) ||
         !finite_range(candidate.player.y, -32, 128) ||
@@ -216,9 +233,8 @@ bool Game::valid_state(const State &candidate) const
         !finite_range(candidate.camera_distance, 4, 10) ||
         !finite_range(candidate.stamina, 0, candidate.shelter ? 140.0f : 100.0f) ||
         !finite_range(candidate.stability, 0, 100) ||
-        !finite_range(candidate.game_seconds, 0, 1.0e9f) ||
-        candidate.last_safe < 0 || candidate.last_safe >= kPlaceCount ||
-        !candidate.places[candidate.last_safe].discovered ||
+        !finite_range(candidate.game_seconds, 0, 1.0e9f) || candidate.last_safe < 0 ||
+        candidate.last_safe >= kPlaceCount || !candidate.places[candidate.last_safe].discovered ||
         candidate.pinned_place < -1 || candidate.pinned_place >= kPlaceCount ||
         candidate.node_progress.size() != nodes().size() || candidate.read_records >= 16 ||
         candidate.generation == std::numeric_limits<std::uint64_t>::max())
@@ -227,31 +243,55 @@ bool Game::valid_state(const State &candidate) const
     }
     for (const int quantity : candidate.inventory)
     {
-        if (quantity < 0 || quantity > 999) return false;
+        if (quantity < 0 || quantity > 999)
+        {
+            return false;
+        }
     }
     for (const float progress : candidate.node_progress)
     {
-        if (!finite_range(progress, 0, 90)) return false;
+        if (!finite_range(progress, 0, 90))
+        {
+            return false;
+        }
     }
-    if (!candidate.places[0].discovered) return false;
+    if (!candidate.places[0].discovered)
+    {
+        return false;
+    }
     for (int i = 0; i < kPlaceCount; ++i)
     {
         const auto &place = candidate.places[i];
         if ((place.repaired && !place.discovered) ||
-            (place.export_enabled && (!source(i) || !place.repaired)) ||
-            (i < 2 && place.repaired)) return false;
+            (place.export_enabled && (!source(i) || !place.repaired)) || (i < 2 && place.repaired))
+        {
+            return false;
+        }
     }
     if (candidate.places[5].repaired &&
         (!candidate.places[2].repaired || !candidate.places[3].repaired ||
-         !candidate.places[4].repaired)) return false;
-    if (candidate.ending_seen && !candidate.places[5].repaired) return false;
+         !candidate.places[4].repaired))
+    {
+        return false;
+    }
+    if (candidate.ending_seen && !candidate.places[5].repaired)
+    {
+        return false;
+    }
     std::array<bool, kBoostCount> seen{};
     bool ended = false;
     for (const int index : candidate.boost_order)
     {
-        if (index == -1) { ended = true; continue; }
+        if (index == -1)
+        {
+            ended = true;
+            continue;
+        }
         if (ended || index < 0 || index >= kBoostCount || seen[index] ||
-            !boost_available(candidate, index)) return false;
+            !boost_available(candidate, index))
+        {
+            return false;
+        }
         seen[index] = true;
     }
     return true;
@@ -265,10 +305,15 @@ bool Game::perform(Command command)
         notice_time = 3.5f;
         return false;
     };
-    if (!valid_state(state)) return fail("状态无效，操作未提交", "Invalid state. No changes made.");
+    if (!valid_state(state))
+    {
+        return fail("状态无效，操作未提交", "Invalid state. No changes made.");
+    }
     if (static_cast<int>(command.type) < 0 ||
         static_cast<int>(command.type) > static_cast<int>(CommandType::Ending))
+    {
         return fail("操作类型无效，状态未改变", "Invalid command. State unchanged.");
+    }
     State candidate = state;
     Inventory cost{};
     std::string success;
@@ -279,28 +324,51 @@ bool Game::perform(Command command)
     case CommandType::Collect:
     {
         if (index < 0 || index >= static_cast<int>(nodes().size()))
+        {
             return fail("采集目标无效", "Invalid resource target.");
+        }
         const auto &node = nodes()[index];
         if (distance_xz(state.player, node.position) > 2.4f)
+        {
             return fail("请靠近采集点", "Move closer to the resource.");
+        }
         if (!node.bootstrap && state.node_progress[index] < 90)
+        {
             return fail("资源正在恢复", "This resource is replenishing.");
-        const int quantity = node.bootstrap ? 1 :
-            2 + (node.item == Item::Crystal && node.region == Place::Tide && active_boosts()[3]);
+        }
+        const int quantity = node.bootstrap
+                                 ? 1
+                                 : 2 + (node.item == Item::Crystal && node.region == Place::Tide &&
+                                        active_boosts()[3]);
         auto &amount = candidate.inventory[static_cast<int>(node.item)];
-        if (amount + quantity > 999) return fail("背包已满，本次未采集", "Stack full. Nothing collected.");
+        if (amount + quantity > 999)
+        {
+            return fail("背包已满，本次未采集", "Stack full. Nothing collected.");
+        }
         amount += quantity;
-        if (!node.bootstrap) candidate.node_progress[index] = 0;
+        if (!node.bootstrap)
+        {
+            candidate.node_progress[index] = 0;
+        }
         success = std::string(item_name(node.item, chinese)) + " +" + std::to_string(quantity);
         collected = true;
         break;
     }
     case CommandType::Craft:
-        if (!can_craft()) return fail("请到渡口或已发现的草甸手动台制造", "Craft at the landing or discovered meadow workbench.");
-        if (index < 0 || index > 1) return fail("配方无效", "Invalid recipe.");
+        if (!can_craft())
+        {
+            return fail("请到渡口或已发现的草甸手动台制造",
+                        "Craft at the landing or discovered meadow workbench.");
+        }
+        if (index < 0 || index > 1)
+        {
+            return fail("配方无效", "Invalid recipe.");
+        }
         cost = index == 0 ? Inventory{2, 1, 0, 0, 0} : Inventory{0, 0, 2, 0, 0};
         if (candidate.inventory[index + 3] + crafted_quantity() > 999)
+        {
             return fail("零件已满，本次未制造", "Component stack full. Nothing crafted.");
+        }
         candidate.inventory[index + 3] += crafted_quantity();
         success = std::string(item_name(static_cast<Item>(index + 3), chinese)) + " +" +
                   std::to_string(crafted_quantity());
@@ -308,47 +376,72 @@ bool Game::perform(Command command)
         break;
     case CommandType::Repair:
         if (index < 2 || index >= kPlaceCount || !close_to_place(index))
+        {
             return fail("请靠近待修设施", "Move closer to the facility.");
-        if (candidate.places[index].repaired) return fail("已经修复，无需再次投入", "Already repaired. No materials spent.");
-        if (index == 5 && (!state.places[2].repaired || !state.places[3].repaired ||
-                           !state.places[4].repaired))
-            return fail("先完成采光、风轮与潮闸的安全修复", "Repair the garden, windmill and tide gate first.");
+        }
+        if (candidate.places[index].repaired)
+        {
+            return fail("已经修复，无需再次投入", "Already repaired. No materials spent.");
+        }
+        if (index == 5 &&
+            (!state.places[2].repaired || !state.places[3].repaired || !state.places[4].repaired))
+        {
+            return fail("先完成采光、风轮与潮闸的安全修复",
+                        "Repair the garden, windmill and tide gate first.");
+        }
         cost = places()[index].cost;
         candidate.places[index].discovered = true;
         candidate.places[index].repaired = true;
         candidate.places[index].export_enabled = source(index);
-        success = localized(*this, "修复完成：本地功能与安全通路已恢复", "Repaired: local services and safe paths restored.");
+        success = localized(*this, "修复完成：本地功能与安全通路已恢复",
+                            "Repaired: local services and safe paths restored.");
         repaired = true;
         break;
     case CommandType::Shelter:
     case CommandType::Press:
-        if (!close_to_place(0)) return fail("请到渡口营地建设", "Build at the landing camp.");
+        if (!close_to_place(0))
+        {
+            return fail("请到渡口营地建设", "Build at the landing camp.");
+        }
         if (command.type == CommandType::Shelter)
         {
-            if (candidate.shelter) return fail("棚屋已建成", "Shelter already built.");
+            if (candidate.shelter)
+            {
+                return fail("棚屋已建成", "Shelter already built.");
+            }
             cost = {6, 4, 0, 0, 0};
             candidate.shelter = true;
-            success = localized(*this, "棚屋建成，体力上限提高到140", "Shelter built. Stamina limit is now 140.");
+            success = localized(*this, "棚屋建成，体力上限提高到140",
+                                "Shelter built. Stamina limit is now 140.");
         }
         else
         {
-            if (candidate.press) return fail("压机已建成", "Press already built.");
+            if (candidate.press)
+            {
+                return fail("压机已建成", "Press already built.");
+            }
             cost = {0, 4, 0, 2, 2};
             candidate.press = true;
-            success = localized(*this, "压机建成，基础零件每批产出2", "Press built. Base component yield is now 2.");
+            success = localized(*this, "压机建成，基础零件每批产出2",
+                                "Press built. Base component yield is now 2.");
         }
         repaired = true;
         break;
     case CommandType::Export:
         if (!source(index) || !close_to_place(index) || !state.places[index].repaired)
+        {
             return fail("请在已修能源设施调整余量", "Adjust surplus at a repaired source.");
+        }
         candidate.places[index].export_enabled = !candidate.places[index].export_enabled;
-        success = localized(*this, "共享余量已调整，本地安全功能保留", "Surplus adjusted. Local safety remains active.");
+        success = localized(*this, "共享余量已调整，本地安全功能保留",
+                            "Surplus adjusted. Local safety remains active.");
         break;
     case CommandType::BoostToggle:
     {
         if (index < 0 || index >= kBoostCount || !boost_available(state, index))
+        {
             return fail("对应设施尚未修复", "Repair the related facility first.");
+        }
         auto found = std::find(candidate.boost_order.begin(), candidate.boost_order.end(), index);
         if (found != candidate.boost_order.end())
         {
@@ -358,74 +451,117 @@ bool Game::perform(Command command)
         else
         {
             auto empty = std::find(candidate.boost_order.begin(), candidate.boost_order.end(), -1);
-            if (empty == candidate.boost_order.end()) return fail("增益列表已满", "All boost slots are requested.");
+            if (empty == candidate.boost_order.end())
+            {
+                return fail("增益列表已满", "All boost slots are requested.");
+            }
             *empty = index;
         }
-        success = localized(*this, "供能请求已更新，按优先顺序分配", "Boost request updated. Supply follows priority.");
+        success = localized(*this, "供能请求已更新，按优先顺序分配",
+                            "Boost request updated. Supply follows priority.");
         break;
     }
     case CommandType::BoostMoveUp:
     {
         auto found = std::find(candidate.boost_order.begin(), candidate.boost_order.end(), index);
-        if (index < 0 || found == candidate.boost_order.end() || found == candidate.boost_order.begin())
-            return fail("先启用该增益，首项无需上移", "Request this boost first; the first entry cannot move up.");
+        if (index < 0 || found == candidate.boost_order.end() ||
+            found == candidate.boost_order.begin())
+        {
+            return fail("先启用该增益，首项无需上移",
+                        "Request this boost first; the first entry cannot move up.");
+        }
         std::iter_swap(found, found - 1);
         success = localized(*this, "供能优先顺序已调整", "Supply priority updated.");
         break;
     }
     case CommandType::Rest:
-        if (!close_to_place(index)) return fail("请靠近安全检查点休息", "Rest near a safe checkpoint.");
+        if (!close_to_place(index))
+        {
+            return fail("请靠近安全检查点休息", "Rest near a safe checkpoint.");
+        }
         candidate.places[index].discovered = true;
         candidate.last_safe = index;
         candidate.stamina = maximum_stamina();
         candidate.stability = 100;
-        success = localized(*this, "休息完成，体力与稳定度已恢复", "Rested. Stamina and stability restored.");
+        success = localized(*this, "休息完成，体力与稳定度已恢复",
+                            "Rested. Stamina and stability restored.");
         break;
     case CommandType::Return:
     {
         const auto allowed = return_targets(*this);
         if (std::find(allowed.begin(), allowed.end(), index) == allowed.end())
-            return fail("只能返回最后安全点；风路供能可选择接驳", "Return to the last checkpoint, or use powered wind transit.");
+        {
+            return fail("只能返回最后安全点；风路供能可选择接驳",
+                        "Return to the last checkpoint, or use powered wind transit.");
+        }
         candidate.player = safe_position(index);
         candidate.last_safe = index;
         candidate.stamina = maximum_stamina();
         candidate.stability = 100;
-        success = localized(*this, "已到安全点，材料与成果完整保留", "Reached safety. Materials and progress retained.");
+        success = localized(*this, "已到安全点，材料与成果完整保留",
+                            "Reached safety. Materials and progress retained.");
         break;
     }
     case CommandType::ReadRecord:
         if (index < 0 || index >= static_cast<int>(records().size()))
+        {
             return fail("记录无效", "Invalid record.");
+        }
         if ((state.read_records & (1u << index)) != 0)
+        {
             return fail("记录已保存在笔记中", "This record is already in your journal.");
+        }
         if (distance_xz(state.player, records()[index].position) > 2.4f)
+        {
             return fail("请到记录附近阅读", "Read this record at its location.");
+        }
         candidate.read_records |= 1u << index;
         success = localized(*this, "记录已加入笔记", "Record added to your journal.");
         break;
     case CommandType::Ending:
-        if (!state.places[5].repaired) return fail("中枢尚未恢复通信", "Restore the core's communication first.");
-        if (state.ending_seen) return fail("回应可随时重看，岛仍向你敞开", "Revisit the reply anytime. The island remains open.");
+        if (!state.places[5].repaired)
+        {
+            return fail("中枢尚未恢复通信", "Restore the core's communication first.");
+        }
+        if (state.ending_seen)
+        {
+            return fail("回应可随时重看，岛仍向你敞开",
+                        "Revisit the reply anytime. The island remains open.");
+        }
         candidate.ending_seen = true;
-        success = localized(*this, "云岚与岛民平安。岛的灯会等你回来。", "Yun Lan and the islanders are safe. The lights will welcome you home.");
+        success =
+            localized(*this, "云岚与岛民平安。岛的灯会等你回来。",
+                      "Yun Lan and the islanders are safe. The lights will welcome you home.");
         ending = true;
         break;
     }
     for (int item = 0; item < kItemCount; ++item)
     {
         if (state.inventory[item] < cost[item])
+        {
             return fail("材料不足，本次未扣料", "Insufficient materials. Nothing spent.");
+        }
         candidate.inventory[item] -= cost[item];
     }
     if (!commit_state(*this, std::move(candidate)))
-        return fail("操作未提交，材料与状态未改变", "Operation rejected. Materials and state unchanged.");
+    {
+        return fail("操作未提交，材料与状态未改变",
+                    "Operation rejected. Materials and state unchanged.");
+    }
     events_.changed = true;
     events_.collected |= collected;
     events_.crafted |= crafted;
     events_.repaired |= repaired;
     events_.ending |= ending;
-    if (repaired) repair_flash = 1.2f;
-    if (command.type == CommandType::Return) { vertical_speed = 0; cancel_collect(); }
+    if (repaired)
+    {
+        repair_flash = 1.2f;
+    }
+    if (command.type == CommandType::Return)
+    {
+        vertical_speed = 0;
+        cancel_collect();
+    }
     notice = std::move(success);
     notice_time = 3.5f;
     return true;
@@ -450,13 +586,17 @@ void Game::recover()
     candidate.player = safe_position(candidate.last_safe);
     candidate.stamina = maximum_stamina();
     candidate.stability = 100;
-    if (commit_state(*this, std::move(candidate))) events_.changed = true;
+    if (commit_state(*this, std::move(candidate)))
+    {
+        events_.changed = true;
+    }
     events_.rescued = true;
     vertical_speed = 0;
     hurt_cooldown_ = 1.5f;
     peaceful_seconds_ = 0;
     cancel_collect();
-    notice = localized(*this, "回到安全点，材料与修复成果都还在", "Back at safety. Materials and repairs are retained.");
+    notice = localized(*this, "回到安全点，材料与修复成果都还在",
+                       "Back at safety. Materials and repairs are retained.");
     notice_time = 4;
 }
 
@@ -467,19 +607,38 @@ void Game::update_target()
     const auto consider = [&](Target candidate, gizlet::Vec3 position)
     {
         const float distance = distance_xz(state.player, position);
-        if (distance > 2.4f) return;
+        if (distance > 2.4f)
+        {
+            return;
+        }
         const float dx = position.x - state.player.x, dz = position.z - state.player.z;
-        const float dot = distance > 0.01f ?
-            (dx * std::sin(state.facing) - dz * std::cos(state.facing)) / distance : 1;
+        const float dot =
+            distance > 0.01f
+                ? (dx * std::sin(state.facing) - dz * std::cos(state.facing)) / distance
+                : 1;
         float score = distance - dot * 0.15f;
-        if (candidate.kind == target.kind && candidate.index == target.index) score -= 0.25f;
-        if (score < best_score) { best_score = score; best = candidate; }
+        if (candidate.kind == target.kind && candidate.index == target.index)
+        {
+            score -= 0.25f;
+        }
+        if (score < best_score)
+        {
+            best_score = score;
+            best = candidate;
+        }
     };
-    for (int i = 0; i < kPlaceCount; ++i) consider({TargetKind::Place, i}, places()[i].position);
+    for (int i = 0; i < kPlaceCount; ++i)
+    {
+        consider({TargetKind::Place, i}, places()[i].position);
+    }
     for (int i = 0; i < static_cast<int>(records().size()); ++i)
+    {
         consider({TargetKind::Record, i}, records()[i].position);
+    }
     for (int i = 0; i < static_cast<int>(nodes().size()); ++i)
+    {
         consider({TargetKind::Node, i}, nodes()[i].position);
+    }
     target = best;
 }
 
@@ -489,13 +648,18 @@ Events Game::update(const gizlet::Input &input, float delta)
     const float dt = std::isfinite(delta) ? std::clamp(delta, 0.0f, 0.05f) : 0;
     notice_time = std::max(0.0f, notice_time - dt);
     repair_flash = std::max(0.0f, repair_flash - dt);
-    if (panel != Panel::None) { update_panel(input, dt); return events_; }
+    if (panel != Panel::None)
+    {
+        update_panel(input, dt);
+        return events_;
+    }
     if (input.pressed(gizlet::Button::Start) || input.pressed(gizlet::Button::Select) ||
         input.pressed(gizlet::Button::Y))
     {
         cancel_collect();
-        panel = input.pressed(gizlet::Button::Start) ? Panel::Pause :
-                input.pressed(gizlet::Button::Select) ? Panel::Journal : Panel::Return;
+        panel = input.pressed(gizlet::Button::Start)    ? Panel::Pause
+                : input.pressed(gizlet::Button::Select) ? Panel::Journal
+                                                        : Panel::Return;
         selection = tab = page = 0;
         return events_;
     }
@@ -505,28 +669,51 @@ Events Game::update(const gizlet::Input &input, float delta)
     const auto active = active_boosts();
     for (std::size_t i = 0; i < nodes().size(); ++i)
     {
-        const bool garden = active[1] && nodes()[i].item == Item::Wood && nodes()[i].region == Place::Sun;
+        const bool garden =
+            active[1] && nodes()[i].item == Item::Wood && nodes()[i].region == Place::Sun;
         state.node_progress[i] = std::min(90.0f, state.node_progress[i] + dt * (garden ? 2 : 1));
     }
-    const auto axis = [](float value) { return std::isfinite(value) ? std::clamp(value, -1.0f, 1.0f) : 0; };
-    state.camera_yaw = std::remainder(state.camera_yaw +
-        (axis(input.look_x) * 1.8f + (input.down(gizlet::Button::R1) - input.down(gizlet::Button::L1)) * 1.5f) * dt, 2 * kPi);
-    state.camera_pitch = std::clamp(state.camera_pitch + axis(input.look_y) * 1.2f * dt, 0.315f, 0.96f);
-    state.camera_distance = std::clamp(state.camera_distance +
-        (input.down(gizlet::Button::R2) - input.down(gizlet::Button::L2)) * 4.0f * dt, 4.0f, 10.0f);
+    const auto axis = [](float value)
+    { return std::isfinite(value) ? std::clamp(value, -1.0f, 1.0f) : 0; };
+    state.camera_yaw = std::remainder(
+        state.camera_yaw +
+            (axis(input.look_x) * 1.8f +
+             (input.down(gizlet::Button::R1) - input.down(gizlet::Button::L1)) * 1.5f) *
+                dt,
+        2 * kPi);
+    state.camera_pitch =
+        std::clamp(state.camera_pitch + axis(input.look_y) * 1.2f * dt, 0.315f, 0.96f);
+    state.camera_distance = std::clamp(
+        state.camera_distance +
+            (input.down(gizlet::Button::R2) - input.down(gizlet::Button::L2)) * 4.0f * dt,
+        4.0f, 10.0f);
     float mx = axis(input.move_x), my = axis(input.move_y);
     const float length = std::hypot(mx, my);
-    if (length > 1) { mx /= length; my /= length; }
+    if (length > 1)
+    {
+        mx /= length;
+        my /= length;
+    }
     const bool moving = length > 0.05f;
-    if (state.stamina >= 25) sprint_locked_ = false;
-    const bool sprinting = moving && input.down(gizlet::Button::B) && !sprint_locked_ && state.stamina > 0;
+    if (state.stamina >= 25)
+    {
+        sprint_locked_ = false;
+    }
+    const bool sprinting =
+        moving && input.down(gizlet::Button::B) && !sprint_locked_ && state.stamina > 0;
     const float speed = sprinting ? 5.0f : 3.2f;
     if (sprinting)
     {
         state.stamina = std::max(0.0f, state.stamina - 20 * dt);
-        if (state.stamina == 0) sprint_locked_ = true;
+        if (state.stamina == 0)
+        {
+            sprint_locked_ = true;
+        }
     }
-    else state.stamina = std::min(maximum_stamina(), state.stamina + (moving ? 18 : 24) * dt);
+    else
+    {
+        state.stamina = std::min(maximum_stamina(), state.stamina + (moving ? 18 : 24) * dt);
+    }
     const float old_ground = ground_height(state.player.x, state.player.z);
     if (moving)
     {
@@ -541,7 +728,11 @@ Events Game::update(const gizlet::Input &input, float delta)
             state.facing = std::atan2(vx, -vz);
             walk_phase += speed * dt * 2.4f;
             step_time_ += dt;
-            if (step_time_ >= (sprinting ? 0.26f : 0.4f)) { step_time_ = 0; events_.step = true; }
+            if (step_time_ >= (sprinting ? 0.26f : 0.4f))
+            {
+                step_time_ = 0;
+                events_.step = true;
+            }
         }
         cancel_collect();
     }
@@ -555,9 +746,16 @@ Events Game::update(const gizlet::Input &input, float delta)
     {
         vertical_speed -= 10 * dt;
         state.player.y += vertical_speed * dt;
-        if (state.player.y <= ground) { state.player.y = ground; vertical_speed = 0; }
+        if (state.player.y <= ground)
+        {
+            state.player.y = ground;
+            vertical_speed = 0;
+        }
     }
-    else state.player.y = ground;
+    else
+    {
+        state.player.y = ground;
+    }
     if (!on_island(state.player.x, state.player.z) || ground < -0.1f || state.player.y < -1)
     {
         recover();
@@ -574,27 +772,43 @@ Events Game::update(const gizlet::Input &input, float delta)
                 hurt_cooldown_ = 1.5f;
                 peaceful_seconds_ = 0;
                 events_.hurt = true;
-                notice = localized(*this, "漏能带正在活跃，等间歇或绕路", "Energy surge active. Wait for a gap or take a detour.");
+                notice = localized(*this, "漏能带正在活跃，等间歇或绕路",
+                                   "Energy surge active. Wait for a gap or take a detour.");
                 notice_time = 3;
                 break;
             }
         }
     }
-    if (state.stability == 0) { recover(); update_target(); return events_; }
-    if (peaceful_seconds_ >= 5) state.stability = std::min(100.0f, state.stability + 5 * dt);
+    if (state.stability == 0)
+    {
+        recover();
+        update_target();
+        return events_;
+    }
+    if (peaceful_seconds_ >= 5)
+    {
+        state.stability = std::min(100.0f, state.stability + 5 * dt);
+    }
     int nearest = -1;
     float nearest_distance = 4.5f;
     for (int i = 0; i < kPlaceCount; ++i)
     {
         const float distance = distance_xz(state.player, places()[i].position);
-        if (distance < nearest_distance) { nearest = i; nearest_distance = distance; }
+        if (distance < nearest_distance)
+        {
+            nearest = i;
+            nearest_distance = distance;
+        }
     }
     if (nearest >= 0 && (!state.places[nearest].discovered || state.last_safe != nearest))
     {
         State candidate = state;
         candidate.places[nearest].discovered = true;
         candidate.last_safe = nearest;
-        if (commit_state(*this, std::move(candidate))) events_.changed = true;
+        if (commit_state(*this, std::move(candidate)))
+        {
+            events_.changed = true;
+        }
     }
     update_target();
     if (input.pressed(gizlet::Button::A))
@@ -602,12 +816,20 @@ Events Game::update(const gizlet::Input &input, float delta)
         if (target.kind == TargetKind::Node)
         {
             const auto &node = nodes()[target.index];
-            const int yield = node.bootstrap ? 1 : 2 +
-                (node.item == Item::Crystal && node.region == Place::Tide && active_boosts()[3]);
+            const int yield = node.bootstrap
+                                  ? 1
+                                  : 2 + (node.item == Item::Crystal && node.region == Place::Tide &&
+                                         active_boosts()[3]);
             if ((!node.bootstrap && state.node_progress[target.index] < 90) ||
                 state.inventory[static_cast<int>(node.item)] + yield > 999)
+            {
                 perform({CommandType::Collect, target.index});
-            else { collecting_ = target; collect_progress = 0; }
+            }
+            else
+            {
+                collecting_ = target;
+                collect_progress = 0;
+            }
         }
         else if (target.kind == TargetKind::Place)
         {
@@ -627,7 +849,10 @@ Events Game::update(const gizlet::Input &input, float delta)
     if (collecting_.kind == TargetKind::Node)
     {
         if (input.pressed(gizlet::Button::B) || moving || target.kind != TargetKind::Node ||
-            target.index != collecting_.index) cancel_collect();
+            target.index != collecting_.index)
+        {
+            cancel_collect();
+        }
         else
         {
             collect_progress += dt;
@@ -645,22 +870,60 @@ void Game::update_panel(const gizlet::Input &input, float delta)
 {
     const auto back = [&]()
     {
-        if (panel == Panel::Help || panel == Panel::NewGame) panel = Panel::Title;
-        else if (panel == Panel::Settings) panel = Panel::Pause;
+        if (panel == Panel::Help || panel == Panel::NewGame)
+        {
+            panel = Panel::Title;
+        }
+        else if (panel == Panel::Settings)
+        {
+            panel = Panel::Pause;
+        }
         else if (panel == Panel::Craft)
-        { panel = Panel::Facility; tab = std::clamp(tab, 0, 1); target = {TargetKind::Place, tab}; }
-        else if (panel == Panel::Record && page == 100) { panel = Panel::Journal; tab = 1; }
+        {
+            panel = Panel::Facility;
+            tab = std::clamp(tab, 0, 1);
+            target = {TargetKind::Place, tab};
+        }
+        else if (panel == Panel::Record && page == 100)
+        {
+            panel = Panel::Journal;
+            tab = 1;
+        }
         else if (panel == Panel::Record && page >= 0)
-        { panel = Panel::Facility; target = {TargetKind::Place, tab}; }
-        else if (panel == Panel::Ending) { panel = Panel::Facility; target = {TargetKind::Place, 5}; tab = 5; }
-        else panel = Panel::None;
+        {
+            panel = Panel::Facility;
+            target = {TargetKind::Place, tab};
+        }
+        else if (panel == Panel::Ending)
+        {
+            panel = Panel::Facility;
+            target = {TargetKind::Place, 5};
+            tab = 5;
+        }
+        else
+        {
+            panel = Panel::None;
+        }
         selection = 0;
         cancel_collect();
     };
-    if (input.pressed(gizlet::Button::B) || input.pressed(gizlet::Button::Y)) { back(); return; }
-    if (input.pressed(gizlet::Button::Start) && panel == Panel::Pause) { back(); return; }
-    if (input.pressed(gizlet::Button::Select) && panel == Panel::Journal) { back(); return; }
-    if (panel == Panel::Journal && (input.pressed(gizlet::Button::L1) || input.pressed(gizlet::Button::R1)))
+    if (input.pressed(gizlet::Button::B) || input.pressed(gizlet::Button::Y))
+    {
+        back();
+        return;
+    }
+    if (input.pressed(gizlet::Button::Start) && panel == Panel::Pause)
+    {
+        back();
+        return;
+    }
+    if (input.pressed(gizlet::Button::Select) && panel == Panel::Journal)
+    {
+        back();
+        return;
+    }
+    if (panel == Panel::Journal &&
+        (input.pressed(gizlet::Button::L1) || input.pressed(gizlet::Button::R1)))
     {
         tab = (tab + (input.pressed(gizlet::Button::R1) ? 1 : 3)) % 4;
         selection = 0;
@@ -669,21 +932,40 @@ void Game::update_panel(const gizlet::Input &input, float delta)
     int count = 1;
     switch (panel)
     {
-    case Panel::Title: count = 4; break;
-    case Panel::Pause: count = 5; break;
-    case Panel::NewGame: case Panel::Settings: case Panel::Craft: count = 2; break;
-    case Panel::Journal: count = tab == 0 ? 6 : tab == 2 ? 5 : 4; break;
+    case Panel::Title:
+        count = 4;
+        break;
+    case Panel::Pause:
+        count = 5;
+        break;
+    case Panel::NewGame:
+    case Panel::Settings:
+    case Panel::Craft:
+        count = 2;
+        break;
+    case Panel::Journal:
+        count = tab == 0 ? 6 : tab == 2 ? 5 : 4;
+        break;
     case Panel::Facility:
         count = facility_place(*this) == 0 ? 4 : facility_place(*this) == 1 ? 2 : 3;
         break;
-    case Panel::Return: count = static_cast<int>(return_targets(*this).size()); break;
-    default: break;
+    case Panel::Return:
+        count = static_cast<int>(return_targets(*this).size());
+        break;
+    default:
+        break;
     }
     selection = std::clamp(selection, 0, count - 1);
-    const int direction = (input.move_y > 0.4f || input.down(gizlet::Button::Down)) ? 1 :
-        (input.move_y < -0.4f || input.down(gizlet::Button::Up)) ? -1 : 0;
-    if (direction == 0) { held_direction_ = 0; repeat_time_ = 0; }
-    else if (direction != held_direction_ || input.pressed(gizlet::Button::Down) || input.pressed(gizlet::Button::Up))
+    const int direction = (input.move_y > 0.4f || input.down(gizlet::Button::Down))  ? 1
+                          : (input.move_y < -0.4f || input.down(gizlet::Button::Up)) ? -1
+                                                                                     : 0;
+    if (direction == 0)
+    {
+        held_direction_ = 0;
+        repeat_time_ = 0;
+    }
+    else if (direction != held_direction_ || input.pressed(gizlet::Button::Down) ||
+             input.pressed(gizlet::Button::Up))
     {
         selection = (selection + direction + count) % count;
         held_direction_ = direction;
@@ -692,52 +974,128 @@ void Game::update_panel(const gizlet::Input &input, float delta)
     else
     {
         repeat_time_ -= delta;
-        if (repeat_time_ <= 0) { selection = (selection + direction + count) % count; repeat_time_ = 0.12f; }
+        if (repeat_time_ <= 0)
+        {
+            selection = (selection + direction + count) % count;
+            repeat_time_ = 0.12f;
+        }
     }
     if (panel == Panel::Journal && tab == 3 && input.pressed(gizlet::Button::X))
-    { perform({CommandType::BoostMoveUp, selection}); return; }
-    if (!input.pressed(gizlet::Button::A)) return;
+    {
+        perform({CommandType::BoostMoveUp, selection});
+        return;
+    }
+    if (!input.pressed(gizlet::Button::A))
+    {
+        return;
+    }
     switch (panel)
     {
     case Panel::Title:
         if (selection == 0)
         {
-            if (has_save) panel = Panel::None;
-            else { notice = localized(*this, "尚无可继续的存档", "No saved game to continue."); notice_time = 3; }
+            if (has_save)
+            {
+                panel = Panel::None;
+            }
+            else
+            {
+                notice = localized(*this, "尚无可继续的存档", "No saved game to continue.");
+                notice_time = 3;
+            }
         }
-        else if (selection == 1) { if (has_save) { panel = Panel::NewGame; selection = 0; } else new_game(); }
-        else if (selection == 2) { panel = Panel::Help; selection = 0; }
-        else quit_requested = true;
+        else if (selection == 1)
+        {
+            if (has_save)
+            {
+                panel = Panel::NewGame;
+                selection = 0;
+            }
+            else
+            {
+                new_game();
+            }
+        }
+        else if (selection == 2)
+        {
+            panel = Panel::Help;
+            selection = 0;
+        }
+        else
+        {
+            quit_requested = true;
+        }
         break;
     case Panel::NewGame:
-        if (selection == 1) new_game();
-        else { panel = Panel::Title; selection = 0; }
+        if (selection == 1)
+        {
+            new_game();
+        }
+        else
+        {
+            panel = Panel::Title;
+            selection = 0;
+        }
         break;
     case Panel::Pause:
-        if (selection == 0) panel = Panel::None;
-        else if (selection == 1) { save_requested = true; notice = localized(*this, "已请求保存当前完整状态", "Requested a save of the complete current state."); notice_time = 3; }
-        else if (selection == 2) { panel = Panel::Settings; selection = 0; }
-        else if (selection == 3) { save_requested = true; panel = Panel::Title; selection = 0; }
-        else { save_requested = true; quit_requested = true; }
+        if (selection == 0)
+        {
+            panel = Panel::None;
+        }
+        else if (selection == 1)
+        {
+            save_requested = true;
+            notice = localized(*this, "已请求保存当前完整状态",
+                               "Requested a save of the complete current state.");
+            notice_time = 3;
+        }
+        else if (selection == 2)
+        {
+            panel = Panel::Settings;
+            selection = 0;
+        }
+        else if (selection == 3)
+        {
+            save_requested = true;
+            panel = Panel::Title;
+            selection = 0;
+        }
+        else
+        {
+            save_requested = true;
+            quit_requested = true;
+        }
         break;
     case Panel::Settings:
     {
         State candidate = state;
-        if (selection == 0) candidate.hints = !candidate.hints;
-        else candidate.muted = !candidate.muted;
-        if (commit_state(*this, std::move(candidate))) events_.changed = true;
+        if (selection == 0)
+        {
+            candidate.hints = !candidate.hints;
+        }
+        else
+        {
+            candidate.muted = !candidate.muted;
+        }
+        if (commit_state(*this, std::move(candidate)))
+        {
+            events_.changed = true;
+        }
         break;
     }
-    case Panel::Help: back(); break;
+    case Panel::Help:
+        back();
+        break;
     case Panel::Facility:
     {
         const int place = facility_place(*this);
-        const bool consumes = (place == 0 && (selection == 1 || selection == 2)) ||
-                              (place >= 2 && selection == 0);
+        const bool consumes =
+            (place == 0 && (selection == 1 || selection == 2)) || (place >= 2 && selection == 0);
         if (consumes && preview_generation_ != state.generation)
         {
             preview_generation_ = state.generation;
-            notice = localized(*this, "状态已变化，请查看新预览后再确认", "State changed. Review the new preview and confirm again.");
+            notice = localized(*this, "状态已变化，请查看新预览后再确认",
+                               "State changed. Review the new preview and confirm again.");
             notice_time = 3;
             break;
         }
@@ -750,9 +1108,18 @@ void Game::update_panel(const gizlet::Input &input, float delta)
                 preview_generation_ = state.generation;
                 preview_quantity_ = crafted_quantity();
             }
-            else if (selection == 1) perform({CommandType::Shelter});
-            else if (selection == 2) perform({CommandType::Press});
-            else perform({CommandType::Rest, 0});
+            else if (selection == 1)
+            {
+                perform({CommandType::Shelter});
+            }
+            else if (selection == 2)
+            {
+                perform({CommandType::Press});
+            }
+            else
+            {
+                perform({CommandType::Rest, 0});
+            }
         }
         else if (place == 1)
         {
@@ -763,17 +1130,41 @@ void Game::update_panel(const gizlet::Input &input, float delta)
                 preview_generation_ = state.generation;
                 preview_quantity_ = crafted_quantity();
             }
-            else perform({CommandType::Rest, 1});
+            else
+            {
+                perform({CommandType::Rest, 1});
+            }
         }
-        else if (selection == 0) perform({CommandType::Repair, place});
+        else if (selection == 0)
+        {
+            perform({CommandType::Repair, place});
+        }
         else if (place == 5 && selection == 1)
         {
-            if (state.places[5].repaired) { panel = Panel::Ending; page = 0; selection = 0; }
-            else { notice = localized(*this, "先修复中枢，再接听回应", "Repair the core before receiving the reply."); notice_time = 3; }
+            if (state.places[5].repaired)
+            {
+                panel = Panel::Ending;
+                page = 0;
+                selection = 0;
+            }
+            else
+            {
+                notice = localized(*this, "先修复中枢，再接听回应",
+                                   "Repair the core before receiving the reply.");
+                notice_time = 3;
+            }
         }
         else if (selection == 1 || place == 5)
-        { panel = Panel::Record; target = {TargetKind::Record, place == 5 ? -1 : -place}; page = 0; selection = 0; }
-        else perform({CommandType::Export, place});
+        {
+            panel = Panel::Record;
+            target = {TargetKind::Record, place == 5 ? -1 : -place};
+            page = 0;
+            selection = 0;
+        }
+        else
+        {
+            perform({CommandType::Export, place});
+        }
         preview_generation_ = state.generation;
         break;
     }
@@ -782,7 +1173,8 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         {
             preview_quantity_ = crafted_quantity();
             preview_generation_ = state.generation;
-            notice = localized(*this, "状态或产量已变化，请查看新预览后再确认", "State or yield changed. Review the new preview and confirm again.");
+            notice = localized(*this, "状态或产量已变化，请查看新预览后再确认",
+                               "State or yield changed. Review the new preview and confirm again.");
             notice_time = 3;
         }
         else
@@ -797,244 +1189,516 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         {
             State candidate = state;
             candidate.pinned_place = state.pinned_place == selection ? -1 : selection;
-            if (commit_state(*this, std::move(candidate))) events_.changed = true;
+            if (commit_state(*this, std::move(candidate)))
+            {
+                events_.changed = true;
+            }
         }
         else if (tab == 1)
         {
             if ((state.read_records & (1u << selection)) != 0)
-            { target = {TargetKind::Record, selection}; panel = Panel::Record; page = 100; }
-            else { notice = localized(*this, "探索相应地点后可阅读记录", "Discover this record at its location."); notice_time = 3; }
+            {
+                target = {TargetKind::Record, selection};
+                panel = Panel::Record;
+                page = 100;
+            }
+            else
+            {
+                notice = localized(*this, "探索相应地点后可阅读记录",
+                                   "Discover this record at its location.");
+                notice_time = 3;
+            }
         }
-        else if (tab == 3) perform({CommandType::BoostToggle, selection});
+        else if (tab == 3)
+        {
+            perform({CommandType::BoostToggle, selection});
+        }
         break;
     case Panel::Return:
-        if (perform({CommandType::Return, return_targets(*this)[selection]})) panel = Panel::None;
+        if (perform({CommandType::Return, return_targets(*this)[selection]}))
+        {
+            panel = Panel::None;
+        }
         break;
     case Panel::Record:
         if (target.index >= 0 && target.index < 4 && page != 100 &&
             (state.read_records & (1u << target.index)) == 0)
+        {
             perform({CommandType::ReadRecord, target.index});
+        }
         back();
         break;
     case Panel::Ending:
-        if (page == 0) ++page;
-        else { if (!state.ending_seen) perform({CommandType::Ending}); back(); }
+        if (page == 0)
+        {
+            ++page;
+        }
+        else
+        {
+            if (!state.ending_seen)
+            {
+                perform({CommandType::Ending});
+            }
+            back();
+        }
         break;
-    default: break;
+    default:
+        break;
     }
 }
 
 std::string Game::objective() const
 {
-    if (state.ending_seen) return localized(*this, "岛已恢复联系：回访、营地与新发现仍在等你", "Contact restored. Revisit the island and improve your camp.");
-    if (state.places[5].repaired) return localized(*this, "到北脊通信塔接听云岚的回应", "Receive Yun Lan's reply at the northern tower.");
-    const int repaired = state.places[2].repaired + state.places[3].repaired + state.places[4].repaired;
-    if (repaired == 3) return localized(*this, "三处安全改造完成，前往北脊修复中枢", "Three sources are safe. Repair the northern core.");
-    std::string text = localized(*this, "自由选择地方修复：", "Choose a local repair: ") + std::to_string(repaired) + "/3";
+    if (state.ending_seen)
+    {
+        return localized(*this, "岛已恢复联系：回访、营地与新发现仍在等你",
+                         "Contact restored. Revisit the island and improve your camp.");
+    }
+    if (state.places[5].repaired)
+    {
+        return localized(*this, "到北脊通信塔接听云岚的回应",
+                         "Receive Yun Lan's reply at the northern tower.");
+    }
+    const int repaired =
+        state.places[2].repaired + state.places[3].repaired + state.places[4].repaired;
+    if (repaired == 3)
+    {
+        return localized(*this, "三处安全改造完成，前往北脊修复中枢",
+                         "Three sources are safe. Repair the northern core.");
+    }
+    std::string text = localized(*this, "自由选择地方修复：", "Choose a local repair: ") +
+                       std::to_string(repaired) + "/3";
     if (state.pinned_place >= 0)
-        text += " · " + std::string(chinese ? places()[state.pinned_place].zh : places()[state.pinned_place].en);
+    {
+        text += " · " + std::string(chinese ? places()[state.pinned_place].zh
+                                            : places()[state.pinned_place].en);
+    }
     return text;
 }
 
 std::string Game::interaction_label() const
 {
     if (target.kind == TargetKind::Place && target.index >= 0 && target.index < kPlaceCount)
+    {
         return std::string(chinese ? places()[target.index].zh : places()[target.index].en) +
                localized(*this, " · 查看设施", " · View facility");
+    }
     if (target.kind == TargetKind::Record && target.index >= 0 && target.index < 4)
+    {
         return std::string(chinese ? records()[target.index].zh : records()[target.index].en) +
                localized(*this, " · 阅读", " · Read");
-    if (target.kind == TargetKind::Node && target.index >= 0 && target.index < static_cast<int>(nodes().size()))
+    }
+    if (target.kind == TargetKind::Node && target.index >= 0 &&
+        target.index < static_cast<int>(nodes().size()))
     {
         const auto &node = nodes()[target.index];
         std::string name(item_name(node.item, chinese));
         if (!node.bootstrap && state.node_progress[target.index] < 90)
+        {
             return name + localized(*this, " · 正在恢复", " · Replenishing");
-        return name + localized(*this, node.bootstrap ? " · 整拾3秒，取得1" : " · 采集", node.bootstrap ? " · Gather 3s for 1" : " · Gather");
+        }
+        return name + localized(*this, node.bootstrap ? " · 整拾3秒，取得1" : " · 采集",
+                                node.bootstrap ? " · Gather 3s for 1" : " · Gather");
     }
-    return localized(*this, "寻找地标与资源；SELECT 查看目标", "Explore landmarks and resources; SELECT opens your journal");
+    return localized(*this, "寻找地标与资源；SELECT 查看目标",
+                     "Explore landmarks and resources; SELECT opens your journal");
 }
 
 int Game::panel_action_count() const
 {
     switch (panel)
     {
-    case Panel::Title: return 4;
-    case Panel::Pause: return 5;
-    case Panel::Settings: case Panel::NewGame: case Panel::Craft: return 2;
-    case Panel::Facility: return facility_place(*this) == 0 ? 4 : facility_place(*this) == 1 ? 2 : 3;
-    case Panel::Journal: return tab == 0 ? 6 : tab == 2 ? 5 : 4;
-    case Panel::Return: return static_cast<int>(return_targets(*this).size());
-    default: return 0;
+    case Panel::Title:
+        return 4;
+    case Panel::Pause:
+        return 5;
+    case Panel::Settings:
+    case Panel::NewGame:
+    case Panel::Craft:
+        return 2;
+    case Panel::Facility:
+        return facility_place(*this) == 0 ? 4 : facility_place(*this) == 1 ? 2 : 3;
+    case Panel::Journal:
+        return tab == 0 ? 6 : tab == 2 ? 5 : 4;
+    case Panel::Return:
+        return static_cast<int>(return_targets(*this).size());
+    default:
+        return 0;
     }
 }
 
 std::vector<std::string> Game::panel_lines() const
 {
-    const auto tr = [&](std::string_view zh, std::string_view en) { return localized(*this, zh, en); };
+    const auto tr = [&](std::string_view zh, std::string_view en)
+    { return localized(*this, zh, en); };
     const auto assemble = [&]() -> std::vector<std::string>
     {
-    std::vector<std::string> lines;
-    switch (panel)
-    {
-    case Panel::Title:
-        return {tr("能源岛：回澜", "Energy Island: Returning Tide"), tr(has_save ? "继续探索" : "继续（暂无存档）", has_save ? "Continue" : "Continue (no save)"), tr("新游戏", "New game"), tr("操作与帮助", "Controls and help"), tr("退出", "Quit")};
-    case Panel::Pause:
-        return {tr("暂停 · 成果会等你回来", "Paused · Your progress awaits"), tr("继续", "Resume"), tr("保存", "Save"), tr("设置", "Settings"), tr("保存并返回标题", "Save and return to title"), tr("保存并退出", "Save and quit"), objective()};
-    case Panel::Settings:
-        return {tr("设置", "Settings"), tr(state.hints ? "探索提示：开" : "探索提示：关", state.hints ? "Hints: on" : "Hints: off"), tr(state.muted ? "声音：关" : "声音：开", state.muted ? "Audio: muted" : "Audio: on")};
-    case Panel::NewGame:
-        return {tr("开始新游戏将替换当前进度", "A new game replaces current progress"), tr("保留进度，返回", "Keep progress and return"), tr("确认开始新游戏", "Confirm new game")};
-    case Panel::Help:
-        return {tr("探索、修复，让岛恢复联系", "Explore and restore the island"), tr("左摇杆/方向键移动，右摇杆或L1/R1转镜头", "Move: left stick/d-pad. Look: right stick or L1/R1."), tr("确认键互动；返回键疾行/取消；X小跳", "Confirm interacts; Back sprints/cancels; X hops."), tr("SELECT地图笔记；START暂停；Y安全返回", "SELECT journal; START pause; Y safe return."), tr("先采木料、石料、潮晶，在渡口制造零件", "Gather wood, stone and crystal. Craft at the landing."), tr("地方设施可任意顺序修复，之后修复中枢", "Repair local sources in any order, then restore the core."), tr("失误不丢材料；能源余量只影响可选便利", "Mistakes retain materials. Surplus powers optional comforts.")};
-    case Panel::Craft:
-        lines = {tr("手动制造 · 本次产出", "Crafting · Batch yield"), std::string(item_name(Item::Brace, chinese)) + " ×" + std::to_string(crafted_quantity()), std::string(item_name(Item::Wire, chinese)) + " ×" + std::to_string(crafted_quantity())};
-        if (selection == 0)
+        std::vector<std::string> lines;
+        switch (panel)
         {
-            lines.push_back(tr("木料 ", "Wood ") + std::to_string(state.inventory[0]) + "/2");
-            lines.push_back(tr("石料 ", "Stone ") + std::to_string(state.inventory[1]) + "/1");
-        }
-        else lines.push_back(tr("潮晶 ", "Crystal ") + std::to_string(state.inventory[2]) + "/2");
-        lines.push_back(tr("确认制造一批；缺料或满量不扣料", "Confirm one batch; low stock/full stacks spend nothing."));
-        break;
-    case Panel::Facility:
-    {
-        const int place = std::clamp(facility_place(*this), 0, kPlaceCount - 1);
-        lines.emplace_back(chinese ? places()[place].zh : places()[place].en);
-        if (place == 0)
-        {
-            lines.push_back(tr("手动制造", "Manual crafting"));
-            lines.push_back(tr(state.shelter ? "棚屋已建成" : "建棚屋", state.shelter ? "Shelter built" : "Build shelter"));
-            lines.push_back(tr(state.press ? "压机已建成" : "建压机", state.press ? "Press built" : "Build press"));
-            lines.push_back(tr("免费休息", "Rest (free)"));
-            const Inventory cost = selection == 1 ? Inventory{6, 4, 0, 0, 0} :
-                selection == 2 ? Inventory{0, 4, 0, 2, 2} : Inventory{};
-            for (int i = 0; i < kItemCount; ++i)
-                if (cost[i]) lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) + " " + std::to_string(state.inventory[i]) + "/" + std::to_string(cost[i]));
-            if (selection == 0) lines.push_back(tr("制造支架与导线，不需要供能", "Craft braces and wire without power."));
-            if (selection == 1)
+        case Panel::Title:
+            return {tr("能源岛：回澜", "Energy Island: Returning Tide"),
+                    tr(has_save ? "继续探索" : "继续（暂无存档）",
+                       has_save ? "Continue" : "Continue (no save)"),
+                    tr("新游戏", "New game"), tr("操作与帮助", "Controls and help"),
+                    tr("退出", "Quit")};
+        case Panel::Pause:
+            return {tr("暂停 · 成果会等你回来", "Paused · Your progress awaits"),
+                    tr("继续", "Resume"),
+                    tr("保存", "Save"),
+                    tr("设置", "Settings"),
+                    tr("保存并返回标题", "Save and return to title"),
+                    tr("保存并退出", "Save and quit"),
+                    objective()};
+        case Panel::Settings:
+            return {tr("设置", "Settings"),
+                    tr(state.hints ? "探索提示：开" : "探索提示：关",
+                       state.hints ? "Hints: on" : "Hints: off"),
+                    tr(state.muted ? "声音：关" : "声音：开",
+                       state.muted ? "Audio: muted" : "Audio: on")};
+        case Panel::NewGame:
+            return {tr("开始新游戏将替换当前进度", "A new game replaces current progress"),
+                    tr("保留进度，返回", "Keep progress and return"),
+                    tr("确认开始新游戏", "Confirm new game")};
+        case Panel::Help:
+            return {tr("探索、修复，让岛恢复联系", "Explore and restore the island"),
+                    tr("左摇杆/方向键移动，右摇杆或L1/R1转镜头",
+                       "Move: left stick/d-pad. Look: right stick or L1/R1."),
+                    tr("确认键互动；返回键疾行/取消；X小跳",
+                       "Confirm interacts; Back sprints/cancels; X hops."),
+                    tr("SELECT地图笔记；START暂停；Y安全返回",
+                       "SELECT journal; START pause; Y safe return."),
+                    tr("先采木料、石料、潮晶，在渡口制造零件",
+                       "Gather wood, stone and crystal. Craft at the landing."),
+                    tr("地方设施可任意顺序修复，之后修复中枢",
+                       "Repair local sources in any order, then restore the core."),
+                    tr("失误不丢材料；能源余量只影响可选便利",
+                       "Mistakes retain materials. Surplus powers optional comforts.")};
+        case Panel::Craft:
+            lines = {tr("手动制造 · 本次产出", "Crafting · Batch yield"),
+                     std::string(item_name(Item::Brace, chinese)) + " ×" +
+                         std::to_string(crafted_quantity()),
+                     std::string(item_name(Item::Wire, chinese)) + " ×" +
+                         std::to_string(crafted_quantity())};
+            if (selection == 0)
             {
-                lines.push_back(tr("体力上限：140；基础休息始终免费", "Stamina limit: 140; basic rest stays free."));
-                if (state.shelter) lines.push_back(tr("已建成；重复确认不扣料", "Built; repeat confirmation spends nothing."));
+                lines.push_back(tr("木料 ", "Wood ") + std::to_string(state.inventory[0]) + "/2");
+                lines.push_back(tr("石料 ", "Stone ") + std::to_string(state.inventory[1]) + "/1");
             }
-            if (selection == 2)
+            else
             {
-                lines.push_back(tr("零件基础产出：每批2", "Base component yield: 2 per batch."));
-                lines.push_back(tr(state.press ? "供能时再加1；已建成，再确认不扣料" : "供能时：每批再加1", state.press ? "When powered: +1; built, no repeat cost." : "When powered: +1 per batch."));
+                lines.push_back(tr("潮晶 ", "Crystal ") + std::to_string(state.inventory[2]) +
+                                "/2");
             }
-            if (selection == 3) lines.push_back(tr("恢复体力与稳定度，设为安全点", "Restore stamina/stability; set checkpoint."));
-        }
-        else if (place == 1)
+            lines.push_back(tr("确认制造一批；缺料或满量不扣料",
+                               "Confirm one batch; low stock/full stacks spend nothing."));
+            break;
+        case Panel::Facility:
         {
-            lines.push_back(tr("手动制造", "Manual crafting"));
-            lines.push_back(tr("免费休息", "Rest (free)"));
-            lines.push_back(tr(selection == 0 ? "制造支架与导线，不需要供能" : "恢复体力与稳定度，设为安全点", selection == 0 ? "Craft braces and wire without power." : "Restore stamina/stability; set checkpoint."));
-        }
-        else
-        {
-            lines.push_back(tr(state.places[place].repaired ? "已修复" : "安全修复", state.places[place].repaired ? "Repaired" : "Safe repair"));
-            lines.push_back(place == 5 ? tr("接听/重看回应", "Receive/revisit reply") : tr("检查说明", "Inspection"));
-            lines.push_back(place == 5 ? tr("中枢说明", "Core instructions") : tr(state.places[place].export_enabled ? "共享余量：开" : "共享余量：关", state.places[place].export_enabled ? "Surplus: on" : "Surplus: off"));
-            for (int i = 0; i < kItemCount; ++i)
+            const int place = std::clamp(facility_place(*this), 0, kPlaceCount - 1);
+            lines.emplace_back(chinese ? places()[place].zh : places()[place].en);
+            if (place == 0)
             {
-                if (places()[place].cost[i] != 0)
-                    lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) + " " +
-                        std::to_string(state.inventory[i]) + "/" + std::to_string(places()[place].cost[i]));
+                lines.push_back(tr("手动制造", "Manual crafting"));
+                lines.push_back(tr(state.shelter ? "棚屋已建成" : "建棚屋",
+                                   state.shelter ? "Shelter built" : "Build shelter"));
+                lines.push_back(tr(state.press ? "压机已建成" : "建压机",
+                                   state.press ? "Press built" : "Build press"));
+                lines.push_back(tr("免费休息", "Rest (free)"));
+                const Inventory cost = selection == 1   ? Inventory{6, 4, 0, 0, 0}
+                                       : selection == 2 ? Inventory{0, 4, 0, 2, 2}
+                                                        : Inventory{};
+                for (int i = 0; i < kItemCount; ++i)
+                {
+                    if (cost[i])
+                    {
+                        lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) +
+                                        " " + std::to_string(state.inventory[i]) + "/" +
+                                        std::to_string(cost[i]));
+                    }
+                }
+                if (selection == 0)
+                {
+                    lines.push_back(
+                        tr("制造支架与导线，不需要供能", "Craft braces and wire without power."));
+                }
+                if (selection == 1)
+                {
+                    lines.push_back(tr("体力上限：140；基础休息始终免费",
+                                       "Stamina limit: 140; basic rest stays free."));
+                    if (state.shelter)
+                    {
+                        lines.push_back(tr("已建成；重复确认不扣料",
+                                           "Built; repeat confirmation spends nothing."));
+                    }
+                }
+                if (selection == 2)
+                {
+                    lines.push_back(
+                        tr("零件基础产出：每批2", "Base component yield: 2 per batch."));
+                    lines.push_back(
+                        tr(state.press ? "供能时再加1；已建成，再确认不扣料" : "供能时：每批再加1",
+                           state.press ? "When powered: +1; built, no repeat cost."
+                                       : "When powered: +1 per batch."));
+                }
+                if (selection == 3)
+                {
+                    lines.push_back(tr("恢复体力与稳定度，设为安全点",
+                                       "Restore stamina/stability; set checkpoint."));
+                }
             }
-            if (place == 5)
+            else if (place == 1)
             {
-                lines.push_back(tr("前置：三处地方设施安全修复", "Requires all three local repairs."));
-                lines.push_back(tr(state.places[place].repaired ? "通信已恢复；重复确认不扣料" : "收益：通信与共享协调，可接听回应", state.places[place].repaired ? "Contact restored; no repeat cost." : "Restores contact/coordination; receive the reply."));
+                lines.push_back(tr("手动制造", "Manual crafting"));
+                lines.push_back(tr("免费休息", "Rest (free)"));
+                lines.push_back(tr(selection == 0 ? "制造支架与导线，不需要供能"
+                                                  : "恢复体力与稳定度，设为安全点",
+                                   selection == 0 ? "Craft braces and wire without power."
+                                                  : "Restore stamina/stability; set checkpoint."));
             }
-            else lines.push_back(tr(state.places[place].repaired ? "功能/安全通路已恢复；再确认不扣料" : "恢复本地功能、安全通路，提供1份余量", state.places[place].repaired ? "Local service/paths restored; no repeat cost." : "Restores local service, safe paths and 1 surplus."));
-        }
-        break;
-    }
-    case Panel::Journal:
-    {
-        static constexpr std::array<std::string_view, 4> zh{"地图与目标", "岛的记录", "背包", "能源余量"};
-        static constexpr std::array<std::string_view, 4> en{"Map and objectives", "Island records", "Inventory", "Energy surplus"};
-        const int current_tab = std::clamp(tab, 0, 3);
-        lines.emplace_back(chinese ? zh[current_tab] : en[current_tab]);
-        if (current_tab == 0)
-        {
-            const std::array<std::string_view, kPlaceCount> short_en{"Landing", "Meadow", "Sun garden", "Wind crossing", "Tide gate", "Core"};
-            for (int i = 0; i < kPlaceCount; ++i)
-                lines.push_back(std::string(chinese ? places()[i].zh : short_en[i]) +
-                    tr(state.places[i].repaired ? " · 已修复" : state.places[i].discovered ? " · 已发现" : " · 地标", state.places[i].repaired ? " · repaired" : state.places[i].discovered ? " · found" : " · clue") + (state.pinned_place == i ? tr(" · 标记", " · pin") : ""));
-            lines.push_back(objective());
-        }
-        else if (current_tab == 1)
-        {
-            for (int i = 0; i < 4; ++i)
-                lines.push_back(std::string(chinese ? records()[i].zh : records()[i].en) + tr((state.read_records & (1u << i)) ? " · 已读" : " · 待发现", (state.read_records & (1u << i)) ? " · read" : " · undiscovered"));
-        }
-        else if (current_tab == 2)
-            for (int i = 0; i < kItemCount; ++i)
-                lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) + " ×" + std::to_string(state.inventory[i]));
-        else
-        {
-            const auto active = active_boosts();
-            for (int i = 0; i < kBoostCount; ++i)
+            else
             {
-                const auto found = std::find(state.boost_order.begin(), state.boost_order.end(), i);
-                const bool requested = found != state.boost_order.end();
-                lines.push_back(std::string(boost_name(static_cast<Boost>(i), chinese)) +
-                    tr(active[i] ? " · 正在供能" : requested ? " · 等待供能" : " · 未请求", active[i] ? " · supplied" : requested ? " · awaiting supply" : " · not requested") +
-                    (requested ? " #" + std::to_string(found - state.boost_order.begin() + 1) : ""));
+                lines.push_back(tr(state.places[place].repaired ? "已修复" : "安全修复",
+                                   state.places[place].repaired ? "Repaired" : "Safe repair"));
+                lines.push_back(place == 5 ? tr("接听/重看回应", "Receive/revisit reply")
+                                           : tr("检查说明", "Inspection"));
+                lines.push_back(
+                    place == 5
+                        ? tr("中枢说明", "Core instructions")
+                        : tr(state.places[place].export_enabled ? "共享余量：开" : "共享余量：关",
+                             state.places[place].export_enabled ? "Surplus: on" : "Surplus: off"));
+                for (int i = 0; i < kItemCount; ++i)
+                {
+                    if (places()[place].cost[i] != 0)
+                    {
+                        lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) +
+                                        " " + std::to_string(state.inventory[i]) + "/" +
+                                        std::to_string(places()[place].cost[i]));
+                    }
+                }
+                if (place == 5)
+                {
+                    lines.push_back(
+                        tr("前置：三处地方设施安全修复", "Requires all three local repairs."));
+                    lines.push_back(tr(state.places[place].repaired
+                                           ? "通信已恢复；重复确认不扣料"
+                                           : "收益：通信与共享协调，可接听回应",
+                                       state.places[place].repaired
+                                           ? "Contact restored; no repeat cost."
+                                           : "Restores contact/coordination; receive the reply."));
+                }
+                else
+                {
+                    lines.push_back(tr(state.places[place].repaired
+                                           ? "功能/安全通路已恢复；再确认不扣料"
+                                           : "恢复本地功能、安全通路，提供1份余量",
+                                       state.places[place].repaired
+                                           ? "Local service/paths restored; no repeat cost."
+                                           : "Restores local service, safe paths and 1 surplus."));
+                }
             }
-            lines.push_back(tr("共享余量：", "Surplus capacity: ") + std::to_string(energy_capacity()) + "/3");
-            lines.push_back(tr("确认启停 · X上移 · 每项需1余量", "Confirm toggles · X priority · 1 unit each"));
-            const int focus = std::clamp(selection, 0, 3);
-            const std::array<std::string_view, 4> effect_zh{"供能时：每批零件额外+1；无电可手动制造", "供能时苗圃木料45秒恢复；停供90秒", "供能时接驳已发现的渡口/风轮；步行桥安全", "供能时：湿地晶簇24米标记，普通产量2→3"};
-            const std::array<std::string_view, 4> effect_en{"When powered: yield +1 per batch. Manual craft always works.", "When powered: garden wood 45s; otherwise 90s.", "When powered: transit to found landing/wind sites. Paths stay safe.", "When powered: mark wetland crystals within 24m; ordinary yield 2 to 3."};
-            lines.emplace_back(chinese ? effect_zh[focus] : effect_en[focus]);
+            break;
         }
-        lines.push_back(tr("L1/R1换页 · 返回键/Y返回", "L1/R1 tabs · Back/Y closes"));
-        break;
-    }
-    case Panel::Return:
-        lines.push_back(tr("安全返回 · 成果保留", "Safe return · Keep all progress"));
-        for (const int index : return_targets(*this))
-            lines.push_back(std::string(chinese ? places()[index].zh : places()[index].en) +
-                tr(index == state.last_safe ? " · 最后安全点" : " · 风路接驳", index == state.last_safe ? " · last checkpoint" : " · wind transit"));
-        break;
-    case Panel::Record:
-        if (target.index >= 0 && target.index < 4)
+        case Panel::Journal:
         {
-            const auto &record = records()[target.index];
-            lines.emplace_back(chinese ? record.zh : record.en);
-            lines.emplace_back(chinese ? record.text_zh : record.text_en);
-            if (state.places[static_cast<int>(record.region)].repaired)
-                lines.push_back(tr("你已经让这里恢复了功能，这份记录解释了它的过去。", "You have restored this place. The record explains its past."));
-            if (state.ending_seen) lines.push_back(tr("云岚已经回应：岛民平安，返岛准备正在继续。", "Yun Lan has replied: everyone is safe, and preparations to return continue."));
-            lines.push_back(tr("确认记入笔记/关闭；返回键返回", "Confirm records/closes; Back returns"));
+            static constexpr std::array<std::string_view, 4> zh{"地图与目标", "岛的记录", "背包",
+                                                                "能源余量"};
+            static constexpr std::array<std::string_view, 4> en{
+                "Map and objectives", "Island records", "Inventory", "Energy surplus"};
+            const int current_tab = std::clamp(tab, 0, 3);
+            lines.emplace_back(chinese ? zh[current_tab] : en[current_tab]);
+            if (current_tab == 0)
+            {
+                const std::array<std::string_view, kPlaceCount> short_en{
+                    "Landing", "Meadow", "Sun garden", "Wind crossing", "Tide gate", "Core"};
+                for (int i = 0; i < kPlaceCount; ++i)
+                {
+                    lines.push_back(std::string(chinese ? places()[i].zh : short_en[i]) +
+                                    tr(state.places[i].repaired     ? " · 已修复"
+                                       : state.places[i].discovered ? " · 已发现"
+                                                                    : " · 地标",
+                                       state.places[i].repaired     ? " · repaired"
+                                       : state.places[i].discovered ? " · found"
+                                                                    : " · clue") +
+                                    (state.pinned_place == i ? tr(" · 标记", " · pin") : ""));
+                }
+                lines.push_back(objective());
+            }
+            else if (current_tab == 1)
+            {
+                for (int i = 0; i < 4; ++i)
+                {
+                    lines.push_back(
+                        std::string(chinese ? records()[i].zh : records()[i].en) +
+                        tr((state.read_records & (1u << i)) ? " · 已读" : " · 待发现",
+                           (state.read_records & (1u << i)) ? " · read" : " · undiscovered"));
+                }
+            }
+            else if (current_tab == 2)
+            {
+                for (int i = 0; i < kItemCount; ++i)
+                {
+                    lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) + " ×" +
+                                    std::to_string(state.inventory[i]));
+                }
+            }
+            else
+            {
+                const auto active = active_boosts();
+                for (int i = 0; i < kBoostCount; ++i)
+                {
+                    const auto found =
+                        std::find(state.boost_order.begin(), state.boost_order.end(), i);
+                    const bool requested = found != state.boost_order.end();
+                    lines.push_back(
+                        std::string(boost_name(static_cast<Boost>(i), chinese)) +
+                        tr(active[i]   ? " · 正在供能"
+                           : requested ? " · 等待供能"
+                                       : " · 未请求",
+                           active[i]   ? " · supplied"
+                           : requested ? " · awaiting supply"
+                                       : " · not requested") +
+                        (requested ? " #" + std::to_string(found - state.boost_order.begin() + 1)
+                                   : ""));
+                }
+                lines.push_back(tr("共享余量：", "Surplus capacity: ") +
+                                std::to_string(energy_capacity()) + "/3");
+                lines.push_back(tr("确认启停 · X上移 · 每项需1余量",
+                                   "Confirm toggles · X priority · 1 unit each"));
+                const int focus = std::clamp(selection, 0, 3);
+                const std::array<std::string_view, 4> effect_zh{
+                    "供能时：每批零件额外+1；无电可手动制造", "供能时苗圃木料45秒恢复；停供90秒",
+                    "供能时接驳已发现的渡口/风轮；步行桥安全",
+                    "供能时：湿地晶簇24米标记，普通产量2→3"};
+                const std::array<std::string_view, 4> effect_en{
+                    "When powered: yield +1 per batch. Manual craft always works.",
+                    "When powered: garden wood 45s; otherwise 90s.",
+                    "When powered: transit to found landing/wind sites. Paths stay safe.",
+                    "When powered: mark wetland crystals within 24m; ordinary yield 2 to 3."};
+                lines.emplace_back(chinese ? effect_zh[focus] : effect_en[focus]);
+            }
+            lines.push_back(tr("L1/R1换页 · 返回键/Y返回", "L1/R1 tabs · Back/Y closes"));
+            break;
         }
-        else if (target.index == -2)
-            return {tr("采光器检查说明", "Garden inspection"), tr("阳光还在，歪斜叶片与损坏缓冲让灌溉停止。手动制造零件后，完成安全修复。", "Sunlight remains. Misaligned panels and a broken reserve stopped irrigation. Craft components and complete the safe repair."), tr("恢复后水渠与苗床重新工作。共享余量只改善附近木料补给，不维持基础灌溉。", "Repair restores the water channel and seedbeds. Optional surplus improves nearby wood supply; basic irrigation is protected."), tr("旧网络抽取过多储备。护苗者的个人记录仍需在附近独立探索。", "The old network drew too much reserve. Explore nearby to discover the gardener's personal record."), tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
-        else if (target.index == -3)
-            return {tr("风轮与渡桥检查说明", "Wind crossing inspection"), tr("风没有离开，轮片卡住，桥的安全锁闭合。修复包括轮轴、缓冲和桥的机械安全位。", "The wind never left. The blades are jammed and the bridge is locked. Repair includes the axle, reserve and safe bridge position."), tr("已修桥永久安全。停掉可选余量只关闭接驳，北脊基础徒步路始终可走。", "The repaired bridge stays safe. Disabling surplus stops transit only; the northern walking route remains open."), tr("旧网络未给地方留下足够余量。工匠的风铃与留言需要在观风处发现。", "The old network left too little local reserve. Discover the chime and personal message at the lookout."), tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
-        else if (target.index == -4)
-            return {tr("潮闸检查说明", "Tide gate inspection"), tr("旧刻度高于现在的储备水位：中枢曾抽空本地蓄能池，水闸随后保护停机。", "The old mark stands above the reserve level: the core drained this local pool, and the gate shut down for safety."), tr("修复本地潮泵与缓冲后，安全水道永久开放。勘测供能只改善晶簇发现与产量。", "Repairing the pump and reserve permanently opens the safe waterway. Survey supply only improves crystal discovery and yield."), tr("按手动配方准备零件，完成安全修复。值班者个人留言在刻度柱附近，需独立探索。", "Craft the needed components and repair safely. Discover the keeper's personal message near the marker."), tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
-        else return {tr("中枢：不要照原样重启", "Core: do not simply restart the old network"), tr("自然能源仍在。旧网络抽空地方储备，保护装置才切断了线路。", "Natural energy remains. The old network drained local reserves, triggering a safety shutdown."), tr("先让采光、风轮与潮闸独立安全运行，再恢复中枢协调。日志和营地升级不是前置。", "Make the garden, windmill and tide gate safe, then restore coordination. Records and camp upgrades are optional."), tr("共享余量只供便利，基础安全与通信有独立保底回路。", "Surplus powers comforts. Local safety and communication have protected circuits.")};
-        break;
-    case Panel::Ending:
-        return page == 0 ? std::vector<std::string>{tr("远方终于传来回应 · 1/2", "A reply from beyond the island · 1/2"), tr("云岚：林舟，我们都平安。是我断开的旧网络；我想让它撑住一切，却忘了给每一处留下余量。", "Yun Lan: Lin Zhou, we are all safe. I disconnected the old network. I wanted it to carry everything, but forgot to leave each place a reserve."), tr("你让地方先照顾好自己，再重新接住彼此。岛已经有了重新生活的条件。", "You let each place care for itself, then reconnect. The island is ready for life to return."), tr("确认继续；返回暂时离开，回应仍可重看", "Confirm continues; Back leaves the reply available")}
-            : std::vector<std::string>{tr("岛的灯会等你回来 · 2/2", "The lights will welcome you home · 2/2"), tr("云岚与岛民正在准备返岛。砾：这一次，灯会等我们回来。", "Yun Lan and the islanders are preparing to return. Li: this time, the lights will be waiting."), tr("故事在这里结束，岛仍向你敞开。可以继续探索、回访与建设营地。", "The story ends here, and the island remains open. Keep exploring, revisiting and improving your camp."), tr("确认看完；所有材料与修复成果保留", "Confirm completes the reply; materials and repairs remain")};
-    default: break;
-    }
-    return lines;
+        case Panel::Return:
+            lines.push_back(tr("安全返回 · 成果保留", "Safe return · Keep all progress"));
+            for (const int index : return_targets(*this))
+            {
+                lines.push_back(
+                    std::string(chinese ? places()[index].zh : places()[index].en) +
+                    tr(index == state.last_safe ? " · 最后安全点" : " · 风路接驳",
+                       index == state.last_safe ? " · last checkpoint" : " · wind transit"));
+            }
+            break;
+        case Panel::Record:
+            if (target.index >= 0 && target.index < 4)
+            {
+                const auto &record = records()[target.index];
+                lines.emplace_back(chinese ? record.zh : record.en);
+                lines.emplace_back(chinese ? record.text_zh : record.text_en);
+                if (state.places[static_cast<int>(record.region)].repaired)
+                {
+                    lines.push_back(
+                        tr("你已经让这里恢复了功能，这份记录解释了它的过去。",
+                           "You have restored this place. The record explains its past."));
+                }
+                if (state.ending_seen)
+                {
+                    lines.push_back(tr(
+                        "云岚已经回应：岛民平安，返岛准备正在继续。",
+                        "Yun Lan has replied: everyone is safe, and preparations to return continue."));
+                }
+                lines.push_back(
+                    tr("确认记入笔记/关闭；返回键返回", "Confirm records/closes; Back returns"));
+            }
+            else if (target.index == -2)
+            {
+                return {
+                    tr("采光器检查说明", "Garden inspection"),
+                    tr("阳光还在，歪斜叶片与损坏缓冲让灌溉停止。手动制造零件后，完成安全修复。",
+                       "Sunlight remains. Misaligned panels and a broken reserve stopped irrigation. Craft components and complete the safe repair."),
+                    tr("恢复后水渠与苗床重新工作。共享余量只改善附近木料补给，不维持基础灌溉。",
+                       "Repair restores the water channel and seedbeds. Optional surplus improves nearby wood supply; basic irrigation is protected."),
+                    tr("旧网络抽取过多储备。护苗者的个人记录仍需在附近独立探索。",
+                       "The old network drew too much reserve. Explore nearby to discover the gardener's personal record."),
+                    tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
+            }
+            else if (target.index == -3)
+            {
+                return {
+                    tr("风轮与渡桥检查说明", "Wind crossing inspection"),
+                    tr("风没有离开，轮片卡住，桥的安全锁闭合。修复包括轮轴、缓冲和桥的机械安全位。",
+                       "The wind never left. The blades are jammed and the bridge is locked. Repair includes the axle, reserve and safe bridge position."),
+                    tr("已修桥永久安全。停掉可选余量只关闭接驳，北脊基础徒步路始终可走。",
+                       "The repaired bridge stays safe. Disabling surplus stops transit only; the northern walking route remains open."),
+                    tr("旧网络未给地方留下足够余量。工匠的风铃与留言需要在观风处发现。",
+                       "The old network left too little local reserve. Discover the chime and personal message at the lookout."),
+                    tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
+            }
+            else if (target.index == -4)
+            {
+                return {
+                    tr("潮闸检查说明", "Tide gate inspection"),
+                    tr("旧刻度高于现在的储备水位：中枢曾抽空本地蓄能池，水闸随后保护停机。",
+                       "The old mark stands above the reserve level: the core drained this local pool, and the gate shut down for safety."),
+                    tr("修复本地潮泵与缓冲后，安全水道永久开放。勘测供能只改善晶簇发现与产量。",
+                       "Repairing the pump and reserve permanently opens the safe waterway. Survey supply only improves crystal discovery and yield."),
+                    tr("按手动配方准备零件，完成安全修复。值班者个人留言在刻度柱附近，需独立探索。",
+                       "Craft the needed components and repair safely. Discover the keeper's personal message near the marker."),
+                    tr("确认/返回键关闭检查说明", "Confirm/Back closes inspection")};
+            }
+            else
+            {
+                return {
+                    tr("中枢：不要照原样重启", "Core: do not simply restart the old network"),
+                    tr("自然能源仍在。旧网络抽空地方储备，保护装置才切断了线路。",
+                       "Natural energy remains. The old network drained local reserves, triggering a safety shutdown."),
+                    tr("先让采光、风轮与潮闸独立安全运行，再恢复中枢协调。日志和营地升级不是前置。",
+                       "Make the garden, windmill and tide gate safe, then restore coordination. Records and camp upgrades are optional."),
+                    tr("共享余量只供便利，基础安全与通信有独立保底回路。",
+                       "Surplus powers comforts. Local safety and communication have protected circuits.")};
+            }
+            break;
+        case Panel::Ending:
+            return page == 0
+                       ? std::vector<
+                             std::
+                                 string>{tr("远方终于传来回应 · 1/2",
+                                            "A reply from beyond the island · 1/2"),
+                                         tr("云岚：林舟，我们都平安。是我断开的旧网络；我想让它撑住一切，却忘了给每一处留下余量。",
+                                            "Yun Lan: Lin Zhou, we are all safe. I disconnected the old network. I wanted it to carry everything, but forgot to leave each place a reserve."),
+                                         tr("你让地方先照顾好自己，再重新接住彼此。岛已经有了重新生活的条件。",
+                                            "You let each place care for itself, then reconnect. The island is ready for life to return."),
+                                         tr("确认继续；返回暂时离开，回应仍可重看",
+                                            "Confirm continues; Back leaves the reply available")}
+                       : std::vector<std::string>{
+                             tr("岛的灯会等你回来 · 2/2", "The lights will welcome you home · 2/2"),
+                             tr("云岚与岛民正在准备返岛。砾：这一次，灯会等我们回来。",
+                                "Yun Lan and the islanders are preparing to return. Li: this time, the lights will be waiting."),
+                             tr("故事在这里结束，岛仍向你敞开。可以继续探索、回访与建设营地。",
+                                "The story ends here, and the island remains open. Keep exploring, revisiting and improving your camp."),
+                             tr("确认看完；所有材料与修复成果保留",
+                                "Confirm completes the reply; materials and repairs remain")};
+        default:
+            break;
+        }
+        return lines;
     };
     auto lines = assemble();
     const auto actions = static_cast<std::size_t>(panel_action_count());
     if (actions != 0 && lines.size() > actions + 1)
+    {
         lines.insert(lines.begin() + static_cast<std::ptrdiff_t>(actions + 1), "");
+    }
     return lines;
 }
 
 std::string Game::encode_snapshot() const
 {
-    if (!valid_state(state)) return {};
+    if (!valid_state(state))
+    {
+        return {};
+    }
     std::ostringstream body;
     body.imbue(std::locale::classic());
     body << std::setprecision(std::numeric_limits<float>::max_digits10);
@@ -1044,161 +1708,301 @@ std::string Game::encode_snapshot() const
          << state.game_seconds << ' ' << places()[state.last_safe].id << ' '
          << (state.pinned_place < 0 ? "-" : places()[state.pinned_place].id) << '\n';
     body << "inventory";
-    for (int i = 0; i < kItemCount; ++i) body << ' ' << kItemIds[i] << ' ' << state.inventory[i];
+    for (int i = 0; i < kItemCount; ++i)
+    {
+        body << ' ' << kItemIds[i] << ' ' << state.inventory[i];
+    }
     body << "\nplaces " << kPlaceCount << '\n';
     for (int i = 0; i < kPlaceCount; ++i)
+    {
         body << "place " << places()[i].id << ' ' << state.places[i].discovered << ' '
              << state.places[i].repaired << ' ' << state.places[i].export_enabled << '\n';
+    }
     body << "boosts";
-    for (const int index : state.boost_order) body << ' ' << (index < 0 ? "-" : kBoostIds[index]);
+    for (const int index : state.boost_order)
+    {
+        body << ' ' << (index < 0 ? "-" : kBoostIds[index]);
+    }
     body << "\nnodes " << nodes().size() << '\n';
     for (std::size_t i = 0; i < nodes().size(); ++i)
+    {
         body << "node " << nodes()[i].id << ' ' << state.node_progress[i] << '\n';
+    }
     int read_count = 0;
-    for (int i = 0; i < 4; ++i) read_count += (state.read_records & (1u << i)) != 0;
+    for (int i = 0; i < 4; ++i)
+    {
+        read_count += (state.read_records & (1u << i)) != 0;
+    }
     body << "records " << read_count;
-    for (int i = 0; i < 4; ++i) if ((state.read_records & (1u << i)) != 0) body << ' ' << records()[i].id;
-    body << "\nupgrades " << state.shelter << ' '
-         << state.press << "\nending " << state.ending_seen << "\nsettings "
-         << state.hints << ' ' << state.muted << '\n';
+    for (int i = 0; i < 4; ++i)
+    {
+        if ((state.read_records & (1u << i)) != 0)
+        {
+            body << ' ' << records()[i].id;
+        }
+    }
+    body << "\nupgrades " << state.shelter << ' ' << state.press << "\nending " << state.ending_seen
+         << "\nsettings " << state.hints << ' ' << state.muted << '\n';
     const auto payload = body.str();
     return "ENERGY_ISLAND 1 1 " + std::to_string(state.generation) + ' ' +
            std::to_string(payload.size()) + ' ' +
-           std::to_string(checksum(checksum_input(1, 1, state.generation, payload))) + '\n' + payload;
+           std::to_string(checksum(checksum_input(1, 1, state.generation, payload))) + '\n' +
+           payload;
 }
 
 LoadStatus Game::restore_snapshot(std::string_view text)
 {
-    if (text.size() > 1024 * 1024) return LoadStatus::Corrupt;
+    if (text.size() > 1024 * 1024)
+    {
+        return LoadStatus::Corrupt;
+    }
     const auto end_header = text.find('\n');
-    if (end_header == std::string_view::npos || end_header > 200) return LoadStatus::Corrupt;
+    if (end_header == std::string_view::npos || end_header > 200)
+    {
+        return LoadStatus::Corrupt;
+    }
     std::istringstream header{std::string(text.substr(0, end_header))};
     header.imbue(std::locale::classic());
     int schema = 0, content = 0;
     std::uint64_t generation = 0, expected_checksum = 0;
     std::uint64_t length = 0;
     if (!take_word(header, "ENERGY_ISLAND") || !(header >> schema >> content) ||
-        !take_unsigned(header, generation) || !take_unsigned(header, length) || !take_unsigned(header, expected_checksum))
+        !take_unsigned(header, generation) || !take_unsigned(header, length) ||
+        !take_unsigned(header, expected_checksum))
+    {
         return LoadStatus::Corrupt;
+    }
     header >> std::ws;
-    if (!header.eof()) return LoadStatus::Corrupt;
-    if (schema > 1 || content > 1) return LoadStatus::Future;
-    if (schema != 1 || content < 0) return LoadStatus::Corrupt;
-    const auto payload = text.substr(end_header + 1);
-    if (payload.size() != length || checksum(checksum_input(schema, content, generation, payload)) != expected_checksum)
+    if (!header.eof())
+    {
         return LoadStatus::Corrupt;
+    }
+    if (schema > 1 || content > 1)
+    {
+        return LoadStatus::Future;
+    }
+    if (schema != 1 || content < 0)
+    {
+        return LoadStatus::Corrupt;
+    }
+    const auto payload = text.substr(end_header + 1);
+    if (payload.size() != length ||
+        checksum(checksum_input(schema, content, generation, payload)) != expected_checksum)
+    {
+        return LoadStatus::Corrupt;
+    }
     State candidate;
     candidate.generation = generation;
     candidate.node_progress.assign(nodes().size(), 90);
     std::istringstream input{std::string(payload)};
     input.imbue(std::locale::classic());
     std::string checkpoint_id, pinned_id;
-    if (!take_word(input, "player") || !(input >> candidate.player.x >> candidate.player.y >> candidate.player.z
-        >> candidate.facing >> candidate.camera_yaw >> candidate.camera_pitch >> candidate.camera_distance
-        >> candidate.stamina >> candidate.stability >> candidate.game_seconds >> checkpoint_id >> pinned_id))
+    if (!take_word(input, "player") ||
+        !(input >> candidate.player.x >> candidate.player.y >> candidate.player.z >>
+          candidate.facing >> candidate.camera_yaw >> candidate.camera_pitch >>
+          candidate.camera_distance >> candidate.stamina >> candidate.stability >>
+          candidate.game_seconds >> checkpoint_id >> pinned_id))
+    {
         return LoadStatus::Corrupt;
+    }
     const auto place_index = [&](const std::string &id)
     {
         for (int i = 0; i < kPlaceCount; ++i)
-            if (places()[i].id == id || (content == 0 && std::to_string(i) == id)) return i;
+        {
+            if (places()[i].id == id || (content == 0 && std::to_string(i) == id))
+            {
+                return i;
+            }
+        }
         return -1;
     };
     candidate.last_safe = place_index(checkpoint_id);
     const bool empty_pin = pinned_id == "-" || (content == 0 && pinned_id == "-1");
     candidate.pinned_place = empty_pin ? -1 : place_index(pinned_id);
     if (candidate.last_safe < 0 || (candidate.pinned_place < 0 && !empty_pin))
+    {
         return LoadStatus::Corrupt;
-    if (!take_word(input, "inventory")) return LoadStatus::Corrupt;
+    }
+    if (!take_word(input, "inventory"))
+    {
+        return LoadStatus::Corrupt;
+    }
     for (int i = 0; i < kItemCount; ++i)
-        if (!take_word(input, kItemIds[i]) || !(input >> candidate.inventory[i])) return LoadStatus::Corrupt;
+    {
+        if (!take_word(input, kItemIds[i]) || !(input >> candidate.inventory[i]))
+        {
+            return LoadStatus::Corrupt;
+        }
+    }
     int count = -1;
-    if (!take_word(input, "places") || !(input >> count) || count != kPlaceCount) return LoadStatus::Corrupt;
+    if (!take_word(input, "places") || !(input >> count) || count != kPlaceCount)
+    {
+        return LoadStatus::Corrupt;
+    }
     std::array<bool, kPlaceCount> place_seen{};
     for (int i = 0; i < count; ++i)
     {
         std::string id;
         PlaceState value;
         if (!take_word(input, "place") || !(input >> id) || !take_bool(input, value.discovered) ||
-            !take_bool(input, value.repaired) || !take_bool(input, value.export_enabled)) return LoadStatus::Corrupt;
-        const auto found = std::find_if(places().begin(), places().end(), [&](const PlaceDef &place) { return place.id == id; });
-        if (found == places().end()) return LoadStatus::Corrupt;
+            !take_bool(input, value.repaired) || !take_bool(input, value.export_enabled))
+        {
+            return LoadStatus::Corrupt;
+        }
+        const auto found = std::find_if(places().begin(), places().end(),
+                                        [&](const PlaceDef &place) { return place.id == id; });
+        if (found == places().end())
+        {
+            return LoadStatus::Corrupt;
+        }
         const auto index = static_cast<std::size_t>(found - places().begin());
-        if (place_seen[index]) return LoadStatus::Corrupt;
+        if (place_seen[index])
+        {
+            return LoadStatus::Corrupt;
+        }
         place_seen[index] = true;
         candidate.places[index] = value;
     }
-    if (!take_word(input, "boosts")) return LoadStatus::Corrupt;
+    if (!take_word(input, "boosts"))
+    {
+        return LoadStatus::Corrupt;
+    }
     for (int &index : candidate.boost_order)
     {
         std::string id;
-        if (!(input >> id)) return LoadStatus::Corrupt;
-        if (id == "-") index = -1;
+        if (!(input >> id))
+        {
+            return LoadStatus::Corrupt;
+        }
+        if (id == "-")
+        {
+            index = -1;
+        }
         else
         {
             const auto found = std::find(kBoostIds.begin(), kBoostIds.end(), id);
-            if (found == kBoostIds.end()) return LoadStatus::Corrupt;
+            if (found == kBoostIds.end())
+            {
+                return LoadStatus::Corrupt;
+            }
             index = static_cast<int>(found - kBoostIds.begin());
         }
     }
     if (!take_word(input, "nodes") || !(input >> count) || count < 0 || count > 4096 ||
-        (content == 1 && count != static_cast<int>(nodes().size()))) return LoadStatus::Corrupt;
+        (content == 1 && count != static_cast<int>(nodes().size())))
+    {
+        return LoadStatus::Corrupt;
+    }
     std::vector<std::string> node_seen;
     for (int i = 0; i < count; ++i)
     {
         std::string id;
         float progress = 0;
         if (!take_word(input, "node") || !(input >> id >> progress) || !std::isfinite(progress) ||
-            progress < 0 || progress > 90 || std::find(node_seen.begin(), node_seen.end(), id) != node_seen.end())
+            progress < 0 || progress > 90 ||
+            std::find(node_seen.begin(), node_seen.end(), id) != node_seen.end())
+        {
             return LoadStatus::Corrupt;
+        }
         node_seen.push_back(id);
-        const auto found = std::find_if(nodes().begin(), nodes().end(), [&](const NodeDef &node) { return node.id == id; });
-        if (found == nodes().end()) { if (content != 0) return LoadStatus::Corrupt; }
-        else candidate.node_progress[static_cast<std::size_t>(found - nodes().begin())] = progress;
+        const auto found = std::find_if(nodes().begin(), nodes().end(),
+                                        [&](const NodeDef &node) { return node.id == id; });
+        if (found == nodes().end())
+        {
+            if (content != 0)
+            {
+                return LoadStatus::Corrupt;
+            }
+        }
+        else
+        {
+            candidate.node_progress[static_cast<std::size_t>(found - nodes().begin())] = progress;
+        }
     }
     int record_count = -1;
     std::string record_list;
-    if (!take_word(input, "records") || !(input >> record_count)) return LoadStatus::Corrupt;
+    if (!take_word(input, "records") || !(input >> record_count))
+    {
+        return LoadStatus::Corrupt;
+    }
     std::getline(input, record_list);
     std::istringstream record_input(record_list);
     record_input >> std::ws;
     if (content == 0 && record_input.eof())
     {
-        if (record_count < 0 || record_count >= 16) return LoadStatus::Corrupt;
+        if (record_count < 0 || record_count >= 16)
+        {
+            return LoadStatus::Corrupt;
+        }
         candidate.read_records = static_cast<std::uint32_t>(record_count);
     }
     else
     {
-        if (record_count < 0 || record_count > 4) return LoadStatus::Corrupt;
+        if (record_count < 0 || record_count > 4)
+        {
+            return LoadStatus::Corrupt;
+        }
         for (int i = 0; i < record_count; ++i)
         {
             std::string id;
-            if (!(record_input >> id)) return LoadStatus::Corrupt;
-            const auto found = std::find_if(records().begin(), records().end(), [&](const RecordDef &record) { return record.id == id; });
-            if (found == records().end()) return LoadStatus::Corrupt;
+            if (!(record_input >> id))
+            {
+                return LoadStatus::Corrupt;
+            }
+            const auto found =
+                std::find_if(records().begin(), records().end(),
+                             [&](const RecordDef &record) { return record.id == id; });
+            if (found == records().end())
+            {
+                return LoadStatus::Corrupt;
+            }
             const auto bit = 1u << static_cast<unsigned>(found - records().begin());
-            if ((candidate.read_records & bit) != 0) return LoadStatus::Corrupt;
+            if ((candidate.read_records & bit) != 0)
+            {
+                return LoadStatus::Corrupt;
+            }
             candidate.read_records |= bit;
         }
         record_input >> std::ws;
-        if (!record_input.eof()) return LoadStatus::Corrupt;
+        if (!record_input.eof())
+        {
+            return LoadStatus::Corrupt;
+        }
     }
-    if (!take_word(input, "upgrades") || !take_bool(input, candidate.shelter) || !take_bool(input, candidate.press) ||
-        !take_word(input, "ending") || !take_bool(input, candidate.ending_seen) ||
-        !take_word(input, "settings") || !take_bool(input, candidate.hints) || !take_bool(input, candidate.muted))
+    if (!take_word(input, "upgrades") || !take_bool(input, candidate.shelter) ||
+        !take_bool(input, candidate.press) || !take_word(input, "ending") ||
+        !take_bool(input, candidate.ending_seen) || !take_word(input, "settings") ||
+        !take_bool(input, candidate.hints) || !take_bool(input, candidate.muted))
+    {
         return LoadStatus::Corrupt;
+    }
     input >> std::ws;
-    if (!input.eof() || !valid_state(candidate)) return LoadStatus::Corrupt;
+    if (!input.eof() || !valid_state(candidate))
+    {
+        return LoadStatus::Corrupt;
+    }
     // 位置可以来自旧地形；先使用完整世界，再修正到安全落点。
     const float ground = world_height(candidate, candidate.player.x, candidate.player.z);
     if (!on_island(candidate.player.x, candidate.player.z) || ground < -0.1f ||
         candidate.player.y < ground - 0.3f || candidate.player.y > ground + 2)
+    {
         candidate.player = safe_position(candidate.last_safe);
-    else candidate.player.y = ground;
+    }
+    else
+    {
+        candidate.player.y = ground;
+    }
     if (content == 0)
     {
-        if (generation >= std::numeric_limits<std::uint64_t>::max() - 1) return LoadStatus::Corrupt;
+        if (generation >= std::numeric_limits<std::uint64_t>::max() - 1)
+        {
+            return LoadStatus::Corrupt;
+        }
         ++candidate.generation;
-        if (!valid_state(candidate)) return LoadStatus::Corrupt;
+        if (!valid_state(candidate))
+        {
+            return LoadStatus::Corrupt;
+        }
     }
     state = std::move(candidate);
     has_save = true;

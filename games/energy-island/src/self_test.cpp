@@ -6,8 +6,10 @@
 #include <limits>
 #include <sstream>
 
-namespace energy_island {
-namespace {
+namespace energy_island
+{
+namespace
+{
 
 gizlet::Input press(gizlet::Button button)
 {
@@ -35,7 +37,11 @@ std::string envelope(std::string payload, int content = 1, std::uint64_t generat
     const auto input = std::to_string(schema) + " " + std::to_string(content) + " " +
                        std::to_string(generation) + "\n" + payload;
     std::uint64_t value = 14695981039346656037ull;
-    for (const unsigned char byte : input) { value ^= byte; value *= 1099511628211ull; }
+    for (const unsigned char byte : input)
+    {
+        value ^= byte;
+        value *= 1099511628211ull;
+    }
     return "ENERGY_ISLAND " + std::to_string(schema) + ' ' + std::to_string(content) + ' ' +
            std::to_string(generation) + ' ' + std::to_string(payload.size()) + ' ' +
            std::to_string(value) + '\n' + payload;
@@ -50,7 +56,10 @@ std::string body_of(const Game &game)
 std::string replace_first(std::string value, std::string_view before, std::string_view after)
 {
     const auto position = value.find(before);
-    if (position != std::string::npos) value.replace(position, before.size(), after);
+    if (position != std::string::npos)
+    {
+        value.replace(position, before.size(), after);
+    }
     return value;
 }
 
@@ -62,7 +71,11 @@ bool game_self_test()
     const auto check = [&](bool ok, const char *expression, int line)
     {
         ++checks;
-        if (!ok) { ++failed; std::fprintf(stderr, "能源岛自测失败，第%d行：%s\n", line, expression); }
+        if (!ok)
+        {
+            ++failed;
+            std::fprintf(stderr, "能源岛自测失败，第%d行：%s\n", line, expression);
+        }
     };
 #define CHECK(expression) check(static_cast<bool>(expression), #expression, __LINE__)
     Game initial;
@@ -86,11 +99,20 @@ bool game_self_test()
         {
             const int quantity = std::array<int, 3>{19, 22, 16}[item];
             at_node(game, item);
-            for (int n = 0; n < quantity; ++n) CHECK(game.perform({CommandType::Collect, item}));
+            for (int n = 0; n < quantity; ++n)
+            {
+                CHECK(game.perform({CommandType::Collect, item}));
+            }
         }
         at_place(game, 0);
-        for (int n = 0; n < 5; ++n) CHECK(game.perform({CommandType::Craft, 0}));
-        for (int n = 0; n < 8; ++n) CHECK(game.perform({CommandType::Craft, 1}));
+        for (int n = 0; n < 5; ++n)
+        {
+            CHECK(game.perform({CommandType::Craft, 0}));
+        }
+        for (int n = 0; n < 8; ++n)
+        {
+            CHECK(game.perform({CommandType::Craft, 1}));
+        }
         at_place(game, 5);
         auto before = game.encode_snapshot();
         CHECK(!game.perform({CommandType::Repair, 5}));
@@ -158,15 +180,26 @@ bool game_self_test()
     Game energy;
     energy.new_game();
     energy.state.inventory.fill(100);
-    for (int i = 2; i <= 4; ++i) { at_place(energy, i); CHECK(energy.perform({CommandType::Repair, i})); }
-    for (int i = 0; i < 4; ++i) CHECK(energy.perform({CommandType::BoostToggle, i}));
+    for (int i = 2; i <= 4; ++i)
+    {
+        at_place(energy, i);
+        CHECK(energy.perform({CommandType::Repair, i}));
+    }
+    for (int i = 0; i < 4; ++i)
+    {
+        CHECK(energy.perform({CommandType::BoostToggle, i}));
+    }
     CHECK((energy.active_boosts() == std::array<bool, 4>{true, true, true, false}));
     CHECK(energy.perform({CommandType::BoostMoveUp, 3}));
     CHECK((energy.active_boosts() == std::array<bool, 4>{true, true, false, true}));
     CHECK(energy.perform({CommandType::BoostToggle, 1}));
     CHECK((energy.state.boost_order == std::array<int, 4>{0, 3, 2, -1}));
     CHECK(energy.crafted_quantity() == 2);
-    for (int i = 2; i <= 4; ++i) { at_place(energy, i); CHECK(energy.perform({CommandType::Export, i})); }
+    for (int i = 2; i <= 4; ++i)
+    {
+        at_place(energy, i);
+        CHECK(energy.perform({CommandType::Export, i}));
+    }
     CHECK(energy.energy_capacity() == 0);
     CHECK((energy.active_boosts() == std::array<bool, 4>{}));
     CHECK(energy.ground_height(20, -32) > 0 && energy.ground_height(12, 31) > 0);
@@ -181,7 +214,10 @@ bool game_self_test()
     CHECK(geometry.ground_height(12, 31) == -1.8f);
     for (int place = 0; place < kPlaceCount; ++place)
     {
-        if (place == 1) continue;
+        if (place == 1)
+        {
+            continue;
+        }
         for (int sample = 0; sample <= 100; ++sample)
         {
             const float t = static_cast<float>(sample) / 100;
@@ -211,30 +247,48 @@ bool game_self_test()
     control.new_game();
     at_node(control, 0);
     control.update(press(gizlet::Button::A), 0.05f);
-    for (int frame = 0; frame < 60; ++frame) control.update({}, 0.05f);
+    for (int frame = 0; frame < 60; ++frame)
+    {
+        control.update({}, 0.05f);
+    }
     CHECK(control.state.inventory[0] == 1);
     const auto collected_count = control.state.inventory[0];
     gizlet::Input held_a;
     held_a.held_mask = gizlet::button_bit(gizlet::Button::A);
-    for (int frame = 0; frame < 80; ++frame) control.update(held_a, 0.05f);
+    for (int frame = 0; frame < 80; ++frame)
+    {
+        control.update(held_a, 0.05f);
+    }
     CHECK(control.state.inventory[0] == collected_count);
     Game focus;
     focus.new_game();
     at_node(focus, 0);
     focus.update(press(gizlet::Button::A), 0.05f);
-    for (int frame = 0; frame < 4; ++frame) focus.update({}, 0.05f);
+    for (int frame = 0; frame < 4; ++frame)
+    {
+        focus.update({}, 0.05f);
+    }
     CHECK(focus.collect_progress > 0);
     before = focus.encode_snapshot();
     focus.suspend_input();
     CHECK(focus.collect_progress == 0 && focus.encode_snapshot() == before);
-    for (int frame = 0; frame < 70; ++frame) focus.update(held_a, 0.05f);
+    for (int frame = 0; frame < 70; ++frame)
+    {
+        focus.update(held_a, 0.05f);
+    }
     CHECK(focus.state.inventory[0] == 0);
     focus.update(press(gizlet::Button::A), 0.05f);
-    for (int frame = 0; frame < 60; ++frame) focus.update({}, 0.05f);
+    for (int frame = 0; frame < 60; ++frame)
+    {
+        focus.update({}, 0.05f);
+    }
     CHECK(focus.state.inventory[0] == 1);
     control.update(press(gizlet::Button::A), 0.05f);
     control.update(press(gizlet::Button::B), 0.05f);
-    for (int frame = 0; frame < 70; ++frame) control.update({}, 0.05f);
+    for (int frame = 0; frame < 70; ++frame)
+    {
+        control.update({}, 0.05f);
+    }
     CHECK(control.state.inventory[0] == collected_count);
     control.state.player = geometry.safe_position(1);
     const float z_before = control.state.player.z;
@@ -268,7 +322,8 @@ bool game_self_test()
     // 普通节点耗尽、增益只改再生速率，不重置进度。
     Game regeneration;
     regeneration.new_game();
-    const auto normal = std::find_if(nodes().begin(), nodes().end(), [](const NodeDef &node)
+    const auto normal = std::find_if(
+        nodes().begin(), nodes().end(), [](const NodeDef &node)
         { return !node.bootstrap && node.item == Item::Wood && node.region == Place::Sun; });
     CHECK(normal != nodes().end());
     if (normal != nodes().end())
@@ -282,10 +337,16 @@ bool game_self_test()
         CHECK(regeneration.encode_snapshot() == before);
         regeneration.state.places[2] = {true, true, true};
         CHECK(regeneration.perform({CommandType::BoostToggle, 1}));
-        for (int frame = 0; frame < 20; ++frame) regeneration.update({}, 0.05f);
+        for (int frame = 0; frame < 20; ++frame)
+        {
+            regeneration.update({}, 0.05f);
+        }
         CHECK(std::abs(regeneration.state.node_progress[index] - 2) < 0.001f);
         CHECK(regeneration.perform({CommandType::BoostToggle, 1}));
-        for (int frame = 0; frame < 20; ++frame) regeneration.update({}, 0.05f);
+        for (int frame = 0; frame < 20; ++frame)
+        {
+            regeneration.update({}, 0.05f);
+        }
         CHECK(std::abs(regeneration.state.node_progress[index] - 3) < 0.001f);
     }
 
@@ -307,7 +368,8 @@ bool game_self_test()
     records_game.update(press(gizlet::Button::A), 0.01f);
     CHECK(records_game.state.read_records == 0 && records_game.encode_snapshot() == before);
     records_game.state.player = records()[0].position;
-    records_game.state.player.y = records_game.ground_height(records()[0].position.x, records()[0].position.z);
+    records_game.state.player.y =
+        records_game.ground_height(records()[0].position.x, records()[0].position.z);
     CHECK(records_game.perform({CommandType::ReadRecord, 0}));
     before = records_game.encode_snapshot();
     CHECK(!records_game.perform({CommandType::ReadRecord, 0}));
@@ -317,9 +379,14 @@ bool game_self_test()
     CHECK(read_saved.state.read_records == 1);
     CHECK(before.find("records 1 memory_seed") != std::string::npos);
     CHECK(before.find("landing_workshop -") != std::string::npos);
-    CHECK(read_saved.restore_snapshot(envelope(replace_first(body_of(records_game), "memory_seed", "missing_record"))) == LoadStatus::Corrupt);
-    CHECK(read_saved.restore_snapshot(envelope(replace_first(body_of(records_game), "records 1 memory_seed", "records 2 memory_seed memory_seed"))) == LoadStatus::Corrupt);
-    CHECK(read_saved.restore_snapshot(envelope(replace_first(body_of(records_game), "records 1 memory_seed", "records 1"), 0)) == LoadStatus::Migrated);
+    CHECK(read_saved.restore_snapshot(envelope(replace_first(
+              body_of(records_game), "memory_seed", "missing_record"))) == LoadStatus::Corrupt);
+    CHECK(read_saved.restore_snapshot(
+              envelope(replace_first(body_of(records_game), "records 1 memory_seed",
+                                     "records 2 memory_seed memory_seed"))) == LoadStatus::Corrupt);
+    CHECK(read_saved.restore_snapshot(envelope(
+              replace_first(body_of(records_game), "records 1 memory_seed", "records 1"), 0)) ==
+          LoadStatus::Migrated);
     CHECK(read_saved.state.read_records == 1);
     Game return_game;
     return_game.new_game();
@@ -358,25 +425,35 @@ bool game_self_test()
     CHECK(loaded.restore_snapshot(envelope(payload, 2)) == LoadStatus::Future);
     CHECK(loaded.restore_snapshot(envelope(payload, 1, 0, 2)) == LoadStatus::Future);
     CHECK(loaded.encode_snapshot() == before);
-    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "wood 13", "wood -1"))) == LoadStatus::Corrupt);
-    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "wood 13", "wood 1000"))) == LoadStatus::Corrupt);
-    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "bootstrap_wood", "unknown_resource"))) == LoadStatus::Corrupt);
-    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "bootstrap_wood", "bootstrap_stone"))) == LoadStatus::Corrupt);
-    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "ending 0", "ending 1"))) == LoadStatus::Corrupt);
-    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "settings 0 1", "settings 2 1"))) == LoadStatus::Corrupt);
-    CHECK(loaded.restore_snapshot(envelope(payload, 1, std::numeric_limits<std::uint64_t>::max())) == LoadStatus::Corrupt);
+    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "wood 13", "wood -1"))) ==
+          LoadStatus::Corrupt);
+    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "wood 13", "wood 1000"))) ==
+          LoadStatus::Corrupt);
+    CHECK(loaded.restore_snapshot(envelope(replace_first(
+              payload, "bootstrap_wood", "unknown_resource"))) == LoadStatus::Corrupt);
+    CHECK(loaded.restore_snapshot(envelope(
+              replace_first(payload, "bootstrap_wood", "bootstrap_stone"))) == LoadStatus::Corrupt);
+    CHECK(loaded.restore_snapshot(envelope(replace_first(payload, "ending 0", "ending 1"))) ==
+          LoadStatus::Corrupt);
+    CHECK(loaded.restore_snapshot(envelope(
+              replace_first(payload, "settings 0 1", "settings 2 1"))) == LoadStatus::Corrupt);
+    CHECK(loaded.restore_snapshot(envelope(
+              payload, 1, std::numeric_limits<std::uint64_t>::max())) == LoadStatus::Corrupt);
     Game last_generation;
-    CHECK(last_generation.restore_snapshot(envelope(payload, 1, std::numeric_limits<std::uint64_t>::max() - 1)) == LoadStatus::Ok);
+    CHECK(last_generation.restore_snapshot(envelope(
+              payload, 1, std::numeric_limits<std::uint64_t>::max() - 1)) == LoadStatus::Ok);
     at_place(last_generation, 0);
     const auto last_snapshot = last_generation.encode_snapshot();
     CHECK(!last_generation.perform({CommandType::Craft, 0}));
-    CHECK(last_generation.encode_snapshot() == last_snapshot && last_generation.valid_state(last_generation.state));
+    CHECK(last_generation.encode_snapshot() == last_snapshot &&
+          last_generation.valid_state(last_generation.state));
     CHECK(loaded.encode_snapshot() == before);
     Game migrated;
     CHECK(migrated.restore_snapshot(envelope(payload, 0, 12)) == LoadStatus::Migrated);
     CHECK(migrated.state.generation == 13 && migrated.save_requested);
     before = migrated.encode_snapshot();
-    CHECK(migrated.restore_snapshot(envelope(payload, 0, std::numeric_limits<std::uint64_t>::max() - 1)) == LoadStatus::Corrupt);
+    CHECK(migrated.restore_snapshot(envelope(
+              payload, 0, std::numeric_limits<std::uint64_t>::max() - 1)) == LoadStatus::Corrupt);
     CHECK(migrated.encode_snapshot() == before && migrated.valid_state(migrated.state));
     CHECK(migrated.state.inventory == persistence.state.inventory);
     auto old_payload = replace_first(payload, "nodes " + std::to_string(nodes().size()),
@@ -384,12 +461,16 @@ bool game_self_test()
     const auto first_node = old_payload.find("node bootstrap_wood ");
     CHECK(first_node != std::string::npos);
     if (first_node != std::string::npos)
+    {
         old_payload.erase(first_node, old_payload.find('\n', first_node) - first_node + 1);
+    }
     CHECK(migrated.restore_snapshot(envelope(old_payload, 0)) == LoadStatus::Migrated);
     CHECK(migrated.state.node_progress[0] == 90);
     CHECK(migrated.state.node_progress.back() == 37.5f);
-    CHECK(migrated.restore_snapshot(envelope(replace_first(payload, "landing_workshop -", "0 -1"), 0)) == LoadStatus::Migrated);
-    CHECK(migrated.restore_snapshot(envelope(replace_first(payload, "landing_workshop -", "0 -1"), 1)) == LoadStatus::Corrupt);
+    CHECK(migrated.restore_snapshot(envelope(replace_first(payload, "landing_workshop -", "0 -1"),
+                                             0)) == LoadStatus::Migrated);
+    CHECK(migrated.restore_snapshot(envelope(replace_first(payload, "landing_workshop -", "0 -1"),
+                                             1)) == LoadStatus::Corrupt);
     auto bad = persistence.state;
     bad.inventory[0] = 1000;
     CHECK(!persistence.valid_state(bad));
@@ -414,7 +495,8 @@ bool game_self_test()
     Game nonfinite;
     nonfinite.new_game();
     gizlet::Input invalid_axes;
-    invalid_axes.move_x = invalid_axes.move_y = invalid_axes.look_x = invalid_axes.look_y = std::numeric_limits<float>::quiet_NaN();
+    invalid_axes.move_x = invalid_axes.move_y = invalid_axes.look_x = invalid_axes.look_y =
+        std::numeric_limits<float>::quiet_NaN();
     nonfinite.update(invalid_axes, 0.05f);
     CHECK(nonfinite.valid_state(nonfinite.state));
     at_place(nonfinite, 1);
@@ -425,7 +507,11 @@ bool game_self_test()
     Game ending_game;
     ending_game.new_game();
     ending_game.state.inventory.fill(100);
-    for (int i = 2; i <= 5; ++i) { at_place(ending_game, i); CHECK(ending_game.perform({CommandType::Repair, i})); }
+    for (int i = 2; i <= 5; ++i)
+    {
+        at_place(ending_game, i);
+        CHECK(ending_game.perform({CommandType::Repair, i}));
+    }
     ending_game.panel = Panel::Ending;
     ending_game.update(press(gizlet::Button::A), 0.01f);
     CHECK(ending_game.page == 1 && !ending_game.state.ending_seen);
@@ -446,12 +532,16 @@ bool game_self_test()
         ending_game.chinese = true;
     }
 #undef CHECK
-    std::printf("能源岛自测：%d项检查，%d失败；六种主线顺序、事务、供能、输入、恢复与快照。\n", checks, failed);
+    std::printf("能源岛自测：%d项检查，%d失败；六种主线顺序、事务、供能、输入、恢复与快照。\n",
+                checks, failed);
     return failed == 0;
 }
 
 } // namespace energy_island
 
 #ifdef ENERGY_ISLAND_SELF_TEST_MAIN
-int main() { return energy_island::game_self_test() ? 0 : 1; }
+int main()
+{
+    return energy_island::game_self_test() ? 0 : 1;
+}
 #endif

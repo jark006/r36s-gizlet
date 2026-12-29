@@ -8,34 +8,66 @@
 #include <string_view>
 #include <vector>
 
-namespace energy_island {
+namespace energy_island
+{
 
-enum class Item : int { Wood, Stone, Crystal, Brace, Wire, Count };
-enum class Place : int { Landing, Meadow, Sun, Wind, Tide, Core, Count };
-enum class Boost : int { Workshop, Garden, Wind, Tide, Count };
+enum class Item : int
+{
+    Wood,
+    Stone,
+    Crystal,
+    Brace,
+    Wire,
+    Count
+};
+enum class Place : int
+{
+    Landing,
+    Meadow,
+    Sun,
+    Wind,
+    Tide,
+    Core,
+    Count
+};
+enum class Boost : int
+{
+    Workshop,
+    Garden,
+    Wind,
+    Tide,
+    Count
+};
 constexpr int kItemCount = 5;
 constexpr int kPlaceCount = 6;
 constexpr int kBoostCount = 4;
 using Inventory = std::array<int, kItemCount>;
 
-struct PlaceDef {
+struct PlaceDef
+{
     std::string_view id, zh, en;
     gizlet::Vec3 position;
     Inventory cost;
 };
-struct NodeDef {
+struct NodeDef
+{
     std::string id;
     Item item;
     gizlet::Vec3 position;
     bool bootstrap{};
     Place region{Place::Meadow};
 };
-struct RecordDef {
+struct RecordDef
+{
     std::string_view id, zh, en, text_zh, text_en;
     gizlet::Vec3 position;
     Place region;
 };
-struct HazardDef { gizlet::Vec3 position; float radius; };
+struct HazardDef
+{
+    gizlet::Vec3 position;
+    float radius;
+};
 
 const std::array<PlaceDef, kPlaceCount> &places();
 const std::vector<NodeDef> &nodes();
