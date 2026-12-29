@@ -52,7 +52,10 @@ int main(int argc, char **argv)
                            "companion-new", "companion-restored", "companion-priority",
                            "companion-page-new", "companion-page-restored", "companion-page-scroll",
                            "repair-pending", "repair-world", "repair-paused", "repair-camp",
-                           "interaction-facility", "companion-hints-off", "interaction-record"};
+                           "interaction-facility", "companion-hints-off", "interaction-record",
+                           "repair-view-0", "repair-view-90", "repair-view-180", "repair-view-270",
+                           "repair-view-late-0", "repair-view-late-90",
+                           "repair-view-late-180", "repair-view-late-270"};
     const bool p07_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_P07_ONLY");
     const bool scene_only = gizlet::env_flag("ENERGY_ISLAND_CAPTURE_SCENE_ONLY");
     const int first_case = p07_only ? 32 : scene_only ? 24 : 0;
@@ -271,6 +274,25 @@ int main(int argc, char **argv)
                     game.state.player = records()[0].position;
                     game.state.player.y = game.ground_height(game.state.player.x, game.state.player.z);
                     game.target = {TargetKind::Record, 0};
+                }
+                else if (index >= 48 && index < 56)
+                {
+                    if (!repair_through(2))
+                    {
+                        return 1;
+                    }
+                    game.state.player = game.safe_position(2);
+                    game.state.camera_yaw = static_cast<float>((index - 48) % 4) * 1.57079632679f;
+                    game.state.camera_pitch = 0.38f;
+                    game.state.camera_distance = 7;
+                    game.state.hints = false;
+                    game.repair_place = 2;
+                    game.repair_flash = index < 52 ? 0.9f : 0.5f;
+                    game.notice.clear();
+                    game.notice_time = 0;
+                    game.companion_notice.clear();
+                    game.companion_notice_time = 0;
+                    game.panel = Panel::None;
                 }
                 if (index == 34 || index == 37)
                 {

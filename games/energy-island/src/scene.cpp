@@ -957,6 +957,9 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         Vec3 center = places()[game.repair_place].position;
         center.y = game.ground_height(center.x, center.z) + 1.8f;
+        const Vec3 view = gizlet::normalized(eye - shoulder);
+        const Vec3 right{std::cos(yaw), 0, -std::sin(yaw)};
+        const Vec3 up = gizlet::normalized(gizlet::cross(view, right));
         Vertices sparkles;
         sparkles.reserve(24 * 3);
         for (int i = 0; i < 24; ++i)
@@ -966,8 +969,8 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
             const auto p =
                 center +
                 Vec3{std::sin(angle) * radius, 0.4f + game.repair_flash, std::cos(angle) * radius};
-            triangle(sparkles, p + Vec3{0, 0.12f, 0}, p + Vec3{-0.07f, -0.05f, 0},
-                     p + Vec3{0.07f, -0.05f, 0}, kGold);
+            triangle(sparkles, p + up * 0.12f, p - right * 0.07f - up * 0.05f,
+                     p + right * 0.07f - up * 0.05f, kGold);
         }
         renderer_.set_blend(gizlet::Blend::Additive);
         renderer_.draw_triangles(sparkles, gizlet::Mat4::identity(), WHITE, false);
