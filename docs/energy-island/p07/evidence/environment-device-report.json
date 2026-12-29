@@ -4088,8 +4088,9 @@
     },
     {
       "path": "environment-device-cleanup.py",
-      "sha256": "77e69c7ff55f5e53b7558a3718cab4ac4ef1dc50b924b16ab41a4bfe57fcfadb",
-      "bytes": 2949
+      "sha256": "1acf94a4170c27d2c9fa8f8a7fb562c33abd1b145549ef2ac5ae7dbedb55f20d",
+      "bytes": 2945,
+      "scope": "执行工具的归档副本，仅去掉空白行尾空格，逻辑不变"
     },
     {
       "path": "environment-device-seed-coast.save",

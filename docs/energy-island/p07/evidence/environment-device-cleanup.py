@@ -18,7 +18,7 @@ try:
     cases=['replay','garden','garden-continue','core','combined','coast','wind','home','home-back','combined-view']
     paths=[f'/tmp/energy-island-environment-{case}{ext}' for case in cases for ext in ['.log','.save','.png']]
     paths += ['/tmp/energy-island-environment-bundle.gzl','/tmp/energy-island-environment-bundle.part','/tmp/energy-island-environment-case','/tmp/energy-island-environment-awake','/tmp/energy-island-environment-input-probe']
-    
+
     for path in paths:
         r.sh('if test -e '+path+'; then unlink '+path+'; fi')
     # 已安装合集的payload与冻结原包逐字节一致；正式包经SSH已独立传输并校验。
