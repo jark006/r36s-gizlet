@@ -1,0 +1,10 @@
+{
+  "local_command": "device-camera.py upload",
+  "tool_exit_code": 143,
+  "upload_receipt_missing": true,
+  "source_sha256": "d6a7694368cdd5822eedb6687077b48fcd29e3963d8cb7afcdce6cf6cfa1b756",
+  "remote_sha256_before_install": "b1bce98f45e7982f6c27da26e20f242c9b8f0d71e695220952854f4435655729",
+  "install_preflight_rejected": true,
+  "installed": false,
+  "scope": "首次上传进程143终止，未收传输回执；随后安装前SHA不符阻止安装，不计入成功运行"
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "实际Scene及规则源码，CPU mock上传/绘制；不代表GPU、设备性能、FN生命周期或实体体验",
+  "environment": {
+    "water_triangles": 24,
+    "core_triangles": 60,
+    "combined_triangles": 84,
+    "max_activity_submissions": 1,
+    "distance_boundary_checks": 6,
+    "water_export_and_restore": true,
+    "core_ending_and_restore": true,
+    "paused_clock_unchanged": true,
+    "draw_snapshot_unchanged": true,
+    "beacon_triangles": 12,
+    "beacon_height_m": 5.99,
+    "channel_bed_grounded": true,
+    "model_water_repair_export_restore": true,
+    "model_water_triangles": 28,
+    "arrow_triangles": 20,
+    "arrow_direction": [
+      0.633237779,
+      0,
+      0.773957312
+    ],
+    "arrow_direction_error": 0,
+    "arrow_two_sided": true,
+    "chime_repair_clock": true,
+    "rope_triangles": 144,
+    "rope_bootstrap_min_clearance_m": 1.05830181
+  },
+  "input_sha256": {
+    "src/scene.cpp": "86b5cfc2830c1f553a91e8ddb88d3ec9fd1fce793b2ec4f88720f14c07f2011f",
+    "src/scene.hpp": "32fab2fcabd661ba64eb191c567b46cd427b29501bc4dbdfcebbef05342e3319",
+    "src/game.cpp": "2ba122e94a23d947a7a4f86ae0665a1e1520653882df7fd541e51386858ed3d7",
+    "src/game.hpp": "fbeeb3fc8c94d89f62ff32be97b66a0a8b9f22537a2aeed6b9af557adef9fac2",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "scripts/test_environment.py": "b22816c481b5a4ff097b6707dcdbec6d750e21624299a342b546282dc8fcf552",
+    "scripts/test_models.py": "e3e148a0931e5b9b03870b492f0691083f57d7e60a5f9158360ece3e5d91ed67"
+  }
+}

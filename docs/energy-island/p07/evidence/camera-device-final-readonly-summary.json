@@ -1,0 +1,6 @@
+{
+  "reachable": false,
+  "error": "RuntimeError('{\"utc\": \"2026-12-29T21:08:37Z\", \"transport\": \"ssh\", \"arguments\": [\"root@192.168.43.201\", \"gizlet target\\\\nsha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\"], \"exit_code\": 255, \"duration_seconds\": 3.059321128006559, \"stdout\": \"\", \"stderr\": \"ssh: connect to host 192.168.43.201 port 22: No route to host\\\\r\\\\n\"}')",
+  "timeout_limit_seconds": 8,
+  "scope": "只读目标/原档入口失败；未清档、重装或启动应用"
+}

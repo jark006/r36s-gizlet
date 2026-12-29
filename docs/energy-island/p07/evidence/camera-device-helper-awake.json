@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T20:49:58Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "chmod 755 /tmp/energy-island-camera-awake\nnohup sh -c '/tmp/energy-island-camera-awake 1800; printf \"%s\\n\" \"$?\" > /tmp/energy-island-camera-awake.status' > /tmp/energy-island-camera-awake.log 2>&1 < /dev/null &\necho $!"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.8974964259978151,
+  "stdout": "590958\n",
+  "stderr": ""
+}

@@ -1,0 +1,78 @@
+{
+  "status": "pending",
+  "source_commit": "8e3c77b",
+  "source_sha256": "801da5049d9e4b8978ab898c148e8826aac8ea260931a78832a5002d877bd599",
+  "elf_sha256": "5d42b6bdf6e16af2008ec30f17716050e0adc4e4c06b04b139e280d8b7d4fc2d",
+  "bundle_sha256": "d6a7694368cdd5822eedb6687077b48fcd29e3963d8cb7afcdce6cf6cfa1b756",
+  "successful_cases": 0,
+  "completed_runtime_attempts": 1,
+  "first_metrics": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 50,
+    "frames": 8425,
+    "startup_ms": 1906.593,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.6,
+    "max_ms": 240.367,
+    "max_rss_kib": 165048,
+    "peak_draw_calls": 124,
+    "triangles": 20208,
+    "peak_submitted_triangles": 95472,
+    "model_distance": 34,
+    "resource_distance": 28,
+    "world_digest": "0b133608d6cc3ac7",
+    "audio_ok": true,
+    "generation": 78,
+    "replay_complete": true,
+    "screenshot_ok": true
+  },
+  "first_camera_totals": {
+    "event": "camera_totals",
+    "queries": 26985,
+    "frame_queries_peak": 18,
+    "nodes_peak": 1770,
+    "triangles_peak": 959,
+    "query_us_peak": 3558.975,
+    "eye": [
+      -0.008192,
+      11.863268,
+      -41.399097
+    ],
+    "target": [
+      -0.008192,
+      11.864267,
+      -41.399117
+    ],
+    "framed": true,
+    "blocked": true
+  },
+  "first_feedback_totals": {
+    "event": "feedback_totals",
+    "repair_started": 6,
+    "warning": 3,
+    "ambient": 18,
+    "ending": 0
+  },
+  "first_read_scope": "实际退出后读取；缺运行HWM/ELF采样，不移填旧数据",
+  "first_current_equals_final_sha": true,
+  "first_snapshot_bytes_collected": false,
+  "first_fnv_verified": false,
+  "first_launcher_exit0_collected": false,
+  "planned_cases_remaining": 22,
+  "formal_install_executed": false,
+  "final_original_saves_verified": false,
+  "cleanup_executed": false,
+  "helpers_last_seen": {
+    "input_pid": 590752,
+    "awake_pid": 590959,
+    "awake_limit_seconds": 1800,
+    "final_state_verified": false
+  },
+  "blocking": "最后SSH/RemoteOps入口不可达；临时ID/输入/awake与测试文件待恢复确认/清理",
+  "first_final_camera_scope": "blocked=true，eye-target约1mm的起点受阻回退；不表示全程镜头安全",
+  "initial_input_zero_verified": true,
+  "final_input_zero_verified": false,
+  "virtual_input_events_sent": false
+}

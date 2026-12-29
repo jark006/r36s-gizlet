@@ -1,0 +1,9 @@
+{
+  "command": "sha256sum /tmp/energy-island-camera-bundle.gzl",
+  "timeout_seconds": 30,
+  "known_uploaded_sha256": "d6a7694368cdd5822eedb6687077b48fcd29e3963d8cb7afcdce6cf6cfa1b756",
+  "installed": false,
+  "helpers_started": false,
+  "application_started": false,
+  "scope": "第二次上传有exit0回执及远端SHA匹配；随后只读安装预检超时，未执行gizlet install"
+}

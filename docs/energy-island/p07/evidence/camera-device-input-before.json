@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T20:49:42Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "/tmp/energy-island-camera-input --state /dev/input/event4"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.7913069060014095,
+  "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\n",
+  "stderr": ""
+}

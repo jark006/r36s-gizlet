@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T20:50:09Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-camera-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\ncat /sys/class/devfreq/ff400000.gpu/cur_freq\nhead -4 /proc/meminfo\ntail -4 /tmp/energy-island-camera-replay.log"
+  ],
+  "exit_code": 1,
+  "duration_seconds": 1.1212619099969743,
+  "stdout": "2026-12-29T20:50:13Z\n200000000\nMemTotal:         975636 kB\nMemFree:          470040 kB\nMemAvailable:     787276 kB\nBuffers:           26860 kB\n",
+  "stderr": "tail: cannot open '/tmp/energy-island-camera-replay.log' for reading: No such file or directory\n"
+}

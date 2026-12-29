@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T20:58:43Z",
+  "transport": "scp",
+  "arguments": [
+    "root@192.168.43.201:/tmp/energy-island-camera-replay.log",
+    "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/camera-device-replay-first.log"
+  ],
+  "exit_code": 255,
+  "duration_seconds": 18.84822477599664,
+  "stdout": "",
+  "stderr": "scp: Connection closed\r\n"
+}

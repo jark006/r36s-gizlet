@@ -1,0 +1,30 @@
+{
+  "checks": 2934,
+  "analytical_cases": 31,
+  "reference_cases": 240,
+  "scene_cases": 161,
+  "continuous_cases": 331,
+  "composition_cases": 110,
+  "blocked_origins": 0,
+  "maximum_outward_step_m": 0.0132080317,
+  "failures": 0,
+  "maximum_queries": 18,
+  "maximum_nodes": 1170,
+  "maximum_triangles": 547,
+  "cpu_mock_only": true,
+  "sources": {
+    "src/camera_geometry.hpp": "fbb4aa9e907a22b5b75871ea87d1e59de83f73dffb7ae3a50e0b857c192e58c7",
+    "src/scene.hpp": "32fab2fcabd661ba64eb191c567b46cd427b29501bc4dbdfcebbef05342e3319",
+    "src/scene.cpp": "86b5cfc2830c1f553a91e8ddb88d3ec9fd1fce793b2ec4f88720f14c07f2011f",
+    "src/scene_hud.hpp": "48658913e51c33fa2a6ead36f6c50fde043e24e2940bc054427e962b9a3957d0",
+    "src/scene_pose.hpp": "c74cd027a5b98eb1d338fa375e41accc8ffe8c903f90bf83bfede0e1d8b82853",
+    "src/bob_model.cpp": "3f91059cee619aeee6a11b0f12ae1956b821b6f167cfc0d62f3806ba19d6b415",
+    "src/bob_model.hpp": "46c5b802f835ffc11a30b3262b9fd100e9883f04985029fcd4b261d7ee09fdff",
+    "src/game.cpp": "2ba122e94a23d947a7a4f86ae0665a1e1520653882df7fd541e51386858ed3d7",
+    "src/game.hpp": "fbeeb3fc8c94d89f62ff32be97b66a0a8b9f22537a2aeed6b9af557adef9fac2",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "scripts/test_camera.py": "1911f69856cca0de7bb0d6f459c0c35affbcd08eec162a11f831d1251229e2f2"
+  },
+  "scope": "真实C++源码、独立静态点距时间参考；CPU mock，不代表GPU或真机"
+}

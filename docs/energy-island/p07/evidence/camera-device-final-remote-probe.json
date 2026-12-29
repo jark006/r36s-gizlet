@@ -1,0 +1,13 @@
+{
+  "address": "192.168.43.201:8022",
+  "reachable": false,
+  "timeout_limit_ms": 3000,
+  "scope": "最后一轮RemoteOps只读探测；请求未发送，未清理或部署",
+  "error": {
+    "kind": "connection_unavailable",
+    "message": "could not establish remote connection; request was not sent: I/O error: connection timed out",
+    "outcome": "not_sent",
+    "request_started": false
+  },
+  "latency_ms": 3000
+}

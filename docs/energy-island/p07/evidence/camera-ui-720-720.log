@@ -1,0 +1,64 @@
+{"case":"zh-camera-core-default","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":32.436}
+UI zh-camera-core-default 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"zh-camera-core-interaction","eye":[0.000000,15.153599,-31.252018],"target":[0.000000,13.015314,-39.610001],"framed":true,"blocked":false,"queries":18,"nodes":1062,"triangles":0,"query_us":27.860}
+UI zh-camera-core-interaction 720x720 captured calls=82 submitted=77512 static=20136
+{"case":"zh-camera-core-side","eye":[2.229059,14.454767,-30.393465],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":33.512}
+UI zh-camera-core-side 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"zh-camera-core-continue","eye":[-12.000000,5.996690,44.500652],"target":[-12.000000,3.400247,38.000000],"framed":false,"blocked":false,"queries":3,"nodes":87,"triangles":21,"query_us":15.740}
+UI zh-camera-core-continue 720x720 captured calls=69 submitted=63396 static=20136
+{"case":"zh-camera-core-notice","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":27.463}
+UI zh-camera-core-notice 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"zh-camera-core-companion","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":33.653}
+UI zh-camera-core-companion 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"zh-camera-workshop-crossing","eye":[-10.670429,3.563936,35.620876],"target":[-11.000000,3.400247,36.000000],"framed":false,"blocked":false,"queries":3,"nodes":505,"triangles":364,"query_us":97.362}
+UI zh-camera-workshop-crossing 720x720 captured calls=69 submitted=63564 static=18852
+{"case":"zh-camera-workshop-near","eye":[-8.700000,3.976752,32.788998],"target":[-8.700000,3.198298,30.400000],"framed":false,"blocked":false,"queries":3,"nodes":511,"triangles":388,"query_us":84.748}
+UI zh-camera-workshop-near 720x720 captured calls=79 submitted=69656 static=18852
+{"case":"zh-camera-shelter-0","eye":[-7.100000,3.851701,40.682480],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":123,"triangles":135,"query_us":26.961}
+UI zh-camera-shelter-0 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"zh-camera-shelter-90","eye":[-6.056433,3.796218,39.500000],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":135,"triangles":132,"query_us":27.180}
+UI zh-camera-shelter-90 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"zh-camera-shelter-180","eye":[-7.100000,3.851701,38.317520],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":117,"triangles":114,"query_us":26.540}
+UI zh-camera-shelter-180 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"zh-camera-shelter-270","eye":[-8.143566,3.796218,39.500000],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":141,"triangles":135,"query_us":33.121}
+UI zh-camera-shelter-270 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"zh-camera-core-back","eye":[0.000000,13.666019,-41.366432],"target":[0.000000,11.815314,-46.000000],"framed":false,"blocked":false,"queries":3,"nodes":761,"triangles":367,"query_us":115.796}
+UI zh-camera-core-back 720x720 captured calls=77 submitted=75144 static=20136
+{"case":"zh-camera-shelter-high","eye":[-7.100000,3.829287,39.814964],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":123,"triangles":135,"query_us":27.302}
+UI zh-camera-shelter-high 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"zh-camera-core-raw","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":946,"triangles":0,"query_us":32.741}
+UI zh-camera-core-raw 720x720 captured calls=70 submitted=63424 static=18804
+{"case":"zh-camera-workshop-open","eye":[-12.000000,6.055594,47.500652],"target":[-12.000000,3.459151,41.000000],"framed":false,"blocked":false,"queries":3,"nodes":93,"triangles":36,"query_us":14.617}
+UI zh-camera-workshop-open 720x720 captured calls=62 submitted=57012 static=18852
+{"case":"en-camera-core-default","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":32.892}
+UI en-camera-core-default 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"en-camera-core-interaction","eye":[0.000000,15.153599,-31.252018],"target":[0.000000,13.015314,-39.610001],"framed":true,"blocked":false,"queries":18,"nodes":1062,"triangles":0,"query_us":32.598}
+UI en-camera-core-interaction 720x720 captured calls=82 submitted=77512 static=20136
+{"case":"en-camera-core-side","eye":[2.229059,14.454767,-30.393465],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":34.315}
+UI en-camera-core-side 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"en-camera-core-continue","eye":[-12.000000,5.996690,44.500652],"target":[-12.000000,3.400247,38.000000],"framed":false,"blocked":false,"queries":3,"nodes":87,"triangles":21,"query_us":14.177}
+UI en-camera-core-continue 720x720 captured calls=69 submitted=63396 static=20136
+{"case":"en-camera-core-notice","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":32.571}
+UI en-camera-core-notice 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"en-camera-core-companion","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":1026,"triangles":0,"query_us":27.082}
+UI en-camera-core-companion 720x720 captured calls=83 submitted=77896 static=20136
+{"case":"en-camera-workshop-crossing","eye":[-10.670429,3.563936,35.620876],"target":[-11.000000,3.400247,36.000000],"framed":false,"blocked":false,"queries":3,"nodes":505,"triangles":364,"query_us":105.096}
+UI en-camera-workshop-crossing 720x720 captured calls=69 submitted=63564 static=18852
+{"case":"en-camera-workshop-near","eye":[-8.700000,3.976752,32.788998],"target":[-8.700000,3.198298,30.400000],"framed":false,"blocked":false,"queries":3,"nodes":511,"triangles":388,"query_us":96.631}
+UI en-camera-workshop-near 720x720 captured calls=79 submitted=69656 static=18852
+{"case":"en-camera-shelter-0","eye":[-7.100000,3.851701,40.682480],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":123,"triangles":135,"query_us":33.312}
+UI en-camera-shelter-0 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"en-camera-shelter-90","eye":[-6.056433,3.796218,39.500000],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":135,"triangles":132,"query_us":35.096}
+UI en-camera-shelter-90 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"en-camera-shelter-180","eye":[-7.100000,3.851701,38.317520],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":117,"triangles":114,"query_us":25.778}
+UI en-camera-shelter-180 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"en-camera-shelter-270","eye":[-8.143566,3.796218,39.500000],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":141,"triangles":135,"query_us":33.021}
+UI en-camera-shelter-270 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"en-camera-core-back","eye":[0.000000,13.666019,-41.366432],"target":[0.000000,11.815314,-46.000000],"framed":false,"blocked":false,"queries":3,"nodes":761,"triangles":367,"query_us":117.078}
+UI en-camera-core-back 720x720 captured calls=77 submitted=75144 static=20136
+{"case":"en-camera-shelter-high","eye":[-7.100000,3.829287,39.814964],"target":[-7.100000,3.379404,39.500000],"framed":false,"blocked":false,"queries":3,"nodes":123,"triangles":135,"query_us":33.192}
+UI en-camera-shelter-high 720x720 captured calls=67 submitted=62544 static=18852
+{"case":"en-camera-core-raw","eye":[0.000000,14.454767,-29.999348],"target":[0.000000,13.058324,-36.500000],"framed":true,"blocked":false,"queries":18,"nodes":946,"triangles":0,"query_us":30.978}
+UI en-camera-core-raw 720x720 captured calls=70 submitted=63424 static=18804
+{"case":"en-camera-workshop-open","eye":[-12.000000,6.055594,47.500652],"target":[-12.000000,3.459151,41.000000],"framed":false,"blocked":false,"queries":3,"nodes":93,"triangles":36,"query_us":18.905}
+UI en-camera-workshop-open 720x720 captured calls=62 submitted=57012 static=18852

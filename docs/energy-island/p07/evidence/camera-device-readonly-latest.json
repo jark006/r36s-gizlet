@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-29T21:07:22Z",
+  "results": [
+    {
+      "port": 22,
+      "tcp_connected": false,
+      "error": "timed out",
+      "seconds": 2.003349659004016
+    },
+    {
+      "port": 8022,
+      "tcp_connected": false,
+      "error": "[Errno 113] No route to host",
+      "seconds": 1.0651975449873134
+    }
+  ],
+  "scope": "只读TCP探测，不代表应用层或清理通过"
+}

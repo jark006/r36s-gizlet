@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-29T20:47:15Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /tmp/energy-island-camera-bundle.gzl"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 7.310190121992491,
+  "stdout": "d6a7694368cdd5822eedb6687077b48fcd29e3963d8cb7afcdce6cf6cfa1b756  /tmp/energy-island-camera-bundle.gzl\n",
+  "stderr": ""
+}
