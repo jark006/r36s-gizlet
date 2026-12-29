@@ -1,0 +1,51 @@
+{
+  "elf_sha256": "6d0a61b53f1916f43ebed6be816a685ac1a9c35bf7b665123e2d90a7a2259af8",
+  "changed_variable": "ENERGY_ISLAND_TEST_SAVE=0 / 1",
+  "debug_state": "play",
+  "audio": 1,
+  "frames_limit": 1800,
+  "same_input_sequence": true,
+  "metrics": {
+    "disabled": {
+      "version": "0.1.0",
+      "frames": 357,
+      "startup_ms": 1584.017,
+      "p50_ms": 16.7,
+      "p95_ms": 16.9,
+      "p99_ms": 21.6,
+      "max_ms": 332.202,
+      "max_rss_kib": 153832,
+      "peak_draw_calls": 107,
+      "triangles": 18540,
+      "world_digest": "93e1211051362221",
+      "audio_ok": true,
+      "generation": 0,
+      "replay_complete": false,
+      "screenshot_ok": true
+    },
+    "enabled": {
+      "version": "0.1.0",
+      "frames": 340,
+      "startup_ms": 1601.472,
+      "p50_ms": 16.7,
+      "p95_ms": 16.9,
+      "p99_ms": 42.2,
+      "max_ms": 393.481,
+      "max_rss_kib": 153960,
+      "peak_draw_calls": 107,
+      "triangles": 18540,
+      "world_digest": "93e1211051362221",
+      "audio_ok": true,
+      "generation": 0,
+      "replay_complete": false,
+      "screenshot_ok": true
+    }
+  },
+  "inputs_note": "相同真实LF事件串：等待4s，短Down，FN1.5s与Up/B导航恢复，START暂停，Down/A保存，START+SELECT退出；未筛除帧。",
+  "raw_sha256": {
+    "fsync-enabled.log": "00c0a19a598a4b51405f77151ab6fc1954e8f0578de0a19df1f4bc0a7808c86a",
+    "fsync-disabled.log": "20be8e35533e5dead2ff75a77ca51c1cc8528f3735d9412d1068dd6eeeebb123",
+    "fsync-enabled.save": "9648cf37ee23f948f3eab852ebb2635bf3ceddbb4f241186000df80513ecf5f9",
+    "fsync-disabled.save": "18c09c66b5753ed6bd6389b0c5e06922f81777b57c165bea899e32c587eda5db"
+  }
+}
