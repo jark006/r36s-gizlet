@@ -1,0 +1,33 @@
+能源岛自测：1293项检查，0失败；六种主线顺序、事务、供能、输入、恢复与快照。
+/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/models-fiffeld7/scene-probe.cpp: In function ‘int main()’:
+/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/models-fiffeld7/scene-probe.cpp:113:68: error: no matching function for call to ‘energy_island::Scene::draw_decor(energy_island::Game&)’
+  113 |     draws.clear(); scene.submitted_triangles_ = 0; scene.draw_decor(game);
+      |                                                    ~~~~~~~~~~~~~~~~^~~~~~
+/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/models-fiffeld7/scene-probe.cpp:113:68: note: there is 1 candidate
+In file included from /home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/models-fiffeld7/scene-probe.cpp:14:
+/home/jark006/r36s-gizlet/games/energy-island/src/scene.hpp:46:10: note: candidate 1: ‘void energy_island::Scene::draw_decor(const energy_island::Game&, gizlet::Vec3, gizlet::Vec3)’
+   46 |     void draw_decor(const Game &game, gizlet::Vec3 eye, gizlet::Vec3 shoulder);
+      |          ^~~~~~~~~~
+/home/jark006/r36s-gizlet/games/energy-island/src/scene.hpp:46:10: note: candidate expects 3 arguments, 1 provided
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_models.py", line 556, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_models.py", line 537, in main
+    scene = build_probe(work, sdk, 'scene-probe', SCENE_SOURCE, [ROOT / 'src/scene.cpp',
+                        ROOT / 'src/bob_model.cpp', ROOT / 'src/game.cpp', ROOT / 'src/content.cpp',
+                        sdk / 'src/math3d.cpp'])
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_models.py", line 369, in build_probe
+    subprocess.run(compiler + [
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+        '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        str(path), *map(str, implementation), '-o', str(binary),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ], check=True)
+    ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['g++', '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections', '-I', '/home/jark006/r36s-gizlet/games/energy-island/src', '-I', '/home/jark006/r36s-gizlet/sdk/include', '-isystem', '/home/jark006/r36s-gizlet/sdk/third_party/raylib', '/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/models-fiffeld7/scene-probe.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/scene.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/bob_model.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/game.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp', '/home/jark006/r36s-gizlet/sdk/src/math3d.cpp', '-o', '/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/models-fiffeld7/scene-probe']' returned non-zero exit status 1.

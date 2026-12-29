@@ -1,0 +1,10 @@
+installed io.github.jark006.energy-island-validation 0.1.0 (Energy Island Validation) in /media/tf1/apps/io.github.jark006.energy-island-validation
+
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/run_input.py", line 48, in <module>
+    r.sh('test -f /tmp/energy-island-input.ready')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/remote_driver.py", line 45, in sh
+    if result.get('exit_code') != 0 or result.get('timed_out'): raise RuntimeError(result)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: {'duration_ms': 16, 'exit_code': 1, 'shell': {'name': 'sh', 'program': '/bin/sh'}, 'stderr': '', 'stderr_truncated': False, 'stdout': '', 'stdout_truncated': False, 'timed_out': False}

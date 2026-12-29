@@ -26,7 +26,7 @@
 | [sdk/](sdk/README.md) | C++23 + raylib 6 + 官方 device-input 的 Gizlet 共享基础组件：输入、2D/3D、字体、菜单、音频、存档与主循环 |
 | [apps/sdk-demo](apps/sdk-demo/README.md) | 使用 SDK 的 3D 示例应用，同时作为新应用/游戏的项目起点模板 |
 | [apps/3d-bench](apps/3d-bench/README.md) | 掌机 3D 性能测试：合批几何极限、四档合批/逐物体对比、FPS 与帧耗时统计 |
-| [games/energy-island](games/energy-island/README.md) | 原创第三人称开放海岛游戏“能源岛：回澜”，Bob精细模型／短视距与反向镜头已完成本机验收，P06新候选真机待测 |
+| [games/energy-island](games/energy-island/README.md) | 原创第三人称开放海岛游戏“能源岛：回澜”，Bob模型／短视距／遮挡修复已通过同源真机验证，G06技术门槛通过，P07切片就绪 |
 | [games/scrap-storm](games/scrap-storm/README.md) | Gizlet 游戏 `io.github.jark006.scrap-storm`：废铁磁暴（由旧 `r36s-workspace` 移植） |
 
 ## 快速开始

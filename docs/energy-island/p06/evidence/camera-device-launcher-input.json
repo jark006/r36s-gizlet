@@ -1,0 +1,15 @@
+{
+  "duration_ms": 29,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "Gizlet launcher: starting io.github.jark006.energy-island-validation\r\nGizlet launcher: io.github.jark006.energy-island-validation finished with status 0\r\n",
+  "stdout_truncated": false,
+  "timed_out": false,
+  "source": "/run/gizlet-session.log",
+  "selection": "Latest three sequential sessions; pair 2"
+}

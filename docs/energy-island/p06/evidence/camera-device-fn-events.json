@@ -1,0 +1,12 @@
+[
+  {
+    "event": "focus",
+    "active": false,
+    "game_seconds": 14.203
+  },
+  {
+    "event": "focus",
+    "active": true,
+    "game_seconds": 14.236
+  }
+]

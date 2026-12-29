@@ -1,0 +1,32 @@
+{
+  "source": "games/energy-island/build/device-camera/frozen.gzl",
+  "source_sha256": "69d30d5a4e4c851d87b662f7c3923bb667bb70f5cd1041c1ec4fbd2e1341c51b",
+  "elf_sha256": "860f9a9a5f8fac7c88d3b7ecbde5e14f53ce46784a9f2d919eb0c10da0ca0847",
+  "same_elf_in_source_and_wrappers": true,
+  "wrappers": [
+    {
+      "kind": "replay",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/replay.gzl",
+      "sha256": "9bbdd4229fb3883bdacec416f341561e950358ffb0a06eb08d2700b3df134524",
+      "elf_sha256": "860f9a9a5f8fac7c88d3b7ecbde5e14f53ce46784a9f2d919eb0c10da0ca0847",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=20000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=1\nexport GIZLET_SDK_FIXED_DELTA_MS=50\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nunset GIZLET_SDK_SCREENSHOT\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    },
+    {
+      "kind": "input",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/input.gzl",
+      "sha256": "3c61ddc761c9c05cf6bab7bea9eb5cdf9a274b80c99dd70be572af7b3c4251b1",
+      "elf_sha256": "860f9a9a5f8fac7c88d3b7ecbde5e14f53ce46784a9f2d919eb0c10da0ca0847",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nexport GIZLET_SDK_SCREENSHOT=/tmp/energy-island-validation.png\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    },
+    {
+      "kind": "sigterm",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/sigterm.gzl",
+      "sha256": "3c61ddc761c9c05cf6bab7bea9eb5cdf9a274b80c99dd70be572af7b3c4251b1",
+      "elf_sha256": "860f9a9a5f8fac7c88d3b7ecbde5e14f53ce46784a9f2d919eb0c10da0ca0847",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nexport GIZLET_SDK_SCREENSHOT=/tmp/energy-island-validation.png\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "duration_ms": 1137,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "    PID    PPID   UID   GID S COMMAND\n 451303     498     0     0 S /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/launcher/bin/cli run io.github.jark006.energy-island-validation\n 451309  451303 20019 20019 S /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-451303/bin/energy-island\nVmHWM:\t  156828 kB\nVmRSS:\t  156828 kB\nThreads:\t6\nGIZLET_RUNTIME_1=/var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root\nGIZLET_APP_DIR=/run/gizlet/mnt/native-io.github.jark006.energy-island-validation-451303\nGIZLET_SAVE_DIR=/run/gizlet/profile/apps/io.github.jark006.energy-island-validation\nGIZLET_FONT_DIR=/var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/share/fonts\n860f9a9a5f8fac7c88d3b7ecbde5e14f53ce46784a9f2d919eb0c10da0ca0847  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-451303/bin/energy-island\n/media/tf1/apps/io.github.jark006.energy-island-validation/payload.sqfs on /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-451303 type squashfs (ro,nosuid,nodev,relatime,errors=continue)\nSIGTERM process_and_supervisor_exit_ms=852\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":6,\"startup_ms\":1711.029,\"p50_ms\":33.400,\"p95_ms\":241.800,\"p99_ms\":241.800,\"max_ms\":241.724,\"max_rss_kib\":157732,\"peak_draw_calls\":66,\"triangles\":18540,\"peak_submitted_triangles\":59268,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"f4e2849e5fb22129\",\"audio_ok\":true,\"generation\":0,\"replay_complete\":false,\"screenshot_ok\":true}\nf9e484977efd153eb49a48b219ad42780b3a6e83bfbc3e79c06005ebaca46352  /tmp/energy-island-validation.save\nf9e484977efd153eb49a48b219ad42780b3a6e83bfbc3e79c06005ebaca46352  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}

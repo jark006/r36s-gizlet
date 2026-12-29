@@ -1,0 +1,22 @@
+[
+  {
+    "package": "io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl",
+    "package_sha256": "69d30d5a4e4c851d87b662f7c3923bb667bb70f5cd1041c1ec4fbd2e1341c51b",
+    "target": "aarch64-unknown-linux-gnu",
+    "tier": "lite",
+    "entry": "bin/energy-island",
+    "payload": "bin/energy-island",
+    "payload_sha256": "860f9a9a5f8fac7c88d3b7ecbde5e14f53ce46784a9f2d919eb0c10da0ca0847",
+    "payload_equals_local_artifact": true
+  },
+  {
+    "package": "io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl",
+    "package_sha256": "3ce912464a5190e239be2ff1f47d0386a2a66984d9a0945e37064ef4d3ca9f4f",
+    "target": "wasm32-unknown-emscripten",
+    "tier": "full",
+    "entry": "index.html",
+    "payload": "game.wasm",
+    "payload_sha256": "81b0c5467e75b36be74fa4f1e23b1d719249041fa3e5512a27b50ec9ef9c4f10",
+    "payload_equals_local_artifact": true
+  }
+]

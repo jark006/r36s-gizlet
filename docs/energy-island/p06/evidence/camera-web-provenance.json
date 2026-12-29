@@ -1,0 +1,42 @@
+{
+  "skill_commit": "662b75076cebcbc89ce2a69692c6822e8fbb6a76",
+  "artifacts_and_scripts": {
+    "dist/web/game.wasm": {
+      "sha256": "81b0c5467e75b36be74fa4f1e23b1d719249041fa3e5512a27b50ec9ef9c4f10",
+      "bytes": 12276554
+    },
+    "dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl": {
+      "sha256": "69d30d5a4e4c851d87b662f7c3923bb667bb70f5cd1041c1ec4fbd2e1341c51b",
+      "bytes": 7026135
+    },
+    "dist/io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl": {
+      "sha256": "3ce912464a5190e239be2ff1f47d0386a2a66984d9a0945e37064ef4d3ca9f4f",
+      "bytes": 6803570
+    },
+    "scripts/test_web.py": {
+      "sha256": "c0bea7b2bb2cb4613133da16cff9caebcc6eafd4f1f0e82291217da00e2d6142",
+      "bytes": 16013
+    },
+    "scripts/test_controls.py": {
+      "sha256": "9a12dffd806f67945d06fe30d108892721c3b349fbf83b4cef1ab5f8d9cc5830",
+      "bytes": 8254
+    },
+    "scripts/test_hosted_audio.py": {
+      "sha256": "513ccc8b6998e6f53493ea0ac84126cd0a8dfe5071d80d0e73ce0d8d75b55852",
+      "bytes": 9675
+    },
+    "scripts/verify.py": {
+      "sha256": "1ddbd6b54e476cfa93a5a6e90a1117e5dc97e1d191f7cb4fb0da0f2650559ccb",
+      "bytes": 4434
+    }
+  },
+  "rebuilt": false,
+  "device_tested": false,
+  "wasm_sha256_after_all_tests": "81b0c5467e75b36be74fa4f1e23b1d719249041fa3e5512a27b50ec9ef9c4f10",
+  "same_wasm_before_and_after": true,
+  "functional_checks": 13,
+  "controls_cases": 3,
+  "audio_cases": 2,
+  "audio_output_redirect": "只在内存执行的原脚本中替换固定报告路径，测试逻辑与磁盘源码保持相同",
+  "status": "passed"
+}

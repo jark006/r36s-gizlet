@@ -1,0 +1,206 @@
+[
+  {
+    "kind": "before_cleanup",
+    "result": {
+      "duration_ms": 47,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "stop_input",
+    "result": {
+      "duration_ms": 16,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "stopped_input",
+    "result": {
+      "error": null,
+      "exit_code": 0,
+      "finished_at_ms": 1798555639065,
+      "job_id": 25,
+      "next_stderr_cursor": 0,
+      "next_stdout_cursor": 0,
+      "pid": 450037,
+      "started_at_ms": 1798555346849,
+      "state": "exited",
+      "stderr": "",
+      "stderr_complete": true,
+      "stderr_start_cursor": 0,
+      "stderr_truncated": false,
+      "stdout": "",
+      "stdout_complete": true,
+      "stdout_start_cursor": 0,
+      "stdout_truncated": false,
+      "timed_out": false,
+      "timeout_ms": 900000
+    }
+  },
+  {
+    "kind": "stop_awake",
+    "result": {
+      "duration_ms": 15,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "stopped_awake",
+    "result": {
+      "error": null,
+      "exit_code": 0,
+      "finished_at_ms": 1798555640084,
+      "job_id": 24,
+      "next_stderr_cursor": 0,
+      "next_stdout_cursor": 104,
+      "pid": 448273,
+      "started_at_ms": 1798554949256,
+      "state": "exited",
+      "stderr": "",
+      "stderr_complete": true,
+      "stderr_start_cursor": 0,
+      "stderr_truncated": false,
+      "stdout": "Temporary awake request sent; connection held until exit or timeout.\nTemporary awake connection closed.\n",
+      "stdout_complete": true,
+      "stdout_start_cursor": 0,
+      "stdout_truncated": false,
+      "timed_out": false,
+      "timeout_ms": 1210000
+    }
+  },
+  {
+    "kind": "input_state_after_stop",
+    "result": {
+      "duration_ms": 47,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\nI: Bus=0019 Vendor=0000 Product=0000 Version=0000\nN: Name=\"rk805 pwrkey\"\nP: Phys=rk805_pwrkey/input0\nS: Sysfs=/devices/platform/ff180000.i2c/i2c-0/0-0020/rk805-pwrkey.2.auto/input/input0\nU: Uniq=\nH: Handlers=kbd event0 \nB: PROP=0\nB: EV=3\nB: KEY=10000000000000 0\n\nI: Bus=0019 Vendor=0001 Product=0001 Version=0100\nN: Name=\"gpio-keys-vol\"\nP: Phys=adc-keys/input0\nS: Sysfs=/devices/platform/gpio-keys-vol/input/input1\nU: Uniq=\nH: Handlers=kbd event1 \nB: PROP=0\nB: EV=100003\nB: KEY=c000000000000 0\n\nI: Bus=0000 Vendor=0000 Product=0000 Version=0000\nN: Name=\"G80C Headphones\"\nP: Phys=ALSA\nS: Sysfs=/devices/platform/rk817-sound-simple/sound/card0/input2\nU: Uniq=\nH: Handlers=event2 \nB: PROP=0\nB: EV=21\nB: SW=4\n\nI: Bus=0019 Vendor=0001 Product=1188 Version=0188\nN: Name=\"r36s_Gamepad\"\nP: Phys=rocknix-singleadc-joypad/input0\nS: Sysfs=/devices/platform/joypad/input/input3\nU: Uniq=\nH: Handlers=event3 \nB: PROP=0\nB: EV=b\nB: KEY=f00000000 0 0 0 7fdb000000000000 0 0 0 0\nB: ABS=1b\n\nI: Bus=0003 Vendor=045e Product=028e Version=0110\nN: Name=\"Microsoft X-Box 360 pad\"\nP: Phys=gizlet-vpad/slot0\nS: Sysfs=/devices/virtual/input/input4\nU: Uniq=\nH: Handlers=event4 \nB: PROP=0\nB: EV=20000b\nB: KEY=7cdb000000000000 0 0 0 0\nB: ABS=3003f\nB: FF=10000 0\n\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "uninstall_validation",
+    "result": {
+      "duration_ms": 305,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "removed io.github.jark006.energy-island-validation; each profile keeps its files\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "upload_original",
+    "result": {
+      "bytes_transferred": 7026135,
+      "destination": "/tmp/energy-island-camera-original.gzl",
+      "mode": 420,
+      "resumed_from": 0,
+      "sha256": "69d30d5a4e4c851d87b662f7c3923bb667bb70f5cd1041c1ec4fbd2e1341c51b",
+      "size": 7026135,
+      "source": "/home/jark006/r36s-gizlet/games/energy-island/build/device-camera/frozen.gzl"
+    }
+  },
+  {
+    "kind": "install_original",
+    "result": {
+      "duration_ms": 6804,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "installed io.github.jark006.energy-island 0.1.0 (Energy Island: Returning Tides) in /media/tf1/apps/io.github.jark006.energy-island\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "installed_identity",
+    "result": {
+      "duration_ms": 75,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "69d30d5a4e4c851d87b662f7c3923bb667bb70f5cd1041c1ec4fbd2e1341c51b  /tmp/energy-island-camera-original.gzl\n{\n  \"schema\": 2,\n  \"icon\": \"assets/icon.png\",\n  \"id\": \"io.github.jark006.energy-island\",\n  \"name\": \"Energy Island: Returning Tides\",\n  \"names\": {\n    \"zh-CN\": \"能源岛：回澜\"\n  },\n  \"version\": \"0.1.0\",\n  \"description\": \"Explore a quiet island, gather materials and restore its gardens, wind crossing and tidal gate. Give each place a reserve of its own, then reconnect the island with the people waiting beyond the sea.\",\n  \"descriptions\": {\n    \"zh-CN\": \"与巡路机一起探索失能海岛，采集制造、建设营地，按自己的顺序修复苗圃、风轮和潮闸，让岛屿恢复生机与联系。\"\n  },\n  \"kind\": \"app\",\n  \"runtime\": 1,\n  \"color\": \"#267F8B\",\n  \"category\": \"game\",\n  \"target\": \"aarch64-unknown-linux-gnu\",\n  \"tier\": \"lite\",\n  \"entry\": \"bin/energy-island\"\n}\n/usr/bin/unsquashfs\ntotal 7200\n-rwxrwx--- 1 root gizlet-home    8373 Dec 29 22:48 CHECKSUMS\ndrwxrwx--- 2 root gizlet-home   32768 Dec 29 22:48 assets\n-rwxrwx--- 1 root gizlet-home     790 Dec 29 22:48 manifest.json\n-rwxrwx--- 1 root gizlet-home 7270400 Dec 29 22:48 payload.sqfs\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "installed_elf",
+    "result": {
+      "duration_ms": 192,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "860f9a9a5f8fac7c88d3b7ecbde5e14f53ce46784a9f2d919eb0c10da0ca0847  /tmp/energy-island-camera-installed/bin/energy-island\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  },
+  {
+    "kind": "final_baseline",
+    "result": {
+      "duration_ms": 116,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\nio.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\nio.github.jark006.scrap-storm\t0.2.0\tScrap Storm\nio.github.jark006.3d-bench\t0.2.0\t3D Bench\nio.gizlet.hw-info\t0.1.0\tHW Info\nio.gizlet.element\t0.1.1\tElements\nio.github.gizlet-ports.wiliwili\t0.1.4-dev.5\twiliwili\ndev.workbuddy.neon-rift-v2\t0.11.3-dev.1\tNeon Rift V2\nio.gizlet.exit-hunt\t0.7.2-dev.23\tBreaking the Siege\nio.gizlet.rustcraft\t1.0.5\tRustcraft\n 452814     570     0 /bin/sh -c sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous gizlet list ps -eo pid,ppid,uid,args | sed -n '/energy-island-camera\\|native-io.github.jark006.energy-island/p' rm -f /tmp/energy-island-camera-original.gzl\n 452822  452814     0 sed -n /energy-island-camera\\|native-io.github.jark006.energy-island/p\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    }
+  }
+]

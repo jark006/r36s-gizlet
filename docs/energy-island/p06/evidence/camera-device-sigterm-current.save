@@ -1,0 +1,70 @@
+ENERGY_ISLAND 1 1 0 1659 1746140031079104000
+player -12 2.30024672 38 0 0 0.379999995 7 100 100 0.1814439 landing_workshop -
+inventory wood 0 stone 0 crystal 0 brace 0 wire 0
+places 6
+place landing_workshop 1 0 0
+place meadow_camp 0 0 0
+place sun_garden 0 0 0
+place wind_crossing 0 0 0
+place tide_gate 0 0 0
+place island_core 0 0 0
+boosts - - - -
+nodes 54
+node bootstrap_wood 90
+node bootstrap_stone 90
+node bootstrap_crystal 90
+node route_0_node_00 90
+node route_0_node_01 90
+node route_0_node_02 90
+node route_0_node_03 90
+node route_0_node_04 90
+node route_0_node_05 90
+node route_0_node_06 90
+node route_0_node_07 90
+node route_0_node_08 90
+node route_0_node_09 90
+node route_2_node_00 90
+node route_2_node_01 90
+node route_2_node_02 90
+node route_2_node_03 90
+node route_2_node_04 90
+node route_2_node_05 90
+node route_2_node_06 90
+node route_2_node_07 90
+node route_2_node_08 90
+node route_2_node_09 90
+node route_3_node_00 90
+node route_3_node_01 90
+node route_3_node_02 90
+node route_3_node_03 90
+node route_3_node_04 90
+node route_3_node_05 90
+node route_3_node_06 90
+node route_3_node_07 90
+node route_3_node_08 90
+node route_3_node_09 90
+node route_4_node_00 90
+node route_4_node_01 90
+node route_4_node_02 90
+node route_4_node_03 90
+node route_4_node_04 90
+node route_4_node_05 90
+node route_4_node_06 90
+node route_4_node_07 90
+node route_4_node_08 90
+node route_4_node_09 90
+node route_5_node_00 90
+node route_5_node_01 90
+node route_5_node_02 90
+node route_5_node_03 90
+node route_5_node_04 90
+node route_5_node_05 90
+node route_5_node_06 90
+node route_5_node_07 90
+node route_5_node_08 90
+node route_5_node_09 90
+node wetland_crystal_bonus 90
+records 0
+upgrades 0 0
+ending 0
+settings 1 0

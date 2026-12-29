@@ -1,0 +1,97 @@
+{
+  "controls": [
+    {
+      "label": "right-x-positive",
+      "delta": -0.660587251,
+      "expected_sign": -1,
+      "pass": true
+    },
+    {
+      "label": "right-x-negative",
+      "delta": 0.660013504373,
+      "expected_sign": 1,
+      "pass": true
+    },
+    {
+      "label": "right-y-negative",
+      "delta": 0.44000971299999997,
+      "expected_sign": 1,
+      "pass": true
+    },
+    {
+      "label": "right-y-positive",
+      "delta": -0.40002500999999996,
+      "expected_sign": -1,
+      "pass": true
+    },
+    {
+      "label": "left-up",
+      "dx": 0.00097659999999955,
+      "dz": -1.706649800000001,
+      "distance": 1.70665007942097,
+      "forward_dot": 0.9999999999988533,
+      "pass": true
+    },
+    {
+      "label": "left-right",
+      "dx": 1.6000908999999996,
+      "dz": 0.0009154999999978486,
+      "distance": 1.6000911619039269,
+      "forward_dot": 0.9999999999986581,
+      "pass": true
+    },
+    {
+      "label": "left-down",
+      "dx": -0.0009764999999983814,
+      "dz": 1.7069092000000055,
+      "distance": 1.706909479321299,
+      "forward_dot": 0.99999999999856,
+      "pass": true
+    },
+    {
+      "label": "left-left",
+      "dx": -1.6000242,
+      "dz": -0.000915500000004954,
+      "distance": 1.6000244619148452,
+      "forward_dot": 0.9999999999988327,
+      "pass": true
+    }
+  ],
+  "fn_position_displacement": 0.0,
+  "fn_events": [
+    {
+      "event": "focus",
+      "active": false,
+      "game_seconds": 14.203
+    },
+    {
+      "event": "focus",
+      "active": true,
+      "game_seconds": 14.236
+    }
+  ],
+  "menu_exit": true,
+  "current_final_identical": true,
+  "metrics": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 0,
+    "frames": 1334,
+    "startup_ms": 1750.383,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 34.2,
+    "max_ms": 292.721,
+    "max_rss_kib": 158016,
+    "peak_draw_calls": 70,
+    "triangles": 18540,
+    "peak_submitted_triangles": 64032,
+    "model_distance": 34,
+    "resource_distance": 28,
+    "world_digest": "f4e2849e5fb22129",
+    "audio_ok": true,
+    "generation": 0,
+    "replay_complete": false,
+    "screenshot_ok": true
+  }
+}

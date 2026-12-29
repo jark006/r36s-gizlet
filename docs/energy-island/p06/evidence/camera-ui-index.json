@@ -1,0 +1,218 @@
+{
+  "scope": "同Scene真实raylib渲染的合成状态；不是实体屏幕或玩家路线",
+  "captured_total": 48,
+  "archived_total": 12,
+  "viewports": [
+    "640x480",
+    "1024x768",
+    "720x720"
+  ],
+  "capture_source_sha256": "c0f825057c2d1731b932115967ab1690c57b334e82df6a88832d8ce1a4d9e207",
+  "scene_sha256": "15e4aedd2de0d0e4f92e4ad30e15251275c28f0a38f4a149a77eb3e5f6537ac1",
+  "images": [
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-core-raw.png",
+      "sha256": "ae5d9d87b81221d4c1ce3eda08a356fe09dd39f46a55bcd2f21123e2123612bd"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-core-restored.png",
+      "sha256": "63aed37db0587e40955ebc368d2502d0c517273f000960c37e408a02c57a2ce5"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-garden-raw.png",
+      "sha256": "2ac28823fa5a10820f9e20be4ecce23addd329520d554fb083f9bb703bd57711"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-garden-restored.png",
+      "sha256": "49c87b73313c1f815f3e4185d99f6f9785e9af67d3a944cefabe01760511e08d"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-tide-raw.png",
+      "sha256": "990f795eed4f5f01de8dcd716ab2de01b99f9dca2c46086dc08efa99d1c5831c"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-tide-restored.png",
+      "sha256": "0a79fd637d5dedb55fea3112fa3e9dabdab4fa5550190f16ac78d68f395f4edd"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-wind-raw.png",
+      "sha256": "465c9734344cce3b0167cc93d38bf236b467844979ad5164d17a990588400f2d"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-scene-wind-restored.png",
+      "sha256": "9c37a706f0359379c857cdac7d05b52062aa0a359de0874af7f2e6e4746767d0"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-core-raw.png",
+      "sha256": "41669e876d7b7a65973b42b301f2c8599bce6cea5b272def198ca516d4050c13",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-core-raw.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-core-restored.png",
+      "sha256": "a794780a3c321325cfa99129b853e3155a94e5bc07ae491f0171e612b28981a1",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-core-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-garden-raw.png",
+      "sha256": "4c34887fab7cf40d400c96fe624f159417694fcf18522e717c38851405e44c0b",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-garden-raw.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-garden-restored.png",
+      "sha256": "f878162a1e54c452e8de933470025b55cf0bd21548027c01cbc02a26e000bcd2",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-garden-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-tide-raw.png",
+      "sha256": "fec040a3ea4e16e32613107b3a2401ffd76290cfb5da1b7155a4ba4fe3e01072",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-tide-raw.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-tide-restored.png",
+      "sha256": "dc688cdf176d69cd534889dd19c3e4e4f22d21be0591afeafea1a2309dae2ac2",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-tide-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-wind-raw.png",
+      "sha256": "7cf1f95e9aee445f8b5f443321edbc86edaabbf4e5e5676ed69554f55614b287",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-wind-raw.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-scene-wind-restored.png",
+      "sha256": "0fb4dc0702d7f98c866bc8ab825455584b71ca31b15d48ef859e4ac14b19e45c",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-640-480/zh-scene-wind-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-core-raw.png",
+      "sha256": "02590aa3d82978ead60a682c9f6246c020b588d0ea4f5eefb0a11f6c640a7002"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-core-restored.png",
+      "sha256": "76f216d331d42f17fa1425caac4a7c388be2faa7691527d1c12f14096e15c6c7"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-garden-raw.png",
+      "sha256": "9a4cc3658f17cfe0f8e45d78ce5f61567e8536ac023afe6cbfefe6668618046c",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-1024-768/en-scene-garden-raw.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-garden-restored.png",
+      "sha256": "7372477f87e5157b4221b57c11dcd369fb78db3a5d4814a9bc44db567427165c",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-1024-768/en-scene-garden-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-tide-raw.png",
+      "sha256": "7d528f39221584b3c4ae924e4b709137643451ff58207abf89ce8c5ea9dd3597"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-tide-restored.png",
+      "sha256": "fe81dca534bbcd736d2f72fce044ac23c7a4bec6f98f9f4fbb969af06b51847e"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-wind-raw.png",
+      "sha256": "ef85b895cb8db7e52400da84dee4844b55e416cd2c8d7a8ff3008e294036a2c8"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-scene-wind-restored.png",
+      "sha256": "c9590f4bdc97bed048164a3476132f66e9d1e2d5e4b8f322e9d70eb4b9d88ae1"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-core-raw.png",
+      "sha256": "6c4dd9f39c28a6422a9a442aa4b1f6a600232555423d727f4291cd869af2f6ac"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-core-restored.png",
+      "sha256": "23240b07347bb338f97cac5360e21c52c9013d9573f13da67604d0e31a7ecce2"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-garden-raw.png",
+      "sha256": "97f4ceb5fd58429bd4bf79f979d2935b83c2ef4c42cbb8c166dbda27335da5f6"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-garden-restored.png",
+      "sha256": "69e06e82a0cbabd99312299d27f1cbdf5ca0e7c3176e6df9b20754de0397c0be"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-tide-raw.png",
+      "sha256": "f47572bdfea036da0c9bb9b6a40642493b5a6b0fbd2fc99f52f8818f0b7f5593"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-tide-restored.png",
+      "sha256": "e546a92dc39291882d1aecf0ba4a3df522208ce5881e090dbebdaa9249165bdd"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-wind-raw.png",
+      "sha256": "aa5bd2a0508a29ee34faa91c0dbb19d30e532e8f0484ab3826ecb40be002c5de"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-scene-wind-restored.png",
+      "sha256": "2f99897fb975d332927997cfdd30bb59ba851693ffdc2c3035e92a552e0377db"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-core-raw.png",
+      "sha256": "723d9fb8560b6be1384033f8b32b70ae8a9cfe72435cf482ad620c01cac233bb"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-core-restored.png",
+      "sha256": "bd45be0b141c337af5cf4d7f0cd8b30d3ce31790c93e99bcc37c468f1d68603d"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-garden-raw.png",
+      "sha256": "b9d328b4abf2a9edcdaffddfe613402fc9957f2f5a8e139f20fe7d3f46c0a9c3"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-garden-restored.png",
+      "sha256": "0390b1b57a3b21c2ad8f8c2ea7a8eb62075a44bf1d25c72a04b0e98a9f5dcebd"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-tide-raw.png",
+      "sha256": "99eafe9815ac1a73f6d5445b6eebdcdb30ee198e361aba59a38449f8bf360fc4"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-tide-restored.png",
+      "sha256": "1f40a029ee73efc13ca9e5f843094c2dd853da29782a8684b5a9253bfa447abd"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-wind-raw.png",
+      "sha256": "957363a6a71d9580a71fd3c655f5e3cf615262f224772c16ec5e5d0dda1da172"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-scene-wind-restored.png",
+      "sha256": "0407666f25cd091b546ae4f08ff76001eee28560914e78733e14bd53bf838573"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-core-raw.png",
+      "sha256": "8e74737774bd8373e38777399b5dec2c3e0dfc673d2debbadf38520a1e4380cb"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-core-restored.png",
+      "sha256": "dfc1fd05ee8cfc9c3c8929310295599b962d006b651a007e6cc3c93106b8e677"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-garden-raw.png",
+      "sha256": "146580483b4636f2335569e6d22562a3c1c4109757f2d43ea9186673b8974651",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-720-720/zh-scene-garden-raw.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-garden-restored.png",
+      "sha256": "3784bba83165b55d7bc02a71edb2f05d5b6c51a462cc4dccdae432326a2ed630",
+      "archived": "docs/energy-island/p06/evidence/camera-ui/ui-720-720/zh-scene-garden-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-tide-raw.png",
+      "sha256": "f4a0dfaa5f48b91e01e5eec2346dc88af41890c4905235fe7727a3f81648faa3"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-tide-restored.png",
+      "sha256": "24464ec0c4f7e6fbc496ad4316727b3b3aa9d5cd4ce74cbc523b95978e081169"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-wind-raw.png",
+      "sha256": "1e3c7da1aa0f315d70698940d5151918411efea69c0920e0bd4cf1516afb5dd0"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-scene-wind-restored.png",
+      "sha256": "411665d60825812abde2f3b55b70800ba8c68268542b9e753eb8c0ecb6f8fbf1"
+    }
+  ]
+}

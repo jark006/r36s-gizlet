@@ -1,0 +1,178 @@
+[
+  {
+    "label": "baseline",
+    "state": {
+      "x": -12.0,
+      "y": 2.30024672,
+      "z": 38.0,
+      "facing": 0.0,
+      "yaw": 0.0,
+      "pitch": 0.379999995,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 3.4010694
+    },
+    "sha256": "24652bb9336c4127b3d2115ce845aa24e0105733fe0684b0b81339f12c2a06b3"
+  },
+  {
+    "label": "right-x-positive",
+    "state": {
+      "x": -12.0,
+      "y": 2.30024672,
+      "z": 38.0,
+      "facing": 0.0,
+      "yaw": -0.660587251,
+      "pitch": 0.379999995,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 4.4014492
+    },
+    "sha256": "47c16fa0c52111d20ab904f86f13d60972f07f62ad5a4548d6e3a91c04ec059c"
+  },
+  {
+    "label": "right-x-negative",
+    "state": {
+      "x": -12.0,
+      "y": 2.30024672,
+      "z": 38.0,
+      "facing": 0.0,
+      "yaw": -0.000573746627,
+      "pitch": 0.379999995,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 5.20147705
+    },
+    "sha256": "5b5f6eb45ebcd91ba95db62969a9784223360b3fd5531821429de41a441641bd"
+  },
+  {
+    "label": "right-y-negative",
+    "state": {
+      "x": -12.0,
+      "y": 2.30024672,
+      "z": 38.0,
+      "facing": 0.0,
+      "yaw": -0.000573746627,
+      "pitch": 0.820009708,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 6.56823397
+    },
+    "sha256": "fd66f1aecc395262f2fe49ac5aae5c3e88e45a5f273804f8b2bdfe67b3a79ccf"
+  },
+  {
+    "label": "right-y-positive",
+    "state": {
+      "x": -12.0,
+      "y": 2.30024672,
+      "z": 38.0,
+      "facing": 0.0,
+      "yaw": -0.000573746627,
+      "pitch": 0.419984698,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 7.36825466
+    },
+    "sha256": "6afe533a900d090c1bc6caf8739a870476a7c2c6718b12ebd079ee8adc60b97f"
+  },
+  {
+    "label": "left-up",
+    "state": {
+      "x": -11.9990234,
+      "y": 2.30024672,
+      "z": 36.2933502,
+      "facing": 0.000573746627,
+      "yaw": -0.000573746627,
+      "pitch": 0.419984698,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 8.66857052
+    },
+    "sha256": "ad292b555523693a53f79e496222d45ce863eb8c4ec3c1547a6487b4d4478e98"
+  },
+  {
+    "label": "left-right",
+    "state": {
+      "x": -10.3989325,
+      "y": 2.30024672,
+      "z": 36.2942657,
+      "facing": 1.57137012,
+      "yaw": -0.000573746627,
+      "pitch": 0.419984698,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 9.93533707
+    },
+    "sha256": "e29398c94d51098186f0d627e8e4850bd9dbdd9e21a79aa9f1b1cf859caee48d"
+  },
+  {
+    "label": "left-down",
+    "state": {
+      "x": -10.399909,
+      "y": 2.30024672,
+      "z": 38.0011749,
+      "facing": -3.14101887,
+      "yaw": -0.000573746627,
+      "pitch": 0.419984698,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 11.1355553
+    },
+    "sha256": "251863897b3ad6a2ff08dcaf50530c3cf8ff9dd636c21073f42c32056a021a9b"
+  },
+  {
+    "label": "left-left",
+    "state": {
+      "x": -11.9999332,
+      "y": 2.30024672,
+      "z": 38.0002594,
+      "facing": -1.57022262,
+      "yaw": -0.000573746627,
+      "pitch": 0.419984698,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 12.2356205
+    },
+    "sha256": "1f92fd15fd5b1c5d332ad5e807edc6119ff86acf6f47ffb0f7d43c2615bef522"
+  },
+  {
+    "label": "before-fn",
+    "state": {
+      "x": -11.9999332,
+      "y": 2.30024672,
+      "z": 38.0002594,
+      "facing": -1.57022262,
+      "yaw": -0.000573746627,
+      "pitch": 0.419984698,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 12.5689735
+    },
+    "sha256": "f95a0d80304a3a7760437a77c3f7db333059fa39a3a5ae9155a17c88d169bf76"
+  },
+  {
+    "label": "after-fn",
+    "state": {
+      "x": -11.9999332,
+      "y": 2.30024672,
+      "z": 38.0002594,
+      "facing": -1.57022262,
+      "yaw": -0.000573746627,
+      "pitch": 0.419984698,
+      "distance": 7.0,
+      "stamina": 100.0,
+      "stability": 100.0,
+      "game_seconds": 14.9359541
+    },
+    "sha256": "05b68e7c7fe49d8d78d63cae5a2a422db9880c90b78d90217ecb936993b30951"
+  }
+]
