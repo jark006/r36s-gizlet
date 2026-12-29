@@ -1,0 +1,115 @@
+{
+  "started_utc": "2026-12-29 05:40:40 UTC",
+  "completed_checked_utc": "2026-12-29 05:47:02 UTC",
+  "samples": [
+    {
+      "utc": "2026-12-29 05:41:00 UTC",
+      "result": {
+        "duration_ms": 78,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "dec1d6b236074749cb2e8862e08190dffa7ca723f257c79ec131b8b2629e866c  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-253961/bin/energy-island\n#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=20000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=1\nexport GIZLET_SDK_FIXED_DELTA_MS=50\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nunset GIZLET_SDK_SCREENSHOT\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\nGIZLET_SDK_FRAMES=20000\nGIZLET_SDK_AUDIO=1\nGIZLET_SDK_DEBUG_STATE=play\nGIZLET_APP_DIR=/run/gizlet/mnt/native-io.github.jark006.energy-island-validation-253961\nGIZLET_SAVE_DIR=/run/gizlet/profile/apps/io.github.jark006.energy-island-validation\nGIZLET_SDK_FIXED_DELTA_MS=50\nGIZLET_SDK_AUTOPLAY=1\nENERGY_ISLAND_TEST_SAVE=1\nENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nState:\tR (running)\nVmHWM:\t  152812 kB\nVmRSS:\t  152812 kB\nThreads:\t6\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.584,\"z\":5.031,\"target_kind\":1,\"target_index\":13}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.366,\"z\":8.774,\"target_kind\":1,\"target_index\":4}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.064,\"z\":-2.332,\"target_kind\":1,\"target_index\":14}\nENERGY_ISLAND 1 1 6 1728 14618585994077016584\nplayer -0.876655221 2.01219964 3.08457875 2.37782311 0 0.379999995 7 5.40000916 100 19.0999947 meadow_camp -\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "utc": "2026-12-29 05:42:54 UTC",
+      "result": {
+        "duration_ms": 56,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "2026-12-29T05:42:55Z\nState:\tS (sleeping)\nVmHWM:\t  152976 kB\nVmRSS:\t  152976 kB\nThreads:\t6\n200000000\n97\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-5.774,\"z\":-2.629,\"target_kind\":1,\"target_index\":14}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.671,\"z\":-5.239,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":6.664,\"z\":3.761,\"target_kind\":1,\"target_index\":33}\nENERGY_ISLAND 1 1 44 1752 366331745694311865\nplayer -1.52041233 1.99965441 8.08872223 0.356010675 0 0.379999995 7 4.5 100 178.55629 meadow_camp -\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "utc": "2026-12-29 05:43:31 UTC",
+      "result": {
+        "duration_ms": 46,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "2026-12-29T05:43:33Z\nState:\tR (running)\nVmHWM:\t  152976 kB\nVmRSS:\t  152976 kB\nThreads:\t6\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":5.784,\"z\":11.630,\"target_kind\":1,\"target_index\":34}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":10.173,\"z\":1.244,\"target_kind\":1,\"target_index\":24}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":1.347,\"z\":14.005,\"target_kind\":1,\"target_index\":5}\nENERGY_ISLAND 1 1 57 1760 12649922894394458135\nplayer -1.57601106 1.99464905 8.20567322 0.358537972 0 0.379999995 7 5.19999313 100 243.110229 meadow_camp -\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "utc": "2026-12-29 05:44:24 UTC",
+      "result": {
+        "duration_ms": 46,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "2026-12-29T05:44:25Z\nState:\tR (running)\nVmHWM:\t  152976 kB\nVmRSS:\t  152976 kB\nThreads:\t6\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.745,\"z\":-5.369,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-3.768,\"z\":-14.355,\"target_kind\":1,\"target_index\":47}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":6.524,\"z\":4.012,\"target_kind\":1,\"target_index\":33}\nENERGY_ISLAND 1 1 71 1736 13690428636432189854\nplayer -0.00381509191 10.7153139 -40.1761703 3.1415062 0 0.379999995 7 17.5999947 100 315.49649 island_core -\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "utc": "2026-12-29 05:45:05 UTC",
+      "result": {
+        "duration_ms": 37,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "",
+        "stderr_truncated": false,
+        "stdout": "2026-12-29T05:45:07Z\nState:\tS (sleeping)\nVmHWM:\t  152976 kB\nVmRSS:\t  152976 kB\nThreads:\t6\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.745,\"z\":-5.369,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-3.768,\"z\":-14.355,\"target_kind\":1,\"target_index\":47}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":6.524,\"z\":4.012,\"target_kind\":1,\"target_index\":33}\nENERGY_ISLAND 1 1 75 1723 15890991680936125980\nplayer 45.3103752 2.18782425 16.7942238 1.86077297 0 0.379999995 7 2.39999318 100 384.029755 meadow_camp -\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    },
+    {
+      "utc": "2026-12-29 05:45:53 UTC",
+      "result": {
+        "duration_ms": 87,
+        "exit_code": 0,
+        "shell": {
+          "name": "sh",
+          "program": "/bin/sh"
+        },
+        "stderr": "ls: cannot access '/tmp/energy-island-validation.png': No such file or directory\n",
+        "stderr_truncated": false,
+        "stdout": "2026-12-29T05:45:54Z\n    PID   UID S COMMAND\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-5.689,\"z\":-2.743,\"target_kind\":1,\"target_index\":14}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.745,\"z\":-5.369,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-3.768,\"z\":-14.355,\"target_kind\":1,\"target_index\":47}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":6.524,\"z\":4.012,\"target_kind\":1,\"target_index\":33}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":50,\"frames\":8425,\"startup_ms\":1592.292,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.700,\"max_ms\":184.944,\"max_rss_kib\":152528,\"peak_draw_calls\":181,\"triangles\":19944,\"world_digest\":\"a1b6ee52ce5d53a1\",\"audio_ok\":true,\"generation\":78,\"replay_complete\":true,\"screenshot_ok\":true}\n-rw------- 1 20019 20019 1789 Dec 29 13:45 /tmp/energy-island-validation.save\nENERGY_ISLAND 1 1 78 1742 17158304543355988840\nplayer -0.00819153991 10.7153139 -41.3991165 0.0136316409 0 0.379999995 7 22.3999939 100 421.220673 island_core -\n",
+        "stdout_truncated": false,
+        "timed_out": false
+      }
+    }
+  ],
+  "exit_checks": {
+    "duration_ms": 96,
+    "exit_code": 1,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "cat: /run/gizlet-launcher-active: No such file or directory\n",
+    "stderr_truncated": false,
+    "stdout": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf  /tmp/energy-island-validation.save\n7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save\n1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.previous\nENERGY_ISLAND 1 1 77 1729 8204135745398816355\nENERGY_ISLAND 1 1 78 1742 17158304543355988840\nplayer -0.00819153991 10.7153139 -41.3991165 0.0136316409 0 0.379999995 7 22.3999939 100 421.220673 island_core -\ninventory wood 1 stone 0 crystal 0 brace 1 wire 0\nplaces 6\nplace landing_workshop 1 0 0\nplace meadow_camp 1 0 0\nplace sun_garden 1 1 1\nplace wind_crossing 1 1 1\nplace tide_gate 1 1 1\nplace island_core 1 1 0\nboosts - - - -\nnodes 54\nnode bootstrap_wood 90\nnode bootstrap_stone 90\nnode bootstrap_crystal 90\nnode route_0_node_00 90\nnode route_0_node_01 90\nnode route_0_node_02 90\nnode route_0_node_03 90\nnode route_0_node_04 90\nnode route_0_node_05 90\nnode route_0_node_06 90\nnode route_0_node_07 90\nnode route_0_node_08 90\nnode route_0_node_09 90\nnode route_2_node_00 90\nnode route_2_node_01 90\nnode route_2_node_02 90\nnode route_2_node_03 90\nnode route_2_node_04 90\nnode route_2_node_05 90\nnode route_2_node_06 90\nnode route_2_node_07 90\nnode route_2_node_08 90\nnode route_2_node_09 90\nnode route_3_node_00 90\nnode route_3_node_01 90\nnode route_3_node_02 90\nnode route_3_node_03 90\nnode route_3_node_04 90\nnode route_3_node_05 90\nnode route_3_node_06 90\nnode route_3_node_07 90\nnode route_3_node_08 90\nnode route_3_node_09 90\nnode route_4_node_00 90\nnode route_4_node_01 90\nnode route_4_node_02 90\nnode route_4_node_03 90\nnode route_4_node_04 90\nnode route_4_node_05 90\nnode route_4_node_06 90\nnode route_4_node_07 90\nnode route_4_node_08 90\nnode route_4_node_09 90\nnode route_5_node_00 90\nnode route_5_node_01 90\nnode route_5_node_02 90\nnode route_5_node_03 90\nnode route_5_node_04 90\nnode route_5_node_05 90\nnode route_5_node_06 90\nnode route_5_node_07 90\nnode route_5_node_08 90\nnode route_5_node_09 90\nnode wetland_crystal_bonus 90\nrecords 4 memory_seed memory_chime memory_tide memory_home\nupgrades 1 1\nending 1\nsettings 1 0\n    PID   UID S COMMAND\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  }
+}

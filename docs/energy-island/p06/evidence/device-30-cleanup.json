@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "duration_ms": 118,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "key 545=0\nkey 305=0\nkey 315=0\nheld_keys=0\naxis 0 value=0 min=-32768 max=32767\naxis 1 value=0 min=-32768 max=32767\naxis 2 value=0 min=0 max=255\naxis 3 value=0 min=-32768 max=32767\naxis 4 value=0 min=-32768 max=32767\naxis 5 value=0 min=0 max=255\naxis 16 value=0 min=-1 max=1\naxis 17 value=0 min=-1 max=1\n29abf0c5d36cc013115d50007f45f8f6fecd0b6fd84fcde6dad9c129ecfe3022  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\nb755c212b279cd313737a4d1982847528f15924f05c5ade88e2f1811b1dcc2ec  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "positive_input_result": {
+    "duration_ms": 7555,
+    "exit_code": 0,
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "OK\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "fn_input_result": {
+    "duration_ms": 4888,
+    "exit_code": 0,
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "OK\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "exit_input_result": {
+    "duration_ms": 934,
+    "exit_code": 0,
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "OK\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  "temporary_helper_pids": [
+    253732,
+    256496,
+    256112
+  ],
+  "normal_uid20018_unchanged": true,
+  "temporary_app_removed": true,
+  "temporary_validation_saves_removed": true,
+  "temporary_files_removed": true,
+  "awake_lease_released": true
+}

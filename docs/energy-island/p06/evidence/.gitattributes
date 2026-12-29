@@ -1,0 +1,2 @@
+# 原始终端日志保留捕获时的 CRLF，避免改变证据散列。
+*.log -text whitespace=-blank-at-eol,cr-at-eol

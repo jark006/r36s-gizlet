@@ -1,0 +1,244 @@
+{
+  "recorded_utc": "2026-12-29T05:58:00.006551+00:00",
+  "device": {
+    "address": "192.168.43.201:8022",
+    "target": "aarch64-unknown-linux-gnu",
+    "tier": "lite",
+    "os": "Gizlet0.36.0 / Debian13",
+    "kernel": "7.1.2-gizlet-r36s",
+    "validation_uid": 20019,
+    "battery_before_percent": 99,
+    "battery_status": "Discharging"
+  },
+  "candidate_package_sha256": "714d12e5fbe57d8211ba2810d6fbbeb75e03e55b2d69673743c8a2bd4d82d57a",
+  "candidate_elf_sha256": "dec1d6b236074749cb2e8862e08190dffa7ca723f257c79ec131b8b2629e866c",
+  "replay_wrapper_sha256": "6e8f7c07537a067d260445d6d8659939fc3c9e0e26c5ec12ef5d4cb9e21bc121",
+  "input_wrapper_sha256": "95458d719dfc90e58cc77d90443b44a38e631f3983ad610754e6420822388e6a",
+  "replay": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 50,
+    "frames": 8425,
+    "startup_ms": 1592.292,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.7,
+    "max_ms": 184.944,
+    "max_rss_kib": 152528,
+    "peak_draw_calls": 181,
+    "triangles": 19944,
+    "world_digest": "a1b6ee52ce5d53a1",
+    "audio_ok": true,
+    "generation": 78,
+    "replay_complete": true,
+    "screenshot_ok": true
+  },
+  "input": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 0,
+    "frames": 2218,
+    "startup_ms": 1603.431,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.7,
+    "max_ms": 271.135,
+    "max_rss_kib": 154004,
+    "peak_draw_calls": 108,
+    "triangles": 18540,
+    "world_digest": "93e1211051362221",
+    "audio_ok": true,
+    "generation": 1,
+    "replay_complete": false,
+    "screenshot_ok": true
+  },
+  "replay_rss_sample_peak_kib": 152976,
+  "replay_screenshot_requested": false,
+  "replay_screenshot_verified": false,
+  "replay_exit_observed": true,
+  "input_exit_observed": true,
+  "application_exit_code_directly_captured": true,
+  "replay_current_final_identical": true,
+  "replay_current_generation": 78,
+  "replay_previous_generation": 77,
+  "three_local_and_core_repaired": true,
+  "both_camp_upgrades": true,
+  "all_four_stable_records": true,
+  "ending_seen": true,
+  "input_stone": 1,
+  "input_current_previous_final_identical": true,
+  "fn_focus_off_game_seconds": 50.939,
+  "fn_focus_on_game_seconds": 50.972,
+  "fn_game_seconds_difference": 0.033,
+  "start_select_exit_buttons": 12288,
+  "fonts": {
+    "Regular": {
+      "bytes": 14028856,
+      "sha256": "61c3c9943eda75d2fb8659a86d935a577cac39df9dc6fc540ad8a2a551b76771"
+    },
+    "Bold": {
+      "bytes": 14005452,
+      "sha256": "2f182eb33467b60ebb9d7d3ee29a05648542556113162be036853f16fdbd9313"
+    }
+  },
+  "font_dir": "/var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/share/fonts",
+  "input_helper_sha256": "ccae8b8b8be780a5d9d24ca6c3567f0471ca3fb159a82360106de64fa6e16402",
+  "state_probe_sha256": "3468b384788a5ee093e47ace38da2d58d5ec0fb3e0e94e878a71ab382be8a7f0",
+  "awake_helper_sha256": "a87c45770ea0d7deac7a59a1f9de7996534d2a0c724db5d2509564a407c867e0",
+  "input_helper_exit_code": 0,
+  "awake_helper_exit_code": 0,
+  "held_system_keys_after": 0,
+  "all_system_axes_after": 0,
+  "normal_uid20018_save_sha256": "29abf0c5d36cc013115d50007f45f8f6fecd0b6fd84fcde6dad9c129ecfe3022",
+  "normal_uid20018_previous_sha256": "b755c212b279cd313737a4d1982847528f15924f05c5ade88e2f1811b1dcc2ec",
+  "normal_uid20018_saves_unchanged": true,
+  "physical_buttons_verified": false,
+  "physical_screen_verified": false,
+  "listening_verified": false,
+  "stage_gate_passed_by_author": false,
+  "artifacts": {
+    "device-30-cleanup.json": {
+      "bytes": 1699,
+      "sha256": "4fb22b9b1586d066f54565ee536f6fcc2686349e1b66c6a23fbc10623d816a5d"
+    },
+    "device-30-input-current.save": {
+      "bytes": 1723,
+      "sha256": "684228754347d0e25ff0361458d726629721ad7f4860399be5165b8be2c5a133"
+    },
+    "device-30-input-final.png": {
+      "bytes": 84072,
+      "sha256": "187918317c6fdf822d77fafddf5c9ccee243e96a8833c98c132c93ccbdb59dea"
+    },
+    "device-30-input-final.save": {
+      "bytes": 1723,
+      "sha256": "684228754347d0e25ff0361458d726629721ad7f4860399be5165b8be2c5a133"
+    },
+    "device-30-input-metrics.json": {
+      "bytes": 390,
+      "sha256": "8ec5d598be840438cbbdb6d403a1364b0de0efb129df336a04ac63185b902e3e"
+    },
+    "device-30-input-previous.save": {
+      "bytes": 1723,
+      "sha256": "684228754347d0e25ff0361458d726629721ad7f4860399be5165b8be2c5a133"
+    },
+    "device-30-input.log": {
+      "bytes": 2477,
+      "sha256": "720304f1d1c1d9a86d126c405f35265eb0569a405eb9922f95d8705211e11b31"
+    },
+    "device-30-launcher-session.log": {
+      "bytes": 14231,
+      "sha256": "2dfe588ff1c2d55aaff8bf8087f0cbabdfd3d61c6a42a52f6249013fa10b1361"
+    },
+    "device-30-offline.json": {
+      "bytes": 1990,
+      "sha256": "69e3a7a8dac84deff90b36d38de550ff6ae381bded8ab2df1ebf4941ec7ef706"
+    },
+    "device-30-replay-current.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf"
+    },
+    "device-30-replay-final.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf"
+    },
+    "device-30-replay-metrics.json": {
+      "bytes": 391,
+      "sha256": "78e24ef728d6c322594917790b1dbc61ff531c01b277c77a124529569e4bea50"
+    },
+    "device-30-replay-previous.save": {
+      "bytes": 1775,
+      "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7"
+    },
+    "device-30-replay.log": {
+      "bytes": 6203,
+      "sha256": "05ed225ea28c346300361685091d3d623b08154a39b75ea53f5f0e23a5ab5c9a"
+    },
+    "device-30-samples.json": {
+      "bytes": 11516,
+      "sha256": "bf65cf9e447c6d871bbb7802bf74de56979d9d148ed0e08eba65318f484385b7"
+    },
+    "device-30-sigterm-checks.json": {
+      "bytes": 4208,
+      "sha256": "53e0ddb25beea02b580704a8130c1fc81d2fff1e4b57e4838c6df3d0b73e8cf6"
+    },
+    "device-30-sigterm-current.save": {
+      "bytes": 1705,
+      "sha256": "6a62c21361a70627d83d8818a6005e7cf9a414187caaa4823772eae66e24c092"
+    },
+    "device-30-sigterm-final.save": {
+      "bytes": 1705,
+      "sha256": "6a62c21361a70627d83d8818a6005e7cf9a414187caaa4823772eae66e24c092"
+    },
+    "device-30-sigterm.log": {
+      "bytes": 659,
+      "sha256": "ecff3eea019ee77a33db0fb72d250c0b73e7347b8b9258cb27c012df30a44998"
+    }
+  },
+  "replay_exit_code": 0,
+  "input_exit_code": 0,
+  "application_exit_evidence": "device-30-launcher-session.log最后两次验证应用started/finished with status 0；与本轮两次Launcher会话顺序对应",
+  "classification": "用户新镜头/模型/渲染距离/退出要求前的714d/dec1历史技术基线，新候选必须重测",
+  "latest_behavior_candidate": false,
+  "sigterm": {
+    "baseline": {
+      "duration_ms": 96,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": " 259191 20019 ld-linux-aarch6 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-259185/bin/energy-island\nMemTotal:         975636 kB\nMemFree:          322380 kB\nMemAvailable:     644104 kB\nBuffers:           13868 kB\nCached:           401376 kB\n/media/tf1/apps/io.github.jark006.energy-island-validation/payload.sqfs on /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-259185 type squashfs (ro,nosuid,nodev,relatime,errors=continue)\ndrwx------ 3 20019 20019 4096 Dec 29 13:52 /run/gizlet/profile/apps/io.github.jark006.energy-island-validation\n93\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    },
+    "sigterm": {
+      "duration_ms": 861,
+      "exit_code": 0,
+      "shell": {
+        "name": "sh",
+        "program": "/bin/sh"
+      },
+      "stderr": "",
+      "stderr_truncated": false,
+      "stdout": "    PID   UID   GID S COMMAND         COMMAND\n 259185     0     0 S cli             /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/launcher/bin/cli run io.github.jark006.energy-island-validation\n 259191 20019 20019 S ld-linux-aarch6 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-259185/bin/energy-island\nState:\tS (sleeping)\nUid:\t20019\t20019\t20019\t20019\nGid:\t20019\t20019\t20019\t20019\nVmHWM:\t  153096 kB\nVmRSS:\t  153096 kB\nThreads:\t6\nGIZLET_RUNTIME_1=/var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root\nGIZLET_APP_DIR=/run/gizlet/mnt/native-io.github.jark006.energy-island-validation-259185\nGIZLET_SAVE_DIR=/run/gizlet/profile/apps/io.github.jark006.energy-island-validation\nGIZLET_FONT_DIR=/var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/share/fonts\ndec1d6b236074749cb2e8862e08190dffa7ca723f257c79ec131b8b2629e866c  /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-259185/bin/energy-island\n/media/tf1/apps/io.github.jark006.energy-island-validation/payload.sqfs on /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-259185 type squashfs (ro,nosuid,nodev,relatime,errors=continue)\nMemTotal:         975636 kB\nMemFree:          339576 kB\nMemAvailable:     664016 kB\nSIGTERM process_and_supervisor_exit_ms=685\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":818,\"startup_ms\":1603.081,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.700,\"max_ms\":260.655,\"max_rss_kib\":154036,\"peak_draw_calls\":108,\"triangles\":18540,\"world_digest\":\"93e1211051362221\",\"audio_ok\":true,\"generation\":0,\"replay_complete\":false,\"screenshot_ok\":true}\n6a62c21361a70627d83d8818a6005e7cf9a414187caaa4823772eae66e24c092  /tmp/energy-island-validation.save\n6a62c21361a70627d83d8818a6005e7cf9a414187caaa4823772eae66e24c092  /run/gizlet/profile/apps/io.github.jark006.energy-island-validation/island.save\nENERGY_ISLAND 1 1 0 1660 9999011935914957375\nplayer -12 2.30024672 38 0 0 0.379999995 7 100 100 27.2422752 landing_workshop -\ninventory wood 0 stone 0 crystal 0 brace 0 wire 0\n2234:Gizlet launcher: starting io.github.jark006.energy-island-validation\r\n2235:Gizlet launcher: io.github.jark006.energy-island-validation finished with status 0\r\n",
+      "stdout_truncated": false,
+      "timed_out": false
+    },
+    "candidate_elf_sha256": "dec1d6b236074749cb2e8862e08190dffa7ca723f257c79ec131b8b2629e866c",
+    "wrapper_sha256": "95458d719dfc90e58cc77d90443b44a38e631f3983ad610754e6420822388e6a",
+    "awake_helper_sha256": "1ffebf781784fd1c90620b6fbbe730bc87705ed2aedbfe20d61c64174d7a5ef5",
+    "same_old_candidate": true,
+    "application_and_supervisor_exit_ms": 685,
+    "process_poll_interval_ms": 50,
+    "exit_code": 0,
+    "save_and_final_identical": true,
+    "temporary_app_and_files_cleaned": true,
+    "awake_helper_exit_code": 0
+  },
+  "sigterm_metrics": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 0,
+    "frames": 818,
+    "startup_ms": 1603.081,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.7,
+    "max_ms": 260.655,
+    "max_rss_kib": 154036,
+    "peak_draw_calls": 108,
+    "triangles": 18540,
+    "world_digest": "93e1211051362221",
+    "audio_ok": true,
+    "generation": 0,
+    "replay_complete": false,
+    "screenshot_ok": true
+  },
+  "memavailable_sigterm_short_kib": [
+    644104,
+    664016
+  ],
+  "memavailable_long_replay_measured": false
+}

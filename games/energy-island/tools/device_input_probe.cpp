@@ -71,8 +71,28 @@ int main(int argc, char **argv)
         {
             std::printf("key %d=%d\n", code, (keys[code / 8] >> (code % 8)) & 1);
         }
-        for (int axis : {ABS_X, ABS_Y, ABS_RX, ABS_RY, ABS_HAT0Y})
+        int held = 0;
+        for (int code = 0; code <= KEY_MAX; ++code)
         {
+            if ((keys[code / 8] >> (code % 8)) & 1)
+            {
+                std::printf("pressed key %d\n", code);
+                ++held;
+            }
+        }
+        std::printf("held_keys=%d\n", held);
+        unsigned char axes[(ABS_MAX + 8) / 8]{};
+        if (::ioctl(fd, EVIOCGBIT(EV_ABS, sizeof(axes)), axes) < 0)
+        {
+            ::close(fd);
+            return 22;
+        }
+        for (int axis = 0; axis <= ABS_MAX; ++axis)
+        {
+            if (!((axes[axis / 8] >> (axis % 8)) & 1))
+            {
+                continue;
+            }
             input_absinfo info{};
             if (::ioctl(fd, EVIOCGABS(axis), &info) == 0)
             {
