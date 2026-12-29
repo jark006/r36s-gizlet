@@ -1,7 +1,12 @@
 #include "gizlet/input.hpp"
 
 #include "gizlet/env.hpp"
+#if defined(__EMSCRIPTEN__)
+#include <emscripten.h>
+struct gizlet_input;
+#else
 #include "gizlet_device_input.h"
+#endif
 
 #include <raylib.h>
 
@@ -15,8 +20,31 @@
 #include <sys/stat.h>
 #endif
 
+#if defined(__EMSCRIPTEN__)
+// 这里只搬运官方 guest().poll() 已解析的状态，不建立浏览器键位映射。
+EM_JS(void, gizlet_web_input_poll, (void *ptr), {
+    const word = ptr >> 2;
+    const input = globalThis.gizletInput;
+    if (!input) { HEAPU32.fill(0, word, word + 13); return; }
+    const state = input.poll();
+    HEAPU32[word] = state.bits;
+    HEAPU32[word + 1] = state.pressBits;
+    HEAPF32.set([...state.sticks, ...state.raw, ...state.triggers], word + 2);
+    HEAPU32[word + 12] = state.keyboardIsGamepad ? 1 : 0;
+});
+EM_JS(int, gizlet_web_input_rumble_capable, (), {
+    return globalThis.gizletInput?.capabilities?.().rumble ? 1 : 0;
+});
+EM_JS(void, gizlet_web_input_rumble, (float strong, float weak, unsigned duration), {
+    globalThis.gizletInput?.rumble?.(strong, weak, duration);
+});
+EM_JS(void, gizlet_web_input_stop_rumble, (), {
+    globalThis.gizletInput?.stopRumble?.();
+});
+#endif
+
 namespace gizlet {
-#if !defined(GIZLET_DEVICE_BUILD)
+#if !defined(GIZLET_DEVICE_BUILD) && !defined(__EMSCRIPTEN__)
 namespace {
 
 struct KeyBinding {
@@ -175,20 +203,48 @@ struct InputDevice::Impl {
 InputDevice::InputDevice()
     : impl_(std::make_unique<Impl>())
 {
+#if !defined(__EMSCRIPTEN__)
     impl_->handle = gizlet_input_new();
+#endif
     impl_->swap_ab = Impl::compute_swap_ab();
 }
 
 InputDevice::~InputDevice()
 {
+#if !defined(__EMSCRIPTEN__)
     if (impl_ != nullptr && impl_->handle != nullptr) {
         gizlet_input_free(impl_->handle);
         impl_->handle = nullptr;
     }
+#endif
 }
 
 void InputDevice::poll(double time_seconds)
 {
+#if defined(__EMSCRIPTEN__)
+    (void)time_seconds;
+    if (impl_ == nullptr) {
+        return;
+    }
+    struct WebState {
+        std::uint32_t buttons{}, presses{};
+        float sticks[4]{}, raw[4]{}, triggers[2]{};
+        std::uint32_t keyboard_is_gamepad{};
+    } state;
+    static_assert(sizeof(WebState) == 13 * sizeof(std::uint32_t));
+    gizlet_web_input_poll(&state);
+    InputSample sample{};
+    sample.buttons = state.buttons;
+    sample.presses = state.presses;
+    sample.left_x = state.sticks[0];
+    sample.left_y = state.sticks[1];
+    sample.right_x = state.sticks[2];
+    sample.right_y = state.sticks[3];
+    sample.trigger_l2 = state.triggers[0];
+    sample.trigger_r2 = state.triggers[1];
+    sample.keyboard_is_gamepad = state.keyboard_is_gamepad != 0;
+    apply_sample(sample);
+#else
     if (impl_ == nullptr || impl_->handle == nullptr) {
         return;
     }
@@ -263,6 +319,7 @@ void InputDevice::poll(double time_seconds)
     sample.guide = state.guide != 0;
     sample.keyboard_is_gamepad = state.keyboard_is_gamepad != 0;
     apply_sample(sample);
+#endif
 }
 
 void InputDevice::apply_sample(const InputSample &sample)
@@ -361,6 +418,10 @@ bool action_pressed(const Input &input, Action action)
 InputCapabilities InputDevice::capabilities() const
 {
     InputCapabilities result{};
+#if defined(__EMSCRIPTEN__)
+    result.rumble = gizlet_web_input_rumble_capable() != 0;
+    result.rumble_devices = result.rumble ? 1 : 0;
+#else
     if (impl_ == nullptr || impl_->handle == nullptr) {
         return result;
     }
@@ -377,42 +438,61 @@ InputCapabilities InputDevice::capabilities() const
             caps.leds[i].writable != 0,
         });
     }
+#endif
     return result;
 }
 
 void InputDevice::rumble(float strong, float weak, std::uint32_t duration_ms)
 {
+#if defined(__EMSCRIPTEN__)
+    gizlet_web_input_rumble(strong, weak, duration_ms);
+#else
     if (impl_ != nullptr && impl_->handle != nullptr) {
         gizlet_input_rumble(impl_->handle, strong, weak, duration_ms);
     }
+#endif
 }
 
 void InputDevice::stop_rumble()
 {
+#if defined(__EMSCRIPTEN__)
+    gizlet_web_input_stop_rumble();
+#else
     if (impl_ != nullptr && impl_->handle != nullptr) {
         gizlet_input_stop_rumble(impl_->handle);
     }
+#endif
 }
 
 void InputDevice::set_led(std::uint8_t r, std::uint8_t g, std::uint8_t b)
 {
+#if defined(__EMSCRIPTEN__)
+    (void)r; (void)g; (void)b;
+#else
     if (impl_ != nullptr && impl_->handle != nullptr) {
         gizlet_input_set_led(impl_->handle, r, g, b);
     }
+#endif
 }
 
 void InputDevice::set_led_zone(std::size_t index, std::uint8_t r, std::uint8_t g, std::uint8_t b)
 {
+#if defined(__EMSCRIPTEN__)
+    (void)index; (void)r; (void)g; (void)b;
+#else
     if (impl_ != nullptr && impl_->handle != nullptr && index < 255) {
         gizlet_input_set_led_zone(impl_->handle, static_cast<std::uint8_t>(index), r, g, b);
     }
+#endif
 }
 
 void InputDevice::clear_leds()
 {
+#if !defined(__EMSCRIPTEN__)
     if (impl_ != nullptr && impl_->handle != nullptr) {
         gizlet_input_clear_leds(impl_->handle);
     }
+#endif
 }
 
 bool InputDevice::swap_ab() const

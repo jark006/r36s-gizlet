@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能源岛：回澜 · Energy Island</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"gizlet-input":"/sdk/input/1.js"}}</script>
+</head>
+<body>
+<main class="handheld">
+<div class="screen"><canvas id="canvas" width="640" height="480" tabindex="0" aria-label="能源岛游戏画面"></canvas><p id="loading" role="status">正在准备岛屿…</p></div>
+<div class="controls" aria-label="游戏按键">
+<div class="dpad"><button data-button="up" aria-label="向上">↑</button><button data-button="left" aria-label="向左">←</button><button data-button="down" aria-label="向下">↓</button><button data-button="right" aria-label="向右">→</button></div>
+<div class="actions"><button data-button="y">Y</button><button data-button="x">X</button><button data-button="b">B</button><button data-button="a">A</button></div>
+</div>
+<div class="aux"><button data-button="l1">L1</button><button data-button="select">SELECT</button><button data-button="start">START</button><button data-button="r1">R1</button></div>
+<p class="hint" id="hint">方向键移动 · A 互动 · B 疾行／返回 · X 小跳<br>Y 安全返回 · START 暂停 · SELECT 笔记</p>
+</main>
+<script type="module" src="./bootstrap.js"></script>
+</body>
+</html>

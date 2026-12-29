@@ -1,0 +1,11 @@
+{
+  "platform": "Chromium /home/jark006/.cache/energy-island-tools/browsers/chromium_headless_shell-1194/chrome-linux/headless_shell",
+  "artifact": "dist/web/game.wasm",
+  "wasm_sha256": "e39fed15eb93f3b0d9cf04e4e3974e4037e6c1120b654b817f9b73353fa78656",
+  "checks": [
+    "普通页真实输入/移动/暂停/笔记/保存/刷新恢复",
+    "隔离宿主/CSP/官方输入/保存消息/iframe重建恢复/失焦恢复",
+    "Web 音频设备初始化与纯键盘手势解锁"
+  ],
+  "errors": []
+}

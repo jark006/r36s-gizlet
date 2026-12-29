@@ -15,6 +15,12 @@ host)
     cross=
     features=capi
     ;;
+web|wasm32-unknown-emscripten)
+    target=web
+    triple=wasm32-unknown-emscripten
+    cross=
+    features=
+    ;;
 aarch64|aarch64-unknown-linux-gnu)
     target=aarch64
     triple=aarch64-unknown-linux-gnu
@@ -22,13 +28,23 @@ aarch64|aarch64-unknown-linux-gnu)
     features=capi,evdev
     ;;
 *)
-    echo "usage: scripts/build.sh [host|aarch64]" >&2
+    echo "usage: scripts/build.sh [host|aarch64|web]" >&2
     exit 2
     ;;
 esac
 
-cxx=${CXX:-${cross}g++}
-ar=${AR:-${cross}ar}
+if [ "$target" = web ]; then
+    emsdk=${GIZLET_EMSDK_DIR:-/home/jark006/.cache/energy-island-tools/emsdk}
+    cxx=${EMXX:-$emsdk/upstream/emscripten/em++}
+    ar=${EMAR:-$emsdk/upstream/emscripten/emar}
+    [ -x "$cxx" ] && [ -x "$ar" ] || {
+        echo "build.sh: 缺少 Emscripten；设置 GIZLET_EMSDK_DIR 或 EMXX/EMAR" >&2
+        exit 1
+    }
+else
+    cxx=${CXX:-${cross}g++}
+    ar=${AR:-${cross}ar}
+fi
 cxxflags=${CXXFLAGS:-"-O2 -Wall -Wextra -Wpedantic -Werror"}
 out=$root/build/$target
 
@@ -39,7 +55,7 @@ out=$root/build/$target
 
 device_input=$root/third_party/device-input
 device_input_lib=$root/build/third_party/device-input/$triple/release/libgizlet_device_input.a
-if [ ! -f "$device_input_lib" ]; then
+if [ "$target" != web ] && [ ! -f "$device_input_lib" ]; then
     command -v cargo >/dev/null 2>&1 || {
         echo "build.sh: missing cargo; install Rust or provide $device_input_lib" >&2
         exit 1

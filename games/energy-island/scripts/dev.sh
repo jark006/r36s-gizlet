@@ -1,0 +1,30 @@
+#!/bin/sh
+# 统一开发入口；公开发布由主 Agent 按 P12 执行。
+set -eu
+cd "$(dirname "$0")/.."
+mode=${1:-}
+[ $# -eq 0 ] || shift
+case $mode in
+build) exec ./scripts/build.sh host "$@" ;;
+run)
+    ./scripts/build.sh host >/dev/null
+    exec ./build/host/energy-island "$@"
+    ;;
+web) exec ./scripts/build.sh web "$@" ;;
+test)
+    for script in scripts/*.sh; do sh -n "$script"; done
+    ./scripts/build.sh host >/dev/null
+    ./build/host/energy-island --self-test
+    python3 scripts/validate_assets.py
+    ./scripts/package.sh
+    python3 scripts/verify.py
+    ;;
+package) exec ./scripts/package.sh "$@" ;;
+test-web)
+    ./scripts/build.sh web >/dev/null
+    python=${GIZLET_BROWSER_PYTHON:-/home/jark006/.cache/energy-island-tools/venv/bin/python}
+    [ -x "$python" ] || { echo "缺少 Playwright venv；设置 GIZLET_BROWSER_PYTHON" >&2; exit 1; }
+    exec "$python" scripts/test_web.py "$@"
+    ;;
+*) echo "用法: scripts/dev.sh build|run|test|package|web|test-web" >&2; exit 2 ;;
+esac
