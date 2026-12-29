@@ -1,0 +1,14 @@
+# 实体潮晶主簇／卫星簇与铜封底盘；纯不透明色，最高1.2米，底Z0。
+def ring(r) = [(r*cos(2*pi*i/6),r*sin(2*pi*i/6)) for i in range(6)]
+def shard(h,r) = loft([(0,ring(r*0.72)),(h*0.18,ring(r)),(h*0.74,ring(r*0.91)),(h,ring(0.004))],segs=6)
+core__base = polygon(8,0.43,0.11,z0=0) | bevel(vertical,0.035,segs=1) | flat() | mat("crystal_base",color=(0.40,0.46,0.42),roughness=0.94)
+core__main = shard(1.11,0.18) | move(-0.035,0.02,0.09) | flat() | mat("tide_blue",color=(0.20,0.59,0.68),roughness=0.46)
+core__west = shard(0.76,0.14) | rot(0,-16,18) | move(-0.23,0.02,0.10) | flat() | mat("tide_light",color=(0.34,0.72,0.70),roughness=0.48)
+core__east = shard(0.83,0.13) | rot(0,15,-14) | move(0.21,-0.02,0.10) | flat() | mat("tide_mid",color=(0.24,0.65,0.65),roughness=0.47)
+core__front_small = shard(0.42,0.085) | rot(-18,0,0) | move(0.08,0.27,0.10) | flat() | mat("tide_light",color=(0.34,0.72,0.70),roughness=0.48)
+core__back_small = shard(0.47,0.09) | rot(16,5,0) | move(-0.10,-0.25,0.10) | flat() | mat("tide_mid",color=(0.24,0.65,0.65),roughness=0.47)
+core__side_small = shard(0.30,0.07) | rot(0,22,8) | move(0.33,0.14,0.10) | flat() | mat("tide_blue",color=(0.20,0.59,0.68),roughness=0.46)
+core__copper_seal = torus(0.27,0.025,segs=10,rings=3) | move(0,0,0.12) | flat() | mat("copper",color=(0.76,0.44,0.21),metallic=0.25,roughness=0.58)
+light("sun",dir=(-0.6,-0.7,-1),power=2.5,color=(1,0.90,0.77))
+camera((2.5,3.6,2.1),(0,0,0.54),fov=38)
+render(size=(700,700),spp=24,ground=true,bloom=0)
