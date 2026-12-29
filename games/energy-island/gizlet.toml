@@ -1,11 +1,15 @@
 id = "io.github.jark006.energy-island"
 name = "Energy Island: Returning Tides"
 version = "0.1.0"
+hosted = "gizlet.io/jark006/energy-island"
 kind = "app"
 category = "game"
 subcategories = ["adventure", "simulation"]
 description = "Explore a quiet island, gather materials and restore its gardens, wind crossing and tidal gate. Give each place a reserve of its own, then reconnect the island with the people waiting beyond the sea."
 color = "#267F8B"
+icon = "store/icon.png"
+cover = "store/cover.png"
+screenshots = ["store/screenshots/01-explore.png", "store/screenshots/02-map.png", "store/screenshots/03-energy.png"]
 license = "MIT"
 runtime = 1
 
@@ -14,6 +18,55 @@ zh-CN = "能源岛：回澜"
 
 [descriptions]
 zh-CN = "与巡路机一起探索失能海岛，采集制造、建设营地，按自己的顺序修复苗圃、风轮和潮闸，让岛屿恢复生机与联系。"
+
+[about]
+en = "store/about.en.md"
+zh-CN = "store/about.zh-CN.md"
+
+[[controls]]
+button = "dpad"
+action = "D-pad / left stick: move and navigate; right stick: look"
+actions = { zh-CN = "方向键/左摇杆移动与选菜单；右摇杆转镜头" }
+
+[[controls]]
+button = "a"
+action = "Interact, gather and confirm"
+actions = { zh-CN = "互动、采集、确认修复与制造" }
+
+[[controls]]
+button = "b"
+action = "Sprint, cancel and go back"
+actions = { zh-CN = "疾行、取消、返回" }
+
+[[controls]]
+button = "x"
+action = "Hop or raise a boost's priority"
+actions = { zh-CN = "小跳、提高能源增益优先级" }
+
+[[controls]]
+button = "y"
+action = "Safe return; back in menus"
+actions = { zh-CN = "安全返回；面板中返回" }
+
+[[controls]]
+button = "l"
+action = "L1: rotate left or previous tab; L2: zoom in"
+actions = { zh-CN = "L1镜头左转或上一标签；L2拉近镜头" }
+
+[[controls]]
+button = "r"
+action = "R1: rotate right or next tab; R2: zoom out"
+actions = { zh-CN = "R1镜头右转或下一标签；R2拉远镜头" }
+
+[[controls]]
+button = "start"
+action = "Pause and resume; hold with Select to quit"
+actions = { zh-CN = "暂停、继续；与 Select 同时按退出" }
+
+[[controls]]
+button = "select"
+action = "Open the map and journal"
+actions = { zh-CN = "打开地图、笔记、背包与能源页" }
 
 [[packages]]
 target = "aarch64-unknown-linux-gnu"
