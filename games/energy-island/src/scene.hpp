@@ -43,7 +43,7 @@ class Scene
     void draw_character(const Game &game);
     void draw_places(const Game &game);
     void draw_nodes(const Game &game);
-    void draw_decor(const Game &game);
+    void draw_decor(const Game &game, gizlet::Vec3 eye, gizlet::Vec3 shoulder);
     void bob(const BobModel &model, gizlet::Vec3 position, float yaw = 0, float scale = 1);
     void draw_map(const Game &game, gizlet::Gfx &gfx);
     void draw_panel(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input);

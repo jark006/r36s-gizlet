@@ -26,9 +26,18 @@ class BobModel
     {
         return triangles_;
     }
+    gizlet::Vec3 bounds_min() const
+    {
+        return bounds_min_;
+    }
+    gizlet::Vec3 bounds_max() const
+    {
+        return bounds_max_;
+    }
 
   private:
     std::vector<BobPart> parts_;
     int triangles_{};
+    gizlet::Vec3 bounds_min_{}, bounds_max_{};
 };
 } // namespace energy_island

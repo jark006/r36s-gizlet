@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <cstring>
 #include <fstream>
+#include <limits>
 #include <set>
 
 namespace energy_island
@@ -32,6 +33,8 @@ bool BobModel::load(gizlet::Render3d &renderer, const std::string &path)
     std::vector<BobPart> candidate;
     std::set<std::string> names;
     int triangles = 0;
+    constexpr float limit = std::numeric_limits<float>::max();
+    gizlet::Vec3 bounds_min{limit, limit, limit}, bounds_max{-limit, -limit, -limit};
     for (std::uint32_t index = 0; index < count; ++index)
     {
         std::uint32_t name_size{}, vertex_count{};
@@ -71,6 +74,12 @@ bool BobModel::load(gizlet::Render3d &renderer, const std::string &path)
             {
                 return false;
             }
+            bounds_min.x = std::min(bounds_min.x, v.x);
+            bounds_min.y = std::min(bounds_min.y, v.y);
+            bounds_min.z = std::min(bounds_min.z, v.z);
+            bounds_max.x = std::max(bounds_max.x, v.x);
+            bounds_max.y = std::max(bounds_max.y, v.y);
+            bounds_max.z = std::max(bounds_max.z, v.z);
         }
         triangles += static_cast<int>(vertex_count / 3);
         candidate.push_back(std::move(part));
@@ -88,6 +97,8 @@ bool BobModel::load(gizlet::Render3d &renderer, const std::string &path)
     }
     parts_ = std::move(candidate);
     triangles_ = triangles;
+    bounds_min_ = bounds_min;
+    bounds_max_ = bounds_max;
     return true;
 }
 } // namespace energy_island

@@ -23,6 +23,36 @@ constexpr Color kInk{24, 49, 61, 255};
 constexpr Color kPaper{244, 237, 221, 255};
 constexpr Color kGold{241, 184, 79, 255};
 
+bool segment_hits_box(Vec3 begin, Vec3 end, Vec3 minimum, Vec3 maximum)
+{
+    const std::array starts{begin.x, begin.y, begin.z};
+    const std::array ends{end.x, end.y, end.z};
+    const std::array lows{minimum.x, minimum.y, minimum.z};
+    const std::array highs{maximum.x, maximum.y, maximum.z};
+    float enter = 0, leave = 1;
+    for (std::size_t axis = 0; axis < starts.size(); ++axis)
+    {
+        const float delta = ends[axis] - starts[axis];
+        if (std::abs(delta) < 0.000001f)
+        {
+            if (starts[axis] < lows[axis] || starts[axis] > highs[axis])
+            {
+                return false;
+            }
+            continue;
+        }
+        const float first = (lows[axis] - starts[axis]) / delta;
+        const float last = (highs[axis] - starts[axis]) / delta;
+        enter = std::max(enter, std::min(first, last));
+        leave = std::min(leave, std::max(first, last));
+        if (enter > leave)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
 void triangle(Vertices &vertices, Vec3 a, Vec3 b, Vec3 c, Color color)
 {
     const Vec3 normal = gizlet::normalized(gizlet::cross(b - a, c - a));
@@ -469,14 +499,32 @@ void Scene::bob(const BobModel &model, Vec3 position, float yaw, float scale)
     }
 }
 
-void Scene::draw_decor(const Game &game)
+void Scene::draw_decor(const Game &game, Vec3 eye, Vec3 shoulder)
 {
     for (const auto &decor : decor_)
     {
-        if (distance_xz(decor.position, game.state.player) <= 34)
+        if (distance_xz(decor.position, game.state.player) > 34)
         {
-            bob(decor.rock ? rock_ : pine_, decor.position, decor.yaw, decor.scale);
+            continue;
         }
+        const auto &model = decor.rock ? rock_ : pine_;
+        // 使用地形避让后的实际视线，包围盒与模型一起旋转／缩放。
+        const float cosine = std::cos(decor.yaw), sine = std::sin(decor.yaw);
+        const auto local = [&](Vec3 point)
+        {
+            const Vec3 offset = point - decor.position;
+            return Vec3{offset.x * cosine - offset.z * sine, offset.y,
+                        offset.x * sine + offset.z * cosine} * (1 / decor.scale);
+        };
+        const float margin = 0.35f / decor.scale;
+        const Vec3 padding{margin, margin, margin};
+        if (gizlet::length(eye - shoulder) > 0.001f &&
+            segment_hits_box(local(eye), local(shoulder), model.bounds_min() - padding,
+                             model.bounds_max() + padding))
+        {
+            continue;
+        }
+        bob(model, decor.position, decor.yaw, decor.scale);
     }
 }
 
@@ -872,7 +920,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     renderer_.draw_mesh(title ? world_ : near_world_, gizlet::Mat4::identity());
     if (!title)
     {
-        draw_decor(game);
+        draw_decor(game, eye, shoulder);
     }
     draw_places(game);
     draw_nodes(game);

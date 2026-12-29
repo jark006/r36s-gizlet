@@ -80,6 +80,7 @@ int main(int argc, char **argv)
     const auto original_parts = model.parts().size();
     const auto original_triangles = model.triangles();
     const auto original_fingerprint = fingerprint(model);
+    const auto original_min = model.bounds_min(), original_max = model.bounds_max();
     const int before = uploads;
     if (argc > 2)
     {
@@ -91,11 +92,15 @@ int main(int argc, char **argv)
     {
         ready &= part.mesh.valid();
     }
-    std::printf("{\"loaded\":%s,\"uploads\":%d,\"parts\":%zu,\"triangles\":%d,\"ready\":%s,\"original_parts\":%zu,\"original_triangles\":%d,\"fingerprint\":%llu,\"original_fingerprint\":%llu}\n",
+    const auto minimum = model.bounds_min(), maximum = model.bounds_max();
+    std::printf("{\"loaded\":%s,\"uploads\":%d,\"parts\":%zu,\"triangles\":%d,\"ready\":%s,\"original_parts\":%zu,\"original_triangles\":%d,\"fingerprint\":%llu,\"original_fingerprint\":%llu,\"bounds_min\":[%.9g,%.9g,%.9g],\"bounds_max\":[%.9g,%.9g,%.9g],\"original_bounds_min\":[%.9g,%.9g,%.9g],\"original_bounds_max\":[%.9g,%.9g,%.9g]}\n",
                 ok ? "true" : "false", uploads - before, model.parts().size(),
                 model.triangles(), ready ? "true" : "false", original_parts, original_triangles,
                 static_cast<unsigned long long>(fingerprint(model)),
-                static_cast<unsigned long long>(original_fingerprint));
+                static_cast<unsigned long long>(original_fingerprint),
+                minimum.x, minimum.y, minimum.z, maximum.x, maximum.y, maximum.z,
+                original_min.x, original_min.y, original_min.z,
+                original_max.x, original_max.y, original_max.z);
 }
 '''
 
@@ -211,8 +216,134 @@ int main()
     assert(maximum_forward_error < 0.00001f && maximum_joint_error < 0.00001f);
     game.state.player = {0,2,0};
     scene.decor_ = {{{33.99f,0,0},1,0,false},{{34.01f,0,0},1,0,false}};
-    draws.clear(); scene.submitted_triangles_ = 0; scene.draw_decor(game);
+    draws.clear(); scene.submitted_triangles_ = 0;
+    scene.draw_decor(game, {0,4,8}, {0,3.1f,0});
     assert(draws.size() == 1 && scene.submitted_triangles_ == scene.pine_.triangles());
+    int occlusion_checks = 0;
+    game.state.player = {0,0,0};
+    const auto check_decor = [&](const char *label, Vec3 position, float scale, float yaw,
+                                  bool rock, Vec3 eye, Vec3 shoulder, bool visible)
+    {
+        const auto snapshot = game.encode_snapshot();
+        scene.decor_ = {{position,scale,yaw,rock}};
+        draws.clear(); scene.submitted_triangles_ = 0;
+        scene.draw_decor(game, eye, shoulder);
+        const auto &asset = rock ? scene.rock_ : scene.pine_;
+        if (draws.size() != (visible ? asset.parts().size() : 0))
+        {
+            std::fprintf(stderr, "装饰遮挡检查失败: %s\n", label);
+            assert(false);
+        }
+        assert(scene.submitted_triangles_ == (visible ? asset.triangles() : 0));
+        assert(game.encode_snapshot() == snapshot);
+        ++occlusion_checks;
+    };
+    check_decor("视线中间", {0,0,4},1,0,false, {0,2,10},{0,2,0},false);
+    check_decor("线段反向", {0,0,4},1,0,false, {0,2,0},{0,2,10},false);
+    check_decor("旁边树", {4,0,4},1,0,false, {0,2,10},{0,2,0},true);
+    check_decor("人物后方", {0,0,-4},1,0,false, {0,2,10},{0,2,0},true);
+    check_decor("镜头后方", {0,0,14},1,0,false, {0,2,10},{0,2,0},true);
+    check_decor("眼点在模型内", {0,0,8},1,0,false, {0,2,8},{0,2,0},false);
+    check_decor("目标在模型内", {0,0,0},1,0,false, {0,2,8},{0,2,0},false);
+    check_decor("树顶上方", {0,0,4},1,0,false, {0,7,10},{0,7,0},true);
+    check_decor("模型下方", {0,0,4},1,0,false, {0,-0.5f,10},{0,-0.5f,0},true);
+    const float edge = scene.pine_.bounds_max().x + 0.35f;
+    check_decor("平行面内侧", {0,0,4},1,0,false,
+                {edge-0.001f,2,10},{edge-0.001f,2,0},false);
+    check_decor("平行面外侧", {0,0,4},1,0,false,
+                {edge+0.001f,2,10},{edge+0.001f,2,0},true);
+    check_decor("扩张面相切", {0,0,4},1,0,false, {edge,2,10},{edge,2,0},false);
+    check_decor("零长视线", {0,0,4},1,0,false, {0,2,4},{0,2,4},true);
+    check_decor("短视线保留", {0,0,4},1,0,false, {0,2,4.0005f},{0,2,4},true);
+    check_decor("有效短视线", {0,0,4},1,0,false, {0,2,4.0011f},{0,2,4},false);
+    check_decor("矮岩挡线", {0,0,4},1,0,true, {0,1.74f,10},{0,1.74f,0},false);
+    check_decor("矮岩在线下", {0,0,4},1,0,true, {0,1.76f,10},{0,1.76f,0},true);
+    check_decor("旋转缩放岩外侧", {0,0,4},2,1.5707963f,true,
+                {2.2f,1,10},{2.2f,1,0},true);
+    check_decor("旋转缩放岩内侧", {0,0,4},2,1.5707963f,true,
+                {2.1f,1,10},{2.1f,1,0},false);
+    check_decor("反向旋转岩外侧", {0,0,4},2,-1.5707963f,true,
+                {-2.2f,1,10},{-2.2f,1,0},true);
+    check_decor("缩小树在线下", {0,0,4},0.5f,0,false, {0,4,10},{0,4,0},true);
+    check_decor("原尺寸树挡线", {0,0,4},1,0,false, {0,4,10},{0,4,0},false);
+    check_decor("世界平移", {7,5,4},1,0,false, {7,7,10},{7,7,0},false);
+    check_decor("期望镜头挡线", {0,0,7},1,0,false, {0,2,10},{0,2,0},false);
+    check_decor("缩短后实际镜头无遮挡", {0,0,7},1,0,false, {0,2,4},{0,2,0},true);
+    scene.decor_ = {{{0,0,4},1,0,false},{{5,0,4},1,0,true}};
+    draws.clear(); scene.submitted_triangles_ = 0;
+    scene.draw_decor(game,{0,2,10},{0,2,0});
+    assert(draws.size() == scene.rock_.parts().size());
+    assert(scene.submitted_triangles_ == scene.rock_.triangles());
+    assert(std::abs(draws[0].matrix.m[12] - 5) < 0.0001f);
+    ++occlusion_checks;
+    scene.decor_ = {{{0,0,4},1,0,false}};
+    const auto restoration_snapshot = game.encode_snapshot();
+    for (const bool blocking : {true,false,true})
+    {
+        draws.clear(); scene.submitted_triangles_ = 0;
+        scene.draw_decor(game, blocking ? Vec3{0,2,10} : Vec3{8,2,0}, {0,2,0});
+        assert(draws.size() == (blocking ? 0 : scene.pine_.parts().size()));
+        assert(scene.submitted_triangles_ == (blocking ? 0 : scene.pine_.triangles()));
+        assert(game.encode_snapshot() == restoration_snapshot && scene.decor_.size() == 1);
+    }
+    ++occlusion_checks;
+
+    int nursery_checks = 0, nursery_hidden = 0, nursery_before = 0, nursery_after = 0;
+    for (const bool repaired : {false,true})
+    {
+        game.new_game(); game.panel = Panel::None;
+        game.state.places[2].repaired = repaired;
+        game.state.player = places()[2].position + Vec3{0,0,-8};
+        game.state.player.y = game.ground_height(game.state.player.x,game.state.player.z);
+        scene.rebuild_world(game);
+        const auto snapshot = game.encode_snapshot();
+        const auto world_fingerprint = scene.world_digest();
+        const auto shoulder = game.state.player + Vec3{0,1.1f,0};
+        const float yaw = 3.1415927f, pitch = 0.38f;
+        float distance = 10;
+        Vec3 eye;
+        for (int attempt = 0; attempt < 8; ++attempt)
+        {
+            eye = shoulder + Vec3{std::sin(yaw)*std::cos(pitch)*distance,
+                                  std::sin(pitch)*distance,std::cos(yaw)*std::cos(pitch)*distance};
+            if (eye.y >= game.ground_height(eye.x,eye.z)+0.4f || distance < 2)
+            {
+                break;
+            }
+            distance *= 0.8f;
+        }
+        draws.clear(); scene.submitted_triangles_ = 0;
+        scene.draw_decor(game,shoulder,shoulder);
+        const int before = scene.submitted_triangles_;
+        const auto before_draws = draws.size();
+        draws.clear(); scene.submitted_triangles_ = 0;
+        scene.draw_decor(game,eye,shoulder);
+        assert(draws.size() < before_draws && scene.submitted_triangles_ < before);
+        nursery_before += before; nursery_after += scene.submitted_triangles_;
+        nursery_hidden += static_cast<int>(before_draws - draws.size());
+        assert(game.encode_snapshot() == snapshot && scene.world_digest() == world_fingerprint);
+        draws.clear(); scene.submitted_triangles_ = 0; scene.draw_places(game);
+        const auto facilities = draws;
+        draws.clear(); scene.submitted_triangles_ = 0; scene.draw_nodes(game);
+        const auto resources = draws;
+        draws.clear(); scene.draw_decor(game,eye,shoulder);
+        draws.clear(); scene.draw_places(game);
+        assert(draws.size() == facilities.size());
+        for (std::size_t index = 0; index < draws.size(); ++index)
+        {
+            assert(draws[index].mesh == facilities[index].mesh);
+            assert(draws[index].matrix.m == facilities[index].matrix.m);
+        }
+        draws.clear(); scene.draw_nodes(game);
+        assert(draws.size() == resources.size());
+        for (std::size_t index = 0; index < draws.size(); ++index)
+        {
+            assert(draws[index].mesh == resources[index].mesh);
+            assert(draws[index].matrix.m == resources[index].matrix.m);
+        }
+        assert(game.encode_snapshot() == snapshot && scene.world_digest() == world_fingerprint);
+        ++nursery_checks;
+    }
     int tide_node = -1;
     for (std::size_t i = 0; i < nodes().size(); ++i)
     {
@@ -288,10 +419,11 @@ int main()
     assert(prefix > 0 && near.size() < world.size());
     const auto tail = near.size() - prefix;
     assert(std::memcmp(near.data()+prefix, world.data()+world.size()-tail, tail*sizeof(gizlet::Vertex3d)) == 0);
-    std::printf("{\"cardinal_poses\":4,\"forward_error\":%.9f,\"joint_error\":%.9f,\"decor_boundary_checks\":2,\"resource_marker_boundary_checks\":%d,\"world_triangles\":%zu,\"near_triangles\":%zu,\"removed_decor_triangles\":%zu,\"preserved_terrain_prefix_vertices\":%zu,\"facility_poses\":%d,\"facility_pivot_error\":%.9f}\n",
+    std::printf("{\"cardinal_poses\":4,\"forward_error\":%.9f,\"joint_error\":%.9f,\"decor_boundary_checks\":2,\"resource_marker_boundary_checks\":%d,\"world_triangles\":%zu,\"near_triangles\":%zu,\"removed_decor_triangles\":%zu,\"preserved_terrain_prefix_vertices\":%zu,\"facility_poses\":%d,\"facility_pivot_error\":%.9f,\"occlusion_checks\":%d,\"nursery_checks\":%d,\"nursery_hidden_parts\":%d,\"nursery_before_triangles\":%d,\"nursery_after_triangles\":%d,\"state_preserved\":true,\"facility_resource_draws_preserved\":true}\n",
                 maximum_forward_error, maximum_joint_error, distance_checks,
                 world.size()/3, near.size()/3, (world.size()-near.size())/3, prefix,
-                facility_poses, maximum_facility_error);
+                facility_poses, maximum_facility_error, occlusion_checks, nursery_checks,
+                nursery_hidden, nursery_before, nursery_after);
 }
 '''
 
@@ -415,24 +547,71 @@ def check_loader(directory, probe, report):
             args.append(str(baseline))
         return json.loads(subprocess.check_output(args, text=True))
 
+    def preserved_bounds(actual):
+        return (actual['bounds_min'] == actual['original_bounds_min'] and
+                actual['bounds_max'] == actual['original_bounds_max'])
+
+    def expected_bounds(data):
+        """从测试输入字节独立取全部坐标，不复用C++边界累积逻辑。"""
+        offset = 12
+        positions = []
+        for _ in range(struct.unpack_from('<I', data, 8)[0]):
+            name_size, count = struct.unpack_from('<II', data, offset)
+            offset += 8 + name_size
+            positions.extend(struct.unpack_from('<3f', data, offset + index * 36)
+                             for index in range(count))
+            offset += count * 36
+        return ([min(position[axis] for position in positions) for axis in range(3)],
+                [max(position[axis] for position in positions) for axis in range(3)])
+
+    def exact_bounds(actual, data, label):
+        minimum, maximum = expected_bounds(data)
+        require(all(math.isclose(value, expected, rel_tol=1e-8, abs_tol=1e-8)
+                    for values, expected_values in ((actual['bounds_min'], minimum),
+                                                   (actual['bounds_max'], maximum))
+                    for value, expected in zip(values, expected_values)),
+                f'{label}: 模型边界不匹配 {actual}')
+
     results = {'invalid_inputs': {}, 'real_models': {}}
     for label, data in cases.items():
         path = directory / (label + '.eim')
         path.write_bytes(data)
         fresh, kept = load(path), load(path, valid_path)
-        require(not fresh['loaded'] and fresh['uploads'] == 0 and fresh['parts'] == 0,
+        require(not fresh['loaded'] and fresh['uploads'] == 0 and fresh['parts'] == 0 and
+                preserved_bounds(fresh),
                 f'{label}: {fresh}')
         require(not kept['loaded'] and kept['uploads'] == 0 and kept['parts'] == 1 and
-                kept['triangles'] == 1 and kept['fingerprint'] == kept['original_fingerprint'],
+                kept['triangles'] == 1 and kept['fingerprint'] == kept['original_fingerprint'] and
+                preserved_bounds(kept),
                 f'{label}: {kept}')
         results['invalid_inputs'][label] = {'fresh': fresh, 'preserved_previous': kept}
     two_path = directory / 'valid-two.eim'
-    two_path.write_bytes(eim([('core', [vertex] * 3), ('rotor', [vertex] * 3)]))
+    second_vertices = [list(vertex) for _ in range(3)]
+    second_vertices[0][:3] = [-2, 5, -4]
+    second_vertices[1][:3] = [6, -3, 8]
+    second_vertices[2][:3] = [1, 2, 3]
+    two_path.write_bytes(eim([('core', [vertex] * 3), ('rotor', second_vertices)]))
     failure = load(two_path, valid_path, 3)
     require(not failure['loaded'] and failure['uploads'] == 2 and failure['parts'] == 1 and
-            failure['triangles'] == 1 and failure['fingerprint'] == failure['original_fingerprint'],
+            failure['triangles'] == 1 and failure['fingerprint'] == failure['original_fingerprint'] and
+            preserved_bounds(failure),
             f'上传失败保护: {failure}')
     results['upload_failure'] = failure
+    results['successful_replacement'] = load(two_path, valid_path)
+    exact_bounds(results['successful_replacement'], two_path.read_bytes(), '双组成功替换')
+    require(results['successful_replacement']['bounds_min'] == [-2, -3, -4] and
+            results['successful_replacement']['bounds_max'] == [6, 5, 8],
+            '双组边界未跨组累积')
+    results['positive_only_bounds'] = load(valid_path)
+    exact_bounds(results['positive_only_bounds'], valid, '全正坐标不能含原点')
+    negative = [list(vertex) for _ in range(3)]
+    negative[0][:3] = [-7, -8, -9]
+    negative[1][:3] = [-4, -5, -6]
+    negative[2][:3] = [-1, -2, -3]
+    negative_path = directory / 'valid-negative.eim'
+    negative_path.write_bytes(eim([('core', negative)]))
+    results['negative_only_bounds'] = load(negative_path)
+    exact_bounds(results['negative_only_bounds'], negative_path.read_bytes(), '全负坐标不能含原点')
     for name, expected in sorted(report.items()):
         path = ROOT / 'assets/models' / expected['output']
         actual = load(path)
@@ -440,6 +619,7 @@ def check_loader(directory, probe, report):
                 actual['uploads'] == len(expected['groups']) and actual['triangles'] == expected['triangles'],
                 f'{path.name}: {actual}')
         require(sha256(path) == expected['sha256'], f'{path.name}: 输出哈希不匹配')
+        exact_bounds(actual, path.read_bytes(), path.name)
         results['real_models'][name] = actual
     return results
 
@@ -543,12 +723,15 @@ def main():
                   'input_sha256': {str(path.relative_to(ROOT)): sha256(path) for path in [
                       ROOT / 'tools/convert_models.py', ROOT / 'src/bob_model.cpp',
                       ROOT / 'src/bob_model.hpp', ROOT / 'src/scene.cpp', ROOT / 'src/scene.hpp',
+                      ROOT / 'src/game.cpp', ROOT / 'src/game.hpp', ROOT / 'src/content.cpp',
+                      ROOT / 'src/content.hpp', ROOT / 'scripts/test_models.py',
                       ROOT / 'assets/models/report.json']}}
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     print(f'Bob回归通过：{len(result["loader"]["invalid_inputs"]) * 2}项坏EIM读取保护，'
           f'{len(result["converter"]["invalid_inputs"])}项坏GLB保护，11模型重复导出／加载，'
-          '四向关节与短距边界；CPU mock，不代表真机')
+          f'四向关节与短距边界，{result["scene"]["occlusion_checks"]}项装饰遮挡及'
+          f'{result["scene"]["nursery_checks"]}项苗圃状态检查；CPU mock，不代表真机')
     print(args.output)
 
 
