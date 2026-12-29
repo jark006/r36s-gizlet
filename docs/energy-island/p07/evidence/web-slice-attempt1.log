@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 348, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 322, in main
+    run_case(browser, base, hosted, case, output)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 157, in run_case
+    require_panel(tap_action(page, frame, 'b', case), 4, 0, 'B关闭设施')
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 87, in tap_action
+    assert events, ('真实键盘没有输入事件', action, keys)
+           ^^^^^^
+AssertionError: ('真实键盘没有输入事件', 'b', ['Backspace', 'KeyJ'])

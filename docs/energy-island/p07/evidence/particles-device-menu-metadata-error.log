@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/build/device-particles/resume_menu.py", line 66, in <module>
+    result={'diagnostic_seed':True,'seed_sha256':hashlib.sha256((ROOT/'seed.save').read_bytes()).hexdigest(),'panel_wait_seconds':3.2,'repair_started_count':1,'started_event':started[0],'final_state':final,'metrics':metrics[0],'feedback_totals':totals[0],'current_final_identical':True,'sigterm_exit_ms':signal_ms,'estimated_remaining_flash_at_exit':estimate,'menu_exit':mode=='menu','companion_opened':mode=='menu','fn_checked':mode=='menu'}
+                                                                                                                                                                                                                                                                                                                ^^^^^^^^^
+NameError: name 'signal_ms' is not defined

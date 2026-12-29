@@ -1,0 +1,650 @@
+{
+  "scope": "Scene真实GPU合成状态，固定玩家位置/相机距离7的四向早晚粒子，非同设施距离或玩家成果",
+  "capture_source_sha256": "a3c282efde555cad3bec8f4f6e59ad787e480f8350176f63389fc75f063090b2",
+  "scene_sha256": "eb4922b48b2028e887f554154cdacc5e212e3075dff2cd708347537b8f15838c",
+  "font_sha256": "d8e8198350829f8b362e236f847fbb31d94d6d538d9cff4db3aba44fec71f18d",
+  "captured_total": 144,
+  "archived_total": 64,
+  "images": [
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-interaction-new.png",
+      "sha256": "d3bbdc862c10c9535b5436ceb61c235198d6ecebae3b44d341f1e7594d8e20c7",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-interaction-new.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-interaction-collect.png",
+      "sha256": "410917ad09b92edf4543058b03250b9e034c6298e66502ecaaf46537e0962e6b",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-interaction-collect.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-interaction-notice.png",
+      "sha256": "08d720add89261ccb713e5523a975170303de7526ba03344e67588e9b28a5b6b",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-interaction-notice.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-companion-new.png",
+      "sha256": "eaa8ad0aaa21c9cdfd29fbd0adc54c4b4a26470c55c694b01286058670b285f4"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-companion-restored.png",
+      "sha256": "5a4509f479604b5b0e2eb4399d17b681554636c0b16b8374223fd54c3cf1e835",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-companion-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-companion-priority.png",
+      "sha256": "1ca4e2e87843d1e405b1977221755cc75565ff07d0fb121e846635d12dddd12b",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-companion-priority.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-companion-page-new.png",
+      "sha256": "72531814caba07e927ca6c59e852d00e5316a43c8de2705f6659991cf1126ecf",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-companion-page-new.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-companion-page-restored.png",
+      "sha256": "4c9f27a7e87da880e54dee655c59ca21f68c87651fd537fa4dba682fde551eb4",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-companion-page-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-companion-page-scroll.png",
+      "sha256": "756337fd0aa1a8b1e3d79b2cf3e267c0e730e6ef149f96ce267c813e6eaf3813",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-companion-page-scroll.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-pending.png",
+      "sha256": "0f1736495ba5960a29ceb3a84f9469b32f2bbfe4cf3a3f5773e299c95d8f703f",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-pending.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-world.png",
+      "sha256": "30ff8d804ddae672bc599ceb645f0cb59f26ee18bd806f84e3e8ba3810d2eb92",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-world.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-paused.png",
+      "sha256": "2eaa474a0cfb4361ebe14c032ca362d3dcfbc3900a40bc15bd9964a5679445da",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-paused.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-camp.png",
+      "sha256": "f1b9129a1638907e52ba28f48a7c0be2321e251a146f2dc67134c5bafc2d2f20",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-camp.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-interaction-facility.png",
+      "sha256": "f3cbc29ce2664d6aff61a430cca7dffadb4b013b71fca917580ff6ec411b5b66"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-companion-hints-off.png",
+      "sha256": "9f96de1e45f26e5ab0e1970eb47f7daabf9ad0853492a105d67a07c25df7d47f"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-interaction-record.png",
+      "sha256": "ae0f8bb528089a10d6af682dbe274731afc8a35b948fc41d92cd0ca33af594d7"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-0.png",
+      "sha256": "8126e15c898ad5cabbef95343d950ff4d3afe579403b1129d5ed88aeb7a74aee",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-90.png",
+      "sha256": "7f90e8cde93d9b8661bcee1c8db37c5b5f19e3972b3e2b322750ccb367972b31",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-180.png",
+      "sha256": "63bf1281b6f9a8cc4471e21ec2aff8ae26f8afffa4d475fd0327b310f3a02e46",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-270.png",
+      "sha256": "3a35272c3423f911983b1c681e8260b660e4677bcc80c290ca6e5881d3d36b74",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-late-0.png",
+      "sha256": "71c0dddb4ec20f0f4e82675480064128c088bb89b83eefdffe2b4e0442acde62",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-late-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-late-90.png",
+      "sha256": "25699c62e10fb5304de9218adfd3c7dc59073a196c4c789eaf6fffd6d28f43a3",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-late-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-late-180.png",
+      "sha256": "d7020bf14e61878844601388e0a8e88dcd8696fa6b3d2e227754e1f13b246fed",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-late-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/zh-repair-view-late-270.png",
+      "sha256": "e180593786e98f53f1bce6ce0c412dc46d712c55aeb9c285d6695ad54e3fb11c",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/zh-repair-view-late-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-interaction-new.png",
+      "sha256": "e54fceb4d3c288d5b8ec6479020de575e4df8baa64b1731cca90e2ceb5979431",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-interaction-new.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-interaction-collect.png",
+      "sha256": "5c853bd4485b2c974e70909134b87b7fe3dcf6c46bd13621a3923ae1b7b81338",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-interaction-collect.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-interaction-notice.png",
+      "sha256": "83b575307f4b967d1d7ceb89978e5688c352607d32e6ea23082878b0955178a3",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-interaction-notice.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-companion-new.png",
+      "sha256": "2d9624e446e8227f94ba21b02635a173ab38658ed4d64498f7f7335abaaac52b"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-companion-restored.png",
+      "sha256": "1ff0ed1637a4c96be153d6ed1ced52275a479117c69dddbc8ec1326334956591",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-companion-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-companion-priority.png",
+      "sha256": "90795a5e3f4c4cc08274e810d11a269517d483c8b806822e90cb821a69877d25",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-companion-priority.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-companion-page-new.png",
+      "sha256": "ec6623cdf14112365b247e14090cda944e3a6ee13a22c38aeb88870795f4bcb8",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-companion-page-new.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-companion-page-restored.png",
+      "sha256": "c759ccf3d320e3de17de2cb0abaab2ba6d5b916783da682ac89ae33468d03605",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-companion-page-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-companion-page-scroll.png",
+      "sha256": "c2399baee34c37504d321f079f2efbcfb88a0208d524bd1a5ebde33f1fbf4f1d",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-companion-page-scroll.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-pending.png",
+      "sha256": "ba86a903390028eb02d8c93dcce207e631c167ef6db4c1bafb251bf07577754a",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-pending.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-world.png",
+      "sha256": "f1f437509e25985d68c88645240ca8161e277961e1fc8b31563275c4f7571163",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-world.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-paused.png",
+      "sha256": "750750afe76a08182a06040501d1b206c583c8bc403b8fef165cb7af29dad585",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-paused.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-camp.png",
+      "sha256": "c3c821123061943fa2d48876298561e49120b09c02dddba7da40f27ffaca2899",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-camp.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-interaction-facility.png",
+      "sha256": "3a50d4e61efc60d61454d1c8907c948ddae4bf4114499a33797f6091eecb772d"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-companion-hints-off.png",
+      "sha256": "8cd3f6128b7319c9f2c5d55731bcac67f7e9098d43924b1a7470a0c766e36b92"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-interaction-record.png",
+      "sha256": "e1316bcf2874fed05676da7ce859e80be6cb2f2415e8d1d489e50d16e1158800"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-0.png",
+      "sha256": "2bbc0d2fd0e5b422434b5d0702d115894141709403f732aa62f21e54ec87d48e",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-90.png",
+      "sha256": "c725003bcd6612fae33e0463128f993f36e0818a71dab55ef1295ab746db57fc",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-180.png",
+      "sha256": "8a0b72dc01a68e9fb89ab01c2101a9082a337c8700ba3530b4b197d45071f2e6",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-270.png",
+      "sha256": "97bb8cf0a9a42b37a69a91d6e1361e1620b346a260b9c77908c385e10242f7ed",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-late-0.png",
+      "sha256": "f065ca383b896683e9ec8d5c62a139a7eecfdc57c8d6a9135172fd895af55821",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-late-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-late-90.png",
+      "sha256": "85f6c85329043ff7fae9ad3a48d11a6a42ba572484a0f41c5c2ca0cc4b535e06",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-late-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-late-180.png",
+      "sha256": "5bff82b23bd39920e4fb1781ef3c7f0d6a5d7f21a496c911e0cb64e74a44462c",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-late-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-640-480/en-repair-view-late-270.png",
+      "sha256": "a43c9210b788a1ceb87abc21b9abb0fdf37b0635dc2c3b795b2bdd11cb92194e",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-640-480/en-repair-view-late-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-interaction-new.png",
+      "sha256": "77d31a171f8582bd3005c67d251f93aa6446bb75c2c33dd532414eb20220289e"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-interaction-collect.png",
+      "sha256": "865ab0145001f977349d0d84b46e49a859872270767acc0a4fc2a1777ff59198"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-interaction-notice.png",
+      "sha256": "e00f8aa7518f7e774c270b5c69f97a1a86fff4aad34add6d67509d2f8e41ae6e"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-companion-new.png",
+      "sha256": "a34eb5d7d46f025165ad93fe577830821c312d9b60ebc15abebf8fb4cceedad2"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-companion-restored.png",
+      "sha256": "bd9b82c366a7abb70884628c808408b088bc372f541d0ace9341d0d571d7c069"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-companion-priority.png",
+      "sha256": "1a8f73699fc07b7a529ef7b289a0f0e90b2cc256ff288c86dba21ca47e348c4c"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-companion-page-new.png",
+      "sha256": "d471d87169691d7fddd9db3f7dc441c6e2ebec82454e88dc8183c8e9c0a1af36"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-companion-page-restored.png",
+      "sha256": "1f3178d50d653fe0a279490a7567ffc81b1ea7e4d98ef1224a795ff00f51fb89"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-companion-page-scroll.png",
+      "sha256": "c10ce1d04a7c8a7e32e0dfce83c8c35b72dfe8cb3b53f29dd8059f5950890eb3"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-pending.png",
+      "sha256": "7bdf972bb0f4614e17358aa1523185683ef210d6e8f693a135545cbcf1903228"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-world.png",
+      "sha256": "e9c2720ee87e7aeea6d64d5bdfc315c02bf3e56c758222bb893e0fb85712ae0f"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-paused.png",
+      "sha256": "571d79efa7ef9410956de01374b4f7cf837098a702e33fd9900e49bb25dc3081"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-camp.png",
+      "sha256": "b62183ab9e8cafe03b9a0265e92ce3e222d82f7f3062f51e696558ebf939f5e5"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-interaction-facility.png",
+      "sha256": "d21ad9efaa6f1746f57e466eab6548b798ee1e7f763d5abd71c8260765b8925a"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-companion-hints-off.png",
+      "sha256": "d8b6ad534ce98acd7a642277f940445c1c4d5379a4f3f3242bd641cb6bdc0b4c"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-interaction-record.png",
+      "sha256": "48b3f6c058667e1c25502114668fc5df6f3ed89b7704ab6c40079703a0ac55d5"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-0.png",
+      "sha256": "b01d97526d8e25a007e67068e1363357cfcbfe2fb7ab2701bd9fe9d5c5387497"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-90.png",
+      "sha256": "22a90a173134f78ccb53538fbf7b51943d6c969f882d328343f9763092d84c9b"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-180.png",
+      "sha256": "3f660ff89824399fc18e6402461161fe88c2d1673a83575c8017ddc58741bd60"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-270.png",
+      "sha256": "9e5bcffcac108b5efb477300715277e952f7f7ab636222232fd100f4a92eb8c9"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-late-0.png",
+      "sha256": "a0c5d2ede7e87510a70aa49aa829da5f72bf4adf81d0c83f38d9acaf8968380a"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-late-90.png",
+      "sha256": "082a6eb87e575f65046ebfe4899d985ab414e79eca71e784a6b022ded486d070"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-late-180.png",
+      "sha256": "24610b92bf6ee5b117a399df32335999ad95dcbd02c321682d09f06d9d0b472e"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/zh-repair-view-late-270.png",
+      "sha256": "29e7953d7d0baefc4a2a12d4a7fe211a10f0bf837a40e3bdd29f3984b9781e05"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-interaction-new.png",
+      "sha256": "978ac3a59f137965442a5cb31a3f908e7e9191cf912e831bd03f04ba7c66d324",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-interaction-new.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-interaction-collect.png",
+      "sha256": "8bc924320377d9dd3f04cc0fe9f9ba30165fdd9cea8d603be7235c9bfc23493d"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-interaction-notice.png",
+      "sha256": "17580633ddf1f59bec07ae4931c8edb65d2ce8fbaf118bfb2e2a5b7da54efef9"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-companion-new.png",
+      "sha256": "879aeb2ce9b492c8a6909540825a7cc3c4b9895742e8366050088ee51f7ee98e"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-companion-restored.png",
+      "sha256": "59923383a90ca8c5d49ae604193eba89cd6a2e2fcfec6228513907ff19257144",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-companion-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-companion-priority.png",
+      "sha256": "c540372e0d90ed3318c430c2db02f9a0936ea8a519200c9fc3a82df22f8d7d7c"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-companion-page-new.png",
+      "sha256": "f5a7d4098aa36779bb51b53de046e3c3d15434c8a6b8a2f627a87c2450f7d843"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-companion-page-restored.png",
+      "sha256": "185184f30764341d2208e551b60f169a3c7cbf6ade9a2f0b8dade6a003fb6fc8",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-companion-page-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-companion-page-scroll.png",
+      "sha256": "e127ae27827da36f04fdf80f1169f3a6ec51964b69a5a2fe518a8b1241ce324d"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-pending.png",
+      "sha256": "d6601f3b280d853f79372ed8e033dfd8b554364dd105ce0cf0a3c5c7202539f3"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-world.png",
+      "sha256": "823db43d65847529e428a16c1c9e523a4c5c2b2ebdc586a73d93f06685033bd9",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-world.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-paused.png",
+      "sha256": "41c7114f55b07c91fe30f97937793c3fa752b92c342e9247e7fbe3e3833f8cf2"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-camp.png",
+      "sha256": "f245d5e472e752e668b773993c6f6d3a1fdc0b2f34c00587abb6cf441fb37ca9"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-interaction-facility.png",
+      "sha256": "d4b8f7410c2ea2ca0dd506735ac46aa658203a1a25be186e43c09ee682935d73"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-companion-hints-off.png",
+      "sha256": "7f6ebe277ab882e333d6f2385172f4195728d554df1b3bc98268865087227082"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-interaction-record.png",
+      "sha256": "98e5a7d2a7bccf9c78883451fb58e841f68741445ead206087974eaea09f5b97"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-0.png",
+      "sha256": "da6319f6a7e87d46decf58f2fc85045f3f90190d97fde859c9a82049f0323e1f",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-90.png",
+      "sha256": "21a6b21c1df987391145cf5ccbf98038553425b7a52afe03aab6f16efd990f74",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-180.png",
+      "sha256": "af8554c4c4b02d3a1af0a71862d876be8e65df508ef45407144f5313c143cb25",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-270.png",
+      "sha256": "966422afa31a8086fba17670693cd2c92ab559cb2f6005940acf5844b57d6099",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-late-0.png",
+      "sha256": "7c2f4724436dd7f4a53c3e493c45e1e0e4c039dfa98bb1f41b5f16f7b40dd715",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-late-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-late-90.png",
+      "sha256": "a424e2762b4398b305e93f4a1e06d353e7a5eae2a1102198d88aa3a96d5c7cd7",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-late-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-late-180.png",
+      "sha256": "9f81141aae4ee62564e8b2d0e8b0793b0f01836b27e54251e0b0ebbebaaf5e33",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-late-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-1024-768/en-repair-view-late-270.png",
+      "sha256": "df2221cd74c21cb68e5f0de740a9b3ba96c367798f1387884ed2745afd3e6939",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-1024-768/en-repair-view-late-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-interaction-new.png",
+      "sha256": "6ba7db53ada0ad4588b5072bef76cb0efb25b4cfdaed9693fe2442c36dcd77b6",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-interaction-new.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-interaction-collect.png",
+      "sha256": "ccb0d51bb245f64eee23d25b6a4373261a8cc460bbf2675f5bdfb7f44e1fddcf"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-interaction-notice.png",
+      "sha256": "75c462ac34bb0421cc9da06c22d7b575ed69e33726e9d1f4aeb359d8de0c69e4"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-companion-new.png",
+      "sha256": "8c2d77a764806cfe347a5df8759b1757665c942106759da3869e7187b1908ada"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-companion-restored.png",
+      "sha256": "ab33bcb6ae7fd12470f0a2ccd05d99e26f7f9b1cac74dffcd377bff19f5a1976",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-companion-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-companion-priority.png",
+      "sha256": "8b63087004748e7e587dd5e3fbb1a8bb1079cdbc23db23a4e0c4cce934033859"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-companion-page-new.png",
+      "sha256": "6457d0bc4a4e06bab3e152c21e7d06a59c7a398bd18d02d6831db72f6df7b9f8"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-companion-page-restored.png",
+      "sha256": "6d8f4110c8a35d3eba325f4c581a185b0f2df3f18038c2238f64ba313b881791",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-companion-page-restored.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-companion-page-scroll.png",
+      "sha256": "077d957d37ae3dceeadef30c6d312c37b4c4a4cdedce9e4f76bc99eee4146945"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-pending.png",
+      "sha256": "c14b141264a814bafb17140aa5df2ed8c629a820ae29846dbc5c613195bf503e"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-world.png",
+      "sha256": "41012b2650421f81d23460227c41187b4779a3b60651ff3054e2b9009b193932",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-world.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-paused.png",
+      "sha256": "18b8790dc22ef6e58a6e15c77e31e05a39680c79d55f98398baada8c8bb75358"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-camp.png",
+      "sha256": "04a96970a068de158227dadb238b2af6f83f09942cbe8c7be1f7ae72c0d1db3e"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-interaction-facility.png",
+      "sha256": "241ec69d0833070087e9689099fa5c1967bde1d9ae24d09f7c19f330a07a048e"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-companion-hints-off.png",
+      "sha256": "86d55426205f0ce621f2c3609707c7f0c3b71b403e84f1737b48af66ae4e0f93"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-interaction-record.png",
+      "sha256": "27ba0f05519afb283d070122829d463db2ae8af66a79340da81c6b6839d313a3"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-0.png",
+      "sha256": "b8cc572d9b5cba39dbbd995dff0adece18a31ff0608c333f91c311c8d6aa1301",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-90.png",
+      "sha256": "3dc9bfc05422123a6acd90c7efc6ca7cdd8a8abdc7dbb5dfa877e1dfd249c312",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-180.png",
+      "sha256": "0f9e20e91236b6a63b5d392a3ea506e945b010a718e0d6d4a930b944ee3e19e4",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-270.png",
+      "sha256": "2cbfebd1664fe068c6630595aaec23fad4fa6584c03a3688f981e73ceb92f211",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-late-0.png",
+      "sha256": "820c7e7f61eec3fc270f6c3a9047e74dfaf1e11cf6bd87135f476bafc11d357d",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-late-0.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-late-90.png",
+      "sha256": "e368dac4a4ac57419a2ef2885258d7a3128843d9cab25b6291c3fc4a3b6eddc6",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-late-90.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-late-180.png",
+      "sha256": "c7520a9086f376d60c05fe93ef72b8c0a8dbd96ac830d2feb3e66aea8e77f607",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-late-180.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/zh-repair-view-late-270.png",
+      "sha256": "31614dfd2ccb600c778b4278237e30c56f948892c7f53768d2d10e9f870cd484",
+      "archived": "docs/energy-island/p07/evidence/particles-ui/ui-720-720/zh-repair-view-late-270.png"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-interaction-new.png",
+      "sha256": "738b16b515fbdf29ddd3211b46e7419c4168008140b0bdd55d6ba4325d477618"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-interaction-collect.png",
+      "sha256": "db1c5e0c276e5c3a553fcd5d5a95b2efcc76466316bfe95b0189dd59c8cb398d"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-interaction-notice.png",
+      "sha256": "81f2d2d0dd7709a2d2437c4f448d0a4e9d4bef1dad609e24b8b255e6cf8c5d88"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-companion-new.png",
+      "sha256": "b0216a5b219267727d71674b7fbf9518dc5da01602aec104c0bafea787b7a470"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-companion-restored.png",
+      "sha256": "61382dbba65689c754fe70ffdd434531dbf4cbd55de36093f4743b16c1c08742"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-companion-priority.png",
+      "sha256": "0a59783525e78468333f7fb07d58a0dd3157158cd3c4ed6229151f034d5a00c9"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-companion-page-new.png",
+      "sha256": "e732ed7437d8b5ac8acd843665b5231a8f07f68a7a66a974d0167685822a5725"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-companion-page-restored.png",
+      "sha256": "9e7e2c2dd9124f719a6e0ddbcf14ab8f2aee6032ba87bff03abeaf1b03a807b3"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-companion-page-scroll.png",
+      "sha256": "ba24ddab2c1f727a2a0377288a605075eabffd8e4952ac325870a010d59dee0b"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-pending.png",
+      "sha256": "b74ea08f532083f60cf0196b89f3265b9fb71134ed902bb76479753e43f2e529"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-world.png",
+      "sha256": "fdc6f5d80f9da2658d7dd4e265ada54cdf34caa6cadfc533c4d032706dfd7804"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-paused.png",
+      "sha256": "66552bab14736c91377b1381001c3e035d08dff6296060deb15ccdf0176e3a96"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-camp.png",
+      "sha256": "743a4106a69c046805b101668f67a2ea81384c2353ee4e1df3524959b353bb99"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-interaction-facility.png",
+      "sha256": "4f1c6c1c1f9cb988fc250f296aefb0dfc2a17b6649b11ac320b8d81ec9a47063"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-companion-hints-off.png",
+      "sha256": "9088d71f7a1c2a1e30cb13205a43df77b6827345ce489e118109c503ea69c2a8"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-interaction-record.png",
+      "sha256": "d66f6cb4dd83d400c584e82e54d413b137650a7e12ff901bcdd2ceb5b2f34a5a"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-0.png",
+      "sha256": "1b731c63c0c406c9febd0a08849f8a1f6e2de302fd84288fe857575fab97c272"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-90.png",
+      "sha256": "f530cdcdbfbf4e3f7dad5cce51c0d050ce6ee273b71c559849b36e1f62630702"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-180.png",
+      "sha256": "3f17670c4605726197d7dff996faea78589b49663cf1bf7931087f0370654347"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-270.png",
+      "sha256": "8415d88278478cfd47ca64c7ae4e7a5704ce95bc00d9dc05b2678e27a33368fb"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-late-0.png",
+      "sha256": "e9cc79876c5a366bf6a9daae786226e59d84b8bf3dc574b8026a38d5a58b06f2"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-late-90.png",
+      "sha256": "ff4d0cb44411b34c221885e08999b9265cdf40802eec5af7cf2456cfcadbb90d"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-late-180.png",
+      "sha256": "38be7b0b09d533927ee4140656d5810bc6b537b2da413baf49feb65f393bb561"
+    },
+    {
+      "source": "games/energy-island/build/ui-720-720/en-repair-view-late-270.png",
+      "sha256": "4ac1333da1e5deab0e8306396d56400927eee894085dde2bd0d82b8220001654"
+    }
+  ]
+}

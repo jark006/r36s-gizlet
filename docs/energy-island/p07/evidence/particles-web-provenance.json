@@ -1,0 +1,149 @@
+{
+  "skill_commit": "662b75076cebcbc89ce2a69692c6822e8fbb6a76",
+  "artifacts_and_scripts": {
+    "dist/web/game.wasm": {
+      "sha256": "bcc36fb36c0a9420b0afb0d9a9913df4c4994661e0ea9ad60eba6efb6886d8c8",
+      "bytes": 12912588
+    },
+    "build/aarch64/energy-island": {
+      "sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+      "bytes": 1710568
+    },
+    "scripts/test_web.py": {
+      "sha256": "c0bea7b2bb2cb4613133da16cff9caebcc6eafd4f1f0e82291217da00e2d6142",
+      "bytes": 16013
+    },
+    "scripts/test_controls.py": {
+      "sha256": "9a12dffd806f67945d06fe30d108892721c3b349fbf83b4cef1ab5f8d9cc5830",
+      "bytes": 8254
+    },
+    "scripts/test_hosted_audio.py": {
+      "sha256": "513ccc8b6998e6f53493ea0ac84126cd0a8dfe5071d80d0e73ce0d8d75b55852",
+      "bytes": 9675
+    },
+    "scripts/test_slice_web.py": {
+      "sha256": "7050a04c23811aa28fdd235f40918c55c88537f013b0f0a803d42d936fba334a",
+      "bytes": 20115
+    },
+    "src/scene.cpp": {
+      "sha256": "eb4922b48b2028e887f554154cdacc5e212e3075dff2cd708347537b8f15838c",
+      "bytes": 43677
+    },
+    "tools/capture_ui.cpp": {
+      "sha256": "e0e0b17ebb7a931c57b6624bd84da9e3997d79a6ca8f062116c029f849c260a4",
+      "bytes": 14430
+    }
+  },
+  "packages": [
+    {
+      "file": "io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl",
+      "sha256": "95c86b4b39526d57ec1de9d099a908832539f06df10efef736244e3d4a457573",
+      "target": "aarch64-unknown-linux-gnu",
+      "tier": "lite",
+      "payload": "bin/energy-island",
+      "payload_sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+      "payload_equals_local_artifact": true
+    },
+    {
+      "file": "io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl",
+      "sha256": "9bedb40f96cfc53d9bd7169e978615406d8b43139ba50f3fbacbbfc2718eaf6f",
+      "target": "wasm32-unknown-emscripten",
+      "tier": "full",
+      "payload": "game.wasm",
+      "payload_sha256": "bcc36fb36c0a9420b0afb0d9a9913df4c4994661e0ea9ad60eba6efb6886d8c8",
+      "payload_equals_local_artifact": true
+    }
+  ],
+  "rebuilt": false,
+  "device_operated": false,
+  "author_role": "Scene制作者执行粒子候选Web工程复测，独立总验收另行进行",
+  "previous_evidence_before": {
+    "../../docs/energy-island/p07/evidence/web-slice-hosted-seed.save": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt1.png": "1bdc725f2b35ee373a059134492d6a82e1a06161679263e8209db106bf2ba6c5",
+    "../../docs/energy-island/p07/evidence/web-slice.log": "e26c7befb254c430820dca9e21ac6aa202a912a4bf0be122f1b1cabc98ec5a13",
+    "../../docs/energy-island/p07/evidence/web-slice-companion-scroll-seed.save": "10675f5969b700299bdaeed10bcbd0647b02ba432f0287cd59dd6132907c5d93",
+    "../../docs/energy-island/p07/evidence/web-provenance.json": "c36f764b9a783dc8ebbf4963fcca0fae1b61fa229c24b4e7d41dbee5c29ac1c1",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt2.log": "8425337e90c9496a977be970d5371b9a0fa4314acdef72de526e969bffe89ee6",
+    "../../docs/energy-island/p07/evidence/web-slice-scroll-before.png": "42555be8c496b92da94308684011f59666c3cb6df984ced16825fdb1fd23fd0e",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt2.png": "afbeb568cacec8b0d89858b78738071c0e6370d77165ec6c036d7d0db9e0e5c2",
+    "../../docs/energy-island/p07/evidence/web-official-check.log": "61b03792565bcc6d0ecdf474e753d8ed3a4eda6160c09c5861a32e38eb914d06",
+    "../../docs/energy-island/p07/evidence/web-package-check.log": "c0fd8a8f066e5676ce5c88beff0d8c3371725c833f4ab4031bf32e5b6d675ab8",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt2.save": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+    "../../docs/energy-island/p07/evidence/web-slice-scroll-restored.png": "42555be8c496b92da94308684011f59666c3cb6df984ced16825fdb1fd23fd0e",
+    "../../docs/energy-island/p07/evidence/web-audio-results.json": "d6e3419f4c2daf697d67449108c8509c3d12508cb690d9ade58d763a68ba8467",
+    "../../docs/energy-island/p07/evidence/web-audio.log": "b3b30b9b261c86fd13eb29a6e3350363f248f11a654c84bd11f99d1f327a3f9b",
+    "../../docs/energy-island/p07/evidence/web-controls-results.json": "f228015eb5a5f666d4ea7c94864091d68cd4eefbc5a4a235dbf609bf1f24254e",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt2.json": "a8319905e5698910358e31f210e2e41721a319844953787472f7f74b4a224705",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt1.json": "ff12619da0bfde31a762c1aea13255d901f1aad6b74ff12ea6eb087ffe95db7f",
+    "../../docs/energy-island/p07/evidence/web-slice-standalone-seed.save": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+    "../../docs/energy-island/p07/evidence/web-slice-results.json": "156114fa27a6df6e431e8dbae35715c878e9205efc3502861bceffe64921e3bf",
+    "../../docs/energy-island/p07/evidence/web-functional-results.json": "374c5ca6db5e26d546f8a017c8eb6600d3096c964c8e25b122f5251ea1db9b22",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt1.log": "f94e592511e7d9a55df121467427a5d7f9b00b43202d61034c8bd2d3d4ebf7e0",
+    "../../docs/energy-island/p07/evidence/web-controls.log": "b063b3ecf2d8e15c7261755c74064a442ed8401b664846ae828dd6c638612a36",
+    "../../docs/energy-island/p07/evidence/web-slice-hosted-final.save": "e1cca67dd246313544e9fac0cafcd23fa59666481bd156d65ef350884883ac5b",
+    "../../docs/energy-island/p07/evidence/web-slice-standalone-final.save": "437121985ab0ac954ab8c9a319b829b6af12ed36c2e7ae0a6e4be3fad0cb2f44",
+    "../../docs/energy-island/p07/evidence/web-functional.log": "1d6720e91e0df73130f0edbc87a00d41ce7ebe3eee477d3f72765a262fd36244",
+    "../../docs/energy-island/p07/evidence/web-slice-scroll-down.png": "c0a13c15cffe8a25d3b20f4d8d7d7936bcf3a063c3344d04e4ebc5d39ffdf2c2",
+    "../../docs/energy-island/p07/evidence/web-slice-attempt1.save": "bc003ecc7c7f7e6775e31cb489962221824da182258d53079542d2eaf421b1fe",
+    "../../docs/energy-island/p07/evidence/web-slice-companion-scroll-final.save": "3a2104a733ae77c7db6e8228822b9fcc3b88abf80b1c339407dde3bc4cd83997",
+    "packaging/hosted-audio-baseline.json": "35d395e72d343db6f9b9d60267a91e92bda425cb021a7836dd204c76a20f1b74"
+  },
+  "previous_evidence_unchanged": true,
+  "wasm_sha256_after_all_tests": "bcc36fb36c0a9420b0afb0d9a9913df4c4994661e0ea9ad60eba6efb6886d8c8",
+  "same_wasm_before_and_after": true,
+  "functional_checks": 13,
+  "controls_cases": 3,
+  "audio_cases": 2,
+  "slice_cases": 3,
+  "status": "passed",
+  "audio_output_redirect": "仅内存替换原音频脚本固定报告路径，磁盘源码与测试逻辑不变",
+  "slice_output": "--output build/web-test/particles/slice-results.json",
+  "slice_evidence": {
+    "particles-web-slice-results.json": {
+      "sha256": "e4f4a362bcbbb9b72ee0c0dcee20c25c123399a1b500821d48e49e863def87c8",
+      "bytes": 42544
+    },
+    "particles-web-slice-scroll-before.png": {
+      "sha256": "42555be8c496b92da94308684011f59666c3cb6df984ced16825fdb1fd23fd0e",
+      "bytes": 84562
+    },
+    "particles-web-slice-scroll-down.png": {
+      "sha256": "c0a13c15cffe8a25d3b20f4d8d7d7936bcf3a063c3344d04e4ebc5d39ffdf2c2",
+      "bytes": 78930
+    },
+    "particles-web-slice-scroll-restored.png": {
+      "sha256": "42555be8c496b92da94308684011f59666c3cb6df984ced16825fdb1fd23fd0e",
+      "bytes": 84562
+    },
+    "particles-web-slice-standalone-seed.save": {
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+      "bytes": 1702
+    },
+    "particles-web-slice-standalone-final.save": {
+      "sha256": "31e514b27eb709f732c97b00961ed2311ed9f4c9a2d037d8bebbbff969cc665e",
+      "bytes": 1705
+    },
+    "particles-web-slice-hosted-seed.save": {
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+      "bytes": 1702
+    },
+    "particles-web-slice-hosted-final.save": {
+      "sha256": "06ef00615ac60b71fb85dc18077b76862255ac4d0be37b58a6efd3481c25bec4",
+      "bytes": 1706
+    },
+    "particles-web-slice-companion-scroll-seed.save": {
+      "sha256": "10675f5969b700299bdaeed10bcbd0647b02ba432f0287cd59dd6132907c5d93",
+      "bytes": 1701
+    },
+    "particles-web-slice-companion-scroll-final.save": {
+      "sha256": "2f5d9d2c4a27e98a8d1447e47707d2e5562f4dfe82d1d95d887462967918577a",
+      "bytes": 1711
+    }
+  },
+  "capture_tool_updated_after_web_tests": {
+    "sha256": "a3c282efde555cad3bec8f4f6e59ad787e480f8350176f63389fc75f063090b2",
+    "reason": "独立晚期四向诊断，不进入生产ELF，不影响被冻结Web候选",
+    "total_cases": 56,
+    "p07_cases": 24
+  }
+}

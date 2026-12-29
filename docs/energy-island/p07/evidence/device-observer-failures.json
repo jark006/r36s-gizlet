@@ -1,0 +1,23 @@
+{
+  "observations": [
+    {
+      "observer": "build/device-slice/run_replay.py",
+      "observed_local_exit_code": 143,
+      "log": "device-replay-observer-143.log",
+      "cause": "未确认",
+      "device_process_continued": true,
+      "application_pid": 467591,
+      "supervisor_pid": 467585,
+      "restarted_device_scene": false
+    },
+    {
+      "observer": "build/device-slice/run_short.py menu",
+      "observed_local_exit_code": 143,
+      "log": "device-menu-observer-143.log",
+      "cause": "未确认",
+      "no_menu_package_or_active_application_at_read_check": true,
+      "read_check": "device-menu-observer-resume-check.json",
+      "repeated_only_needed_menu_scene": true
+    }
+  ]
+}

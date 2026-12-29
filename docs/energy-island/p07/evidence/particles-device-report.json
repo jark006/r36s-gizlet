@@ -1,0 +1,1055 @@
+{
+  "device": "192.168.43.201:8022 / Gizlet0.36.0 / aarch64 lite / 640x480",
+  "candidate_package_sha256": "95c86b4b39526d57ec1de9d099a908832539f06df10efef736244e3d4a457573",
+  "candidate_elf_sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+  "replay": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 50,
+    "frames": 8425,
+    "startup_ms": 1766.644,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.5,
+    "max_ms": 133.759,
+    "max_rss_kib": 159656,
+    "peak_draw_calls": 124,
+    "triangles": 19944,
+    "peak_submitted_triangles": 95208,
+    "model_distance": 34,
+    "resource_distance": 28,
+    "world_digest": "201205ce3f0d5725",
+    "audio_ok": true,
+    "generation": 78,
+    "replay_complete": true,
+    "screenshot_ok": true
+  },
+  "replay_feedback_totals": {
+    "event": "feedback_totals",
+    "repair_started": 6,
+    "warning": 3,
+    "ambient": 18,
+    "ending": 0
+  },
+  "minimum_replay_ambient_gap_game_seconds": 2.548999999999978,
+  "feedback": {
+    "diagnostic_seed": true,
+    "seed_sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+    "panel_wait_seconds": 3.2,
+    "repair_started_count": 1,
+    "started_event": {
+      "event": "feedback",
+      "frame": 244,
+      "game_seconds": 3.74,
+      "repair_started": true,
+      "repair_place": 2,
+      "repair_flash": 1.2,
+      "warning": false,
+      "ambient_place": -1
+    },
+    "final_state": {
+      "game_seconds": 4.1066308,
+      "camera_yaw": 3.12020445,
+      "inventory": {
+        "wood": 96,
+        "stone": 98,
+        "crystal": 100,
+        "brace": 99,
+        "wire": 99
+      },
+      "places": {
+        "landing_workshop": [
+          1,
+          0,
+          0
+        ],
+        "meadow_camp": [
+          0,
+          0,
+          0
+        ],
+        "sun_garden": [
+          1,
+          1,
+          1
+        ],
+        "wind_crossing": [
+          0,
+          0,
+          0
+        ],
+        "tide_gate": [
+          0,
+          0,
+          0
+        ],
+        "island_core": [
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": 1
+    },
+    "metrics": {
+      "version": "0.1.0",
+      "target_fps": 30,
+      "fixed_delta_ms": 0,
+      "frames": 256,
+      "startup_ms": 1768.712,
+      "p50_ms": 33.4,
+      "p95_ms": 33.4,
+      "p99_ms": 76.2,
+      "max_ms": 284.66,
+      "max_rss_kib": 160828,
+      "peak_draw_calls": 104,
+      "triangles": 18804,
+      "peak_submitted_triangles": 91764,
+      "model_distance": 34,
+      "resource_distance": 28,
+      "world_digest": "bdc6b51714d95e8d",
+      "audio_ok": true,
+      "generation": 1,
+      "replay_complete": false,
+      "screenshot_ok": true
+    },
+    "feedback_totals": {
+      "event": "feedback_totals",
+      "repair_started": 1,
+      "warning": 0,
+      "ambient": 1,
+      "ending": 0
+    },
+    "current_final_identical": true,
+    "sigterm_exit_ms": 842,
+    "estimated_remaining_flash_at_exit": 0.8333692000000006,
+    "menu_exit": false,
+    "companion_opened": false,
+    "fn_checked": false
+  },
+  "menu": {
+    "diagnostic_seed": true,
+    "seed_sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+    "panel_wait_seconds": 3.2,
+    "repair_started_count": 1,
+    "started_event": {
+      "event": "feedback",
+      "frame": 173,
+      "game_seconds": 1.1,
+      "repair_started": true,
+      "repair_place": 2,
+      "repair_flash": 1.2,
+      "warning": false,
+      "ambient_place": -1
+    },
+    "final_state": {
+      "generation": 1,
+      "game_seconds": 5.18379116,
+      "camera_yaw": 0.0,
+      "inventory": {
+        "wood": 96,
+        "stone": 98,
+        "crystal": 100,
+        "brace": 99,
+        "wire": 99
+      },
+      "places": {
+        "landing_workshop": [
+          1,
+          0,
+          0
+        ],
+        "meadow_camp": [
+          0,
+          0,
+          0
+        ],
+        "sun_garden": [
+          1,
+          1,
+          1
+        ],
+        "wind_crossing": [
+          0,
+          0,
+          0
+        ],
+        "tide_gate": [
+          0,
+          0,
+          0
+        ],
+        "island_core": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "metrics": {
+      "version": "0.1.0",
+      "target_fps": 30,
+      "fixed_delta_ms": 0,
+      "frames": 3622,
+      "startup_ms": 1841.904,
+      "p50_ms": 33.4,
+      "p95_ms": 33.4,
+      "p99_ms": 33.5,
+      "max_ms": 310.239,
+      "max_rss_kib": 159376,
+      "peak_draw_calls": 104,
+      "triangles": 18804,
+      "peak_submitted_triangles": 91764,
+      "model_distance": 34,
+      "resource_distance": 28,
+      "world_digest": "bdc6b51714d95e8d",
+      "audio_ok": true,
+      "generation": 1,
+      "replay_complete": false,
+      "screenshot_ok": true
+    },
+    "feedback_totals": {
+      "event": "feedback_totals",
+      "repair_started": 1,
+      "warning": 0,
+      "ambient": 2,
+      "ending": 0
+    },
+    "current_final_identical": true,
+    "sigterm_exit_ms": null,
+    "estimated_remaining_flash_at_exit": null,
+    "menu_exit": true,
+    "companion_opened": true,
+    "fn_checked": true,
+    "observer_resume_same_scene": true,
+    "metadata_recovered_from_existing_files": true
+  },
+  "fn_focus_events": [
+    {
+      "event": "focus",
+      "active": false,
+      "game_seconds": 2.684
+    },
+    {
+      "event": "focus",
+      "active": true,
+      "game_seconds": 2.717
+    }
+  ],
+  "fn_game_seconds_difference": 0.03299999999999992,
+  "snapshots": {
+    "particles-device-feedback-current.save": {
+      "bytes": 1713,
+      "sha256": "42118228d805bec924756ee56734446963c3b8a7c675d2efcc9c8b04e9c92f38",
+      "generation": 1,
+      "payload_length": 1669,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "particles-device-feedback-final.save": {
+      "bytes": 1713,
+      "sha256": "42118228d805bec924756ee56734446963c3b8a7c675d2efcc9c8b04e9c92f38",
+      "generation": 1,
+      "payload_length": 1669,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "particles-device-feedback-previous.save": {
+      "bytes": 1715,
+      "sha256": "e8f889e32fd5c8519a84bebcde8f702723bfa1b047ff2c9c8e9e1fb90da6d71b",
+      "generation": 1,
+      "payload_length": 1670,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "particles-device-menu-current.save": {
+      "bytes": 1706,
+      "sha256": "0bc35ccc0d36738d1472542a8216b261c9604a6a3b03027afbc0ffc808999ea5",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "particles-device-menu-final.save": {
+      "bytes": 1706,
+      "sha256": "0bc35ccc0d36738d1472542a8216b261c9604a6a3b03027afbc0ffc808999ea5",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "particles-device-menu-previous.save": {
+      "bytes": 1707,
+      "sha256": "f8d95b42d10aae63aa9c9fa286931181e290ef5445a635be245435099ed827ec",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "particles-device-replay-current.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+      "generation": 78,
+      "payload_length": 1742,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "tide_gate",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "island_core",
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "records": [
+        "4",
+        "memory_seed",
+        "memory_chime",
+        "memory_tide",
+        "memory_home"
+      ],
+      "upgrades": [
+        "1",
+        "1"
+      ],
+      "ending": [
+        "1"
+      ]
+    },
+    "particles-device-replay-final.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+      "generation": 78,
+      "payload_length": 1742,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "tide_gate",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "island_core",
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "records": [
+        "4",
+        "memory_seed",
+        "memory_chime",
+        "memory_tide",
+        "memory_home"
+      ],
+      "upgrades": [
+        "1",
+        "1"
+      ],
+      "ending": [
+        "1"
+      ]
+    },
+    "particles-device-replay-previous.save": {
+      "bytes": 1775,
+      "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7",
+      "generation": 77,
+      "payload_length": 1729,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "tide_gate",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "island_core",
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "records": [
+        "4",
+        "memory_seed",
+        "memory_chime",
+        "memory_tide",
+        "memory_home"
+      ],
+      "upgrades": [
+        "1",
+        "1"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "particles-device-seed.save": {
+      "bytes": 1702,
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+      "generation": 0,
+      "payload_length": 1656,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    }
+  },
+  "samples": {
+    "rss_kib": [
+      159728,
+      160012,
+      160012
+    ],
+    "hwm_kib": [
+      159728,
+      160012,
+      160012
+    ],
+    "running_memavailable_kib": [
+      632032,
+      623272,
+      626896
+    ],
+    "startup_without_app_memavailable_kib": [
+      798916
+    ],
+    "after_exit_memavailable_kib": [
+      617632
+    ],
+    "gpu_frequency_hz": [
+      200000000,
+      200000000,
+      200000000,
+      300000000,
+      200000000
+    ]
+  },
+  "launcher_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "temporary_app_uninstalled": true,
+  "helpers_stopped": true,
+  "held_system_keys_after": 0,
+  "system_axes_after": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "16": 0,
+    "17": 0
+  },
+  "original_id_installed": true,
+  "installed_original_elf_sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+  "original_game_not_started": true,
+  "normal_saves_unchanged_sha256": "18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f",
+  "physical_buttons_verified": false,
+  "physical_screen_verified": false,
+  "listening_verified": false,
+  "gate_g07_passed": false,
+  "observations": [
+    "本场长程使用有限前台只读采样，没有143观察器失败。",
+    "反馈SIGTERM场从原未修诊断种子出发，经真实右轴旋转到yaw约π后修复，单独核对反向视角粒子；菜单观察器143后保持同PID继续，元数据NameError只修正本机记录，无新设备场。",
+    "自动路线直接完成结尾事务，ending总计0不证明结尾声音触发。"
+  ],
+  "artifacts": {
+    "particles-device-baseline.json": {
+      "bytes": 3705,
+      "sha256": "cdf566f23e02da1c94b59ec70a43d7388558c50d0d8a7de482116b324e408cd1"
+    },
+    "particles-device-calls.jsonl": {
+      "bytes": 221661,
+      "sha256": "01609e1901ef86e3aaa7fe672ea257d89a769b109e75a4a84c911af0b8cf437c"
+    },
+    "particles-device-candidate.json": {
+      "bytes": 2960,
+      "sha256": "9e17a906bcf6d9224878ad572a1991fa9b8647554c01e3cc6246523714382c5f"
+    },
+    "particles-device-cleanup-install.json": {
+      "bytes": 9538,
+      "sha256": "a53dd2fc6f838ab1267bbc96852a6fe3fed8f3dbf8e45e7230553d93a4e089d9"
+    },
+    "particles-device-feedback-checkpoints.json": {
+      "bytes": 89,
+      "sha256": "2f2a7b7f19d3e556c0c8b80e5cea70dd270225654b734d057e4d9b4055307356"
+    },
+    "particles-device-feedback-current.save": {
+      "bytes": 1713,
+      "sha256": "42118228d805bec924756ee56734446963c3b8a7c675d2efcc9c8b04e9c92f38"
+    },
+    "particles-device-feedback-feedback-totals.json": {
+      "bytes": 103,
+      "sha256": "bfd0e70c0734eae1dd56c51f10a0f91bde35b01cc078aaff43a645972a758192"
+    },
+    "particles-device-feedback-final.png": {
+      "bytes": 109013,
+      "sha256": "35f72d63774da8f37e402b2de3aeb8c1628a7526094c57c57d7f38cd50b9ba2d"
+    },
+    "particles-device-feedback-final.save": {
+      "bytes": 1713,
+      "sha256": "42118228d805bec924756ee56734446963c3b8a7c675d2efcc9c8b04e9c92f38"
+    },
+    "particles-device-feedback-metrics.json": {
+      "bytes": 476,
+      "sha256": "ca8760227748ecd78b36467d652732f0ea68e8cc513915dbdb8b8232a15bc9ab"
+    },
+    "particles-device-feedback-panel-wait.log": {
+      "bytes": 727,
+      "sha256": "18ec510759dda0789b58701013ea773d70f77394a7ab1eb5eb54b7d479dd0acd"
+    },
+    "particles-device-feedback-previous.save": {
+      "bytes": 1715,
+      "sha256": "e8f889e32fd5c8519a84bebcde8f702723bfa1b047ff2c9c8e9e1fb90da6d71b"
+    },
+    "particles-device-feedback-results.json": {
+      "bytes": 1889,
+      "sha256": "8d0e256320a4d87e21c3dcba4f107a7c1ac32bf1ecd10acbedbeda8fd16ced8d"
+    },
+    "particles-device-feedback-sigterm.json": {
+      "bytes": 698,
+      "sha256": "abfb6be68c83183389fd30ba8bb265b9d6d8a905d0d14598482bad99c016434d"
+    },
+    "particles-device-feedback.log": {
+      "bytes": 1674,
+      "sha256": "aaba4370cc5369f9e66b4fd1540072948d29a7102767ae5d73f6c5902351b83d"
+    },
+    "particles-device-launcher-feedback.json": {
+      "bytes": 373,
+      "sha256": "37846de9e1cbb0f28196a39b6582a924f25a43412d905adedfbce4ea1d4f1e03"
+    },
+    "particles-device-launcher-menu.json": {
+      "bytes": 373,
+      "sha256": "048364cf62e465dba29ec32c259a5bd392be2c029e01902bca028856a3078ed1"
+    },
+    "particles-device-launcher-replay.json": {
+      "bytes": 373,
+      "sha256": "b36e1e256025d787c21634d523ec21dc70d6f395d7b71f82743c188ad86e473f"
+    },
+    "particles-device-launcher-session.log": {
+      "bytes": 462,
+      "sha256": "92755f596d2472d51988315277068257df147c6b9a9eb037ab5bb42015dcac0b"
+    },
+    "particles-device-menu-after-fn.log": {
+      "bytes": 1779,
+      "sha256": "70ab121a3354a0ee88398bc987b46877e82c1520a2a937473f95de6a3350a494"
+    },
+    "particles-device-menu-checkpoints.json": {
+      "bytes": 2849,
+      "sha256": "d044b9376720c8e277bf8851d3d64b3a388e63238c162213b311755c9222a1ab"
+    },
+    "particles-device-menu-companion.log": {
+      "bytes": 3098,
+      "sha256": "4af9f8337149cf460b6dbd88ca2f496a4303aa353b7cfe20ce73dbe5a75a02de"
+    },
+    "particles-device-menu-current.save": {
+      "bytes": 1706,
+      "sha256": "0bc35ccc0d36738d1472542a8216b261c9604a6a3b03027afbc0ffc808999ea5"
+    },
+    "particles-device-menu-feedback-totals.json": {
+      "bytes": 103,
+      "sha256": "d2ba7e711ed4f8a8951d13e6cfe0cc5b6af5669decf3217e730e87cf5989e787"
+    },
+    "particles-device-menu-final.png": {
+      "bytes": 73956,
+      "sha256": "24aae59ae153ec788b1a3a7517902952d8133c591dab8728e6f0231e3b18fca0"
+    },
+    "particles-device-menu-final.save": {
+      "bytes": 1706,
+      "sha256": "0bc35ccc0d36738d1472542a8216b261c9604a6a3b03027afbc0ffc808999ea5"
+    },
+    "particles-device-menu-metadata-error.log": {
+      "bytes": 950,
+      "sha256": "9a1cc6ac87aea28ce4969f5f171cb2ea895fa9a86c5ff1316259973bb489fadc"
+    },
+    "particles-device-menu-metrics.json": {
+      "bytes": 478,
+      "sha256": "962882af3794599561706cb679de6a14a73ae493917dcd5def3c7398cffb5891"
+    },
+    "particles-device-menu-observer-143.log": {
+      "bytes": 235,
+      "sha256": "1d68d46cc1fe463b3b9102c2091d7f19682cd0972c3d8426aabb9ed32ce101c1"
+    },
+    "particles-device-menu-observer-check.json": {
+      "bytes": 4734,
+      "sha256": "d09232c5e71030d0e3bd98b1fbdeb0df9f8f89e400a81d0b3fdd114d401ca7f3"
+    },
+    "particles-device-menu-panel-wait.log": {
+      "bytes": 727,
+      "sha256": "18ec510759dda0789b58701013ea773d70f77394a7ab1eb5eb54b7d479dd0acd"
+    },
+    "particles-device-menu-paused.log": {
+      "bytes": 1357,
+      "sha256": "6818d815230c46a039e246b431dbead45de1e7096653d3fddad60424cc5f7c13"
+    },
+    "particles-device-menu-previous.save": {
+      "bytes": 1707,
+      "sha256": "f8d95b42d10aae63aa9c9fa286931181e290ef5445a635be245435099ed827ec"
+    },
+    "particles-device-menu-results.json": {
+      "bytes": 1956,
+      "sha256": "a86b6e471636311f46c1dfc9f02f85702a03bb66323ebbc91954d18646e2a168"
+    },
+    "particles-device-menu-started.log": {
+      "bytes": 1190,
+      "sha256": "0dc7b2383955a1dd242981b1764bf9da99a6b34b0b7db811cb6c7696e7ec9106"
+    },
+    "particles-device-menu.log": {
+      "bytes": 4902,
+      "sha256": "abb6e5629bc2b2d5525166e392dad5f7251f64765ca23a2e96081427a7e1970e"
+    },
+    "particles-device-observer-failures.json": {
+      "bytes": 818,
+      "sha256": "3e7e6ef3aee033715e86f9d029b3aeb4aa1ca50989d4a010f2a3256553757358"
+    },
+    "particles-device-replay-current.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf"
+    },
+    "particles-device-replay-feedback-totals.json": {
+      "bytes": 104,
+      "sha256": "4c108be16cd9f2d702ad7550e7d2347a83f4f8cd41ca372f4c13404052b058be"
+    },
+    "particles-device-replay-final.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf"
+    },
+    "particles-device-replay-identity.json": {
+      "bytes": 1010,
+      "sha256": "774391b4dfc0f1dfb1cc32d527c0796069039a9853bc4de72353854c491f0c8a"
+    },
+    "particles-device-replay-metrics.json": {
+      "bytes": 479,
+      "sha256": "008194837533d98cfe4b457afb34bbd21fc57b5f8419c603ad316bdd6b3318bd"
+    },
+    "particles-device-replay-previous.save": {
+      "bytes": 1775,
+      "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7"
+    },
+    "particles-device-replay-samples.json": {
+      "bytes": 5910,
+      "sha256": "42e245c3b3ccc00f2701da6fe4f666f3ea3989f04747929b7f9d58c463b92852"
+    },
+    "particles-device-replay.log": {
+      "bytes": 10022,
+      "sha256": "b6f5195fb0b70eaacc3e168993cc49e3f24ba62e59ab25b7978126930429d0ba"
+    },
+    "particles-device-seed.json": {
+      "bytes": 680,
+      "sha256": "110460bdaeceaf8a952992fa34a233f59565069923197f5ed225a508d9b9588b"
+    },
+    "particles-device-seed.save": {
+      "bytes": 1702,
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2"
+    }
+  }
+}

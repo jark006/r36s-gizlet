@@ -1,0 +1,67 @@
+[
+  {
+    "duration_ms": 75,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T16:04:41Z\n200000000\nMemTotal:         975636 kB\nMemFree:          490624 kB\nMemAvailable:     798916 kB\nBuffers:           21224 kB\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  {
+    "duration_ms": 98,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T16:05:08Z\n 481066  481060 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-481060/bin/energy-island\nVmHWM:\t  159728 kB\nVmRSS:\t  159728 kB\nThreads:\t6\n200000000\nMemTotal:         975636 kB\nMemFree:          313928 kB\nMemAvailable:     632032 kB\nBuffers:           21352 kB\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.366,\"z\":8.774,\"target_kind\":1,\"target_index\":4}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.064,\"z\":-2.332,\"target_kind\":1,\"target_index\":14}\n{\"event\":\"feedback\",\"frame\":550,\"game_seconds\":27.550,\"repair_started\":true,\"repair_place\":0,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":-1}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.586,\"z\":4.439,\"target_kind\":1,\"target_index\":15}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  {
+    "duration_ms": 86,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T16:07:38Z\n 481066  481060 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-481060/bin/energy-island\nVmHWM:\t  160012 kB\nVmRSS:\t  160012 kB\nThreads:\t6\n200000000\nMemTotal:         975636 kB\nMemFree:          302896 kB\nMemAvailable:     623272 kB\nBuffers:           21560 kB\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":10.173,\"z\":1.244,\"target_kind\":1,\"target_index\":24}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":1.347,\"z\":14.005,\"target_kind\":1,\"target_index\":5}\n{\"event\":\"feedback\",\"frame\":5086,\"game_seconds\":254.361,\"repair_started\":true,\"repair_place\":4,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":5137,\"game_seconds\":256.911,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  {
+    "duration_ms": 98,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T16:08:52Z\n 481066  481060 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-481060/bin/energy-island\nVmHWM:\t  160012 kB\nVmRSS:\t  160012 kB\nThreads:\t6\n300000000\nMemTotal:         975636 kB\nMemFree:          306328 kB\nMemAvailable:     626896 kB\nBuffers:           21752 kB\n{\"event\":\"feedback\",\"frame\":7180,\"game_seconds\":359.036,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":7231,\"game_seconds\":361.585,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"feedback\",\"frame\":7246,\"game_seconds\":362.335,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":true,\"ambient_place\":-1}\n{\"event\":\"feedback\",\"frame\":7282,\"game_seconds\":364.135,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  },
+  {
+    "duration_ms": 75,
+    "exit_code": 0,
+    "shell": {
+      "name": "sh",
+      "program": "/bin/sh"
+    },
+    "stderr": "",
+    "stderr_truncated": false,
+    "stdout": "2026-12-29T16:09:50Z\n200000000\nMemTotal:         975636 kB\nMemFree:          308876 kB\nMemAvailable:     617632 kB\nBuffers:           21696 kB\n{\"event\":\"feedback\",\"frame\":7710,\"game_seconds\":385.529,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":7761,\"game_seconds\":388.079,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback_totals\",\"repair_started\":6,\"warning\":3,\"ambient\":18,\"ending\":0}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":50,\"frames\":8425,\"startup_ms\":1766.644,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.500,\"max_ms\":133.759,\"max_rss_kib\":159656,\"peak_draw_calls\":124,\"triangles\":19944,\"peak_submitted_triangles\":95208,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"201205ce3f0d5725\",\"audio_ok\":true,\"generation\":78,\"replay_complete\":true,\"screenshot_ok\":true}\n",
+    "stdout_truncated": false,
+    "timed_out": false
+  }
+]

@@ -1,0 +1,1067 @@
+{
+  "device": "192.168.43.201:8022 / Gizlet0.36.0 / aarch64 lite / 640x480",
+  "candidate_package_sha256": "8689a52165f4e9619723048b1a520aa5e9f8f1f71cfa55ffcba12a284db8e310",
+  "candidate_elf_sha256": "2a28f0fd940a893764643049ae2cf729be60436b1c12a4dfedf6c1661660ada7",
+  "replay": {
+    "version": "0.1.0",
+    "target_fps": 30,
+    "fixed_delta_ms": 50,
+    "frames": 8425,
+    "startup_ms": 1749.724,
+    "p50_ms": 33.4,
+    "p95_ms": 33.4,
+    "p99_ms": 33.5,
+    "max_ms": 133.77,
+    "max_rss_kib": 159496,
+    "peak_draw_calls": 124,
+    "triangles": 19944,
+    "peak_submitted_triangles": 95208,
+    "model_distance": 34,
+    "resource_distance": 28,
+    "world_digest": "201205ce3f0d5725",
+    "audio_ok": true,
+    "generation": 78,
+    "replay_complete": true,
+    "screenshot_ok": true
+  },
+  "replay_feedback_totals": {
+    "event": "feedback_totals",
+    "repair_started": 6,
+    "warning": 3,
+    "ambient": 18,
+    "ending": 0
+  },
+  "minimum_replay_ambient_gap_game_seconds": 2.548999999999978,
+  "feedback": {
+    "diagnostic_seed": true,
+    "seed_sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+    "panel_wait_seconds": 3.2,
+    "repair_started_count": 1,
+    "started_event": {
+      "event": "feedback",
+      "frame": 161,
+      "game_seconds": 1.004,
+      "repair_started": true,
+      "repair_place": 2,
+      "repair_flash": 1.2,
+      "warning": false,
+      "ambient_place": -1
+    },
+    "final_state": {
+      "game_seconds": 1.67046416,
+      "inventory": {
+        "wood": 96,
+        "stone": 98,
+        "crystal": 100,
+        "brace": 99,
+        "wire": 99
+      },
+      "places": {
+        "landing_workshop": [
+          1,
+          0,
+          0
+        ],
+        "meadow_camp": [
+          0,
+          0,
+          0
+        ],
+        "sun_garden": [
+          1,
+          1,
+          1
+        ],
+        "wind_crossing": [
+          0,
+          0,
+          0
+        ],
+        "tide_gate": [
+          0,
+          0,
+          0
+        ],
+        "island_core": [
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": 1
+    },
+    "metrics": {
+      "version": "0.1.0",
+      "target_fps": 30,
+      "fixed_delta_ms": 0,
+      "frames": 182,
+      "startup_ms": 1795.238,
+      "p50_ms": 33.4,
+      "p95_ms": 33.5,
+      "p99_ms": 132.9,
+      "max_ms": 269.583,
+      "max_rss_kib": 160688,
+      "peak_draw_calls": 104,
+      "triangles": 18804,
+      "peak_submitted_triangles": 91764,
+      "model_distance": 34,
+      "resource_distance": 28,
+      "world_digest": "bdc6b51714d95e8d",
+      "audio_ok": true,
+      "generation": 1,
+      "replay_complete": false,
+      "screenshot_ok": true
+    },
+    "feedback_totals": {
+      "event": "feedback_totals",
+      "repair_started": 1,
+      "warning": 0,
+      "ambient": 1,
+      "ending": 0
+    },
+    "current_final_identical": true,
+    "sigterm_exit_ms": 783,
+    "estimated_remaining_flash_at_exit": 0.5335358399999999,
+    "menu_exit": false,
+    "companion_opened": false,
+    "fn_checked": false
+  },
+  "menu": {
+    "diagnostic_seed": true,
+    "seed_sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+    "panel_wait_seconds": 3.2,
+    "repair_started_count": 1,
+    "started_event": {
+      "event": "feedback",
+      "frame": 178,
+      "game_seconds": 0.971,
+      "repair_started": true,
+      "repair_place": 2,
+      "repair_flash": 1.2,
+      "warning": false,
+      "ambient_place": -1
+    },
+    "final_state": {
+      "game_seconds": 3.48778987,
+      "inventory": {
+        "wood": 96,
+        "stone": 98,
+        "crystal": 100,
+        "brace": 99,
+        "wire": 99
+      },
+      "places": {
+        "landing_workshop": [
+          1,
+          0,
+          0
+        ],
+        "meadow_camp": [
+          0,
+          0,
+          0
+        ],
+        "sun_garden": [
+          1,
+          1,
+          1
+        ],
+        "wind_crossing": [
+          0,
+          0,
+          0
+        ],
+        "tide_gate": [
+          0,
+          0,
+          0
+        ],
+        "island_core": [
+          0,
+          0,
+          0
+        ]
+      },
+      "generation": 1
+    },
+    "metrics": {
+      "version": "0.1.0",
+      "target_fps": 30,
+      "fixed_delta_ms": 0,
+      "frames": 683,
+      "startup_ms": 1776.942,
+      "p50_ms": 33.4,
+      "p95_ms": 33.4,
+      "p99_ms": 34.3,
+      "max_ms": 317.938,
+      "max_rss_kib": 164856,
+      "peak_draw_calls": 104,
+      "triangles": 18804,
+      "peak_submitted_triangles": 91764,
+      "model_distance": 34,
+      "resource_distance": 28,
+      "world_digest": "bdc6b51714d95e8d",
+      "audio_ok": true,
+      "generation": 1,
+      "replay_complete": false,
+      "screenshot_ok": true
+    },
+    "feedback_totals": {
+      "event": "feedback_totals",
+      "repair_started": 1,
+      "warning": 0,
+      "ambient": 1,
+      "ending": 0
+    },
+    "current_final_identical": true,
+    "sigterm_exit_ms": null,
+    "estimated_remaining_flash_at_exit": null,
+    "menu_exit": true,
+    "companion_opened": true,
+    "fn_checked": true
+  },
+  "fn_focus_events": [
+    {
+      "event": "focus",
+      "active": false,
+      "game_seconds": 1.904
+    },
+    {
+      "event": "focus",
+      "active": true,
+      "game_seconds": 1.938
+    }
+  ],
+  "fn_game_seconds_difference": 0.03400000000000003,
+  "snapshots": {
+    "device-feedback-current.save": {
+      "bytes": 1706,
+      "sha256": "4be8edabf6cb925fa6b63f664ea750e36650d0209f6332219a7cf4ab20e0f126",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "device-feedback-final.save": {
+      "bytes": 1706,
+      "sha256": "4be8edabf6cb925fa6b63f664ea750e36650d0209f6332219a7cf4ab20e0f126",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "device-feedback-previous.save": {
+      "bytes": 1706,
+      "sha256": "db7a67f7f6804439bf3ec1a47325bcbdb4c9607fa14b853e808c02dc658754f0",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "device-menu-current.save": {
+      "bytes": 1707,
+      "sha256": "43671ba03accb724831092a0287a8179f14417dbb6ee25fe7dd682b0c28c5ec7",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "device-menu-final.save": {
+      "bytes": 1707,
+      "sha256": "43671ba03accb724831092a0287a8179f14417dbb6ee25fe7dd682b0c28c5ec7",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "device-menu-previous.save": {
+      "bytes": 1706,
+      "sha256": "740d397db8f43f09cc569d43f78192901c4979c10c98c48e64f703b0c39a79f3",
+      "generation": 1,
+      "payload_length": 1661,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "device-replay-current.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+      "generation": 78,
+      "payload_length": 1742,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "tide_gate",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "island_core",
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "records": [
+        "4",
+        "memory_seed",
+        "memory_chime",
+        "memory_tide",
+        "memory_home"
+      ],
+      "upgrades": [
+        "1",
+        "1"
+      ],
+      "ending": [
+        "1"
+      ]
+    },
+    "device-replay-final.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf",
+      "generation": 78,
+      "payload_length": 1742,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "tide_gate",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "island_core",
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "records": [
+        "4",
+        "memory_seed",
+        "memory_chime",
+        "memory_tide",
+        "memory_home"
+      ],
+      "upgrades": [
+        "1",
+        "1"
+      ],
+      "ending": [
+        "1"
+      ]
+    },
+    "device-replay-previous.save": {
+      "bytes": 1775,
+      "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7",
+      "generation": 77,
+      "payload_length": 1729,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "wind_crossing",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "tide_gate",
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "island_core",
+          "1",
+          "1",
+          "0"
+        ]
+      ],
+      "records": [
+        "4",
+        "memory_seed",
+        "memory_chime",
+        "memory_tide",
+        "memory_home"
+      ],
+      "upgrades": [
+        "1",
+        "1"
+      ],
+      "ending": [
+        "0"
+      ]
+    },
+    "device-seed.save": {
+      "bytes": 1702,
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+      "generation": 0,
+      "payload_length": 1656,
+      "fnv_verified": true,
+      "places": [
+        [
+          "landing_workshop",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "meadow_camp",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "sun_garden",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "wind_crossing",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "tide_gate",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "island_core",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "records": [
+        "0"
+      ],
+      "upgrades": [
+        "0",
+        "0"
+      ],
+      "ending": [
+        "0"
+      ]
+    }
+  },
+  "samples": {
+    "rss_kib": [
+      159740,
+      159840,
+      159976,
+      160008,
+      160012,
+      160020
+    ],
+    "hwm_kib": [
+      159740,
+      159840,
+      159976,
+      160008,
+      160012,
+      160020
+    ],
+    "running_memavailable_kib": [
+      634600,
+      632580,
+      622724,
+      625232,
+      625896,
+      625784
+    ],
+    "startup_without_app_memavailable_kib": [
+      446764
+    ],
+    "after_exit_memavailable_kib": [
+      612440
+    ],
+    "gpu_frequency_hz": [
+      200000000,
+      480000000,
+      200000000,
+      200000000,
+      480000000,
+      480000000,
+      480000000,
+      200000000
+    ]
+  },
+  "launcher_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "temporary_app_uninstalled": true,
+  "helpers_stopped": true,
+  "held_system_keys_after": 0,
+  "system_axes_after": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "16": 0,
+    "17": 0
+  },
+  "original_id_installed": true,
+  "installed_original_elf_sha256": "2a28f0fd940a893764643049ae2cf729be60436b1c12a4dfedf6c1661660ada7",
+  "original_game_not_started": true,
+  "normal_saves_unchanged_sha256": "18691263aabc6546c8ce241161b178e2fd1e297ab94af7b4613920f20c1d720f",
+  "physical_buttons_verified": false,
+  "physical_screen_verified": false,
+  "listening_verified": false,
+  "gate_g07_passed": false,
+  "observations": [
+    "本机长场观察器以143终止，原因未确认；同一设备应用和监督进程继续，仅恢复只读采样。",
+    "首个菜单观察器以143终止且日志为空，原因未确认；只读检查确认无菜单包和活跃应用，随后只重做必要短场。",
+    "自动路线直接完成结尾事务，ending总计0不证明结尾声音触发。"
+  ],
+  "artifacts": {
+    "device-baseline.json": {
+      "bytes": 3719,
+      "sha256": "100d38d37ec890125f4ac2420b6ed767702fb8707a74ab7c94e95fc6e8870db4"
+    },
+    "device-calls.jsonl": {
+      "bytes": 196865,
+      "sha256": "6656637501665508175b5c70aacf0f8dd837dae7b53d0ab28037b143b72a68c1"
+    },
+    "device-candidate.json": {
+      "bytes": 2924,
+      "sha256": "7b4ab69b175c6426b8b815d00ce6dd7be74088a8f5346ef53af2782bb18a9457"
+    },
+    "device-cleanup-install.json": {
+      "bytes": 9518,
+      "sha256": "98a3e58a6e716df0035bb97186c68e52223227234b3f49c4f19e845e57554e6a"
+    },
+    "device-feedback-checkpoints.json": {
+      "bytes": 89,
+      "sha256": "2f2a7b7f19d3e556c0c8b80e5cea70dd270225654b734d057e4d9b4055307356"
+    },
+    "device-feedback-current.save": {
+      "bytes": 1706,
+      "sha256": "4be8edabf6cb925fa6b63f664ea750e36650d0209f6332219a7cf4ab20e0f126"
+    },
+    "device-feedback-feedback-totals.json": {
+      "bytes": 103,
+      "sha256": "bfd0e70c0734eae1dd56c51f10a0f91bde35b01cc078aaff43a645972a758192"
+    },
+    "device-feedback-final.png": {
+      "bytes": 91540,
+      "sha256": "2317e537427bd61d4dd75379cef6f2cc32ebb4cdc00a7d35557f48fd5933b924"
+    },
+    "device-feedback-final.save": {
+      "bytes": 1706,
+      "sha256": "4be8edabf6cb925fa6b63f664ea750e36650d0209f6332219a7cf4ab20e0f126"
+    },
+    "device-feedback-metrics.json": {
+      "bytes": 478,
+      "sha256": "5ef2780374fa9e87f18bd45e418446dda6adb024c0922355362770fb47135cac"
+    },
+    "device-feedback-panel-wait.log": {
+      "bytes": 727,
+      "sha256": "18ec510759dda0789b58701013ea773d70f77394a7ab1eb5eb54b7d479dd0acd"
+    },
+    "device-feedback-previous.save": {
+      "bytes": 1706,
+      "sha256": "db7a67f7f6804439bf3ec1a47325bcbdb4c9607fa14b853e808c02dc658754f0"
+    },
+    "device-feedback-results.json": {
+      "bytes": 1863,
+      "sha256": "12c34c2942d543709517518926a17e7f36f4e6b895322b1fd396942564b157b1"
+    },
+    "device-feedback-sigterm.json": {
+      "bytes": 697,
+      "sha256": "7f2fc17ba7dc7b82e8ed259a9ab3b0a7bd01527fd380c423133c963b476f960e"
+    },
+    "device-feedback.log": {
+      "bytes": 1675,
+      "sha256": "d9e8780426345f37a999b3354a1fdb30859267ac84ac86e61a940b9b16764b83"
+    },
+    "device-launcher-feedback.json": {
+      "bytes": 373,
+      "sha256": "048364cf62e465dba29ec32c259a5bd392be2c029e01902bca028856a3078ed1"
+    },
+    "device-launcher-menu.json": {
+      "bytes": 373,
+      "sha256": "2ccf59685e27719e201b093f82c99eda148c65560fe2da6f620957c83b6220ba"
+    },
+    "device-launcher-replay.json": {
+      "bytes": 373,
+      "sha256": "048364cf62e465dba29ec32c259a5bd392be2c029e01902bca028856a3078ed1"
+    },
+    "device-launcher-session.log": {
+      "bytes": 462,
+      "sha256": "92755f596d2472d51988315277068257df147c6b9a9eb037ab5bb42015dcac0b"
+    },
+    "device-menu-after-fn.log": {
+      "bytes": 1629,
+      "sha256": "50b7f6124f062518df3a213c924830c527fde5affd3df1c233c564f13d25d675"
+    },
+    "device-menu-checkpoints.json": {
+      "bytes": 2375,
+      "sha256": "f83d8cb1234ea06aaef54f0121989475bc0dd6f451658f58384966b30d02e62f"
+    },
+    "device-menu-companion.log": {
+      "bytes": 2948,
+      "sha256": "47bc5ef273fd736cde57a03a9d35496715d57903dd261af389c4da9f4cbda109"
+    },
+    "device-menu-current.save": {
+      "bytes": 1707,
+      "sha256": "43671ba03accb724831092a0287a8179f14417dbb6ee25fe7dd682b0c28c5ec7"
+    },
+    "device-menu-feedback-totals.json": {
+      "bytes": 103,
+      "sha256": "bfd0e70c0734eae1dd56c51f10a0f91bde35b01cc078aaff43a645972a758192"
+    },
+    "device-menu-final.png": {
+      "bytes": 73941,
+      "sha256": "01e3a772fc5809ba7ef98e7c277af3599abf3d356c6ceb1ca1276fbd8f0f19a3"
+    },
+    "device-menu-final.save": {
+      "bytes": 1707,
+      "sha256": "43671ba03accb724831092a0287a8179f14417dbb6ee25fe7dd682b0c28c5ec7"
+    },
+    "device-menu-metrics.json": {
+      "bytes": 477,
+      "sha256": "4ce0d13d0a08b1f31630a3adac22a17d3dcd31310cf48ab3303df9f2ec563f4a"
+    },
+    "device-menu-observer-143.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "device-menu-observer-resume-check.json": {
+      "bytes": 2013,
+      "sha256": "9d8e5894ddf995131633b49adc14e97ff6fa5caff75691db670337b3c34a3f95"
+    },
+    "device-menu-panel-wait.log": {
+      "bytes": 727,
+      "sha256": "18ec510759dda0789b58701013ea773d70f77394a7ab1eb5eb54b7d479dd0acd"
+    },
+    "device-menu-paused.log": {
+      "bytes": 1357,
+      "sha256": "10ef7672b7923ce55aabb70507a7f504805d0ed076e37ee757be587de8e69069"
+    },
+    "device-menu-previous.save": {
+      "bytes": 1706,
+      "sha256": "740d397db8f43f09cc569d43f78192901c4979c10c98c48e64f703b0c39a79f3"
+    },
+    "device-menu-results.json": {
+      "bytes": 1846,
+      "sha256": "36905881ace475af62bd9e81cae4e5a6e09ab5c5bd3367fee7144fd16ed74b14"
+    },
+    "device-menu-started.log": {
+      "bytes": 1190,
+      "sha256": "7869c1f08961c6e8419ee3a6324822670889dc81f051f64060b76c055e8bfdf8"
+    },
+    "device-menu.log": {
+      "bytes": 4751,
+      "sha256": "2546b1dd0ede902955c509e7a90b72c4d060a3645925a497a2935851a4eded86"
+    },
+    "device-observer-failures.json": {
+      "bytes": 709,
+      "sha256": "55508b03db0293f9fd5f825be9e1bb524c9bf6fcba816383b44bb46eceff3ad8"
+    },
+    "device-preinstall.json": {
+      "bytes": 618,
+      "sha256": "a5595a60d97d75fa14cad5a23150c18a7d19de821f9eacf9bfd3b532846b5ed2"
+    },
+    "device-replay-current.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf"
+    },
+    "device-replay-feedback-totals.json": {
+      "bytes": 104,
+      "sha256": "4c108be16cd9f2d702ad7550e7d2347a83f4f8cd41ca372f4c13404052b058be"
+    },
+    "device-replay-final.save": {
+      "bytes": 1789,
+      "sha256": "7cdceab3a905192bf320a951bbd173850035f2c3320237c84227d9333ed673cf"
+    },
+    "device-replay-metrics.json": {
+      "bytes": 478,
+      "sha256": "e45a70d48d7ec0be19d7d35ecab7b05ea33ea847576562a8a80333037981e422"
+    },
+    "device-replay-observer-143.log": {
+      "bytes": 2630,
+      "sha256": "159a5f710159b900c9bbb5aeb2fbd16d401a6682d700247e5b9f0e80dcc8e625"
+    },
+    "device-replay-previous.save": {
+      "bytes": 1775,
+      "sha256": "1d2d1bec87889f4e127face8bb41829bbfc8122555a5e78912e54383355d86f7"
+    },
+    "device-replay-resume-check.json": {
+      "bytes": 1528,
+      "sha256": "69d3035644a3f5a2c4b3a48459411fafb5287c385139726e955ffb6e7b346675"
+    },
+    "device-replay-samples.json": {
+      "bytes": 10932,
+      "sha256": "826031d7d318ccd6777f6e1e46387d367748c7cd904b637f35d58966a83615ef"
+    },
+    "device-replay.log": {
+      "bytes": 10022,
+      "sha256": "3f26088eb531579faddd3a31f3b1af40c6410f6859ceea6c47dde04b26c76ea7"
+    },
+    "device-seed.json": {
+      "bytes": 563,
+      "sha256": "8c7499abe554a58f4b2a5e1d5bc1e098aab8c6f944af7f81c0a758a9148a6e4a"
+    },
+    "device-seed.save": {
+      "bytes": 1702,
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "observations": [
+    {
+      "observer": "build/device-particles/run_short.py menu",
+      "observed_local_exit_code": 143,
+      "cause": "未确认",
+      "log": "particles-device-menu-observer-143.log",
+      "application_pid": 483669,
+      "supervisor_pid": 483663,
+      "continued_same_scene": true,
+      "check": "particles-device-menu-observer-check.json",
+      "restarted": false
+    },
+    {
+      "observer": "build/device-particles/resume_menu.py menu",
+      "observed_local_exit_code": 1,
+      "cause": "本机元数据脚本漏初始化signal_ms；设备已经正常菜单退出并完成保存与截图",
+      "log": "particles-device-menu-metadata-error.log",
+      "recovery": "只从已保留的同场文件重新生成元数据并读取Launcher日志，无新输入或新场"
+    }
+  ]
+}

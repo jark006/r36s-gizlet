@@ -1,0 +1,41 @@
+installed io.github.jark006.energy-island-validation 0.1.0 (Energy Island Validation) in /media/tf1/apps/io.github.jark006.energy-island-validation
+
+LAUNCHER the launcher hands the screen to io.github.jark006.energy-island-validation
+
+SAMPLE elapsed 0.4 2026-12-29T15:27:57Z
+200000000
+MemTotal:         975636 kB
+MemFree:          142868 kB
+MemAvailable:     446764 kB
+Buffers:           18808 kB
+
+SAMPLE elapsed 45.5 2026-12-29T15:28:42Z
+ 467591  467585 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-467585/bin/energy-island
+VmHWM:	  159740 kB
+VmRSS:	  159740 kB
+Threads:	6
+480000000
+MemTotal:         975636 kB
+MemFree:          320504 kB
+MemAvailable:     634600 kB
+Buffers:           19296 kB
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":5.915,"z":11.275,"target_kind":1,"target_index":34}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":10.222,"z":1.274,"target_kind":1,"target_index":24}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":6.508,"z":4.293,"target_kind":1,"target_index":33}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":12.205,"z":5.071,"target_kind":1,"target_index":35}
+
+SAMPLE elapsed 90.8 2026-12-29T15:29:28Z
+ 467591  467585 20019 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-467585/bin/energy-island
+VmHWM:	  159840 kB
+VmRSS:	  159840 kB
+Threads:	6
+200000000
+MemTotal:         975636 kB
+MemFree:          318176 kB
+MemAvailable:     632580 kB
+Buffers:           19592 kB
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":2.870,"z":-11.327,"target_kind":1,"target_index":46}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":-1.105,"z":17.794,"target_kind":1,"target_index":7}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":-5.612,"z":9.409,"target_kind":1,"target_index":4}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":0,"x":1.210,"z":14.117,"target_kind":1,"target_index":5}
+

@@ -1,0 +1,26 @@
+{
+  "diagnostic": true,
+  "not_player_collection": true,
+  "seed_sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+  "generator_sha256": "1f08484f6cba88a71cc79619835b74a2188b089f537b1447f3e30e281c476078",
+  "source_game_sha256": "18afcdaae1039f4eb1ea42b3bd35866e4cbca6985e8c62d4327c0012d7f0e06d",
+  "inventory": [
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "sun_discovered": true,
+  "last_safe": 2,
+  "all_unrepaired": true,
+  "records": 0,
+  "ending": false,
+  "expected_repair_cost": [
+    4,
+    2,
+    0,
+    1,
+    1
+  ]
+}

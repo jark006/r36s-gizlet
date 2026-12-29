@@ -1,0 +1,15 @@
+slice-standalone 真实菜单修复／延后一次反馈／砾笔记只读／菜单退出通过
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 351, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 325, in main
+    run_case(browser, base, hosted, case, output)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 142, in run_case
+    require_panel(tap_action(page, frame, 'a', case), 1, 0, '标题继续')
+                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_slice_web.py", line 82, in tap_action
+    assert keys and isinstance(keys[0], str), ('官方输入没有键位', action, keys)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('官方输入没有键位', 'a', [])

@@ -1,0 +1,3 @@
+# 保留原始终端日志的CRLF、尾部空白与空行，避免改变证据散列。
+*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+*.save -text

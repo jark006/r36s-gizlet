@@ -1,0 +1,12 @@
+能源岛自测：1316项检查，0失败；六种主线顺序、事务、供能、输入、恢复与快照。
+Bob回归通过：330项坏EIM读取保护，13项坏GLB保护，11模型重复导出／加载，四向关节与短距边界，27项装饰遮挡及2项苗圃状态检查；CPU mock，不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/results.json
+P07独立规则通过：1847项检查，2语言／6修复流程／2危险／3地方；不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/slice-current-review/results.json
+资产校验通过：15 项音频、OFL 字体、全出血图标与封面
+/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+sha256 95c86b4b39526d57ec1de9d099a908832539f06df10efef736244e3d4a457573
+/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl
+sha256 9bedb40f96cfc53d9bd7169e978615406d8b43139ba50f3fbacbbfc2718eaf6f
+校验通过: io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl
+校验通过: io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl

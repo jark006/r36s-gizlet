@@ -1,0 +1,302 @@
+{
+  "created_at": "2026-12-29T16:16:27.096684+00:00",
+  "source_git_commit": "666f4a9",
+  "game_and_audio_git_commit": "7d537ec",
+  "version": "0.1.0",
+  "skill_revision": "662b75076cebcbc89ce2a69692c6822e8fbb6a76",
+  "target_fps": 30,
+  "scope": "P07粒子面向镜头最终候选，旧8689证据另留；G07未通过",
+  "validation_script_note": "生产实现对应7d537ec；本次test-web入口及新脚本随最终验收归档提交，文件级SHA-256为最终输入。",
+  "files": [
+    {
+      "path": "games/energy-island/ASSETS.md",
+      "bytes": 3139,
+      "sha256": "1fb50320d2f1454ef23ad83045f4ffaac38e28a65015da9ef57dd2888710ab8e"
+    },
+    {
+      "path": "games/energy-island/assets/audio-report.json",
+      "bytes": 5775,
+      "sha256": "d2c86cbbf8b2096ca02e2f9b4ebd189630ad51dece32906e9b104480d983e3eb"
+    },
+    {
+      "path": "games/energy-island/assets/fonts/characters.txt",
+      "bytes": 1967,
+      "sha256": "f5bf2ba31aee098263fd972013a1f31ca97662ed8af38eb8f1ee1126c4073b38"
+    },
+    {
+      "path": "games/energy-island/assets/fonts/fallback.otf",
+      "bytes": 254156,
+      "sha256": "d8e8198350829f8b362e236f847fbb31d94d6d538d9cff4db3aba44fec71f18d"
+    },
+    {
+      "path": "games/energy-island/assets/fonts/font-report.json",
+      "bytes": 524,
+      "sha256": "b406688b02f02bd6fa6e09776bc7d1042637b3e07832cd131d45b5ab88e664de"
+    },
+    {
+      "path": "games/energy-island/assets/fonts/reproducibility.json",
+      "bytes": 1533,
+      "sha256": "20ae45b8f645f2299cda5b44d91e0cddbc6c5d0ac7757a9b55c319caf2a5f805"
+    },
+    {
+      "path": "games/energy-island/assets/models/crystal.eim",
+      "bytes": 41496,
+      "sha256": "2df064c44efdfaada8d8f708d00243a171c2bce11325cb92a40d4dd785e76ccf"
+    },
+    {
+      "path": "games/energy-island/assets/models/island-core.eim",
+      "bytes": 412597,
+      "sha256": "ba12cd9dfbd6e6f51313cb43e78e339e394d42fa2168976bdfb37732b168e932"
+    },
+    {
+      "path": "games/energy-island/assets/models/li.eim",
+      "bytes": 135273,
+      "sha256": "f0d2799da9d7c7f057259062467b4955986e20dd09d27e93cbc12838470f66ee"
+    },
+    {
+      "path": "games/energy-island/assets/models/lin-zhou.eim",
+      "bytes": 348498,
+      "sha256": "0061873f33a21753b38380d77c4e4b998444cae4319d058cc64822aac049ede9"
+    },
+    {
+      "path": "games/energy-island/assets/models/pine.eim",
+      "bytes": 117960,
+      "sha256": "09e825b28c19bb623b6437b8946162356ac86ca67795c0067e7f118a6c3e779b"
+    },
+    {
+      "path": "games/energy-island/assets/models/rock.eim",
+      "bytes": 33720,
+      "sha256": "3b90d9cac03bf874fa3a1f94e4bb9121e49808871c10652938b7f29c57f0ae08"
+    },
+    {
+      "path": "games/energy-island/assets/models/sun-garden.eim",
+      "bytes": 423397,
+      "sha256": "a7c8d9dc5db2a560db3f8307dd8ea7e90214ad971edd0fff83e5560b1c8fd384"
+    },
+    {
+      "path": "games/energy-island/assets/models/tide-gate.eim",
+      "bytes": 375012,
+      "sha256": "d8d3e8f7e8f5ba66411b0a9a4c8deaa4bd25f4bb2d96e51c43032654ec20806b"
+    },
+    {
+      "path": "games/energy-island/assets/models/windmill.eim",
+      "bytes": 346069,
+      "sha256": "38143c76dcbc50e4d9b56d6da261d012fc7b9adddfbe774af88476414bb59f61"
+    },
+    {
+      "path": "games/energy-island/assets/models/wood-bundle.eim",
+      "bytes": 48840,
+      "sha256": "15ac9591301d9c092fbbb196946f2c23c79d189d4b1ec4b5fe680302e0db443f"
+    },
+    {
+      "path": "games/energy-island/assets/models/workshop.eim",
+      "bytes": 244968,
+      "sha256": "542f290e2da894968505e14d819771665fbb6a5196fa240e3d66b7e917a5b932"
+    },
+    {
+      "path": "games/energy-island/assets/music-explore.wav",
+      "bytes": 2352044,
+      "sha256": "7b54b96fa8060794d28c51f5e36517faf7c54cdb39609a73bfec14c7a28b1226"
+    },
+    {
+      "path": "games/energy-island/assets/music-restored.wav",
+      "bytes": 2352044,
+      "sha256": "1560f8f24ec1640f616ac23bc489f238547d86b067f8b2407ecfc55474382fc9"
+    },
+    {
+      "path": "games/energy-island/assets/sea.wav",
+      "bytes": 1411244,
+      "sha256": "2851b011982859b66d793d4b70bb85f9f9930fe1a0199a2fd6177fe6ffbf4897"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-collect.wav",
+      "bytes": 26504,
+      "sha256": "e6cb31b458e3db108bb5e3be5952de6b610db4c8d1f195e8e022c815676c0a48"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-craft.wav",
+      "bytes": 42380,
+      "sha256": "43a2ddaf0289d469c9d2110d89679267dd2cfa87a77b6fee871e2d9a0c844340"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-ending.wav",
+      "bytes": 211724,
+      "sha256": "2fbab6015e88cc1e14251f3e41d13e15d7e2e32137921cc500c12ba1e1505fea"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-garden.wav",
+      "bytes": 110294,
+      "sha256": "8854d0ec6af02131fe50c4837b2121f13f70cb842107b0fb3f3c6eea81baac91"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-hurt.wav",
+      "bytes": 19448,
+      "sha256": "f09bdb556da7bcb8689161c3bff23c6287a5a964a0d6f05272e6fb85d27a1e7c"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-repair.wav",
+      "bytes": 149984,
+      "sha256": "7c80e4067cadb0c6dbd44709c3b2bdeb87d5dbc71b789110349db7e50b2bc2d6"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-rescue.wav",
+      "bytes": 98828,
+      "sha256": "1f430aa7b3f2f91518ea0df7b1e14a559cf0601e51043d5b8edc2f6f572569e4"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-step.wav",
+      "bytes": 8864,
+      "sha256": "b535af49b762ab08c30d8f9edad08ba236f753667a057143b6d50f8c35757213"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-tide.wav",
+      "bytes": 110294,
+      "sha256": "a61de6e72f3fa94f9bf566baeba41e296def6c03081ba0c5e8dce6d53194612d"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-ui.wav",
+      "bytes": 8864,
+      "sha256": "9d1a8025392d72a544781430594b5e247a591b8e57e0770ce7ddb2250993e115"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-warning.wav",
+      "bytes": 18420,
+      "sha256": "f2af05f8a2fda865e627b4afe8037d2d2471fed0fa49885f50fba9742e447c23"
+    },
+    {
+      "path": "games/energy-island/assets/sfx-wind.wav",
+      "bytes": 147044,
+      "sha256": "e5af8acc4583d57214aacb730f3ed7dfc3c21635920a5724c85fae86fef56a8b"
+    },
+    {
+      "path": "games/energy-island/build/aarch64/energy-island",
+      "bytes": 1710568,
+      "sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e"
+    },
+    {
+      "path": "games/energy-island/build/host/energy-island",
+      "bytes": 4933360,
+      "sha256": "4c72605358db6a1283e98a8aac4c9e198b73677635aea85a80bd20eafc6b670c"
+    },
+    {
+      "path": "games/energy-island/dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl",
+      "bytes": 7530843,
+      "sha256": "95c86b4b39526d57ec1de9d099a908832539f06df10efef736244e3d4a457573"
+    },
+    {
+      "path": "games/energy-island/dist/io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl",
+      "bytes": 7305863,
+      "sha256": "9bedb40f96cfc53d9bd7169e978615406d8b43139ba50f3fbacbbfc2718eaf6f"
+    },
+    {
+      "path": "games/energy-island/dist/web/game.wasm",
+      "bytes": 12912588,
+      "sha256": "bcc36fb36c0a9420b0afb0d9a9913df4c4994661e0ea9ad60eba6efb6886d8c8"
+    },
+    {
+      "path": "games/energy-island/gizlet.toml",
+      "bytes": 2388,
+      "sha256": "2d6eb53de5ceeb59d4fd1531c6495b37dff0228e3b10a102201dce3642a886fa"
+    },
+    {
+      "path": "games/energy-island/packaging/licenses/ORIGINAL-CONTENT.txt",
+      "bytes": 620,
+      "sha256": "53d4d81ac840a4d786ddfd982a43a716130da241d0f92d772ddc8744b1578ff7"
+    },
+    {
+      "path": "games/energy-island/scripts/dev.sh",
+      "bytes": 1197,
+      "sha256": "3a9a23d0cd7e169a06f345eceaf877f30e364292b2172ac614b52322533cc100"
+    },
+    {
+      "path": "games/energy-island/scripts/test_slice.py",
+      "bytes": 22091,
+      "sha256": "483d3a73beb2395827fd81a7a218afc87b24330e28bb5d8b7fec07a0fc404d54"
+    },
+    {
+      "path": "games/energy-island/scripts/test_slice_web.py",
+      "bytes": 20115,
+      "sha256": "7050a04c23811aa28fdd235f40918c55c88537f013b0f0a803d42d936fba334a"
+    },
+    {
+      "path": "games/energy-island/scripts/validate_assets.py",
+      "bytes": 3256,
+      "sha256": "ad7b166926839a27eea51bf72446364eaa26196f6ab68c1ba90da3046f681556"
+    },
+    {
+      "path": "games/energy-island/src/bob_model.cpp",
+      "bytes": 3721,
+      "sha256": "3f91059cee619aeee6a11b0f12ae1956b821b6f167cfc0d62f3806ba19d6b415"
+    },
+    {
+      "path": "games/energy-island/src/bob_model.hpp",
+      "bytes": 760,
+      "sha256": "46c5b802f835ffc11a30b3262b9fd100e9883f04985029fcd4b261d7ee09fdff"
+    },
+    {
+      "path": "games/energy-island/src/content.cpp",
+      "bytes": 7397,
+      "sha256": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa"
+    },
+    {
+      "path": "games/energy-island/src/content.hpp",
+      "bytes": 1480,
+      "sha256": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4"
+    },
+    {
+      "path": "games/energy-island/src/game.cpp",
+      "bytes": 88015,
+      "sha256": "18afcdaae1039f4eb1ea42b3bd35866e4cbca6985e8c62d4327c0012d7f0e06d"
+    },
+    {
+      "path": "games/energy-island/src/game.hpp",
+      "bytes": 3655,
+      "sha256": "26a564a677813ae8ac596b012901e75affb7f17047eadbaeb8f04c9a0f766faa"
+    },
+    {
+      "path": "games/energy-island/src/main.cpp",
+      "bytes": 38037,
+      "sha256": "fa24439976d98aecf172df2ae674ca20ebe1afe299e8805517c256365956bfbf"
+    },
+    {
+      "path": "games/energy-island/src/platform_web.cpp",
+      "bytes": 3256,
+      "sha256": "1f9ff8a94ca0442009409a82a8595cb1a7c95a3f2a73bd50d17201a29d5ab7f8"
+    },
+    {
+      "path": "games/energy-island/src/platform_web.hpp",
+      "bytes": 533,
+      "sha256": "478b9d59123964aad59df30048af0027878307425f038744f0b7a117e20bb144"
+    },
+    {
+      "path": "games/energy-island/src/scene.cpp",
+      "bytes": 43677,
+      "sha256": "eb4922b48b2028e887f554154cdacc5e212e3075dff2cd708347537b8f15838c"
+    },
+    {
+      "path": "games/energy-island/src/scene.hpp",
+      "bytes": 2165,
+      "sha256": "f419be5585f8ec8e4a37b4f22f2c32567096a961343c65ecca0f45db8b74334b"
+    },
+    {
+      "path": "games/energy-island/src/self_test.cpp",
+      "bytes": 31621,
+      "sha256": "275b4a81fc977add1c1e043a7405582f8e4d0186ae3d4fc149c6fe553c84f43b"
+    },
+    {
+      "path": "games/energy-island/tools/capture_ui.cpp",
+      "bytes": 14603,
+      "sha256": "a3c282efde555cad3bec8f4f6e59ad787e480f8350176f63389fc75f063090b2"
+    },
+    {
+      "path": "games/energy-island/tools/collect_licenses.py",
+      "bytes": 5206,
+      "sha256": "922555dd8393f1eccb24054c24c80232474e7c8cf9b111668cfcb857dea21fdd"
+    },
+    {
+      "path": "games/energy-island/tools/gen_assets.py",
+      "bytes": 9843,
+      "sha256": "ef78cc307e6dc76d7db78fc5cd64424a8dd55bfd9cef52083be46da4dd7c79c4"
+    }
+  ]
+}

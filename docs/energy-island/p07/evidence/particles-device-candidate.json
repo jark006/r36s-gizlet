@@ -1,0 +1,32 @@
+{
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/build/device-particles/frozen.gzl",
+  "source_sha256": "95c86b4b39526d57ec1de9d099a908832539f06df10efef736244e3d4a457573",
+  "elf_sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+  "same_elf_in_source_and_wrappers": true,
+  "wrappers": [
+    {
+      "kind": "replay",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-particles/replay.gzl",
+      "sha256": "2c0d2057d61c4a30670e81fd153f3a82cff72afd250a8748826f9113a7a3a6ad",
+      "elf_sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=20000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=1\nexport GIZLET_SDK_FIXED_DELTA_MS=50\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\n\nunset GIZLET_SDK_SCREENSHOT\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    },
+    {
+      "kind": "feedback",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-particles/feedback.gzl",
+      "sha256": "bc57396a5e3fd32476c08f905f227f66c94f76ec593c199375f4d2e13f2afc0c",
+      "elf_sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nexport ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_APP_DIR/assets/particles-device-seed.save\"\nexport GIZLET_SDK_SCREENSHOT=/tmp/energy-island-validation.png\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    },
+    {
+      "kind": "menu",
+      "path": "/home/jark006/r36s-gizlet/games/energy-island/build/device-particles/menu.gzl",
+      "sha256": "bc57396a5e3fd32476c08f905f227f66c94f76ec593c199375f4d2e13f2afc0c",
+      "elf_sha256": "368953a76f828010e0548610a08fb11d91edfa5380ccc4eae1b56da9aa4d768e",
+      "wrapper": "#!/bin/sh\nset -eu\nexport GIZLET_SDK_DEBUG_STATE=play\nexport GIZLET_SDK_FRAMES=6000\nexport GIZLET_SDK_AUDIO=1\nexport GIZLET_SDK_AUTOPLAY=0\nexport GIZLET_SDK_FIXED_DELTA_MS=0\nexport ENERGY_ISLAND_TEST_SAVE=1\nexport ENERGY_ISLAND_STATE_OUT=/tmp/energy-island-validation.save\nexport ENERGY_ISLAND_CAPTURE_SAVE=\"$GIZLET_APP_DIR/assets/particles-device-seed.save\"\nexport GIZLET_SDK_SCREENSHOT=/tmp/energy-island-validation.png\nexec \"$GIZLET_RUNTIME_1/bin/gizlet-run\" \"$GIZLET_APP_DIR/bin/energy-island\" > /tmp/energy-island-validation.log 2>&1\n",
+      "checksums_verified": true
+    }
+  ]
+}

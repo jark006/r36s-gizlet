@@ -28,6 +28,7 @@ test-web)
     [ -x "$python" ] || { echo "缺少 Playwright venv；设置 GIZLET_BROWSER_PYTHON" >&2; exit 1; }
     "$python" scripts/test_web.py "$@"
     "$python" scripts/test_controls.py
+    "$python" scripts/test_slice_web.py
     exec "$python" scripts/test_hosted_audio.py
     ;;
 *) echo "用法: scripts/dev.sh build|run|test|package|web|test-web" >&2; exit 2 ;;

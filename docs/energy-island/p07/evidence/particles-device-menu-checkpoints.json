@@ -1,0 +1,131 @@
+[
+  {
+    "label": "panel-wait",
+    "repair_started_count": 0,
+    "feedback": []
+  },
+  {
+    "label": "started",
+    "repair_started_count": 1,
+    "feedback": [
+      {
+        "event": "feedback",
+        "frame": 173,
+        "game_seconds": 1.1,
+        "repair_started": true,
+        "repair_place": 2,
+        "repair_flash": 1.2,
+        "warning": false,
+        "ambient_place": -1
+      },
+      {
+        "event": "feedback",
+        "frame": 174,
+        "game_seconds": 1.134,
+        "repair_started": false,
+        "repair_place": 2,
+        "repair_flash": 1.167,
+        "warning": false,
+        "ambient_place": 2
+      }
+    ]
+  },
+  {
+    "label": "paused",
+    "repair_started_count": 1,
+    "feedback": [
+      {
+        "event": "feedback",
+        "frame": 173,
+        "game_seconds": 1.1,
+        "repair_started": true,
+        "repair_place": 2,
+        "repair_flash": 1.2,
+        "warning": false,
+        "ambient_place": -1
+      },
+      {
+        "event": "feedback",
+        "frame": 174,
+        "game_seconds": 1.134,
+        "repair_started": false,
+        "repair_place": 2,
+        "repair_flash": 1.167,
+        "warning": false,
+        "ambient_place": 2
+      }
+    ]
+  },
+  {
+    "label": "after-fn",
+    "repair_started_count": 1,
+    "feedback": [
+      {
+        "event": "feedback",
+        "frame": 173,
+        "game_seconds": 1.1,
+        "repair_started": true,
+        "repair_place": 2,
+        "repair_flash": 1.2,
+        "warning": false,
+        "ambient_place": -1
+      },
+      {
+        "event": "feedback",
+        "frame": 174,
+        "game_seconds": 1.134,
+        "repair_started": false,
+        "repair_place": 2,
+        "repair_flash": 1.167,
+        "warning": false,
+        "ambient_place": 2
+      },
+      {
+        "event": "feedback",
+        "frame": 444,
+        "game_seconds": 3.65,
+        "repair_started": false,
+        "repair_place": -1,
+        "repair_flash": 0.0,
+        "warning": false,
+        "ambient_place": 2
+      }
+    ]
+  },
+  {
+    "label": "companion",
+    "repair_started_count": 1,
+    "feedback": [
+      {
+        "event": "feedback",
+        "frame": 173,
+        "game_seconds": 1.1,
+        "repair_started": true,
+        "repair_place": 2,
+        "repair_flash": 1.2,
+        "warning": false,
+        "ambient_place": -1
+      },
+      {
+        "event": "feedback",
+        "frame": 174,
+        "game_seconds": 1.134,
+        "repair_started": false,
+        "repair_place": 2,
+        "repair_flash": 1.167,
+        "warning": false,
+        "ambient_place": 2
+      },
+      {
+        "event": "feedback",
+        "frame": 444,
+        "game_seconds": 3.65,
+        "repair_started": false,
+        "repair_place": -1,
+        "repair_flash": 0.0,
+        "warning": false,
+        "ambient_place": 2
+      }
+    ]
+  }
+]

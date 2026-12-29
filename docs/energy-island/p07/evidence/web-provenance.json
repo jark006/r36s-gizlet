@@ -1,0 +1,102 @@
+{
+  "skill_commit": "662b75076cebcbc89ce2a69692c6822e8fbb6a76",
+  "artifacts": {
+    "dist/web/game.wasm": {
+      "sha256": "e6b35745fc42ac2b761a8647be34df2815ca8107db10e526436cc7120ab5d9ca",
+      "bytes": 12912317
+    },
+    "build/aarch64/energy-island": {
+      "sha256": "2a28f0fd940a893764643049ae2cf729be60436b1c12a4dfedf6c1661660ada7",
+      "bytes": 1710568
+    },
+    "scripts/test_web.py": {
+      "sha256": "c0bea7b2bb2cb4613133da16cff9caebcc6eafd4f1f0e82291217da00e2d6142",
+      "bytes": 16013
+    },
+    "scripts/test_controls.py": {
+      "sha256": "9a12dffd806f67945d06fe30d108892721c3b349fbf83b4cef1ab5f8d9cc5830",
+      "bytes": 8254
+    },
+    "scripts/test_hosted_audio.py": {
+      "sha256": "513ccc8b6998e6f53493ea0ac84126cd0a8dfe5071d80d0e73ce0d8d75b55852",
+      "bytes": 9675
+    },
+    "scripts/test_slice_web.py": {
+      "sha256": "7050a04c23811aa28fdd235f40918c55c88537f013b0f0a803d42d936fba334a",
+      "bytes": 20115
+    }
+  },
+  "packages": [
+    {
+      "path": "io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl",
+      "sha256": "8689a52165f4e9619723048b1a520aa5e9f8f1f71cfa55ffcba12a284db8e310",
+      "target": "aarch64-unknown-linux-gnu",
+      "tier": "lite",
+      "payload": "bin/energy-island",
+      "payload_sha256": "2a28f0fd940a893764643049ae2cf729be60436b1c12a4dfedf6c1661660ada7",
+      "payload_equals_local_artifact": true
+    },
+    {
+      "path": "io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl",
+      "sha256": "c37690a25b7cb841071f06142829118077479b95551fe26c7b49dc3d69bcf919",
+      "target": "wasm32-unknown-emscripten",
+      "tier": "full",
+      "payload": "game.wasm",
+      "payload_sha256": "e6b35745fc42ac2b761a8647be34df2815ca8107db10e526436cc7120ab5d9ca",
+      "payload_equals_local_artifact": true
+    }
+  ],
+  "rebuilt": false,
+  "device_operated": false,
+  "author_role": "P07 Scene制作者执行Web工程检查；独立总验收另行完成",
+  "wasm_sha256_after_all_tests": "e6b35745fc42ac2b761a8647be34df2815ca8107db10e526436cc7120ab5d9ca",
+  "same_wasm_before_and_after": true,
+  "functional_checks": 13,
+  "controls_cases": 3,
+  "audio_cases": 2,
+  "slice_cases": 3,
+  "status": "passed",
+  "audio_output_redirect": "只在内存中替换原脚本报告路径，磁盘脚本与测试逻辑不变",
+  "slice_evidence": {
+    "web-slice-results.json": {
+      "sha256": "156114fa27a6df6e431e8dbae35715c878e9205efc3502861bceffe64921e3bf",
+      "bytes": 42542
+    },
+    "web-slice-scroll-before.png": {
+      "sha256": "42555be8c496b92da94308684011f59666c3cb6df984ced16825fdb1fd23fd0e",
+      "bytes": 84562
+    },
+    "web-slice-scroll-down.png": {
+      "sha256": "c0a13c15cffe8a25d3b20f4d8d7d7936bcf3a063c3344d04e4ebc5d39ffdf2c2",
+      "bytes": 78930
+    },
+    "web-slice-scroll-restored.png": {
+      "sha256": "42555be8c496b92da94308684011f59666c3cb6df984ced16825fdb1fd23fd0e",
+      "bytes": 84562
+    },
+    "web-slice-standalone-seed.save": {
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+      "bytes": 1702
+    },
+    "web-slice-standalone-final.save": {
+      "sha256": "437121985ab0ac954ab8c9a319b829b6af12ed36c2e7ae0a6e4be3fad0cb2f44",
+      "bytes": 1707
+    },
+    "web-slice-hosted-seed.save": {
+      "sha256": "cbc6659d2ff69f1467295e7aa701904e1eb4372da9cf5f95f5a913a311b8b3a2",
+      "bytes": 1702
+    },
+    "web-slice-hosted-final.save": {
+      "sha256": "e1cca67dd246313544e9fac0cafcd23fa59666481bd156d65ef350884883ac5b",
+      "bytes": 1705
+    },
+    "web-slice-companion-scroll-seed.save": {
+      "sha256": "10675f5969b700299bdaeed10bcbd0647b02ba432f0287cd59dd6132907c5d93",
+      "bytes": 1701
+    },
+    "web-slice-companion-scroll-final.save": {
+      "sha256": "3a2104a733ae77c7db6e8228822b9fcc3b88abf80b1c339407dde3bc4cd83997",
+      "bytes": 1711
+    }
+  }
+}

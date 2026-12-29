@@ -1,0 +1,13 @@
+{
+  "duration_ms": 1000,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "    PID    PPID   UID   GID S COMMAND\n 482784     498     0     0 S /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/launcher/bin/cli run io.github.jark006.energy-island-validation\n 482792  482784 20019 20019 S /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-validation-482784/bin/energy-island\nSIGTERM process_and_supervisor_exit_ms=842\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}
