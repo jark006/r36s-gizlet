@@ -10,7 +10,7 @@ EM_JS(int, energy_island_storage_ready, (), {
 EM_JS(int, energy_island_player_active, (), {
     return globalThis.gizletInput?.active() ? 1 : 0;
 });
-EM_JS(int, energy_island_storage_length, (const char *key), {
+EM_JS(int, energy_island_storage_length, (const char *key, int limit), {
     globalThis.energyIslandReadCache = null;
     if (!globalThis.energyIslandReady || !globalThis.gizletInput?.storage) return -2;
     try {
@@ -19,7 +19,7 @@ EM_JS(int, energy_island_storage_length, (const char *key), {
         if (text === null) return -1;
         if (typeof text !== "string") return -2;
         const length = lengthBytesUTF8(text);
-        if (length <= 2000000) globalThis.energyIslandReadCache = {name, text};
+        if (length <= limit) globalThis.energyIslandReadCache = {name, text};
         return length;
     } catch { return -2; }
 });
@@ -45,6 +45,8 @@ EM_JS(int, energy_island_storage_submit, (const char *key, const char *text), {
 
 namespace energy_island {
 namespace {
+// 与原生读取边界一致；未知超大档优先保护，不能先回退到旧备份。
+constexpr int kMaxSnapshotBytes = 256 * 1024;
 bool last_load_failed{};
 }
 
@@ -62,11 +64,11 @@ std::optional<std::string> platform_web_load(std::string_view key)
 {
     last_load_failed = false;
     const std::string owned_key{key};
-    const int length = energy_island_storage_length(owned_key.c_str());
+    const int length = energy_island_storage_length(owned_key.c_str(), kMaxSnapshotBytes);
     if (length == -1) {
         return std::nullopt;
     }
-    if (length < 0 || length > 2'000'000) {
+    if (length < 0 || length > kMaxSnapshotBytes) {
         last_load_failed = true;
         return std::nullopt;
     }
@@ -85,7 +87,7 @@ bool platform_web_load_failed()
 
 bool platform_web_save(std::string_view key, std::string_view snapshot)
 {
-    if (snapshot.size() > 2'000'000) {
+    if (snapshot.size() > static_cast<std::size_t>(kMaxSnapshotBytes)) {
         return false;
     }
     const std::string owned_key{key};

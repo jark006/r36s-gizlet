@@ -99,10 +99,12 @@ def saved(frame):
 
 def play(page,frame,label):
     ready(frame)
-    if not any(str(v).startswith('ENERGY_ISLAND') for v in saved(frame).values()):
-        # 无有效存档时默认聚焦新游戏；真实官方确认键一键开始。
-        tap(page,'KeyK')
-    else:
+    new_game=not any(str(v).startswith('ENERGY_ISLAND') for v in saved(frame).values())
+    tap(page,'KeyK')
+    if new_game:
+        # 新档先展示可跳过的Intro；恢复档只按一次A，避免误开设施。
+        assert float(fields(snapshot(frame))['player'][9])==0, label+' 简介仍在推进'
+        page.screenshot(path=str(RESULTS/f'{label}-intro-30.png'))
         tap(page,'KeyK')
     wait_js(frame, 'Number(Module.UTF8ToString(Module._energy_island_debug_snapshot()).split("\\n")[1].split(" ")[10]) > 0')
     original=fields(snapshot(frame))
@@ -139,6 +141,8 @@ def require_protected(page, frame, original, get_original, label):
     while time.monotonic()<deadline:
         current=get_original()
         if current != original and isinstance(current,str) and current.startswith('ENERGY_ISLAND 1 1 '):
+            tap(page,'KeyK')
+            wait_js(frame, 'Number(Module.UTF8ToString(Module._energy_island_debug_snapshot()).split("\\n")[1].split(" ")[10]) > 0')
             return
         time.sleep(0.05)
     raise AssertionError(label+' 显式新档确认后仍未恢复保存')
@@ -157,12 +161,19 @@ def storage_protection(browser, page, child, base, valid_snapshot, results):
     print(results['checks'][-1],flush=True)
 
     future='ENERGY_ISLAND 99 1 0 6 0\nfuture'
-    cases=[('oversize-main','island.save',oversized,None),
-           ('oversize-backup','island.previous',oversized,None),
-           ('future-main','island.save',future,None),
-           ('read-error','island.save',valid_snapshot,'error'),
-           ('copy-race','island.save',valid_snapshot,'race')]
-    for label,key,original,fault in cases:
+    # 有效旧备份不能掩盖未知超大/未来主档；使用宿主2MB限制以下的样本。
+    medium='X'*(300*1024)
+    large_future=future+'X'*(1200*1024)
+    cases=[('oversize-main','island.save',oversized,None,None),
+           ('oversize-backup','island.previous',oversized,None,None),
+           ('future-main','island.save',future,None,None),
+           ('medium-main-valid-backup','island.save',medium,None,valid_snapshot),
+           ('large-future-valid-backup','island.save',large_future,None,valid_snapshot),
+           ('future-main-valid-backup','island.save',future,None,valid_snapshot),
+           ('medium-backup','island.previous',medium,None,None),
+           ('read-error','island.save',valid_snapshot,'error',None),
+           ('copy-race','island.save',valid_snapshot,'race',None)]
+    for label,key,original,fault,backup in cases:
         context=browser.new_context(viewport={'width':960,'height':900})
         probe=context.new_page()
         case_errors=[]
@@ -187,6 +198,8 @@ def storage_protection(browser, page, child, base, valid_snapshot, results):
             })(MODE)'''.replace('MODE',json.dumps(fault)))
         probe.goto(base+'/index.html?debug=1&audio=0&window=640x480');ready(probe)
         probe.evaluate('([key,text])=>{localStorage.clear();localStorage.setItem(key,text)}',[key,original])
+        if backup is not None:
+            probe.evaluate('(text)=>localStorage.setItem("island.previous",text)',backup)
         probe.reload();ready(probe);probe.click('canvas')
         # JS读取失败注入不影响原localStorage检查，不使用被注入的getItem。
         read_key='island.save' if key=='island.previous' else key
@@ -202,6 +215,8 @@ def storage_protection(browser, page, child, base, valid_snapshot, results):
             assert read() is None
             tap(probe,'ArrowDown');tap(probe,'KeyK')
             wait_js(probe,'localStorage.getItem("island.save")?.startsWith("ENERGY_ISLAND 1 1 ")')
+            tap(probe,'KeyK')
+            wait_js(probe, 'Number(Module.UTF8ToString(Module._energy_island_debug_snapshot()).split("\\n")[1].split(" ")[10]) > 0')
         else:
             require_protected(probe,probe,original,read,label)
         results['checks'].append(label+' 原始存档保留/保存拒绝/显式新档解除')
@@ -218,7 +233,7 @@ def main():
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
     Thread(target=server.serve_forever,daemon=True).start()
     base=f'http://127.0.0.1:{server.server_port}'
-    results={'platform':'Chromium '+str(BROWSER),'artifact':'dist/web/game.wasm','wasm_sha256':hashlib.sha256((ROOT/'dist/web/game.wasm').read_bytes()).hexdigest(),'checks':[]}
+    results={'platform':'Chromium '+str(BROWSER),'artifact':'dist/web/game.wasm','wasm_sha256':hashlib.sha256((ROOT/'dist/web/game.wasm').read_bytes()).hexdigest(),'target_fps':30,'checks':[]}
     errors=[]
     try:
         with sync_playwright() as playwright:
@@ -272,7 +287,7 @@ def main():
         raise
     finally:
         server.shutdown()
-        (RESULTS/'results-storage-v2.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
+        (RESULTS/'results-30.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(results,ensure_ascii=False))
 
 
