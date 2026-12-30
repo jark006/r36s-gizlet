@@ -210,7 +210,8 @@ def main():
     source.write_text(SOURCE)
     sdk = Path(os.environ.get('GIZLET_SDK_DIR', str(ROOT / '../../sdk'))).resolve()
     paths = [ROOT / 'src/game.cpp', ROOT / 'src/game.hpp', ROOT / 'src/scene_pose.hpp',
-             ROOT / 'src/content.cpp', ROOT / 'src/content.hpp', sdk / 'src/math3d.cpp']
+             ROOT / 'src/content.cpp', ROOT / 'src/content.hpp', ROOT / 'src/facility_pose.hpp',
+             sdk / 'src/math3d.cpp']
     before = {str(path): sha256(path) for path in paths}
     binary = work / 'probe'
     subprocess.run(shlex.split(os.environ.get('CXX', 'g++')) + [

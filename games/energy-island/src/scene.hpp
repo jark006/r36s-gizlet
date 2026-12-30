@@ -3,6 +3,7 @@
 #include "game.hpp"
 #include "bob_model.hpp"
 #include "camera_geometry.hpp"
+#include "world_geometry.hpp"
 #include "gizlet/gfx.hpp"
 #include "gizlet/render3d.hpp"
 
@@ -61,7 +62,7 @@ class Scene
 
   private:
     void rebuild_world(const Game &game);
-    void rebuild_camera_geometry(const Game &game, const std::vector<gizlet::Vertex3d> &vertices);
+    bool rebuild_camera_geometry(const Game &game, const std::vector<gizlet::Vertex3d> &vertices);
     float sweep_camera(const Game &game, gizlet::Vec3 begin, gizlet::Vec3 end, float radius);
     CameraView resolve_camera(const Game &game);
     void model(const gizlet::Mesh3d &mesh, gizlet::Vec3 position, gizlet::Vec3 size, Color color,
@@ -80,13 +81,9 @@ class Scene
     gizlet::Mesh3d cube_, cone_, stone_, cylinder_, ring_, arrow_, world_, near_world_, sea_;
     BobModel lin_, li_, pine_, rock_, wood_, crystal_, workshop_;
     std::array<BobModel, 4> facilities_;
-    struct Decor
-    {
-        gizlet::Vec3 position;
-        float scale{}, yaw{};
-        bool rock{};
-    };
+    using Decor = WorldDecor;
     std::vector<Decor> decor_;
+    WorldGeometry world_geometry_;
     bool bob_ready_{};
     gizlet::RenderTargetPtr target_;
     int target_width_{}, target_height_{}, world_revision_{-1}, triangles_{};

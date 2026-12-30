@@ -188,7 +188,7 @@ def sample_cases(page, frame, case, output, seeds, workshop, ground):
             assert clearance >= 0.249, ('Web眼点未保留工作坊球半径', name, clearance)
             record['workshop_surface_clearance_m'] = clearance
         elif name.startswith('shelter'):
-            center = (-7.1, ground + 1.9, 39.5)
+            center = (-7.1, ground + 2.2, 39.5)
             half = (1.65, 0.08, 1.35)
             clearance = math.sqrt(sum(max(abs(x - middle) - extent, 0) ** 2
                                       for x, middle, extent in zip(value['camera']['eye'], center, half)))

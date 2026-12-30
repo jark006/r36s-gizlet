@@ -1,0 +1,32 @@
+能源岛自测：1316项检查，0失败；六种主线顺序、事务、供能、输入、恢复与快照。
+Bob回归通过：330项坏EIM读取保护，13项坏GLB保护，11模型重复导出／加载，四向关节与短距边界，27项装饰遮挡及2项苗圃状态检查；CPU mock，不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/results.json
+CPU模型通过：7种独立拓扑情境，202项坏侧车/缺失保护，11真实模型；不链接SDK/raylib
+/home/jark006/r36s-gizlet/games/energy-island/build/model-geometry-review/results.json
+{"checks": 1862652, "geometry_states": 36, "sequence_steps": 18, "pose_cases": 52, "closed_part_checks": 2148, "shelter_clearance_m": 1.85, "failures": 0, "cpu_only": true, "sources": {"src/world_geometry.cpp": "28fbd62a708868db8f44ba7618120edd5982f48e5dbd5df835bebe4d89a90874", "src/world_geometry.hpp": "0c4a53aa15a23c9d13b4ba263583e39c9204a7e0bc2001c499287f92fefa8f6f", "src/facility_pose.hpp": "5923991a838fe3d0ffc76a3f470d24b6ac510813824ee28f5978032f7b3e1492", "src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712", "src/game.cpp": "2ba122e94a23d947a7a4f86ae0665a1e1520653882df7fd541e51386858ed3d7", "src/game.hpp": "fbeeb3fc8c94d89f62ff32be97b66a0a8b9f22537a2aeed6b9af557adef9fac2", "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa", "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4", "scripts/test_world_geometry.py": "c952106375c2642272daba5c9616c18189f558216c90fdafdf110b4184e14879"}}
+{"models": 11, "source_components": 419, "cpu_valid_cases": 16, "cpu_bad_cases": 231, "cpu_without_sdk": true, "scene_checks": 1573149, "scene_states": 36, "gpu_mock_failure_cases": 72, "actual_draw_parts": 68, "reference_checks": 97136, "failures": 0, "physical_device": false, "character_collision": false}
+环境回归通过：蓝绳／双面归家箭头、修复／停供／读档、水纹／灯／风铃计时、6项距离边界、合批成本与只读快照；CPU mock，不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/environment-validation.json
+P07独立规则通过：1847项检查，2语言／6修复流程／2危险／3地方；不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/slice-current-review/results.json
+P07动作／归位通过：292项，4设施；不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/motion-review/results.json
+{"checks": 194, "failures": 0, "lower_pitch_core_lights": 5, "default_core_lights": 4, "camera_cases": 2, "viewports": 3, "state_preserved": true, "cpu_only": true, "sources": {"src/scene_hud.hpp": "48658913e51c33fa2a6ead36f6c50fde043e24e2940bc054427e962b9a3957d0", "src/scene.cpp": "871db93c92b8dd11dd430736010dd4161d5b0bca9da16d2332fb561f4d5eb5bc", "src/game.hpp": "fbeeb3fc8c94d89f62ff32be97b66a0a8b9f22537a2aeed6b9af557adef9fac2", "src/game.cpp": "2ba122e94a23d947a7a4f86ae0665a1e1520653882df7fd541e51386858ed3d7", "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4", "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa", "scripts/test_hud.py": "6121a205b88ca7c5bdf41eb85b5bbd3a2e7f9e9b25966ce43640670023924abc"}}
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  向外恢复限制每帧速度
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_camera.py", line 701, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_camera.py", line 690, in main
+    result = json.loads(subprocess.check_output([str(binary)], cwd=ROOT, text=True))
+                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/home/jark006/r36s-gizlet/games/energy-island/build/camera-probe/camera-probe']' died with <Signals.SIGABRT: 6>.

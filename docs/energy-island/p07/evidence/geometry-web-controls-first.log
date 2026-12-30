@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_controls.py", line 176, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_controls.py", line 157, in main
+    result['cases'].append(controls_case(browser, base, hosted))
+                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_controls.py", line 101, in controls_case
+    assert player(frame)[9] > frozen and not reports, '组合键后无法继续游戏'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 组合键后无法继续游戏

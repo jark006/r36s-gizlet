@@ -16,6 +16,9 @@ test)
     ./scripts/build.sh host >/dev/null
     ./build/host/energy-island --self-test
     python3 scripts/test_models.py
+    python3 scripts/test_model_geometry.py
+    python3 scripts/test_world_geometry.py
+    python3 scripts/test_geometry_contract.py
     python3 scripts/test_environment.py
     python3 scripts/test_slice.py
     python3 scripts/test_motion.py

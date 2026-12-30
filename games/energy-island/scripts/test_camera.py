@@ -539,7 +539,12 @@ void continuous(Scene &scene, Game &game)
         if (index>0 && distance>previous_distance)
         {
             maximum_outward_step=std::max(maximum_outward_step,distance-previous_distance);
-            expect(distance-previous_distance<0.3f,"向外恢复限制每帧速度");
+            // 棚顶提高后可能解除整段遮挡，按既有8/s契约检查恢复比例。
+            const float delta = static_cast<float>(index)/30 - static_cast<float>(index-1)/30;
+            const float allowed = (game.state.camera_distance-previous_distance) *
+                                  (1-std::exp(-8*delta));
+            expect(distance-previous_distance<=allowed+0.001f,
+                   "向外恢复保持世界时间8/s阻尼且不超调");
             saw_outward=true;
         }
         saw_blocked|=direct<0.9999f;
@@ -658,7 +663,9 @@ def main():
     paths = [ROOT / 'src' / name for name in ('camera_geometry.hpp', 'scene.hpp', 'scene.cpp',
                                              'scene_hud.hpp', 'scene_pose.hpp', 'bob_model.cpp',
                                              'bob_model.hpp', 'game.cpp', 'game.hpp',
-                                             'content.cpp', 'content.hpp')]
+                                             'content.cpp', 'content.hpp', 'model_geometry.cpp', 'model_geometry.hpp',
+                                             'world_geometry.cpp', 'world_geometry.hpp',
+                                             'facility_pose.hpp')]
     paths.append(Path(__file__).resolve())
     before = {str(path.relative_to(ROOT)): sha256(path) for path in paths}
     source = SOURCE + r'''
@@ -682,7 +689,9 @@ int main()
 '''
     binary = build_probe(directory, sdk, 'camera-probe', source,
                          [ROOT / 'src/scene.cpp', ROOT / 'src/bob_model.cpp',
-                          ROOT / 'src/game.cpp', ROOT / 'src/content.cpp', sdk / 'src/math3d.cpp'])
+                          ROOT / 'src/game.cpp', ROOT / 'src/content.cpp',
+                          ROOT / 'src/model_geometry.cpp', ROOT / 'src/world_geometry.cpp',
+                          sdk / 'src/math3d.cpp'])
     result = json.loads(subprocess.check_output([str(binary)], cwd=ROOT, text=True))
     if any(sha256(ROOT / name) != digest for name, digest in before.items()):
         raise RuntimeError('验证期间源码改变，请对稳定输入重跑')

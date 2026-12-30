@@ -1,0 +1,21 @@
+{
+  "checks": 1862652,
+  "geometry_states": 36,
+  "sequence_steps": 18,
+  "pose_cases": 52,
+  "closed_part_checks": 2148,
+  "shelter_clearance_m": 1.85,
+  "failures": 0,
+  "cpu_only": true,
+  "sources": {
+    "src/world_geometry.cpp": "28fbd62a708868db8f44ba7618120edd5982f48e5dbd5df835bebe4d89a90874",
+    "src/world_geometry.hpp": "0c4a53aa15a23c9d13b4ba263583e39c9204a7e0bc2001c499287f92fefa8f6f",
+    "src/facility_pose.hpp": "5923991a838fe3d0ffc76a3f470d24b6ac510813824ee28f5978032f7b3e1492",
+    "src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712",
+    "src/game.cpp": "2ba122e94a23d947a7a4f86ae0665a1e1520653882df7fd541e51386858ed3d7",
+    "src/game.hpp": "fbeeb3fc8c94d89f62ff32be97b66a0a8b9f22537a2aeed6b9af557adef9fac2",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "scripts/test_world_geometry.py": "c952106375c2642272daba5c9616c18189f558216c90fdafdf110b4184e14879"
+  }
+}

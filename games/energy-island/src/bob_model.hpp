@@ -1,6 +1,7 @@
 #pragma once
 
 #include "gizlet/render3d.hpp"
+#include "model_geometry.hpp"
 
 #include <string>
 #include <vector>
@@ -26,6 +27,10 @@ class BobModel
     {
         return triangles_;
     }
+    const ModelGeometry &geometry() const
+    {
+        return geometry_;
+    }
     gizlet::Vec3 bounds_min() const
     {
         return bounds_min_;
@@ -37,6 +42,7 @@ class BobModel
 
   private:
     std::vector<BobPart> parts_;
+    ModelGeometry geometry_;
     int triangles_{};
     gizlet::Vec3 bounds_min_{}, bounds_max_{};
 };

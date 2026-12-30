@@ -134,8 +134,21 @@ Render3d::Render3d() = default;
 Render3d::~Render3d() = default;
 void RenderTargetDeleter::operator()(RenderTarget *) const {}
 Mesh3d::~Mesh3d() = default;
-Mesh3d::Mesh3d(Mesh3d &&) noexcept = default;
-Mesh3d &Mesh3d::operator=(Mesh3d &&) noexcept = default;
+Mesh3d::Mesh3d(Mesh3d &&other) noexcept
+{
+    valid_ = other.valid_;
+    uploaded[this] = std::move(uploaded[&other]);
+    uploaded.erase(&other);
+    other.valid_ = false;
+}
+Mesh3d &Mesh3d::operator=(Mesh3d &&other) noexcept
+{
+    valid_ = other.valid_;
+    uploaded[this] = std::move(uploaded[&other]);
+    uploaded.erase(&other);
+    other.valid_ = false;
+    return *this;
+}
 bool Render3d::upload_mesh(std::span<const Vertex3d> vertices, Mesh3d &mesh)
 {
     uploaded[&mesh] = {vertices.begin(), vertices.end()};
@@ -450,6 +463,45 @@ def eim(groups):
     return bytes(data)
 
 
+def converter_module():
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location('bob_converter_under_test', ROOT / 'tools/convert_models.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def fixture_metadata(path):
+    """只为合法合成EIM制作完整侧车；坏EIM沿用同源哈希侧车测试解析保护。"""
+    module = converter_module()
+    data = path.read_bytes()
+    offset = 12
+    groups, records = {}, []
+    for group_index in range(struct.unpack_from('<I', data, 8)[0]):
+        size, count = struct.unpack_from('<II', data, offset)
+        offset += 8
+        name = data[offset:offset + size].decode()
+        offset += size
+        vertices = [struct.unpack_from('<9f', data, offset + i * 36) for i in range(count)]
+        offset += count * 36
+        groups[name] = vertices
+        for component_index, (indices, closed) in enumerate(module.topology_components(vertices)):
+            records.append({'group': name, 'node_index': group_index, 'primitive_index': 0,
+                            'component_index': component_index, 'primitive_first': 0,
+                            'primitive_count': count // 3, 'semantic_mask': 0, 'closed': closed,
+                            'node_name': name + '__fixture', 'triangle_indices': indices})
+    # EIM允许任意分组顺序，侧车记录使用实际分组索引。
+    model = path.stem
+    sidecar = bytearray(module.metadata_bytes(model, data, records, groups))
+    indices = {name: index for index, name in enumerate(groups)}
+    at = 72 + 4 + len(model) + 4
+    for record in records:
+        struct.pack_into('<I', sidecar, at, indices[record['group']])
+        at += 32 + 4 + len(record['node_name']) + 4 + 4 * len(record['triangle_indices'])
+    sidecar[8:40] = hashlib.sha256(sidecar[40:]).digest()
+    Path(str(path) + '.geom').write_bytes(sidecar)
+
+
 def glb(document, body):
     payload = json.dumps(document, separators=(',', ':')).encode()
     payload += b' ' * ((-len(payload)) % 4)
@@ -521,6 +573,7 @@ def check_loader(directory, probe, report):
     valid = eim([('core', [vertex] * 3)])
     valid_path = directory / 'valid.eim'
     valid_path.write_bytes(valid)
+    fixture_metadata(valid_path)
     cases = {f'truncated-{i}': valid[:i] for i in range(len(valid))}
     cases.update({
         'bad-magic': b'BADMODEL' + valid[8:],
@@ -584,6 +637,14 @@ def check_loader(directory, probe, report):
     for label, data in cases.items():
         path = directory / (label + '.eim')
         path.write_bytes(data)
+        metadata = bytearray(Path(str(valid_path) + '.geom').read_bytes())
+        # 保持侧车身份与当前路径一致，使坏EIM由解析保护拒绝。
+        name_size = struct.unpack_from('<I', metadata, 72)[0]
+        encoded_name = path.stem.encode('ascii')
+        metadata[72:76 + name_size] = struct.pack('<I', len(encoded_name)) + encoded_name
+        metadata[40:72] = hashlib.sha256(data).digest()
+        metadata[8:40] = hashlib.sha256(metadata[40:]).digest()
+        Path(str(path) + '.geom').write_bytes(metadata)
         fresh, kept = load(path), load(path, valid_path)
         require(not fresh['loaded'] and fresh['uploads'] == 0 and fresh['parts'] == 0 and
                 preserved_bounds(fresh),
@@ -599,6 +660,7 @@ def check_loader(directory, probe, report):
     second_vertices[1][:3] = [6, -3, 8]
     second_vertices[2][:3] = [1, 2, 3]
     two_path.write_bytes(eim([('core', [vertex] * 3), ('rotor', second_vertices)]))
+    fixture_metadata(two_path)
     failure = load(two_path, valid_path, 3)
     require(not failure['loaded'] and failure['uploads'] == 2 and failure['parts'] == 1 and
             failure['triangles'] == 1 and failure['fingerprint'] == failure['original_fingerprint'] and
@@ -618,6 +680,7 @@ def check_loader(directory, probe, report):
     negative[2][:3] = [-1, -2, -3]
     negative_path = directory / 'valid-negative.eim'
     negative_path.write_bytes(eim([('core', negative)]))
+    fixture_metadata(negative_path)
     results['negative_only_bounds'] = load(negative_path)
     exact_bounds(results['negative_only_bounds'], negative_path.read_bytes(), '全负坐标不能含原点')
     for name, expected in sorted(report.items()):
@@ -722,9 +785,11 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='models-', dir=directory) as temporary:
         work = Path(temporary)
-        loader = build_probe(work, sdk, 'loader-probe', LOADER_SOURCE, [ROOT / 'src/bob_model.cpp'])
+        loader = build_probe(work, sdk, 'loader-probe', LOADER_SOURCE,
+                             [ROOT / 'src/bob_model.cpp', ROOT / 'src/model_geometry.cpp'])
         scene = build_probe(work, sdk, 'scene-probe', SCENE_SOURCE, [ROOT / 'src/scene.cpp',
-                            ROOT / 'src/bob_model.cpp', ROOT / 'src/game.cpp', ROOT / 'src/content.cpp',
+                            ROOT / 'src/bob_model.cpp', ROOT / 'src/model_geometry.cpp',
+                            ROOT / 'src/world_geometry.cpp', ROOT / 'src/game.cpp', ROOT / 'src/content.cpp',
                             sdk / 'src/math3d.cpp'])
         result = {'scope': '真实转换器和C++源码，CPU mock上传/绘制；不代表真实GPU、掌机或物理体验',
                   'loader': check_loader(work, loader, report), 'converter': check_converter(work, report),

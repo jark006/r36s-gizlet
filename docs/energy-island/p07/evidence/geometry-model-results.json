@@ -1,0 +1,996 @@
+{
+  "scope": "标准库CPU读取/闭合语义/资源完整性；不代表Game碰撞、GPU或设备验证",
+  "valid": {
+    "two-separated-in-one-primitive": {
+      "loaded": true,
+      "triangles": 24,
+      "components": 2,
+      "closed": 2,
+      "volumes": 2,
+      "characters": 2,
+      "fingerprint": 6711786054043169445,
+      "before": 14695981039346656037
+    },
+    "two-overlapping-originals": {
+      "loaded": true,
+      "triangles": 24,
+      "components": 2,
+      "closed": 2,
+      "volumes": 2,
+      "characters": 2,
+      "fingerprint": 17113444229290815861,
+      "before": 14695981039346656037
+    },
+    "open-face": {
+      "loaded": true,
+      "triangles": 2,
+      "components": 1,
+      "closed": 0,
+      "volumes": 0,
+      "characters": 1,
+      "fingerprint": 912995917317308141,
+      "before": 14695981039346656037
+    },
+    "non-manifold": {
+      "loaded": true,
+      "triangles": 13,
+      "components": 1,
+      "closed": 0,
+      "volumes": 0,
+      "characters": 1,
+      "fingerprint": 2129606862332554957,
+      "before": 14695981039346656037
+    },
+    "zero-volume": {
+      "loaded": true,
+      "triangles": 1,
+      "components": 1,
+      "closed": 0,
+      "volumes": 0,
+      "characters": 1,
+      "fingerprint": 8874365437651660910,
+      "before": 14695981039346656037
+    },
+    "decorative-plant": {
+      "loaded": true,
+      "triangles": 12,
+      "components": 1,
+      "closed": 1,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 1056668153590653315,
+      "before": 14695981039346656037
+    },
+    "water": {
+      "loaded": true,
+      "triangles": 12,
+      "components": 1,
+      "closed": 1,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 15942108022536631154,
+      "before": 14695981039346656037
+    }
+  },
+  "invalid": {
+    "truncated-0": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-1": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-2": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-3": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-4": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-5": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-6": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-7": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-8": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-9": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-10": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-11": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-12": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-13": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-14": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-15": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-16": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-17": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-18": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-19": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-20": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-21": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-22": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-23": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-24": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-25": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-26": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-27": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-28": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-29": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-30": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-31": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-32": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-33": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-34": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-35": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-36": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-37": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-38": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-39": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-40": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-41": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-42": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-43": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-44": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-45": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-46": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-47": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-48": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-49": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-50": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-51": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-52": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-53": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-54": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-55": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-56": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-57": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-58": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-59": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-60": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-61": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-62": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-63": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-64": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-65": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-66": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-67": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-68": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-69": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-70": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-71": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-72": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-73": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-74": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-75": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-76": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-77": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-78": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-79": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-80": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-81": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-82": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-83": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-84": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-85": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-86": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-87": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-88": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-89": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-90": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-91": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-92": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-93": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-94": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-95": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-96": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-97": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-98": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-99": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-100": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-101": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-102": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-103": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-104": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-105": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-106": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-107": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-108": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-109": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-110": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-111": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-112": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-113": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-114": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-115": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-116": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-117": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-118": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-119": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-120": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-121": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-122": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-123": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-124": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-125": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-126": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-127": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-128": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-129": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-130": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-131": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-132": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-133": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-134": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-135": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-136": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-137": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-138": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-139": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-140": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-141": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-142": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-143": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-144": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-145": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-146": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-147": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-148": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-149": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-150": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-151": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-152": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-153": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-154": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-155": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-156": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-157": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-158": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-159": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-160": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-161": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-162": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-163": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-164": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-165": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-166": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-167": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-168": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-169": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-170": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-171": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-172": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-173": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-174": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-175": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-176": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-177": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-178": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-179": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-180": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-181": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-182": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-183": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-184": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-185": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "truncated-186": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "trailing": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "wrong-eim-hash": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "oversized": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "bad-node-name": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "false-open": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "bad-semantic": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "missing-triangle": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "duplicate-triangle": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "out-of-range": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "bad-component-id": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "bad-primitive-range": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "duplicate-component": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "bad-group": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "wrong-model-name": {
+      "fresh_rejected": true,
+      "previous_preserved": true
+    },
+    "missing-sidecar": {
+      "fresh_rejected": true
+    }
+  },
+  "real_models": {
+    "crystal": {
+      "loaded": true,
+      "triangles": 384,
+      "components": 8,
+      "closed": 8,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 5545379782336516599,
+      "before": 14695981039346656037
+    },
+    "island-core": {
+      "loaded": true,
+      "triangles": 3820,
+      "components": 57,
+      "closed": 57,
+      "volumes": 52,
+      "characters": 52,
+      "fingerprint": 8603124093010356829,
+      "before": 14695981039346656037
+    },
+    "li": {
+      "loaded": true,
+      "triangles": 1252,
+      "components": 13,
+      "closed": 13,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 14700066485923387953,
+      "before": 14695981039346656037
+    },
+    "lin-zhou": {
+      "loaded": true,
+      "triangles": 3226,
+      "components": 40,
+      "closed": 40,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 14867626736451947466,
+      "before": 14695981039346656037
+    },
+    "pine": {
+      "loaded": true,
+      "triangles": 1092,
+      "components": 13,
+      "closed": 13,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 1288049487388336032,
+      "before": 14695981039346656037
+    },
+    "rock": {
+      "loaded": true,
+      "triangles": 312,
+      "components": 3,
+      "closed": 3,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 16771173355318876421,
+      "before": 14695981039346656037
+    },
+    "sun-garden": {
+      "loaded": true,
+      "triangles": 3920,
+      "components": 69,
+      "closed": 69,
+      "volumes": 40,
+      "characters": 40,
+      "fingerprint": 16012169938188180750,
+      "before": 14695981039346656037
+    },
+    "tide-gate": {
+      "loaded": true,
+      "triangles": 3472,
+      "components": 74,
+      "closed": 74,
+      "volumes": 56,
+      "characters": 56,
+      "fingerprint": 9430209121818731566,
+      "before": 14695981039346656037
+    },
+    "windmill": {
+      "loaded": true,
+      "triangles": 3204,
+      "components": 55,
+      "closed": 55,
+      "volumes": 52,
+      "characters": 52,
+      "fingerprint": 8563001282157116929,
+      "before": 14695981039346656037
+    },
+    "wood-bundle": {
+      "loaded": true,
+      "triangles": 452,
+      "components": 14,
+      "closed": 14,
+      "volumes": 0,
+      "characters": 0,
+      "fingerprint": 11378936634784561701,
+      "before": 14695981039346656037
+    },
+    "workshop": {
+      "loaded": true,
+      "triangles": 2268,
+      "components": 73,
+      "closed": 73,
+      "volumes": 62,
+      "characters": 62,
+      "fingerprint": 3756140272323945789,
+      "before": 14695981039346656037
+    }
+  }
+}

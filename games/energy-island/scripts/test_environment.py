@@ -355,7 +355,8 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='probe-', dir=directory) as temporary:
         probe = build_probe(Path(temporary), sdk, 'environment', SOURCE, [
-            ROOT / 'src/scene.cpp', ROOT / 'src/bob_model.cpp', ROOT / 'src/game.cpp',
+            ROOT / 'src/scene.cpp', ROOT / 'src/bob_model.cpp', ROOT / 'src/model_geometry.cpp',
+            ROOT / 'src/world_geometry.cpp', ROOT / 'src/game.cpp',
             ROOT / 'src/content.cpp', sdk / 'src/math3d.cpp', sdk / 'src/env.cpp',
         ])
         environment = dict(os.environ, GIZLET_APP_DIR=str(ROOT))
@@ -366,6 +367,9 @@ def main():
             'input_sha256': {str(path.relative_to(ROOT)): sha256(path) for path in [
                 ROOT / 'src/scene.cpp', ROOT / 'src/scene.hpp', ROOT / 'src/game.cpp',
                 ROOT / 'src/game.hpp', ROOT / 'src/content.cpp', ROOT / 'src/content.hpp',
+                ROOT / 'src/model_geometry.cpp', ROOT / 'src/model_geometry.hpp',
+                ROOT / 'src/world_geometry.cpp', ROOT / 'src/world_geometry.hpp',
+                ROOT / 'src/facility_pose.hpp',
                 ROOT / 'scripts/test_environment.py', ROOT / 'scripts/test_models.py',
             ]},
         }

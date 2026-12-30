@@ -1,6 +1,8 @@
 #include "scene.hpp"
 #include "scene_hud.hpp"
 #include "scene_pose.hpp"
+#include "world_geometry.hpp"
+#include "facility_pose.hpp"
 
 #include "gizlet/color.hpp"
 #include "gizlet/env.hpp"
@@ -25,48 +27,6 @@ constexpr float kPi = std::numbers::pi_v<float>;
 constexpr Color kInk{24, 49, 61, 255};
 constexpr Color kPaper{244, 237, 221, 255};
 constexpr Color kGold{241, 184, 79, 255};
-
-Vec3 transformed_point(const gizlet::Mat4 &matrix, Vec3 point)
-{
-    const auto &m = matrix.m;
-    return {m[0] * point.x + m[4] * point.y + m[8] * point.z + m[12],
-            m[1] * point.x + m[5] * point.y + m[9] * point.z + m[13],
-            m[2] * point.x + m[6] * point.y + m[10] * point.z + m[14]};
-}
-
-// 设施没有非均匀缩放；查询使用同一刚体变换的逆，不重建动态网格。
-Vec3 inverse_rigid_point(const gizlet::Mat4 &matrix, Vec3 point)
-{
-    const auto &m = matrix.m;
-    point = point - Vec3{m[12], m[13], m[14]};
-    return {m[0] * point.x + m[1] * point.y + m[2] * point.z,
-            m[4] * point.x + m[5] * point.y + m[6] * point.z,
-            m[8] * point.x + m[9] * point.y + m[10] * point.z};
-}
-
-gizlet::Mat4 facility_part_transform(const Game &game, int place, const std::string &part)
-{
-    Vec3 p = places()[place].position;
-    p.y = game.ground_height(p.x, p.z);
-    const auto root = gizlet::Mat4::translation(p);
-    if (part == "rotor")
-    {
-        const Vec3 pivot = place == 3   ? Vec3{0, 4.6f, -0.25f}
-                           : place == 2 ? Vec3{0, 2.1f, 1.1f}
-                                        : Vec3{0, 3, 0};
-        const float angle = facility_rotor_angle(game, place);
-        const auto rotation = place == 3   ? gizlet::Mat4::rotation_z(angle)
-                              : place == 2 ? gizlet::Mat4::rotation_x(angle)
-                                           : gizlet::Mat4::rotation_y(angle);
-        return root * gizlet::Mat4::translation(pivot) * rotation *
-               gizlet::Mat4::translation(pivot * -1);
-    }
-    if (part == "gate")
-    {
-        return root * gizlet::Mat4::translation({0, facility_restore_progress(game, place), 0});
-    }
-    return root;
-}
 
 bool segment_hits_box(Vec3 begin, Vec3 end, Vec3 minimum, Vec3 maximum)
 {
@@ -150,24 +110,6 @@ void cone(Vertices &vertices, Vec3 p, float radius, float height, Color color, i
     }
 }
 
-void beam(Vertices &vertices, Vec3 begin, Vec3 end, float width, Color color)
-{
-    const Vec3 forward = gizlet::normalized(end - begin);
-    const Vec3 right = gizlet::normalized(gizlet::cross(forward, {0, 1, 0})) * (width * 0.5f);
-    const Vec3 up = gizlet::normalized(gizlet::cross(right, forward)) * (width * 0.5f);
-    quad(vertices, begin - right - up, end - right - up, end + right - up, begin + right - up,
-         color);
-    quad(vertices, begin + right + up, end + right + up, end - right + up, begin - right + up,
-         color);
-    quad(vertices, begin + right - up, end + right - up, end + right + up, begin + right + up,
-         color);
-    quad(vertices, begin - right + up, end - right + up, end - right - up, begin - right - up,
-         color);
-    quad(vertices, begin - right - up, begin + right - up, begin + right + up, begin - right + up,
-         color);
-    quad(vertices, end + right - up, end - right - up, end - right + up, end + right + up, color);
-}
-
 Vertices make_arrow()
 {
     // 实体箭头沿本地+X，正反两面和侧边都有几何，不依赖镜头朝向。
@@ -223,14 +165,6 @@ Vertices make_cylinder(bool ring)
         }
     }
     return result;
-}
-
-float random_unit(std::uint32_t &seed)
-{
-    seed ^= seed << 13;
-    seed ^= seed >> 17;
-    seed ^= seed << 5;
-    return static_cast<float>(seed & 0xffffu) / 65535.0f;
 }
 
 std::vector<std::string> wrap_text(gizlet::Gfx &gfx, std::string_view source, float width,
@@ -296,16 +230,6 @@ std::vector<std::string> wrap_text(gizlet::Gfx &gfx, std::string_view source, fl
     return result;
 }
 
-int revision(const Game &game)
-{
-    int result = game.state.shelter ? 64 : 0;
-    result |= game.state.press ? 128 : 0;
-    for (int i = 0; i < kPlaceCount; ++i)
-    {
-        result |= game.state.places[i].repaired ? 1 << i : 0;
-    }
-    return result;
-}
 } // namespace
 
 bool Scene::init()
@@ -370,238 +294,47 @@ void Scene::model(const gizlet::Mesh3d &mesh, Vec3 position, Vec3 size, Color co
 
 void Scene::rebuild_world(const Game &game)
 {
-    Vertices vertices;
-    vertices.reserve(100000);
-    const auto point = [&](float x, float z) { return Vec3{x, game.ground_height(x, z), z}; };
-    for (int x = -90; x < 90; x += 2)
+    WorldGeometry candidate;
+    if (!candidate.build(game))
     {
-        for (int z = -68; z < 68; z += 2)
-        {
-            const float fx = static_cast<float>(x), fz = static_cast<float>(z);
-            const float radial =
-                std::sqrt((fx + 1) * (fx + 1) / (88 * 88) + (fz + 1) * (fz + 1) / (65 * 65));
-            if (radial > 1.08f)
-            {
-                continue;
-            }
-            Color color = gizlet::rgb(0x6f9d70);
-            const float patch = std::sin(fx * 0.12f) * std::sin(fz * 0.09f) * 0.5f + 0.5f;
-            color = gizlet::mix(color, gizlet::rgb(0xa7be78), patch * 0.3f);
-            if (radial > 0.78f)
-            {
-                color = gizlet::rgb(radial > 0.92f ? 0xe0c49f : 0xc49572);
-            }
-            else if (fz < -27)
-            {
-                color = gizlet::mix(gizlet::rgb(0xc49572), gizlet::rgb(0x97a083), patch * 0.4f);
-            }
-            else if (fx > 24 && fz > 8)
-            {
-                color = gizlet::rgb(0x698f85);
-            }
-            if (path_distance(fx + 1, fz + 1) < 2.3f)
-            {
-                color = gizlet::rgb(0xd2b28b);
-            }
-            quad(vertices, point(fx, fz + 2), point(fx + 2, fz + 2), point(fx + 2, fz),
-                 point(fx, fz), color);
-        }
+        std::fprintf(stderr, "能源岛：CPU世界生成失败\n");
+        return;
     }
-    const auto terrain_end = vertices.size();
-    std::vector<Decor> decor;
-    std::uint32_t seed = 0x71deca23u;
-    for (int i = 0; i < 420; ++i)
+    const auto upload_vertices = [](const std::vector<ModelVertex> &source)
     {
-        const float x = (random_unit(seed) * 2 - 1) * 82;
-        const float z = (random_unit(seed) * 2 - 1) * 59;
-        const float height = game.ground_height(x, z);
-        if (!on_island(x, z) || height < 0.8f || path_distance(x, z) < 6)
+        Vertices result;
+        result.reserve(source.size());
+        for (const auto &v : source)
         {
-            continue;
+            result.push_back({v.x, v.y, v.z, v.nx, v.ny, v.nz, v.r, v.g, v.b});
         }
-        const Vec3 position{x, height, z};
-        bool blocked = false;
-        for (const auto &place : places())
-        {
-            blocked |= distance_xz(position, place.position) < 9;
-        }
-        for (const auto &node : nodes())
-        {
-            blocked |= distance_xz(position, node.position) < 2.3f;
-        }
-        for (const auto &record : records())
-        {
-            blocked |= distance_xz(position, record.position) < 3;
-        }
-        if (blocked)
-        {
-            continue;
-        }
-        const float size = 0.8f + random_unit(seed) * 1.1f;
-        if (i % 5 == 0)
-        {
-            const float yaw = random_unit(seed) * kPi;
-            decor.push_back({position, size * 0.7f, yaw, true});
-            box(vertices, position + Vec3{0, size * 0.4f, 0}, {size * 1.4f, size * 0.8f, size},
-                gizlet::rgb(0xc49572), yaw);
-        }
-        else
-        {
-            decor.push_back({position, 0.65f + size * 0.3f, x + z, false});
-            box(vertices, position + Vec3{0, size, 0}, {0.22f * size, 2 * size, 0.22f * size},
-                gizlet::rgb(0x816849));
-            cone(vertices, position + Vec3{0, size * 2, 0}, size, size * 2, gizlet::rgb(0x54846d));
-            cone(vertices, position + Vec3{0, size * 2.8f, 0}, size * 0.7f, size * 1.7f,
-                 gizlet::rgb(0x7fa378));
-        }
-    }
-    const auto decor_end = vertices.size();
-    // 撤离蓝绳沿归家路标接到旧渡口，让工具与自举入口保持开放。
-    const Vec3 home_direction = gizlet::normalized(places()[0].position - records()[3].position);
-    const Vec3 rope_side{-home_direction.z * 1.4f, 0, home_direction.x * 1.4f};
-    const Vec3 rope_begin = records()[3].position + rope_side;
-    const Vec3 rope_end = places()[0].position + rope_side;
-    const auto rope_point = [&](float fraction, float sag)
-    {
-        Vec3 p = rope_begin + (rope_end - rope_begin) * fraction;
-        p.y = game.ground_height(p.x, p.z) + 0.72f - sag;
-        return p;
+        return result;
     };
-    for (int i = 0; i <= 6; ++i)
-    {
-        const float fraction = static_cast<float>(i) / 6;
-        const Vec3 p = rope_point(fraction, 0);
-        box(vertices, p + Vec3{0, -0.32f, 0}, {0.09f, 0.8f, 0.09f}, gizlet::rgb(0x9a714f));
-        if (i < 6)
-        {
-            const Vec3 middle = rope_point(fraction + 1.0f / 12, 0.13f);
-            beam(vertices, p, middle, 0.065f, gizlet::rgb(0x397eb6));
-            beam(vertices, middle, rope_point(fraction + 1.0f / 6, 0), 0.065f,
-                 gizlet::rgb(0x397eb6));
-        }
-    }
-    // 预设营地模型不占住手动台的交互点与三种自举入口。
-    for (int place_index : {0, 1})
-    {
-        Vec3 p = places()[place_index].position;
-        p.y = game.ground_height(p.x, p.z);
-        const Color wood = gizlet::rgb(0x9a714f);
-        box(vertices, p + Vec3{2.1f, 0.75f, -1}, {1.5f, 0.18f, 0.8f}, wood);
-        for (float x : {1.5f, 2.7f})
-        {
-            box(vertices, p + Vec3{x, 0.35f, -1}, {0.12f, 0.7f, 0.65f}, wood);
-        }
-        box(vertices, p + Vec3{-2.8f, 1.6f, -1.8f}, {0.12f, 3.2f, 0.12f}, wood);
-        box(vertices, p + Vec3{-2.8f, 2.7f, -1.8f}, {1.1f, 0.32f, 0.15f}, gizlet::rgb(0x344e61));
-        if (place_index == 1 || game.state.shelter)
-        {
-            box(vertices, p + Vec3{4.9f, 1.9f, 3.5f}, {3.3f, 0.16f, 2.7f}, gizlet::rgb(0x344e61));
-            for (float dx : {3.5f, 6.3f})
-            {
-                box(vertices, p + Vec3{dx, 0.9f, 3.5f}, {0.12f, 1.8f, 2.4f}, wood);
-            }
-            box(vertices, p + Vec3{4.9f, 0.18f, 3.5f}, {2.3f, 0.18f, 1.6f}, gizlet::rgb(0xd2b28b));
-        }
-        if (place_index == 0 && game.state.press)
-        {
-            box(vertices, p + Vec3{3.7f, 1.1f, -1.0f}, {0.85f, 1.5f, 0.7f}, gizlet::rgb(0x344e61));
-            box(vertices, p + Vec3{3.7f, 1.85f, -1.0f}, {1.1f, 0.18f, 0.9f}, gizlet::rgb(0xdeddd0));
-        }
-    }
-    // 渡桥与低水步道的面与碰撞同时从永久修复事实取得。
-    if (game.state.places[3].repaired)
-    {
-        for (float x = 14; x <= 27; x += 0.75f)
-        {
-            const float z = -33.0f;
-            const float y = game.ground_height(x, z);
-            box(vertices, {x, y + 0.03f, z}, {0.68f, 0.1f, 4.3f}, gizlet::rgb(0xc6a278));
-            for (float side : {-2.0f, 2.0f})
-            {
-                box(vertices, {x, y + 0.65f, z + side}, {0.08f, 1.3f, 0.08f},
-                    gizlet::rgb(0x344e61));
-            }
-        }
-    }
-    if (game.state.places[4].repaired)
-    {
-        for (float x = 6; x <= 22; x += 1.4f)
-        {
-            box(vertices, {x, game.ground_height(x, 31.5f) + 0.03f, 31.5f}, {1.3f, 0.12f, 4.8f},
-                gizlet::rgb(0xe0c49f));
-        }
-    }
-    // 苗圃的成熟树仍在，修复只恢复水渠与护理条件。
-    Vec3 sun = places()[2].position;
-    sun.y = game.ground_height(sun.x, sun.z);
-    for (int row = 0; row < 3; ++row)
-    {
-        box(vertices, sun + Vec3{-3, 0.1f, 3.0f + row}, {5, 0.16f, 0.7f}, gizlet::rgb(0x916d50));
-        if (game.state.places[2].repaired)
-        {
-            for (int plant = 0; plant < 6; ++plant)
-            {
-                cone(vertices, sun + Vec3{-5 + plant * 0.8f, 0.5f, 3.0f + row}, 0.23f, 0.7f,
-                     gizlet::rgb(0xa7be78));
-            }
-        }
-    }
-    // 干渠的两岸始终存在，浅水由永久修复事实决定，停供不撤销本地灌溉。
-    box(vertices, sun + Vec3{-3, -0.18f, 6.1f}, {7.2f, 0.66f, 0.75f}, gizlet::rgb(0x916d50));
-    for (float side : {-0.3f, 0.3f})
-    {
-        box(vertices, sun + Vec3{-3, 0.18f, 6.1f + side}, {7.2f, 0.24f, 0.16f},
-            gizlet::rgb(0xc4a47f));
-    }
-    if (game.state.places[2].repaired)
-    {
-        box(vertices, sun + Vec3{-3, 0.18f, 6.1f}, {7, 0.06f, 0.4f}, gizlet::rgb(0x46a4a2));
-    }
-    std::uint64_t digest = 14695981039346656037ull;
-    for (const auto &vertex : vertices)
-    {
-        const std::array values{vertex.x,  vertex.y, vertex.z, vertex.nx, vertex.ny,
-                                vertex.nz, vertex.r, vertex.g, vertex.b};
-        for (float value : values)
-        {
-            if (!std::isfinite(value))
-            {
-                std::fprintf(stderr, "能源岛：模型包含非有限顶点\n");
-                return;
-            }
-            const auto bits = std::bit_cast<std::uint32_t>(value);
-            for (int byte = 0; byte < 4; ++byte)
-            {
-                digest ^= (bits >> (byte * 8)) & 0xffu;
-                digest *= 1099511628211ull;
-            }
-        }
-        if (vertex.r < 0 || vertex.r > 1 || vertex.g < 0 || vertex.g > 1 || vertex.b < 0 ||
-            vertex.b > 1)
-        {
-            std::fprintf(stderr, "能源岛：模型顶点色超出范围\n");
-            return;
-        }
-    }
-    Vertices near_vertices(vertices.begin(),
-                           vertices.begin() + static_cast<std::ptrdiff_t>(terrain_end));
-    near_vertices.insert(near_vertices.end(),
-                         vertices.begin() + static_cast<std::ptrdiff_t>(decor_end), vertices.end());
-    if (!renderer_.upload_mesh(vertices, world_) ||
-        !renderer_.upload_mesh(near_vertices, near_world_))
+    const auto vertices = upload_vertices(candidate.vertices());
+    const auto near_vertices = upload_vertices(candidate.near_vertices());
+    gizlet::Mesh3d world, near_world;
+    if (!renderer_.upload_mesh(vertices, world) ||
+        !renderer_.upload_mesh(near_vertices, near_world))
     {
         std::fprintf(stderr, "能源岛：模型上传失败\n");
         return;
     }
+    if (!rebuild_camera_geometry(game, near_vertices))
+    {
+        std::fprintf(stderr, "能源岛：相机几何生成失败\n");
+        return;
+    }
+    world_ = std::move(world);
+    near_world_ = std::move(near_world);
     triangles_ = static_cast<int>(vertices.size() / 3);
-    world_digest_ = digest;
+    world_digest_ = candidate.digest();
     near_triangles_ = static_cast<int>(near_vertices.size() / 3);
-    decor_ = std::move(decor);
-    rebuild_camera_geometry(game, near_vertices);
-    world_revision_ = revision(game);
+    decor_ = candidate.decor();
+    world_revision_ = candidate.revision();
+    world_geometry_ = std::move(candidate);
 }
 
-void Scene::rebuild_camera_geometry(const Game &game, const Vertices &vertices)
+bool Scene::rebuild_camera_geometry(const Game &game, const Vertices &vertices)
 {
     std::vector<CameraTriangle> triangles;
     const auto append = [&](const Vertices &source, const gizlet::Mat4 &transform,
@@ -626,8 +359,7 @@ void Scene::rebuild_camera_geometry(const Game &game, const Vertices &vertices)
         p.y = game.ground_height(p.x, p.z);
         if (i < 2)
         {
-            const auto transform =
-                gizlet::Mat4::translation(p + Vec3{3.3f, 0, -1.8f}) * gizlet::Mat4::rotation_y(kPi);
+            const auto transform = facility_part_transform(game, i, "core");
             for (const auto &part : workshop_.parts())
             {
                 append(part.vertices, transform, triangles);
@@ -647,17 +379,26 @@ void Scene::rebuild_camera_geometry(const Game &game, const Vertices &vertices)
                 obstacle.part = part.name;
                 std::vector<CameraTriangle> local;
                 append(part.vertices, gizlet::Mat4::identity(), local);
-                obstacle.geometry.build(std::move(local));
+                if (!obstacle.geometry.build(std::move(local)))
+                {
+                    return false;
+                }
                 obstacles.push_back(std::move(obstacle));
             }
             else
             {
-                append(part.vertices, gizlet::Mat4::translation(p), triangles);
+                append(part.vertices, facility_part_transform(game, i, part.name), triangles);
             }
         }
     }
-    camera_geometry_.build(std::move(triangles));
+    CameraGeometry geometry;
+    if (!geometry.build(std::move(triangles)))
+    {
+        return false;
+    }
+    camera_geometry_ = std::move(geometry);
     camera_obstacles_ = std::move(obstacles);
+    return true;
 }
 
 float Scene::sweep_camera(const Game &game, Vec3 begin, Vec3 end, float radius)
@@ -891,7 +632,12 @@ void Scene::draw_places(const Game &game)
         p.y = game.ground_height(p.x, p.z);
         if (i < 2)
         {
-            bob(workshop_, p + Vec3{3.3f, 0, -1.8f}, kPi);
+            const auto transform = facility_part_transform(game, i, "core");
+            for (const auto &part : workshop_.parts())
+            {
+                renderer_.draw_mesh(part.mesh, transform);
+                submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
+            }
             continue;
         }
         const bool repaired = game.state.places[i].repaired;
@@ -1249,7 +995,7 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
         target_width_ = width;
         target_height_ = height;
     }
-    if (world_revision_ != revision(game))
+    if (world_revision_ != WorldGeometry::revision(game.state))
     {
         rebuild_world(game);
     }
