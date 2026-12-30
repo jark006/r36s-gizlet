@@ -161,7 +161,26 @@ def check_core_default(value):
 def load_seed(page, frame, seed, case):
     assert frame.evaluate('(text) => Module.ccall("energy_island_debug_load", "number", '
                           '["string"], [text])', seed) == 0, '合法镜头种子被拒绝'
-    assert test.snapshot(frame) == seed, 'debug_load未完整恢复种子'
+    restored = test.snapshot(frame)
+    if restored != seed:
+        expected_header = seed.splitlines()[0].split()
+        actual_header = restored.splitlines()[0].split()
+        assert expected_header[:4] == actual_header[:4], '支撑高度规范化改变了存档代数或版本'
+        expected_fields = test.fields(seed)
+        actual_fields = test.fields(restored)
+        expected_player = expected_fields['player']
+        actual_player = actual_fields['player']
+        expected_player[1] = actual_player[1]
+        expected_body = seed.split('\n', 1)[1]
+        expected_lines = expected_body.splitlines()
+        actual_lines = restored.splitlines()
+        expected_lines[0] = ' '.join(['player', *expected_player])
+        assert expected_lines == actual_lines[1:], 'debug_load除地形三角落脚高度外没有完整恢复种子'
+        assert abs(float(actual_fields['player'][1]) - float(test.fields(seed)['player'][1])) <= 0.08, \
+            '真实地形支撑高度偏离旧存档过大'
+        case.setdefault('support_height_reconciliations', 0)
+        case['support_height_reconciliations'] += 1
+        seed = restored
     require_panel(tap_action(page, frame, 'a', case), 1, 0, '合法诊断种子标题继续')
     page.wait_for_timeout(250)
     return read_state(frame)

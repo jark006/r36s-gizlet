@@ -32,6 +32,7 @@ class Scene
   public:
     bool init();
     void prepare(const Game &game, int screen_width);
+    void sync_geometry(Game &game);
     void draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input, int screen_width,
               int screen_height, float fps, bool debug);
     int draw_calls() const;
@@ -104,6 +105,7 @@ class Scene
     CameraView camera_view_;
     CameraFrameStats camera_stats_;
     bool camera_cached_{};
+    int bound_collision_revision_{-1};
     float camera_time_{}, camera_distance_{}, camera_extra_{}, camera_lift_{};
     gizlet::Vec3 camera_player_{};
     std::uint64_t camera_epoch_{};

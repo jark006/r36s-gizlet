@@ -42,6 +42,6 @@
 
 临时ID、input／awake／strace及/tmp工具已清理；正式801da5原包的SFTP上传与SSH安装响应失败分别保留，随后RemoteOps续传整包SHA801一致，并只读确认正式ID0.1.0／payload及ro挂载ELF5d42；没有盲重装。交付awake已退出0、临时挂载／原包／profile残留清除，最终session TracerPid0、无本轮或正式native进程，原档9b520／73c2一致。正式游戏没有启动。完整原始证据、已执行与未知状态见设备报告；已安装不表示公开发布或G07通过。
 
-下一步按[移动碰撞方案](../../docs/energy-island/p07/collision-plan.md)接入共享支撑／低台阶／跳跃扫掠、设施动态件、旧档穿入调位、真实互动站位与 Replay 路线。本批新代码尚未部署，地形支撑、动态设施、全部供能顺序、玩家完整闭环和实体按键／屏幕／扬声器耳机听感继续。G07、量产、完整第一版与发布未完成。
+最新批次已接入共享三角支撑、0.18米低台阶三段移动、跳跃上下扫掠与静态穿入旧档调位。15项新增探针、完整主机 `dev.sh test`、Web `dev.sh test-web` 与双目标包校验通过；详见[支撑与移动报告](../../docs/energy-island/p07/support-movement.md)。本批尚未掌机安装或真机验证，设备当前不可达。Bob动态件连续碰撞、完整安全点、真实互动站位／Replay、全部供能顺序、玩家闭环与实体按键／屏幕／听感继续。G07、量产、完整第一版与发布未完成。
 
-共享几何收尾以b577c29为输入：11份EIM绑定侧车保留419闭合组件，ModelGeometry仅标准库加载，WorldGeometry统一地形／营地／设施顶点，公共facility_pose供渲染和查询。棚屋净空从1.55米提高到1.85米，新增CharacterGeometry从共享体积原件建立BVH并接入水平移动。1319项自测、18项胶囊窄相、共享世界1862652检查、1847切片、292动作、194 HUD、2932镜头、Web13功能／3控制／3切片／26镜头／2音频、双包及官方0/0通过，详见[碰撞首批](../../docs/energy-island/p07/collision.md)与[共享几何复核](../../docs/energy-island/reviews/p07-geometry.md)。新代码未真机验收，掌机最后确认仍为旧5d42候选，体感、支撑、动态件与内存成本需后续真机。
+共享几何与静态胶囊首批见[碰撞报告](../../docs/energy-island/p07/collision.md)与[独立复核](../../docs/energy-island/reviews/p07-geometry.md)。随后支撑／移动批完成三角局部支撑、低台阶、跳跃扫掠和旧档调位，详见[支撑报告](../../docs/energy-island/p07/support-movement.md)。新代码未真机验收，设备探测当前Host unreachable；体感、动态件与内存成本待新候选真机验证。

@@ -401,19 +401,57 @@ bool WorldGeometry::build(const Game &game)
         return false;
     }
     std::vector<CharacterTriangle> character_triangles;
+    std::vector<SupportTriangle> support_triangles;
     for (const auto &part : builder.parts)
     {
-        if ((part.semantic_mask & kGeometryVolume) == 0)
-        {
-            continue;
-        }
         const std::size_t first = part.first_triangle * 3;
         const std::size_t end = first + part.triangle_count * 3;
         for (std::size_t i = first; i < end; i += 3)
         {
             const auto point = [&](std::size_t index)
             { return Vec3{vertices[index].x, vertices[index].y, vertices[index].z}; };
-            character_triangles.push_back({point(i), point(i + 1), point(i + 2), i / 3});
+            const auto a = point(i), b = point(i + 1), c = point(i + 2);
+            if ((part.semantic_mask & kGeometryVolume) != 0)
+            {
+                character_triangles.push_back({a, b, c, i / 3});
+            }
+            if ((part.semantic_mask & kGeometrySupport) != 0)
+            {
+                const auto normal = gizlet::cross(b - a, c - a);
+                const float normal_length = gizlet::length(normal);
+                if (normal_length > 0.000001f && normal.y / normal_length >= 0.7880108f)
+                {
+                    support_triangles.push_back({a, b, c});
+                }
+            }
+        }
+    }
+    constexpr float kMinimumX = -90, kMinimumZ = -68, kCellSize = 2;
+    constexpr int kColumns = 90, kRows = 68;
+    std::vector<std::vector<std::size_t>> support_cells(kColumns * kRows);
+    const auto cell_column = [](float value)
+    {
+        return std::clamp(static_cast<int>(std::floor((value - kMinimumX) / kCellSize)), 0,
+                          kColumns - 1);
+    };
+    const auto cell_row = [](float value)
+    {
+        return std::clamp(static_cast<int>(std::floor((value - kMinimumZ) / kCellSize)), 0,
+                          kRows - 1);
+    };
+    for (std::size_t index = 0; index < support_triangles.size(); ++index)
+    {
+        const auto &support = support_triangles[index];
+        const float min_x = std::min({support.a.x, support.b.x, support.c.x});
+        const float max_x = std::max({support.a.x, support.b.x, support.c.x});
+        const float min_z = std::min({support.a.z, support.b.z, support.c.z});
+        const float max_z = std::max({support.a.z, support.b.z, support.c.z});
+        for (int row = cell_row(min_z); row <= cell_row(max_z); ++row)
+        {
+            for (int column = cell_column(min_x); column <= cell_column(max_x); ++column)
+            {
+                support_cells[static_cast<std::size_t>(row * kColumns + column)].push_back(index);
+            }
         }
     }
     CharacterGeometry character_geometry;
@@ -430,10 +468,13 @@ bool WorldGeometry::build(const Game &game)
     parts_ = std::move(builder.parts);
     decor_ = std::move(decor);
     character_geometry_ = std::move(character_geometry);
+    support_triangles_ = std::move(support_triangles);
+    support_cells_ = std::move(support_cells);
     digest_ = digest;
     terrain_end_ = terrain_end;
     decor_end_ = decor_end;
     revision_ = revision(game.state);
     return true;
 }
+
 } // namespace energy_island

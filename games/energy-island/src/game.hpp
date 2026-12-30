@@ -12,6 +12,7 @@ namespace energy_island
 {
 
 class CharacterGeometry;
+class WorldGeometry;
 
 struct PlaceState
 {
@@ -135,6 +136,11 @@ class Game
     {
         character_geometry_ = geometry;
     }
+    void set_world_geometry(const WorldGeometry *geometry)
+    {
+        world_geometry_ = geometry;
+    }
+    void reconcile_player_position();
 
     State state;
     MotionState motion;
@@ -166,6 +172,7 @@ class Game
     int held_direction_{};
     bool sprint_locked_{};
     const CharacterGeometry *character_geometry_{};
+    const WorldGeometry *world_geometry_{};
     std::uint64_t preview_generation_{};
     int preview_quantity_{-1};
     Target collecting_;

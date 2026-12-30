@@ -277,6 +277,26 @@ void Scene::prepare(const Game &game, int screen_width)
     rebuild_world(game);
 }
 
+void Scene::sync_geometry(Game &game)
+{
+    const int requested_revision = WorldGeometry::revision(game.state);
+    if (world_revision_ != requested_revision)
+    {
+        rebuild_world(game);
+    }
+    if (world_revision_ != requested_revision)
+    {
+        return;
+    }
+    game.set_character_geometry(&world_geometry_.character_geometry());
+    game.set_world_geometry(&world_geometry_);
+    if (bound_collision_revision_ != requested_revision)
+    {
+        bound_collision_revision_ = requested_revision;
+        game.reconcile_player_position();
+    }
+}
+
 void Scene::model(const gizlet::Mesh3d &mesh, Vec3 position, Vec3 size, Color color, float yaw,
                   float roll, float pitch)
 {
@@ -332,6 +352,7 @@ void Scene::rebuild_world(const Game &game)
     decor_ = candidate.decor();
     world_revision_ = candidate.revision();
     world_geometry_ = std::move(candidate);
+    bound_collision_revision_ = -1;
 }
 
 bool Scene::rebuild_camera_geometry(const Game &game, const Vertices &vertices)
@@ -999,6 +1020,8 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         rebuild_world(game);
     }
+    game.set_character_geometry(&world_geometry_.character_geometry());
+    game.set_world_geometry(&world_geometry_);
     const Vec3 shoulder = game.state.player + Vec3{0, 1.1f, 0};
     const auto view = resolve_camera(game);
     const Vec3 eye = view.eye, target = view.target;

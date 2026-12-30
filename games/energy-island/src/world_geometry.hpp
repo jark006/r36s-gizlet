@@ -6,6 +6,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <cmath>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -25,6 +27,14 @@ struct WorldDecor
     gizlet::Vec3 position;
     float scale{}, yaw{};
     bool rock{};
+};
+
+struct SupportHit
+{
+    bool hit{};
+    float height{};
+    gizlet::Vec3 normal{};
+    std::size_t candidates{};
 };
 
 // 世界顶点、原件范围与近景来自同一次CPU生成；不读取显示或GPU状态。
@@ -53,6 +63,68 @@ class WorldGeometry
     {
         return character_geometry_;
     }
+    SupportHit support(gizlet::Vec3 position, float reference_y, float max_rise,
+                       float max_drop) const
+    {
+        SupportHit result;
+        if (!std::isfinite(position.x) || !std::isfinite(position.z) ||
+            !std::isfinite(reference_y) || !std::isfinite(max_rise) || !std::isfinite(max_drop) ||
+            max_rise < 0 || max_drop < 0)
+        {
+            return result;
+        }
+        const double x = position.x, z = position.z;
+        constexpr double kEpsilon = 1e-7;
+        constexpr float kMinimumX = -90, kMinimumZ = -68, kCellSize = 2;
+        constexpr int kColumns = 90, kRows = 68;
+        const int column = static_cast<int>(std::floor((position.x - kMinimumX) / kCellSize));
+        const int row = static_cast<int>(std::floor((position.z - kMinimumZ) / kCellSize));
+        if (column < 0 || column >= kColumns || row < 0 || row >= kRows)
+        {
+            return result;
+        }
+        const auto cell = static_cast<std::size_t>(row * kColumns + column);
+        if (cell >= support_cells_.size())
+        {
+            return result;
+        }
+        for (const std::size_t index : support_cells_[cell])
+        {
+            ++result.candidates;
+            const auto &triangle = support_triangles_[index];
+            const auto ab = triangle.b - triangle.a;
+            const auto ac = triangle.c - triangle.a;
+            const auto normal = gizlet::cross(ab, ac);
+            const double denominator = static_cast<double>(ab.x) * ac.z -
+                                       static_cast<double>(ab.z) * ac.x;
+            if (std::abs(denominator) <= kEpsilon)
+            {
+                continue;
+            }
+            const double dx = x - triangle.a.x, dz = z - triangle.a.z;
+            const double u = (dx * ac.z - dz * ac.x) / denominator;
+            const double v = (static_cast<double>(ab.x) * dz - static_cast<double>(ab.z) * dx) /
+                             denominator;
+            if (u < -kEpsilon || v < -kEpsilon || u + v > 1 + kEpsilon)
+            {
+                continue;
+            }
+            const float height = triangle.a.y + static_cast<float>(u) * ab.y +
+                                 static_cast<float>(v) * ac.y;
+            if (height < reference_y - max_drop - 0.0001f ||
+                height > reference_y + max_rise + 0.0001f)
+            {
+                continue;
+            }
+            if (!result.hit || height > result.height)
+            {
+                result.hit = true;
+                result.height = height;
+                result.normal = gizlet::normalized(normal);
+            }
+        }
+        return result;
+    }
     std::uint64_t digest() const
     {
         return digest_;
@@ -75,6 +147,12 @@ class WorldGeometry
     std::vector<WorldPart> parts_;
     std::vector<WorldDecor> decor_;
     CharacterGeometry character_geometry_;
+    struct SupportTriangle
+    {
+        gizlet::Vec3 a, b, c;
+    };
+    std::vector<SupportTriangle> support_triangles_;
+    std::vector<std::vector<std::size_t>> support_cells_;
     std::uint64_t digest_{};
     std::size_t terrain_end_{}, decor_end_{};
     int revision_{-1};
