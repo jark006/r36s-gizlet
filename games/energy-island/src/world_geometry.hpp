@@ -1,5 +1,6 @@
 #pragma once
 
+#include "character_geometry.hpp"
 #include "game.hpp"
 #include "model_geometry.hpp"
 
@@ -48,6 +49,10 @@ class WorldGeometry
     {
         return decor_;
     }
+    const CharacterGeometry &character_geometry() const
+    {
+        return character_geometry_;
+    }
     std::uint64_t digest() const
     {
         return digest_;
@@ -69,6 +74,7 @@ class WorldGeometry
     std::vector<ModelVertex> vertices_, near_vertices_;
     std::vector<WorldPart> parts_;
     std::vector<WorldDecor> decor_;
+    CharacterGeometry character_geometry_;
     std::uint64_t digest_{};
     std::size_t terrain_end_{}, decor_end_{};
     int revision_{-1};

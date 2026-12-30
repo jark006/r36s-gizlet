@@ -51,6 +51,10 @@ class Scene
     {
         return world_digest_;
     }
+    const CharacterGeometry &character_geometry() const
+    {
+        return world_geometry_.character_geometry();
+    }
     int triangles() const
     {
         return triangles_;

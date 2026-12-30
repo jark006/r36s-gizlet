@@ -400,6 +400,27 @@ bool WorldGeometry::build(const Game &game)
     {
         return false;
     }
+    std::vector<CharacterTriangle> character_triangles;
+    for (const auto &part : builder.parts)
+    {
+        if ((part.semantic_mask & kGeometryVolume) == 0)
+        {
+            continue;
+        }
+        const std::size_t first = part.first_triangle * 3;
+        const std::size_t end = first + part.triangle_count * 3;
+        for (std::size_t i = first; i < end; i += 3)
+        {
+            const auto point = [&](std::size_t index)
+            { return Vec3{vertices[index].x, vertices[index].y, vertices[index].z}; };
+            character_triangles.push_back({point(i), point(i + 1), point(i + 2), i / 3});
+        }
+    }
+    CharacterGeometry character_geometry;
+    if (!character_geometry.build(std::move(character_triangles)))
+    {
+        return false;
+    }
     Vertices near_vertices(vertices.begin(),
                            vertices.begin() + static_cast<std::ptrdiff_t>(terrain_end));
     near_vertices.insert(near_vertices.end(),
@@ -408,6 +429,7 @@ bool WorldGeometry::build(const Game &game)
     near_vertices_ = std::move(near_vertices);
     parts_ = std::move(builder.parts);
     decor_ = std::move(decor);
+    character_geometry_ = std::move(character_geometry);
     digest_ = digest;
     terrain_end_ = terrain_end;
     decor_end_ = decor_end;

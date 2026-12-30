@@ -510,7 +510,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--baseline', help='可选Git提交：逐顶点对照抽取前的世界生成；日常测试不依赖历史')
     args = parser.parse_args()
-    sources = [ROOT / 'src' / name for name in ('model_geometry.cpp', 'model_geometry.hpp', 'world_geometry.cpp',
+    sources = [ROOT / 'src' / name for name in ('character_geometry.hpp', 'model_geometry.cpp', 'model_geometry.hpp', 'world_geometry.cpp',
                'world_geometry.hpp', 'facility_pose.hpp', 'scene.cpp', 'scene.hpp', 'bob_model.cpp', 'bob_model.hpp',
                'game.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
     sources.extend(path for path in sorted(ASSETS.iterdir()) if path.suffix in ('.glb', '.eim', '.geom'))
@@ -524,7 +524,8 @@ def main():
     require(all(hashlib.sha256(p.read_bytes()).hexdigest() == before[str(p.relative_to(ROOT))] for p in sources),
             '独立验证期间源码保持一致')
     result.update({'reference_checks': CHECKS, 'sources': before, 'failures': 0,
-                   'physical_device': False, 'character_collision': False})
+                   'physical_device': False, 'character_collision': True,
+                   'character_collision_cpu': True, 'character_collision_scope': 'static_world_horizontal'})
     (ROOT / 'build/geometry-contract-results.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({key: value for key, value in result.items() if key != 'sources'}, ensure_ascii=False))
 

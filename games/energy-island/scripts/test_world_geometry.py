@@ -208,7 +208,7 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     source = directory / 'probe.cpp'
     source.write_text(SOURCE)
-    inputs = [ROOT / 'src' / name for name in ('world_geometry.cpp', 'world_geometry.hpp',
+    inputs = [ROOT / 'src' / name for name in ('character_geometry.hpp', 'world_geometry.cpp', 'world_geometry.hpp',
               'facility_pose.hpp', 'model_geometry.hpp', 'game.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
     inputs.append(Path(__file__).resolve())
     before = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}

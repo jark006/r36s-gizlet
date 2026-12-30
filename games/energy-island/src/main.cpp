@@ -482,6 +482,7 @@ class App
             std::fprintf(stderr, "能源岛：世界资源未就绪\n");
             return false;
         }
+        game.set_character_geometry(&scene.character_geometry());
         gfx.preload_text(
             "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz · /+-()：，。已保存提交失败返回确认修复木料石潮晶支架导线缺少尚未完成余量",
             1);

@@ -1,5 +1,7 @@
 #include "game.hpp"
 
+#include "character_geometry.hpp"
+
 #include <algorithm>
 #include <charconv>
 #include <cmath>
@@ -14,6 +16,8 @@ namespace
 {
 
 constexpr float kPi = 3.14159265358979323846f;
+constexpr float kCharacterRadius = 0.28f;
+constexpr float kCharacterHeight = 1.72f;
 constexpr std::array<std::string_view, kItemCount> kItemIds{"wood", "stone", "crystal", "brace",
                                                             "wire"};
 constexpr std::array<std::string_view, kBoostCount> kBoostIds{"workshop", "garden", "wind", "tide"};
@@ -968,16 +972,30 @@ Events Game::update(const gizlet::Input &input, float delta)
     {
         const float vx = mx * std::cos(state.camera_yaw) + my * std::sin(state.camera_yaw);
         const float vz = -mx * std::sin(state.camera_yaw) + my * std::cos(state.camera_yaw);
-        const float x = state.player.x + vx * speed * dt, z = state.player.z + vz * speed * dt;
+        const gizlet::Vec3 requested{vx * speed * dt, 0, vz * speed * dt};
+        gizlet::Vec3 resolved = state.player + requested;
+        if (character_geometry_ != nullptr)
+        {
+            CapsuleSweepStats collision_stats{};
+            resolved = character_geometry_->move(state.player, requested, kCharacterRadius,
+                                                 kCharacterHeight, collision_stats)
+                           .position;
+        }
+        const float x = resolved.x, z = resolved.z;
         const float rise = ground_height(x, z) - old_ground;
         if (rise <= std::hypot(x - state.player.x, z - state.player.z) * 0.8f + 0.02f)
         {
-            displaced = dt > 0 && std::hypot(x - state.player.x, z - state.player.z) > 0.00001f;
+            const float actual_x = x - state.player.x, actual_z = z - state.player.z;
+            const float actual_distance = std::hypot(actual_x, actual_z);
+            displaced = dt > 0 && actual_distance > 0.00001f;
             state.player.x = x;
             state.player.z = z;
-            state.facing = std::atan2(vx, -vz);
-            walk_phase = std::remainder(walk_phase + speed * dt * 2.4f, 2 * kPi);
-            step_time_ += dt;
+            if (displaced)
+            {
+                state.facing = std::atan2(actual_x, -actual_z);
+                walk_phase = std::remainder(walk_phase + actual_distance * 2.4f, 2 * kPi);
+                step_time_ += dt;
+            }
             if (step_time_ >= (sprinting ? 0.26f : 0.4f))
             {
                 step_time_ = 0;

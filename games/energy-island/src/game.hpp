@@ -11,6 +11,8 @@
 namespace energy_island
 {
 
+class CharacterGeometry;
+
 struct PlaceState
 {
     bool discovered{}, repaired{}, export_enabled{};
@@ -129,6 +131,10 @@ class Game
     {
         return repair_pending_;
     }
+    void set_character_geometry(const CharacterGeometry *geometry)
+    {
+        character_geometry_ = geometry;
+    }
 
     State state;
     MotionState motion;
@@ -159,6 +165,7 @@ class Game
     float hurt_cooldown_{}, peaceful_seconds_{}, repeat_time_{}, step_time_{};
     int held_direction_{};
     bool sprint_locked_{};
+    const CharacterGeometry *character_geometry_{};
     std::uint64_t preview_generation_{};
     int preview_quantity_{-1};
     Target collecting_;

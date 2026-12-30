@@ -1,5 +1,7 @@
 #include "game.hpp"
 
+#include "character_geometry.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -123,6 +125,23 @@ bool game_self_test()
             CHECK(gizlet::dot(horizontal, walking.facing_direction()) > 0.999f);
         }
     }
+    CharacterGeometry character_wall;
+    CHECK(character_wall.build({{{0, -10, -10}, {0, 10, -10}, {0, 10, 10}, 1},
+                                {{0, -10, -10}, {0, 10, 10}, {0, -10, 10}, 2}}));
+    Game collision_walk;
+    collision_walk.new_game();
+    collision_walk.state.player = {-1, collision_walk.ground_height(-1, 0), 0};
+    collision_walk.set_character_geometry(&character_wall);
+    gizlet::Input toward_wall;
+    toward_wall.move_x = 1;
+    for (int frame = 0; frame < 20; ++frame)
+    {
+        collision_walk.update(toward_wall, 0.05f);
+    }
+    CHECK(collision_walk.state.player.x < -0.27f);
+    const float blocked_x = collision_walk.state.player.x;
+    collision_walk.update(toward_wall, 0.05f);
+    CHECK(collision_walk.state.player.x <= blocked_x + 0.001f);
     Game exit_menu;
     exit_menu.new_game();
     auto combination = press(gizlet::Button::Start);
