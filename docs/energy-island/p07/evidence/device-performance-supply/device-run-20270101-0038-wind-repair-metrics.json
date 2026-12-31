@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "target_fps": 30,
+  "fixed_delta_ms": 0,
+  "frames": 198,
+  "startup_ms": 2685.808,
+  "p50_ms": 33.4,
+  "p95_ms": 33.4,
+  "p99_ms": 324.8,
+  "max_ms": 1443.021,
+  "max_rss_kib": 199580,
+  "peak_draw_calls": 107,
+  "triangles": 19384,
+  "peak_submitted_triangles": 87760,
+  "model_distance": 34,
+  "resource_distance": 28,
+  "world_digest": "635e001e1cd4f3eb",
+  "audio_ok": true,
+  "generation": 1,
+  "replay_complete": false,
+  "screenshot_ok": true
+}

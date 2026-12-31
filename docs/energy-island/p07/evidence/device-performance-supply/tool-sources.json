@@ -1,0 +1,9 @@
+{
+  "source_commit": "9aabf56",
+  "sources": {
+    "games/energy-island/scripts/device_performance_supply.py": "64d83f4cd54d0428593699aeb004cbd6b49d70179a05397df7d753d997af25c0",
+    "games/energy-island/scripts/analyze_device_performance_supply.py": "358bc162366d759c90c567db7857a750df8cc8e2299b6b2e16fdc3bd1342360f",
+    "games/energy-island/tools/device-wall-probe.cpp": "c3aa05123a901a79ed1af2cfa87b579fa1287caf56cd1265aae655e98925cee2"
+  },
+  "scope": "只新增测试工具；受测生产ELF0038及原资源均来自已冻结265e原包"
+}

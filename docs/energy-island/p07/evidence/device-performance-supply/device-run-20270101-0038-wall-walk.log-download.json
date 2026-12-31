@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-workshop-crossing.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-wall-walk.log",
+  "exit_code": 0,
+  "bytes": 2269,
+  "sha256": "9c35e4c2c737d2d5bbd40284b9f104f479202950bbc63979c13b9c33a811ce9a",
+  "duration_seconds": 0.06059393000032287,
+  "stderr": ""
+}

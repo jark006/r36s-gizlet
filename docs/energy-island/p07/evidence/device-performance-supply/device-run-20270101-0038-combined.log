@@ -1,0 +1,10 @@
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: SetWindowPosition() not available on target platform
+WARNING: SYSTEM: Failed to open input device: /dev/input/event5
+WARNING: SYSTEM: Failed to open input device: /dev/input/event3
+WARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used
+{"event":"feedback_totals","repair_started":0,"warning":0,"ambient":0,"ending":0}
+{"event":"character_totals","scope":"dynamic_movement","queries":102600,"nodes_peak":304,"triangles_peak":12,"query_us_peak":2613.650,"contacts":0,"escapes":0,"fallbacks":0}
+{"event":"camera_totals","queries":5400,"frame_queries_peak":3,"nodes_peak":111,"triangles_peak":42,"query_us_peak":1160.396,"eye":[-18.000000,10.474799,-20.499348],"target":[-18.000000,7.878356,-27.000000],"framed":false,"blocked":false}
+{"version":"0.1.0","target_fps":30,"fixed_delta_ms":0,"frames":1800,"startup_ms":2724.362,"p50_ms":33.400,"p95_ms":33.400,"p99_ms":33.500,"max_ms":64.930,"max_rss_kib":180484,"peak_draw_calls":87,"triangles":20136,"peak_submitted_triangles":73472,"model_distance":34,"resource_distance":28,"world_digest":"94fbf75ffdbb8e2f","audio_ok":true,"generation":8,"replay_complete":false,"screenshot_ok":true}

@@ -1,0 +1,46 @@
+{
+  "source_commit": "9aabf56",
+  "source_elf": "0038e4682bc1b60717b1d2ef4c34a586f7edb5dc3a47118d97f615b51b925663",
+  "batch": "run-20270101-0038-",
+  "groups": {
+    "long": [
+      "replay"
+    ],
+    "short": [
+      "shelter-diagonal",
+      "shelter-orbit",
+      "wall-contact",
+      "shelter-hop",
+      "safe-return",
+      "garden-repair",
+      "wind-repair",
+      "tide-repair",
+      "core-repair",
+      "core-lifecycle",
+      "camera-continue",
+      "core-menu-exit",
+      "hop-freeze",
+      "right-positive",
+      "right-negative",
+      "ending-menu"
+    ],
+    "load": [
+      "combined",
+      "coast",
+      "wind-load"
+    ]
+  },
+  "expected_cases": 20,
+  "physical_input_confirmed": false,
+  "scope": "Launcher同源工程采证，原正式存档不参与；不代替实体按键听感/玩家完整按钮闭环",
+  "selected_runs": {
+    "ending-menu": "run-20270101-0038-fix1-ending-menu"
+  },
+  "retired_runs": [
+    "run-20270101-0038-wall-walk",
+    "run-20270101-0038-ending-menu"
+  ],
+  "geometry_references": {
+    "wall-contact": "device-run-20270101-0038-wall-contact-geometry-check.json"
+  }
+}

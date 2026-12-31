@@ -1,0 +1,9 @@
+{
+  "bytes_transferred": 7761391,
+  "destination": "/tmp/energy-island-performance-original.gzl",
+  "mode": 420,
+  "resumed_from": 0,
+  "sha256": "265e648eb91f6c8665876509afa159b856d28bab3ac252a2a4788da85fecdcc0",
+  "size": 7761391,
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl"
+}

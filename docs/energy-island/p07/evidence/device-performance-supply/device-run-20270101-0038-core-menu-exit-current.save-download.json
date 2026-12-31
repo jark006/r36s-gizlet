@@ -1,0 +1,9 @@
+{
+  "source": "/run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation/island.save",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-core-menu-exit-current.save",
+  "exit_code": 0,
+  "bytes": 1714,
+  "sha256": "fb352b4dc801c560391a4677d8984174aaa9e6ba9dcb4190f874d782664c6560",
+  "duration_seconds": 0.052652555001259316,
+  "stderr": ""
+}

@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-garden.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-garden-repair.log",
+  "exit_code": 0,
+  "bytes": 3237,
+  "sha256": "4f49b0fec64a0764641696b1d5edbab283f2cb6b84cf8262a8a9eba19c3e6fca",
+  "duration_seconds": 0.05424808199313702,
+  "stderr": ""
+}

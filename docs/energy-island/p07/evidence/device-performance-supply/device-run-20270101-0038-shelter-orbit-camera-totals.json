@@ -1,0 +1,20 @@
+{
+  "event": "camera_totals",
+  "queries": 522,
+  "frame_queries_peak": 3,
+  "nodes_peak": 147,
+  "triangles_peak": 177,
+  "query_us_peak": 1564.284,
+  "eye": [
+    -6.076385,
+    4.151701,
+    38.863434
+  ],
+  "target": [
+    -7.1,
+    3.670247,
+    39.5
+  ],
+  "framed": false,
+  "blocked": false
+}

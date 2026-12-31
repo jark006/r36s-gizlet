@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-core-default.png",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-wall-contact.png",
+  "exit_code": 0,
+  "bytes": 68596,
+  "sha256": "38c1fe5ba12dbebed0ac25f1e285377abc6a391aad5e4d254407661ceee0a9df",
+  "duration_seconds": 0.14284413399582263,
+  "stderr": ""
+}

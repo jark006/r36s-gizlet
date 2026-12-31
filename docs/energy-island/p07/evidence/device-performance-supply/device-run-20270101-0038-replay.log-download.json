@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-replay.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-replay.log",
+  "exit_code": 0,
+  "bytes": 13154,
+  "sha256": "e48156c3b5f6d31a987a78e2eb65b40d2ae32330d694da296e3754a47d439a01",
+  "duration_seconds": 0.05768139499559766,
+  "stderr": ""
+}

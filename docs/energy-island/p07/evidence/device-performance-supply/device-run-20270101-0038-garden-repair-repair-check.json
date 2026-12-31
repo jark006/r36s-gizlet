@@ -1,0 +1,12 @@
+{
+  "one_cost": true,
+  "one_feedback": true,
+  "inventory": [
+    96,
+    98,
+    100,
+    99,
+    99
+  ],
+  "scope": "100库存及前置为诊断；实际A开面板/确认/B回世界/菜单退出"
+}

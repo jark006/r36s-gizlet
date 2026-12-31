@@ -1,0 +1,20 @@
+[
+  {
+    "entries_removed": 5,
+    "kind": "dir",
+    "path": "/run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation",
+    "recursive": true
+  },
+  {
+    "entries_removed": 1,
+    "kind": "file",
+    "path": "/tmp/energy-island-performance-original.gzl",
+    "recursive": false
+  },
+  {
+    "entries_removed": 1,
+    "kind": "file",
+    "path": "/tmp/energy-island-collision-preflight-awake",
+    "recursive": false
+  }
+]

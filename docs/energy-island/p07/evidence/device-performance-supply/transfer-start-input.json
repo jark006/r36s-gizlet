@@ -1,0 +1,9 @@
+{
+  "bytes_transferred": 485,
+  "destination": "/tmp/energy-island-performance-start-input.sh",
+  "mode": 493,
+  "resumed_from": 0,
+  "sha256": "a431a2948a1300ec3a7eb1dad89a660272e9ca9dc4cd43c4985553a9b717c844",
+  "size": 485,
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/build/performance-device/start-input.sh"
+}

@@ -1,0 +1,45 @@
+{
+  "snapshot_sha256": "0c1bf22f8391c2188bf7882395c92bf66b6cd87e9a797e7b615fcd1167cd5561",
+  "physical_device": false,
+  "final_clear": true,
+  "ahead_hit": true,
+  "ahead_converged": true,
+  "ahead_distance_m": 0.16,
+  "reference": {
+    "static_ahead_hit": true,
+    "static_converged": true,
+    "dynamic_contacts": 0,
+    "fallbacks": 0,
+    "distance": 0.0,
+    "clear": true,
+    "final": [
+      0.0,
+      10.715314,
+      -39.913902
+    ]
+  },
+  "sources": {
+    "src/game.cpp": "91c3f70640d7ff5cdfdbd65b55602ebe35ab770c5c3c4faece1c4ffe8d07d022",
+    "src/game.hpp": "f176c82f6725dbe7dfc3e533a464ecf317d2562379b753022a072b3566a017ae",
+    "src/world_geometry.cpp": "0c6b57486e151a238b2def749283d20b0d1ec0a0ec808f1ca71ee9a0d58bc065",
+    "src/world_geometry.hpp": "89d3f7b50534265c9dd519496f630b085061fc8199f92496a6013cd54ca15f7d",
+    "src/character_geometry.hpp": "37cd4d341b487f991ed943b42680900ead68924541de12bdbdf38b9a4097a069",
+    "src/model_geometry.cpp": "586494604f4b58d504e42e78236583d942aa631258d426f4f3b170f5283fff63",
+    "src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "src/facility_pose.hpp": "25ea9eb40c2fffb5035bb93f2215d2177648707641a26f646a1bdfb507468503",
+    "tools/device-wall-probe.cpp": "c3aa05123a901a79ed1af2cfa87b579fa1287caf56cd1265aae655e98925cee2",
+    "assets/models/workshop.eim": "542f290e2da894968505e14d819771665fbb6a5196fa240e3d66b7e917a5b932",
+    "assets/models/workshop.eim.geom": "868e262490062befebf2003adeb082e3140d93ec0eab0067ee15c13ea9d5ca06",
+    "assets/models/sun-garden.eim": "c914a0c835ec0a67abb67eec6f7fe80ed74a7c2a57167b77b3cc2481d17bde0d",
+    "assets/models/sun-garden.eim.geom": "a7a556650bc3f22bc786af8c5a2ebd2903fe9262ead6502cec0a2edd8368049e",
+    "assets/models/windmill.eim": "38143c76dcbc50e4d9b56d6da261d012fc7b9adddfbe774af88476414bb59f61",
+    "assets/models/windmill.eim.geom": "f8883b9a2169fcff84e7c6d74f3538f0eda60b308e05b5b09031c581e274d0e5",
+    "assets/models/tide-gate.eim": "d8d3e8f7e8f5ba66411b0a9a4c8deaa4bd25f4bb2d96e51c43032654ec20806b",
+    "assets/models/tide-gate.eim.geom": "59b35bfed8a90a6ef7b6ea2139ba41c49f7f3bed4cb365c4f0f123e8cc5e300d",
+    "assets/models/island-core.eim": "ba12cd9dfbd6e6f51313cb43e78e339e394d42fa2168976bdfb37732b168e932",
+    "assets/models/island-core.eim.geom": "119f6a9349983b5fd9bc685378cd3a7733f3fed8508203c655cb8bec3d8b1c52"
+  },
+  "scope": "实际Native最终位置的CPU同源几何引用，非实机插桩"
+}

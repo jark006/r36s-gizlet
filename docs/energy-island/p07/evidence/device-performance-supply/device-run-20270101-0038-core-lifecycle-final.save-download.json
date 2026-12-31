@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-core-close.save",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-core-lifecycle-final.save",
+  "exit_code": 0,
+  "bytes": 1714,
+  "sha256": "89694eade87b9bc2fe50b2a588529b33da3f189904a3c924c649b2e0a3a48d71",
+  "duration_seconds": 0.06778518799546873,
+  "stderr": ""
+}

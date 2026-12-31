@@ -1,0 +1,9 @@
+{
+  "bytes_transferred": 71544,
+  "destination": "/tmp/energy-island-performance-awake",
+  "mode": 493,
+  "resumed_from": 0,
+  "sha256": "62b1463163d846b2b973e29c9cbcc9473b8af849068f0c0d58b0350f983fbcae",
+  "size": 71544,
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/build/performance-device/qa-awake"
+}

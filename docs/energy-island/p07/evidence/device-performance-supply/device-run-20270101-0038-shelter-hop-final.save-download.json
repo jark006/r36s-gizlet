@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-shelter-diagonal.save",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-shelter-hop-final.save",
+  "exit_code": 0,
+  "bytes": 1737,
+  "sha256": "e5d54e6080a0ad4c06a3a89f462bdc3c1d9c97337a0ba7bf04ba82994180394c",
+  "duration_seconds": 0.0499697930063121,
+  "stderr": ""
+}

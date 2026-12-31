@@ -1,0 +1,14 @@
+[
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T17:03:09Z\nMemTotal:         975636 kB\nMemFree:          376684 kB\nMemAvailable:     796904 kB\nBuffers:           12656 kB\n200000000\n{\"event\":\"feedback_totals\",\"repair_started\":0,\"warning\":0,\"ambient\":0,\"ending\":0}\n{\"event\":\"character_totals\",\"scope\":\"dynamic_movement\",\"queries\":11001,\"nodes_peak\":606,\"triangles_peak\":14,\"query_us_peak\":2861.032,\"contacts\":0,\"escapes\":0,\"fallbacks\":0}\n{\"event\":\"camera_totals\",\"queries\":3186,\"frame_queries_peak\":18,\"nodes_peak\":1766,\"triangles_peak\":258,\"query_us_peak\":2349.087,\"eye\":[0.000000,15.153598,-31.555922],\"target\":[0.000000,13.015314,-39.913902],\"framed\":true,\"blocked\":false}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":177,\"startup_ms\":2692.496,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":77.400,\"max_ms\":253.452,\"max_rss_kib\":181664,\"peak_draw_calls\":86,\"triangles\":20184,\"peak_submitted_triangles\":77944,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"335df592587b544b\",\"audio_ok\":true,\"generation\":4,\"replay_complete\":false,\"screenshot_ok\":true}\nCOLLISION_SCENE_FINISHED\n",
+    "stderr": "",
+    "utc": "2026-12-31T17:03:06Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-performance-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-performance-core-default.log 2>/dev/null || true\nif test -f /tmp/energy-island-performance-core-default.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/259903/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.11682394400122575
+  }
+]

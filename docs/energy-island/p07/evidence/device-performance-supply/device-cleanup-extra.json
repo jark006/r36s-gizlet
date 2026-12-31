@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "utc": "2026-12-31T17:11:26Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "rm -f -- /tmp/energy-island-performance-wind.log /tmp/energy-island-performance-wind.save /tmp/energy-island-performance-wind.png /tmp/energy-island-performance-tide.log /tmp/energy-island-performance-tide.save /tmp/energy-island-performance-tide.png /tmp/energy-island-performance-core.log /tmp/energy-island-performance-core.save /tmp/energy-island-performance-core.png /tmp/energy-island-performance-replay.log /tmp/energy-island-performance-replay.save /tmp/energy-island-performance-replay.png /tmp/energy-island-performance-hop.log /tmp/energy-island-performance-hop.save /tmp/energy-island-performance-hop.png"
+  ],
+  "duration_seconds": 0.04365099699498387
+}

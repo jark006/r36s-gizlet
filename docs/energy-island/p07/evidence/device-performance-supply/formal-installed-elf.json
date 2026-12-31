@@ -1,0 +1,15 @@
+{
+  "duration_ms": 81,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "0038e4682bc1b60717b1d2ef4c34a586f7edb5dc3a47118d97f615b51b925663  -\n{\n  \"schema\": 2,\n  \"icon\": \"assets/icon.png\",\n  \"id\": \"io.github.jark006.energy-island\",\n  \"name\": \"Energy Island: Returning Tides\",\n  \"names\": {\n    \"zh-CN\": \"能源岛：回澜\"\n  },\n  \"version\": \"0.1.0\",\n  \"description\": \"Explore a quiet island, gather materials and restore its gardens, wind crossing and tidal gate. Give each place a reserve of its own, then reconnect the island with the people waiting beyond the sea.\",\n  \"descriptions\": {\n    \"zh-CN\": \"与巡路机一起探索失能海岛，采集制造、建设营地，按自己的顺序修复苗圃、风轮和潮闸，让岛屿恢复生机与联系。\"\n  },\n  \"kind\": \"app\",\n  \"runtime\": 1,\n  \"color\": \"#267F8B\",\n  \"category\": \"game\",\n  \"target\": \"aarch64-unknown-linux-gnu\",\n  \"tier\": \"lite\",\n  \"entry\": \"bin/energy-island\"\n}\nf75ff4b65951abc2d1715bd7d5308e13b390db535d27810e2837a482018f212e  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\ne77f923e9787382f15924ec54371ee9d72c3487c8f7daffdc03a315453045ce5  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\n",
+  "stdout_truncated": false,
+  "timed_out": false,
+  "executed_command": "set -eu\npayload_digest=$(unsquashfs -cat /media/tf1/apps/io.github.jark006.energy-island/payload.sqfs bin/energy-island | sha256sum)\nprintf '%s\\n' \"$payload_digest\"\ntest \"${payload_digest%% *}\" = 0038e4682bc1b60717b1d2ef4c34a586f7edb5dc3a47118d97f615b51b925663\ncat /media/tf1/apps/io.github.jark006.energy-island/manifest.json\nsha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous",
+  "command_source": "本会话实际functions.exec内MCP sh_exec参数，补存命令以说明原已执行回执的来源；未重新运行"
+}

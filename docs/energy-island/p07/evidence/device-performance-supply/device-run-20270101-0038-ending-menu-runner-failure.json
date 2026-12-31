@@ -1,0 +1,5 @@
+{
+  "case": "ending-menu",
+  "error": "RuntimeError('有限采样窗口未结束；保全样本，不发补偿输入或重launch')",
+  "scope": "未收齐，停止批次；不盲重launch或清档"
+}

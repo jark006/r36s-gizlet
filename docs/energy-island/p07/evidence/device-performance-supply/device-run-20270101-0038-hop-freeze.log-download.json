@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-core-default.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-hop-freeze.log",
+  "exit_code": 0,
+  "bytes": 2433,
+  "sha256": "7357afb25ef60cf040d9958e415a0c5108553ee868b93e693d90e510c8b2601e",
+  "duration_seconds": 0.06287829700158909,
+  "stderr": ""
+}

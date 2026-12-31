@@ -1,0 +1,7 @@
+{
+  "one_repair": true,
+  "one_ending": true,
+  "actual_ending_panel": true,
+  "repeated_read": true,
+  "scope": "诊断前置与库存，真实修复/结尾两页/回看/普通退出"
+}

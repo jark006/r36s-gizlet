@@ -1,0 +1,9 @@
+{
+  "source": "/run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation/island.previous",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-wind-repair-previous.save",
+  "exit_code": 0,
+  "bytes": 1735,
+  "sha256": "36f419463a77d805f62eabc562077383d7a9e1e96207ace5fdd790170935eda3",
+  "duration_seconds": 0.0519645570020657,
+  "stderr": ""
+}

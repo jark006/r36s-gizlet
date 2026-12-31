@@ -1,0 +1,13 @@
+{
+  "one_cost": true,
+  "one_feedback": true,
+  "inventory": [
+    98,
+    95,
+    100,
+    99,
+    98
+  ],
+  "place": "tide_gate",
+  "scope": "诊断库存/前置，真实A打开/确认/B反馈/菜单退出"
+}

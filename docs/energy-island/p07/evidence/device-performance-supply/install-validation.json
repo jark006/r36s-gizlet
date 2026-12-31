@@ -1,0 +1,13 @@
+{
+  "duration_ms": 10121,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "installed io.github.jark006.energy-island-performance-validation 0.1.0 (Energy Island Collision Validation) in /media/tf1/apps/io.github.jark006.energy-island-performance-validation\nio.github.jark006.energy-island-performance-validation\t0.1.0\tEnergy Island Collision Validation\n",
+  "stdout_truncated": false,
+  "timed_out": false
+}

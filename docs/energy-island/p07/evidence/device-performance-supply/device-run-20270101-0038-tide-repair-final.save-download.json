@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-tide.save",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-tide-repair-final.save",
+  "exit_code": 0,
+  "bytes": 1729,
+  "sha256": "3446ded82cd885c2d9b66a01c4ab2144bf6b68ddf6bd077c41215a2b43865a1c",
+  "duration_seconds": 0.05201808299898403,
+  "stderr": ""
+}

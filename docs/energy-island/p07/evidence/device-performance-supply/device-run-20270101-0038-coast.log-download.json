@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-coast.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-coast.log",
+  "exit_code": 0,
+  "bytes": 4916,
+  "sha256": "95c2f492de7c7aba5722152ae3a1cb2a31eea6224255fe0a5d85fc9d12674c97",
+  "duration_seconds": 0.04908704699482769,
+  "stderr": ""
+}

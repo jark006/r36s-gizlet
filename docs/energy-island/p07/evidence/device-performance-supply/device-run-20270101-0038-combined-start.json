@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "the launcher hands the screen to io.github.jark006.energy-island-performance-validation\n",
+  "stderr": "",
+  "utc": "2026-12-31T17:03:08Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ntest -z \"$(ps -eo args | awk '$NF ~ /native-io.github.jark006.energy-island-performance-validation-.*\\/bin\\/energy-island$/ {print}')\"\ntest -S /tmp/energy-island-performance-input.sock\nrm -f /run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation/island.previous\nrm -f /tmp/energy-island-performance-combined.log /tmp/energy-island-performance-combined.save /tmp/energy-island-performance-combined.png\nprintf \"%s\\n\" combined > /tmp/energy-island-performance-case\nchmod 644 /tmp/energy-island-performance-case\ngizlet start io.github.jark006.energy-island-performance-validation"
+  ],
+  "duration_seconds": 0.23397380900132703
+}

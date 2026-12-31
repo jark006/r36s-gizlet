@@ -1,0 +1,15 @@
+{
+  "duration_ms": 126,
+  "exit_code": 0,
+  "shell": {
+    "name": "sh",
+    "program": "/bin/sh"
+  },
+  "stderr": "",
+  "stderr_truncated": false,
+  "stdout": "io.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\nio.gizlet.rustcraft\t1.0.7\tRustcraft\nio.github.gizlet-ports.wiliwili\t0.1.5-dev.6\twiliwili\nio.gizlet.hw-info\t0.1.2\tHW Info\nio.github.jark006.scrap-storm\t0.2.0\tScrap Storm\nio.github.jark006.3d-bench\t0.2.0\t3D Bench\nio.gizlet.element\t0.1.1\tElements\ndev.workbuddy.neon-rift-v2\t0.11.3-dev.1\tNeon Rift V2\nio.gizlet.exit-hunt\t0.7.2-dev.23\tBreaking the Siege\nf75ff4b65951abc2d1715bd7d5308e13b390db535d27810e2837a482018f212e  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\ne77f923e9787382f15924ec54371ee9d72c3487c8f7daffdc03a315453045ce5  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\ne1f9bada-5062-46ee-9a49-96c7eb8e9e01\n",
+  "stdout_truncated": false,
+  "timed_out": false,
+  "executed_command": "set -eu\ntest ! -e /run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation\ntest ! -S /tmp/energy-island-performance-input.sock\nnative_processes=$(ps -eo args | awk '$NF ~ /native-io.github.jark006.energy-island(-performance-validation)?-.*\\/bin\\/energy-island$/ {print}')\ntest -z \"$native_processes\"\ntest -z \"$(ls /tmp/energy-island-performance-* /tmp/energy-island-collision-preflight-awake 2>/dev/null || true)\"\ntest -z \"$(cat /proc/bus/input/devices | awk '/energy-collision/{print}')\"\ngizlet list\nsha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\ncat /proc/sys/kernel/random/boot_id",
+  "command_source": "本会话实际functions.exec内MCP sh_exec参数，补存命令以说明原已执行回执的来源；未重新运行"
+}

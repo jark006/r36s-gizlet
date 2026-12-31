@@ -1,0 +1,9 @@
+{
+  "bytes_transferred": 7789037,
+  "destination": "/tmp/energy-island-performance-bundle.gzl",
+  "mode": 420,
+  "resumed_from": 0,
+  "sha256": "3a9edbad791f484b12b8c08d9385c0d7bebed5fc93b6421346364fe1e8b26b7f",
+  "size": 7789037,
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/build/performance-device/bundle.gzl"
+}

@@ -1,0 +1,5 @@
+{
+  "case": "wall-walk",
+  "error": "AssertionError()",
+  "scope": "未收齐，停止批次；不盲重launch或清档"
+}

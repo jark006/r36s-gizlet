@@ -1,0 +1,9 @@
+{
+  "cases": [
+    "ending-menu"
+  ],
+  "batch": "run-20270101-0038-fix1-",
+  "app": "io.github.jark006.energy-island-performance-validation",
+  "elf_sha256": "0038e4682bc1b60717b1d2ef4c34a586f7edb5dc3a47118d97f615b51b925663",
+  "scope": "有限同源诊断，未替代实体体验"
+}

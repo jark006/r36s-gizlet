@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "48a029dfb78f135357ff31fd0bb345af0d8196e8c4e60edb630f644103b9144c  /tmp/energy-island-performance-garden.save\n48a029dfb78f135357ff31fd0bb345af0d8196e8c4e60edb630f644103b9144c  /run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation/island.save\n",
+  "stderr": "",
+  "utc": "2026-12-31T16:51:12Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ncmp /tmp/energy-island-performance-garden.save /run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation/island.save\nsha256sum /tmp/energy-island-performance-garden.save /run/gizlet/profile/apps/io.github.jark006.energy-island-performance-validation/island.save"
+  ],
+  "duration_seconds": 0.07227278599748388
+}

@@ -1,0 +1,9 @@
+{
+  "six_discovered": true,
+  "four_repaired": true,
+  "two_upgrades": true,
+  "four_records": true,
+  "ending_seen": true,
+  "fallbacks": 0,
+  "scope": "实际Game走路/采集/制造/事务；自动诊断，不代替玩家按钮闭环"
+}

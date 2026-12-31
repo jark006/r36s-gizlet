@@ -1,0 +1,16 @@
+{
+  "events": "1 315 1 100\n1 315 0 1200\n1 304 1 100\n1 304 0 600\n1 316 1 100\n1 316 0 1800\n1 545 1 100\n1 545 0 500\n1 304 1 100\n1 304 0 500\n",
+  "result": {
+    "exit_code": 0,
+    "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=1040\n",
+    "stderr": "",
+    "utc": "2026-12-31T16:52:21Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "set -eu\n/tmp/energy-island-performance-input '1 315 1 100\n1 315 0 1200\n1 304 1 100\n1 304 0 600\n1 316 1 100\n1 316 0 1800\n1 545 1 100\n1 545 0 500\n1 304 1 100\n1 304 0 500\n'\nstarted_ns=$(date +%s%N)\nkill -TERM 254635\ncount=0\nwhile kill -0 254635 2>/dev/null || kill -0 254627 2>/dev/null; do\ncount=$((count+1)); test \"$count\" -le 100; sleep 0.05\ndone\nprintf \"SIGTERM process_and_supervisor_exit_ms=%s\\n\" \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+    ],
+    "duration_seconds": 6.275197750997904
+  },
+  "terminated_after_input": true
+}

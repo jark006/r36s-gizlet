@@ -1,0 +1,26 @@
+[
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T16:52:56Z\nMemTotal:         975636 kB\nMemFree:          356816 kB\nMemAvailable:     775300 kB\nBuffers:           12188 kB\n200000000\n{\"event\":\"feedback_totals\",\"repair_started\":0,\"warning\":0,\"ambient\":0,\"ending\":0}\n{\"event\":\"character_totals\",\"scope\":\"dynamic_movement\",\"queries\":1197,\"nodes_peak\":287,\"triangles_peak\":0,\"query_us_peak\":1435.944,\"contacts\":0,\"escapes\":0,\"fallbacks\":0}\n{\"event\":\"camera_totals\",\"queries\":1494,\"frame_queries_peak\":18,\"nodes_peak\":1018,\"triangles_peak\":0,\"query_us_peak\":1466.572,\"eye\":[0.000000,15.033988,-29.999348],\"target\":[0.000000,13.543900,-36.500000],\"framed\":true,\"blocked\":false}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":83,\"startup_ms\":2717.776,\"p50_ms\":33.400,\"p95_ms\":33.500,\"p99_ms\":309.500,\"max_ms\":309.482,\"max_rss_kib\":181896,\"peak_draw_calls\":83,\"triangles\":20184,\"peak_submitted_triangles\":77944,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"335df592587b544b\",\"audio_ok\":true,\"generation\":4,\"replay_complete\":false,\"screenshot_ok\":true}\nCOLLISION_SCENE_FINISHED\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T16:52:54Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-performance-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-performance-core-default.log 2>/dev/null || true\nif test -f /tmp/energy-island-performance-core-default.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/255667/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.12774234699463705
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T16:53:01Z\nMemTotal:         975636 kB\nMemFree:          226792 kB\nMemAvailable:     637756 kB\nBuffers:           12092 kB\n300000000\n{\"event\":\"feedback_totals\",\"repair_started\":0,\"warning\":0,\"ambient\":0,\"ending\":0}\n{\"event\":\"character_totals\",\"scope\":\"dynamic_movement\",\"queries\":1197,\"nodes_peak\":287,\"triangles_peak\":0,\"query_us_peak\":1435.944,\"contacts\":0,\"escapes\":0,\"fallbacks\":0}\n{\"event\":\"camera_totals\",\"queries\":1494,\"frame_queries_peak\":18,\"nodes_peak\":1018,\"triangles_peak\":0,\"query_us_peak\":1466.572,\"eye\":[0.000000,15.033988,-29.999348],\"target\":[0.000000,13.543900,-36.500000],\"framed\":true,\"blocked\":false}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":0,\"frames\":83,\"startup_ms\":2717.776,\"p50_ms\":33.400,\"p95_ms\":33.500,\"p99_ms\":309.500,\"max_ms\":309.482,\"max_rss_kib\":181896,\"peak_draw_calls\":83,\"triangles\":20184,\"peak_submitted_triangles\":77944,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"335df592587b544b\",\"audio_ok\":true,\"generation\":4,\"replay_complete\":false,\"screenshot_ok\":true}\nCOLLISION_SCENE_FINISHED\n",
+    "stderr": "",
+    "utc": "2026-12-31T16:52:59Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-performance-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-performance-core-default.log 2>/dev/null || true\nif test -f /tmp/energy-island-performance-core-default.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/255667/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.134359094001411
+  }
+]

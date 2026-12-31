@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "247920\n247922\n247932\nTemporary awake request sent; connection held until exit or timeout.\n247922\n",
+  "stderr": "",
+  "utc": "2026-12-31T16:38:21Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\n/tmp/energy-island-performance-start-input.sh\nnohup sh -c '/tmp/energy-island-performance-awake 1800; printf \"%s\\n\" \"$?\" > /tmp/energy-island-performance-awake.status' > /tmp/energy-island-performance-awake.log 2>&1 < /dev/null &\necho \"$!\"\nsleep 0.5\ncat /tmp/energy-island-performance-awake.log\ntest -S /tmp/energy-island-performance-input.sock\ncat /tmp/energy-island-performance-input.ready"
+  ],
+  "duration_seconds": 1.130146354000317
+}

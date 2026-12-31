@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-wind.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-wind-repair.log",
+  "exit_code": 0,
+  "bytes": 3224,
+  "sha256": "d672b081698e6c3f7fe7d70183816481beeecd3c22ea4d3fd55e96f83574b232",
+  "duration_seconds": 0.04911359700054163,
+  "stderr": ""
+}

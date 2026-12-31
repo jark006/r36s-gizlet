@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-performance-camera-continue.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-performance-supply/device-run-20270101-0038-camera-continue.log",
+  "exit_code": 0,
+  "bytes": 1287,
+  "sha256": "fecfae9a141bd5937c7a17b400abb087399f780d9ec563bf2ec64fb9af981bee",
+  "duration_seconds": 0.061973741998372134,
+  "stderr": ""
+}

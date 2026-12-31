@@ -1,0 +1,9 @@
+{
+  "bytes_transferred": 72240,
+  "destination": "/tmp/energy-island-performance-input",
+  "mode": 493,
+  "resumed_from": 0,
+  "sha256": "929b3019f645c4510fa43c5f9446ca001b51048db35737d447140c5f7d8a02c2",
+  "size": 72240,
+  "source": "/home/jark006/r36s-gizlet/games/energy-island/build/performance-device/qa-input"
+}
