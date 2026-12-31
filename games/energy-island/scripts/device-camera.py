@@ -178,22 +178,26 @@ def launch_observer(cases):
     os.execvpe(sys.executable, [sys.executable, '-B', str(runner), *cases], os.environ)
 
 
-def generate_seeds():
+def generate_seeds(output=None):
     """只构建无窗口种子工具，不重建生产候选。"""
     sdk = PROJECT.parent.parent / 'sdk'
-    BUILD.mkdir(parents=True, exist_ok=True)
-    executable = BUILD / 'seed-gen'
+    record_result = output is None
+    output = BUILD / 'seeds' if output is None else Path(output)
+    build = output.parent
+    build.mkdir(parents=True, exist_ok=True)
+    executable = build / 'seed-gen'
     subprocess.run([os.environ.get('CXX', 'g++'), '-std=c++23', '-O2', '-Wall', '-Wextra',
                     '-Wpedantic', '-Werror', '-ffunction-sections', '-fdata-sections',
                     '-I', str(PROJECT / 'src'), '-I', str(sdk / 'include'),
                     '-isystem', str(sdk / 'third_party/raylib'),
                     str(PROJECT / 'tools/device-camera-seeds.cpp'),
                     str(PROJECT / 'src/game.cpp'), str(PROJECT / 'src/content.cpp'),
+                    str(PROJECT / 'src/world_geometry.cpp'),
+                    str(PROJECT / 'src/model_geometry.cpp'),
                     str(sdk / 'build/host/libgizlet-sdk.a'),
                     str(sdk / 'build/third_party/device-input/x86_64-unknown-linux-gnu/release/libgizlet_device_input.a'),
                     '-Wl,--gc-sections', '-lpthread', '-ldl', '-lm', '-o', str(executable)],
                    check=True)
-    output = BUILD / 'seeds'
     output.mkdir(parents=True, exist_ok=True)
     for path in output.glob('*.save'):
         path.unlink()
@@ -202,9 +206,16 @@ def generate_seeds():
               'source_sha256': {str(path.relative_to(PROJECT)): sha256(path.read_bytes())
                                 for path in (PROJECT / 'tools/device-camera-seeds.cpp',
                                              PROJECT / 'src/game.cpp', PROJECT / 'src/game.hpp',
-                                             PROJECT / 'src/content.cpp', PROJECT / 'src/content.hpp')}}
-    record('seed-generation', report)
+                                             PROJECT / 'src/content.cpp', PROJECT / 'src/content.hpp',
+                                             PROJECT / 'src/world_geometry.cpp',
+                                             PROJECT / 'src/world_geometry.hpp',
+                                             PROJECT / 'src/model_geometry.cpp',
+                                             PROJECT / 'src/model_geometry.hpp',
+                                             PROJECT / 'src/facility_pose.hpp')}}
+    if record_result:
+        record('seed-generation', report)
     assert report['count'] == 26
+    return report
 
 
 def bundle(source):

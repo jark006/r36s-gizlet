@@ -1,0 +1,47 @@
+{
+  "skill_commit": "a70f1e5bad84ff2441872714bd0200be826d4692",
+  "physical_device": false,
+  "packages": [
+    {
+      "name": "io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl",
+      "sha256": "a683d9d6c36faafecbff6d66b8024a3226fd8a6f2b72c36f13650bac657767a2",
+      "target": "aarch64-unknown-linux-gnu",
+      "tier": "lite",
+      "version": "0.1.0",
+      "entry": "bin/energy-island",
+      "entry_sha256": "66310ea5de5bd89fcb7e755eac37ce686aca96f4c1a4913b567b937940c66aac"
+    },
+    {
+      "name": "io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl",
+      "sha256": "175eb1c501a992857b60a12691c22a0d0518cbd5c8be7392c8989597d1aedf9c",
+      "target": "wasm32-unknown-emscripten",
+      "tier": "full",
+      "version": "0.1.0",
+      "entry": "game.wasm",
+      "entry_sha256": "0e9431fea0bb3d97c10be0b546503adde402391bd9c3c7baf69c8e153b857548"
+    }
+  ],
+  "sources": {
+    "src/bob_model.cpp": "d64a2398e7cbd49056bbdd626e419a5c3afb78ccc10925086d3a85f43352356f",
+    "src/bob_model.hpp": "cbf707041e6e35a10d3c94dc57ed547c5bb79d38183b9fd1b115fd3f6806a6c7",
+    "src/camera_geometry.hpp": "fbb4aa9e907a22b5b75871ea87d1e59de83f73dffb7ae3a50e0b857c192e58c7",
+    "src/character_geometry.hpp": "8c63e4fc135ca569214ddae5540eb5f9cbd65b6e8456cc890d73db394c95140d",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "src/facility_pose.hpp": "25ea9eb40c2fffb5035bb93f2215d2177648707641a26f646a1bdfb507468503",
+    "src/game.cpp": "c4c9a7830755a83760fd28c6942deb6ce05bb7585ff6290af945e42731a2b8d2",
+    "src/game.hpp": "b1aea4d23da14cfb14daa699bfbea4f3f0b93ad7b3e28d8212f3412f96021dfa",
+    "src/main.cpp": "61c86c8dc4edeb6e1060c912ceab1f4f82aef278f1316d8a3b89174d4b4770e8",
+    "src/model_geometry.cpp": "586494604f4b58d504e42e78236583d942aa631258d426f4f3b170f5283fff63",
+    "src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712",
+    "src/platform_web.cpp": "1f9ff8a94ca0442009409a82a8595cb1a7c95a3f2a73bd50d17201a29d5ab7f8",
+    "src/platform_web.hpp": "478b9d59123964aad59df30048af0027878307425f038744f0b7a117e20bb144",
+    "src/scene.cpp": "790f50dfa44673a10bb4cb772240a19aa1ae24154b22bc65033df5bb2f4c2273",
+    "src/scene.hpp": "7c3aba341f9a48f836b92c4fda76c34ee6a80b491c2616ca285d8fc8771d1932",
+    "src/scene_hud.hpp": "48658913e51c33fa2a6ead36f6c50fde043e24e2940bc054427e962b9a3957d0",
+    "src/scene_pose.hpp": "454f44e153b14ee849ef296bb6b7d9fe72753fb9021f3879f4be7b5daeb5d05c",
+    "src/self_test.cpp": "eb261969cf77a2c55862328f96f3f9eb6417c10becbff72c868f058eaa9bf896",
+    "src/world_geometry.cpp": "9dcb5e7dd3fdc6bc21f95e21ba11b0dddb705bed81f6779654ac7a8bd0001401",
+    "src/world_geometry.hpp": "cc3a323ceb80bbc23d075d5632203682bf25f5ce404584ea3d9267851430222e"
+  }
+}

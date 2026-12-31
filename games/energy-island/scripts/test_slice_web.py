@@ -31,8 +31,9 @@ def diagnostic_seed(original, all_discovered=False):
     for line in body.splitlines():
         fields = line.split()
         if fields[0] == 'player':
-            # 当前 layout-v1 苗圃南侧2米，接地值来自实际Game输出的设备诊断种子。
-            line = 'player -36 1.77805519 -10 0 0 0.379999995 7 100 100 0 sun_garden -'
+            # 共享WorldGeometry与真实Bob原件的find_safe_position(2)输出；
+            # 旧南侧起点会与未修泵轮重叠，保留独立可达的2米候选。
+            line = 'player -36.7653656 1.77805519 -13.8477592 0 0 0.379999995 7 100 100 0 sun_garden -'
         elif fields[0] == 'inventory':
             line = 'inventory ' + ' '.join(f'{item} 100' for item in fields[1::2])
         elif fields[0] == 'place':

@@ -1,0 +1,25 @@
+{
+  "address": "192.168.43.201:8022",
+  "initially_reachable": true,
+  "boot_id": "e1f9bada-5062-46ee-9a49-96c7eb8e9e01",
+  "upload": {
+    "outcome": "not_sent",
+    "error": "Host is unreachable (os error 113)",
+    "request_started": false
+  },
+  "ssh": {
+    "exit_code": 255,
+    "error": "No route to host"
+  },
+  "wsl_route": "192.168.43.201 dev eth1 src 192.168.43.227",
+  "arp": "FAILED",
+  "windows_tcp": {
+    "22": false,
+    "8022": false
+  },
+  "installed": false,
+  "started": false,
+  "note": "用户确认上线后只读基线已取得；实际上传请求尚未发出，等待再次恢复连接。preflight awake于初次在线时启动，30分钟期限，尚未能在线释放。",
+  "user_confirmed_temporarily_offline": true,
+  "reconnect_paused": true
+}

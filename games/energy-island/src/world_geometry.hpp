@@ -3,12 +3,14 @@
 #include "character_geometry.hpp"
 #include "game.hpp"
 #include "model_geometry.hpp"
+#include "facility_pose.hpp"
 
 #include <cstddef>
 #include <cstdint>
 #include <cmath>
 #include <limits>
 #include <string>
+#include <span>
 #include <vector>
 
 namespace energy_island
@@ -37,11 +39,29 @@ struct SupportHit
     std::size_t candidates{};
 };
 
+struct CharacterDynamicsStats
+{
+    CapsuleSweepStats sweep{};
+    std::size_t queries{}, contacts{}, escapes{};
+    float escape_distance{};
+    float push_distance{};
+    bool fallback{};
+};
+
 // 世界顶点、原件范围与近景来自同一次CPU生成；不读取显示或GPU状态。
 class WorldGeometry
 {
   public:
     bool build(const Game &game);
+    bool attach_models(const Game &game, const std::array<const ModelGeometry *, 5> &models);
+    bool build_candidate(const Game &game, WorldGeometry &candidate) const;
+    CapsuleMove move_dynamic(const Game &game, const FacilityPhase &begin_phase, gizlet::Vec3 begin,
+                             gizlet::Vec3 end, CharacterDynamicsStats &stats,
+                             std::span<const gizlet::Vec3> path = {}) const;
+    bool clear_character(const Game &game, gizlet::Vec3 position, const FacilityPhase &phase,
+                         CapsuleSweepStats &stats, float margin = 0) const;
+    bool escape_character(const Game &game, gizlet::Vec3 &position, const FacilityPhase &phase,
+                          CharacterDynamicsStats &stats) const;
     static int revision(const State &state);
     const std::vector<ModelVertex> &vertices() const
     {
@@ -95,22 +115,22 @@ class WorldGeometry
             const auto ab = triangle.b - triangle.a;
             const auto ac = triangle.c - triangle.a;
             const auto normal = gizlet::cross(ab, ac);
-            const double denominator = static_cast<double>(ab.x) * ac.z -
-                                       static_cast<double>(ab.z) * ac.x;
+            const double denominator =
+                static_cast<double>(ab.x) * ac.z - static_cast<double>(ab.z) * ac.x;
             if (std::abs(denominator) <= kEpsilon)
             {
                 continue;
             }
             const double dx = x - triangle.a.x, dz = z - triangle.a.z;
             const double u = (dx * ac.z - dz * ac.x) / denominator;
-            const double v = (static_cast<double>(ab.x) * dz - static_cast<double>(ab.z) * dx) /
-                             denominator;
+            const double v =
+                (static_cast<double>(ab.x) * dz - static_cast<double>(ab.z) * dx) / denominator;
             if (u < -kEpsilon || v < -kEpsilon || u + v > 1 + kEpsilon)
             {
                 continue;
             }
-            const float height = triangle.a.y + static_cast<float>(u) * ab.y +
-                                 static_cast<float>(v) * ac.y;
+            const float height =
+                triangle.a.y + static_cast<float>(u) * ab.y + static_cast<float>(v) * ac.y;
             if (height < reference_y - max_drop - 0.0001f ||
                 height > reference_y + max_rise + 0.0001f)
             {
@@ -143,10 +163,25 @@ class WorldGeometry
     }
 
   private:
+    CapsuleMove move_dynamic_segment(const Game &game, const FacilityPhase &begin_phase,
+                                     const FacilityPhase &end_phase, gizlet::Vec3 begin,
+                                     gizlet::Vec3 end, CharacterDynamicsStats &stats) const;
     std::vector<ModelVertex> vertices_, near_vertices_;
     std::vector<WorldPart> parts_;
     std::vector<WorldDecor> decor_;
     CharacterGeometry character_geometry_;
+    std::vector<CharacterTriangle> character_triangles_;
+    std::vector<CharacterVolume> character_volumes_;
+    // 模型由Scene或CPU探针持有，须覆盖世界及事务候选的使用期；这里只借用同源输入。
+    std::array<const ModelGeometry *, 5> model_sources_{};
+    bool models_attached_{};
+    struct MovingComponent
+    {
+        int place{};
+        std::string part;
+        CharacterGeometry geometry;
+    };
+    std::vector<MovingComponent> moving_components_;
     struct SupportTriangle
     {
         gizlet::Vec3 a, b, c;

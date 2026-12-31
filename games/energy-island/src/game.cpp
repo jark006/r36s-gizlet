@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <charconv>
+#include <chrono>
 #include <cmath>
 #include <iomanip>
 #include <limits>
@@ -149,7 +150,9 @@ void Game::new_game()
     state = State{};
     state.places[0].discovered = true;
     state.node_progress.assign(nodes().size(), 90.0f);
-    state.player = safe_position(0);
+    state.player = places()[0].position + gizlet::Vec3{0, 0, 2};
+    state.player.y = ground_height(state.player.x, state.player.z);
+    const bool placed = find_safe_position(0, state.player);
     panel = Panel::None;
     selection = tab = page = 0;
     text_scroll = 0;
@@ -165,10 +168,13 @@ void Game::new_game()
     save_requested = true;
     events_ = {};
     clear_presentation();
+    placement_blocked_ = !placed && world_geometry_ != nullptr;
+    placement_pending_ = true;
 }
 
 void Game::clear_presentation()
 {
+    last_legal_valid_ = false;
     ++presentation_epoch_;
     motion = {};
     companion_notice.clear();
@@ -196,6 +202,7 @@ void Game::begin_repair_feedback()
     {
         repair_pending_ = false;
         repair_flash = 1.2f;
+        repair_start_seconds_ = state.game_seconds;
         events_.repair_started = true;
     }
 }
@@ -318,7 +325,73 @@ gizlet::Vec3 Game::facing_direction() const
     return {std::sin(state.facing), 0, -std::cos(state.facing)};
 }
 
-gizlet::Vec3 Game::safe_position(int index) const
+void Game::set_geometry_ready(bool ready)
+{
+    if (!ready)
+    {
+        last_legal_valid_ = false;
+        if (geometry_ready_)
+        {
+            notice = localized(*this, "岛屿场景尚未准备好，存档已保留",
+                               "The island scene is not ready. Your save is retained.");
+            notice_time = 6;
+        }
+    }
+    geometry_ready_ = ready;
+}
+
+bool Game::legal_character_position(gizlet::Vec3 &position) const
+{
+    if (!geometry_ready_ || !std::isfinite(position.x) || !std::isfinite(position.y) ||
+        !std::isfinite(position.z) || !on_island(position.x, position.z))
+    {
+        return false;
+    }
+    auto candidate = position;
+    candidate.y = ground_height(candidate.x, candidate.z);
+    if (candidate.y < -0.1f)
+    {
+        return false;
+    }
+    if (world_geometry_ != nullptr)
+    {
+        if (world_geometry_->revision() != WorldGeometry::revision(state))
+        {
+            return false;
+        }
+        const auto support = world_geometry_->support(candidate, candidate.y, 0.18f, 0.3f);
+        if (!support.hit)
+        {
+            return false;
+        }
+        candidate.y = support.height;
+        CapsuleSweepStats stats{};
+        auto phase = facility_phase(*this);
+        if (!world_geometry_->clear_character(*this, candidate, phase, stats, 0.015f))
+        {
+            return false;
+        }
+        // 清理反馈时机械件立即归位；落点必须在当前与最终姿态都合法。
+        phase.elapsed.fill(1.2f);
+        if (!world_geometry_->clear_character(*this, candidate, phase, stats, 0.015f))
+        {
+            return false;
+        }
+    }
+    if (character_geometry_ != nullptr)
+    {
+        CapsuleSweepStats stats{};
+        if (character_geometry_->sweep(candidate, candidate, kCharacterRadius, kCharacterHeight,
+                                       stats).hit)
+        {
+            return false;
+        }
+    }
+    position = candidate;
+    return true;
+}
+
+bool Game::find_safe_position(int index, gizlet::Vec3 &position) const
 {
     index = std::clamp(index, 0, kPlaceCount - 1);
     const auto origin = places()[index].position;
@@ -338,87 +411,89 @@ gizlet::Vec3 Game::safe_position(int index) const
         }
         return values;
     }();
-    const auto valid = [&](gizlet::Vec3 candidate)
-    {
-        if (!on_island(candidate.x, candidate.z))
-        {
-            return false;
-        }
-        candidate.y = ground_height(candidate.x, candidate.z);
-        if (candidate.y < -0.1f)
-        {
-            return false;
-        }
-        if (world_geometry_ != nullptr)
-        {
-            const auto support = world_geometry_->support(candidate, candidate.y, 0.18f, 0.3f);
-            if (support.hit)
-            {
-                candidate.y = support.height;
-            }
-        }
-        if (character_geometry_ != nullptr)
-        {
-            CapsuleSweepStats stats{};
-            const auto contact = character_geometry_->sweep(candidate, candidate, kCharacterRadius,
-                                                            kCharacterHeight, stats);
-            if (contact.hit)
-            {
-                return false;
-            }
-        }
-        return true;
-    };
     for (auto candidate : candidates)
     {
-        candidate.y = ground_height(candidate.x, candidate.z);
-        if (valid(candidate))
+        if (legal_character_position(candidate))
         {
-            if (world_geometry_ != nullptr)
-            {
-                const auto support = world_geometry_->support(candidate, candidate.y, 0.18f, 0.3f);
-                if (support.hit)
-                {
-                    candidate.y = support.height;
-                }
-            }
-            return candidate;
+            position = candidate;
+            return true;
         }
     }
-    auto fallback = origin + gizlet::Vec3{0, 0, 2};
-    fallback.y = ground_height(fallback.x, fallback.z);
-    return fallback;
+    return false;
+}
+
+gizlet::Vec3 Game::safe_position(int index) const
+{
+    gizlet::Vec3 position;
+    if (find_safe_position(index, position) || (index != 0 && find_safe_position(0, position)))
+    {
+        return position;
+    }
+    // 所有候选失效时保留原位置，由完整几何绑定入口阻止开放世界输入。
+    return state.player;
 }
 
 void Game::reconcile_player_position()
 {
-    if (character_geometry_ == nullptr || !std::isfinite(state.player.x) ||
+    last_legal_valid_ = false;
+    if (!geometry_ready_ || character_geometry_ == nullptr || !std::isfinite(state.player.x) ||
         !std::isfinite(state.player.y) || !std::isfinite(state.player.z))
     {
         return;
     }
     CapsuleSweepStats stats{};
-    const auto contact = character_geometry_->sweep(state.player, state.player, kCharacterRadius,
-                                                    kCharacterHeight, stats);
+    const auto contact = character_geometry_->proximity(
+        state.player + gizlet::Vec3{0, kCharacterRadius, 0},
+        state.player + gizlet::Vec3{0, kCharacterHeight - kCharacterRadius, 0},
+        kCharacterRadius + 0.02f, stats);
     const float ground = ground_height(state.player.x, state.player.z);
-    if ((!on_island(state.player.x, state.player.z) || ground < -0.1f || contact.hit) &&
+    const bool dynamic_overlap =
+        world_geometry_ != nullptr &&
+        !world_geometry_->clear_character(*this, state.player, facility_phase(*this), stats);
+    auto placed = state.player;
+    const auto support = world_geometry_ != nullptr
+                             ? world_geometry_->support(placed, placed.y, 0.03f, 100)
+                             : SupportHit{};
+    placed.y = support.hit ? support.height : ground;
+    // 合法平台脚点以自己的高度查脚下最高面；落脚后再次检查完整实体。
+    const bool landing_overlap =
+        world_geometry_ != nullptr &&
+        (!support.hit ||
+         !world_geometry_->clear_character(*this, placed, facility_phase(*this), stats));
+    const auto landing_contact = character_geometry_->proximity(
+        placed + gizlet::Vec3{0, kCharacterRadius, 0},
+        placed + gizlet::Vec3{0, kCharacterHeight - kCharacterRadius, 0},
+        kCharacterRadius + 0.02f, stats);
+    if ((!on_island(state.player.x, state.player.z) || ground < -0.1f ||
+         contact.distance < kCharacterRadius - 0.00001f || dynamic_overlap || landing_overlap ||
+         landing_contact.distance < kCharacterRadius - 0.00001f) &&
         state.last_safe >= 0 && state.last_safe < kPlaceCount)
     {
-        state.player = safe_position(state.last_safe);
-        vertical_speed = 0;
         clear_presentation();
-        notice = localized(*this, "检测到旧位置与新岛屿几何重叠，已调到最近安全点",
-                           "The old position overlapped updated island geometry. Moved to a safe point.");
+        gizlet::Vec3 position;
+        if (!find_safe_position(state.last_safe, position) && !find_safe_position(0, position))
+        {
+            placement_blocked_ = true;
+            notice = localized(*this, "当前场景没有安全落点，存档仍保留",
+                               "No safe landing in this scene. Your save is retained.");
+            notice_time = 6;
+            return;
+        }
+        state.player = position;
+        vertical_speed = 0;
+        placement_blocked_ = false;
+        notice = localized(
+            *this, "检测到旧位置与新岛屿几何重叠，已调到最近安全点",
+            "The old position overlapped updated island geometry. Moved to a safe point.");
         notice_time = 6;
         save_requested = true;
     }
     else
     {
-        const auto support = world_geometry_ != nullptr
-                                 ? world_geometry_->support(state.player, ground, 0.3f, 0.3f)
-                                 : SupportHit{};
-        state.player.y = support.hit ? support.height : ground;
+        state.player = placed;
+        placement_blocked_ = false;
     }
+    placement_pending_ = false;
 }
 
 bool Game::close_to_place(int index) const
@@ -551,6 +626,18 @@ bool Game::perform(Command command)
     if (!valid_state(state))
     {
         return fail("状态无效，操作未提交", "Invalid state. No changes made.");
+    }
+    if (!geometry_ready_ ||
+        (world_geometry_ != nullptr &&
+         world_geometry_->revision() != WorldGeometry::revision(state)))
+    {
+        return fail("场景几何未就绪，材料与存档保留",
+                    "Scene geometry is not ready. Materials and saves retained.");
+    }
+    if (placement_blocked_ && command.type != CommandType::Return)
+    {
+        return fail("当前场景没有安全落点，操作未提交",
+                    "No safe landing in this scene. Operation rejected.");
     }
     if (static_cast<int>(command.type) < 0 ||
         static_cast<int>(command.type) > static_cast<int>(CommandType::Ending))
@@ -737,8 +824,21 @@ bool Game::perform(Command command)
             return fail("只能返回最后安全点；风路供能可选择接驳",
                         "Return to the last checkpoint, or use powered wind transit.");
         }
-        candidate.player = safe_position(index);
-        candidate.last_safe = index;
+        Game landing_game = *this;
+        landing_game.clear_presentation();
+        int destination = index;
+        if (!landing_game.find_safe_position(destination, candidate.player))
+        {
+            destination = 0;
+            if (!landing_game.find_safe_position(destination, candidate.player))
+            {
+                placement_blocked_ = true;
+                last_legal_valid_ = false;
+                return fail("当前场景没有安全落点，存档仍保留",
+                            "No safe landing in this scene. Your save is retained.");
+            }
+        }
+        candidate.last_safe = destination;
         candidate.stamina = maximum_stamina();
         candidate.stability = 100;
         success = localized(*this, "已到安全点，材料与成果完整保留",
@@ -786,6 +886,37 @@ bool Game::perform(Command command)
         }
         candidate.inventory[item] -= cost[item];
     }
+    bool relocated = false;
+    if (world_geometry_ != nullptr &&
+        WorldGeometry::revision(candidate) != WorldGeometry::revision(state))
+    {
+        // 先在独立CPU世界证明新事实与角色可以一起提交；失败不触碰原世界。
+        Game candidate_game = *this;
+        candidate_game.state = candidate;
+        candidate_game.repair_place = command.type == CommandType::Repair ? index : 0;
+        candidate_game.repair_flash = 0;
+        candidate_game.repair_pending_ = true;
+        WorldGeometry candidate_world;
+        if (!world_geometry_->build_candidate(candidate_game, candidate_world))
+        {
+            return fail("新场景几何未就绪，本次未扣料",
+                        "Updated scene geometry is not ready. Nothing spent.");
+        }
+        candidate_game.set_world_geometry(&candidate_world);
+        candidate_game.set_character_geometry(&candidate_world.character_geometry());
+        auto position = candidate.player;
+        if (!candidate_game.legal_character_position(position))
+        {
+            if (!candidate_game.find_safe_position(candidate.last_safe, position) &&
+                !candidate_game.find_safe_position(0, position))
+            {
+                return fail("新场景没有安全落点，本次未扣料",
+                            "No safe landing in the updated scene. Nothing spent.");
+            }
+        }
+        relocated = gizlet::length(position - candidate.player) > 0.00001f;
+        candidate.player = position;
+    }
     if (!commit_state(*this, std::move(candidate)))
     {
         return fail("操作未提交，材料与状态未改变",
@@ -796,6 +927,13 @@ bool Game::perform(Command command)
     events_.crafted |= crafted;
     events_.repaired |= repaired;
     events_.ending |= ending;
+    if (relocated)
+    {
+        clear_presentation();
+        vertical_speed = 0;
+        last_legal_valid_ = false;
+        success += localized(*this, "；已移到安全站位", "; moved to a safe position");
+    }
     if (repaired)
     {
         repair_place = command.type == CommandType::Repair ? index : 0;
@@ -812,6 +950,9 @@ bool Game::perform(Command command)
     }
     if (command.type == CommandType::Return)
     {
+        ++presentation_epoch_;
+        placement_blocked_ = false;
+        last_legal_valid_ = false;
         motion = {};
         walk_phase = 0;
         repair_pending_ = false;
@@ -863,14 +1004,46 @@ void Game::recover()
     companion_notice.clear();
     companion_notice_time = 0;
     State candidate = state;
-    candidate.player = safe_position(candidate.last_safe);
+    bool found = find_safe_position(candidate.last_safe, candidate.player);
+    if (!found)
+    {
+        found = find_safe_position(0, candidate.player);
+        if (found)
+        {
+            candidate.last_safe = 0;
+        }
+    }
+    if (!found)
+    {
+        placement_blocked_ = true;
+        last_legal_valid_ = false;
+        cancel_collect();
+        vertical_speed = 0;
+        notice = localized(*this, "当前场景没有安全落点，存档仍保留",
+                           "No safe landing in this scene. Your save is retained.");
+        notice_time = 6;
+        return;
+    }
     candidate.stamina = maximum_stamina();
     candidate.stability = 100;
     if (commit_state(*this, std::move(candidate)))
     {
         events_.changed = true;
+        events_.rescued = true;
+        placement_blocked_ = false;
+        last_legal_valid_ = false;
     }
-    events_.rescued = true;
+    else
+    {
+        placement_blocked_ = true;
+        last_legal_valid_ = false;
+        cancel_collect();
+        vertical_speed = 0;
+        notice = localized(*this, "安全返回未提交，存档仍保留",
+                           "Safety return was not committed. Your save is retained.");
+        notice_time = 6;
+        return;
+    }
     vertical_speed = 0;
     hurt_cooldown_ = 1.5f;
     peaceful_seconds_ = 0;
@@ -925,6 +1098,7 @@ void Game::update_target()
 Events Game::update(const gizlet::Input &input, float delta)
 {
     events_ = {};
+    character_stats = {};
     const float dt = std::isfinite(delta) ? std::clamp(delta, 0.0f, 0.05f) : 0;
     notice_time = std::max(0.0f, notice_time - dt);
     if (!state.hints)
@@ -955,6 +1129,13 @@ Events Game::update(const gizlet::Input &input, float delta)
         selection = tab = page = 0;
         return events_;
     }
+    if (placement_blocked())
+    {
+        character_stats.blocked = true;
+        return events_;
+    }
+    const auto phase_begin = facility_phase(*this);
+    const auto player_begin = state.player;
     if (repair_pending_)
     {
         begin_repair_feedback();
@@ -1061,13 +1242,12 @@ Events Game::update(const gizlet::Input &input, float delta)
     {
         state.stamina = std::min(maximum_stamina(), state.stamina + (moving ? 18 : 24) * dt);
     }
-    const auto support_at = [&](float x, float z, float reference_y, float max_rise,
-                                float max_drop)
+    const auto support_at = [&](float x, float z, float reference_y, float max_rise, float max_drop)
     {
         if (world_geometry_ != nullptr)
         {
-            const auto hit = world_geometry_->support({x, reference_y, z}, reference_y,
-                                                      max_rise, max_drop);
+            const auto hit =
+                world_geometry_->support({x, reference_y, z}, reference_y, max_rise, max_drop);
             if (hit.hit)
             {
                 return hit.height;
@@ -1075,12 +1255,18 @@ Events Game::update(const gizlet::Input &input, float delta)
         }
         return ground_height(x, z);
     };
-    const float old_ground = support_at(state.player.x, state.player.z, state.player.y, 0.03f,
-                                        0.18f);
+    const float old_ground =
+        support_at(state.player.x, state.player.z, state.player.y, 0.03f, 0.18f);
     const bool grounded = vertical_speed == 0 && state.player.y <= old_ground + 0.18f &&
                           state.player.y >= old_ground - 0.03f;
     bool displaced = false;
     bool stepped_up = false;
+    std::vector<gizlet::Vec3> movement_path;
+    const auto record_move = [&](const CapsuleMove &move)
+    {
+        movement_path.insert(movement_path.end(), move.path.begin(),
+                             move.path.begin() + static_cast<std::ptrdiff_t>(move.path_count));
+    };
     if (moving)
     {
         const float vx = mx * std::cos(state.camera_yaw) + my * std::sin(state.camera_yaw);
@@ -1089,16 +1275,16 @@ Events Game::update(const gizlet::Input &input, float delta)
         gizlet::Vec3 resolved = state.player + requested;
         const float horizontal_distance = std::hypot(requested.x, requested.z);
         const float probe_distance = horizontal_distance > 0 ? kCharacterRadius + 0.02f : 0;
-        const float destination_ground = support_at(
-            state.player.x + requested.x + vx * probe_distance,
-            state.player.z + requested.z + vz * probe_distance, state.player.y, 0.18f,
-            grounded ? 0.18f : 100.0f);
+        const float destination_ground =
+            support_at(state.player.x + requested.x + vx * probe_distance,
+                       state.player.z + requested.z + vz * probe_distance, state.player.y, 0.18f,
+                       grounded ? 0.18f : 100.0f);
         constexpr float kStepClearance = 0.02f;
         const bool continuing_step = state.player.y > destination_ground + 0.001f &&
                                      state.player.y <= destination_ground + kStepClearance + 0.003f;
-        const bool acceptable_step = !grounded ||
-                                     destination_ground - old_ground <=
-                                         std::min(0.18f, horizontal_distance * 0.8f + 0.02f);
+        const bool acceptable_step =
+            !grounded ||
+            destination_ground - old_ground <= std::min(0.18f, horizontal_distance * 0.8f + 0.02f);
         if (grounded && !acceptable_step)
         {
             resolved = state.player;
@@ -1109,33 +1295,31 @@ Events Game::update(const gizlet::Input &input, float delta)
             // 低台阶分成抬脚、前移、落脚三段，避免把桌沿或棚柱当成可攀爬墙面。
             CapsuleSweepStats collision_stats{};
             const auto lifted = character_geometry_->move(
-                state.player,
-                {0, destination_ground + kStepClearance - state.player.y, 0}, kCharacterRadius,
-                kCharacterHeight, collision_stats);
+                state.player, {0, destination_ground + kStepClearance - state.player.y, 0},
+                kCharacterRadius, kCharacterHeight, collision_stats);
             if (lifted.converged &&
                 lifted.position.y >= destination_ground + kStepClearance - 0.002f)
             {
-                const auto walked = character_geometry_->move(
-                    lifted.position,
-                    {requested.x, 0, requested.z}, kCharacterRadius, kCharacterHeight,
-                    collision_stats);
-                const auto centered_support = world_geometry_->support(
-                    walked.position, destination_ground, 0.03f, 0.18f);
+                const auto walked =
+                    character_geometry_->move(lifted.position, {requested.x, 0, requested.z},
+                                              kCharacterRadius, kCharacterHeight, collision_stats);
+                const auto centered_support =
+                    world_geometry_->support(walked.position, destination_ground, 0.03f, 0.18f);
                 const gizlet::Vec3 direction{vx, 0, vz};
                 const auto trailing_support = world_geometry_->support(
                     walked.position - direction * (kCharacterRadius + 0.05f), destination_ground,
                     0.03f, 0.18f);
                 const auto matches_step = [destination_ground](const SupportHit &support)
-                {
-                    return support.hit && std::abs(support.height - destination_ground) <= 0.03f;
-                };
-                const bool settled_on_step = matches_step(centered_support) &&
-                                             matches_step(trailing_support);
+                { return support.hit && std::abs(support.height - destination_ground) <= 0.03f; };
+                const bool settled_on_step =
+                    matches_step(centered_support) && matches_step(trailing_support);
                 if (walked.converged)
                 {
+                    record_move(lifted);
+                    record_move(walked);
                     resolved = walked.position;
-                    resolved.y = settled_on_step ? destination_ground
-                                                 : destination_ground + kStepClearance;
+                    resolved.y =
+                        settled_on_step ? destination_ground : destination_ground + kStepClearance;
                     stepped_up = true;
                 }
                 else
@@ -1151,9 +1335,10 @@ Events Game::update(const gizlet::Input &input, float delta)
         else if (character_geometry_ != nullptr)
         {
             CapsuleSweepStats collision_stats{};
-            resolved = character_geometry_->move(state.player, requested, kCharacterRadius,
-                                                 kCharacterHeight, collision_stats)
-                           .position;
+            const auto moved = character_geometry_->move(state.player, requested, kCharacterRadius,
+                                                         kCharacterHeight, collision_stats);
+            resolved = moved.position;
+            record_move(moved);
         }
         const float x = resolved.x, z = resolved.z;
         const float rise = support_at(x, z, state.player.y, 0.03f, 0.18f) - old_ground;
@@ -1180,8 +1365,13 @@ Events Game::update(const gizlet::Input &input, float delta)
                 events_.step = true;
             }
         }
+        else
+        {
+            movement_path.clear();
+        }
         cancel_collect();
     }
+    movement_path.push_back(state.player);
     float ground = support_at(state.player.x, state.player.z, state.player.y, 0, 100.0f);
     if (stepped_up)
     {
@@ -1204,15 +1394,16 @@ Events Game::update(const gizlet::Input &input, float delta)
         if (character_geometry_ != nullptr && std::abs(requested_y) > 0.000001f)
         {
             CapsuleSweepStats collision_stats{};
-            const auto resolved = character_geometry_->move(
-                state.player, {0, requested_y, 0}, kCharacterRadius, kCharacterHeight,
-                collision_stats);
-            if (!resolved.converged || std::abs(resolved.position.y - state.player.y) + 0.00001f <
-                                          std::abs(requested_y))
+            const auto resolved =
+                character_geometry_->move(state.player, {0, requested_y, 0}, kCharacterRadius,
+                                          kCharacterHeight, collision_stats);
+            if (!resolved.converged ||
+                std::abs(resolved.position.y - state.player.y) + 0.00001f < std::abs(requested_y))
             {
                 blocked = true;
             }
             state.player.y = resolved.position.y;
+            record_move(resolved);
         }
         else
         {
@@ -1233,6 +1424,88 @@ Events Game::update(const gizlet::Input &input, float delta)
     else
     {
         state.player.y = ground;
+    }
+    if (world_geometry_ != nullptr && dt > 0)
+    {
+        movement_path.push_back(state.player);
+        const auto started = std::chrono::steady_clock::now();
+        CharacterDynamicsStats stats;
+        const auto resolved = world_geometry_->move_dynamic(*this, phase_begin, player_begin,
+                                                            state.player, stats, movement_path);
+        if (resolved.converged)
+        {
+            state.player = resolved.position;
+        }
+        else
+        {
+            stats.fallback = true;
+            // 调位清除过时反馈会立即完成归位，必须按这个最终时相验证新位置。
+            const bool cached = last_legal_valid_;
+            const auto cached_position = last_legal_position_;
+            clear_presentation();
+            gizlet::Vec3 position;
+            CapsuleSweepStats check{};
+            bool found =
+                cached && world_geometry_->clear_character(*this, cached_position,
+                                                           facility_phase(*this), check, 0.015f);
+            if (found)
+            {
+                position = cached_position;
+            }
+            else
+            {
+                found = find_safe_position(state.last_safe, position) ||
+                        find_safe_position(0, position);
+            }
+            if (found)
+            {
+                state.player = position;
+                vertical_speed = 0;
+                cancel_collect();
+                motion = {};
+                ++presentation_epoch_;
+                notice = localized(
+                    *this, "活动设施挤住了站位，已移到安全位置，材料与成果保留",
+                    "A moving facility blocked your position. Moved to safety; materials and progress retained.");
+                notice_time = 4;
+                save_requested = true;
+            }
+            else
+            {
+                state.player = player_begin;
+                placement_blocked_ = true;
+                notice = localized(*this, "当前场景没有安全落点，存档仍保留",
+                                   "No safe landing in this scene. Your save is retained.");
+                notice_time = 6;
+            }
+            last_legal_valid_ = false;
+        }
+        character_stats = {
+            stats.queries,
+            stats.sweep.nodes,
+            stats.sweep.triangles,
+            stats.sweep.advances,
+            stats.contacts,
+            stats.escapes,
+            stats.escape_distance,
+            std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - started)
+                .count(),
+            stats.fallback,
+            placement_blocked_};
+        if (placement_blocked_)
+        {
+            return events_;
+        }
+        const auto support = world_geometry_->support(state.player, state.player.y, 0.03f, 100);
+        ground = support.hit ? support.height : ground_height(state.player.x, state.player.z);
+        CapsuleSweepStats check{};
+        if (on_island(state.player.x, state.player.z) && ground >= -0.1f &&
+            world_geometry_->clear_character(*this, state.player, facility_phase(*this), check,
+                                             0.01f))
+        {
+            last_legal_position_ = state.player;
+            last_legal_valid_ = true;
+        }
     }
     if (!on_island(state.player.x, state.player.z) || ground < -0.1f || state.player.y < -1)
     {
@@ -1346,9 +1619,9 @@ Events Game::update(const gizlet::Input &input, float delta)
             }
         }
     }
-    update_motion(dt, displaced, sprinting, landed ||
-                                               (was_airborne && vertical_speed == 0 &&
-                                                state.player.y <= ground + 0.03f));
+    update_motion(dt, displaced, sprinting,
+                  landed ||
+                      (was_airborne && vertical_speed == 0 && state.player.y <= ground + 0.03f));
     return events_;
 }
 
@@ -2531,10 +2804,7 @@ LoadStatus Game::restore_snapshot(std::string_view text)
     {
         candidate.player = safe_position(candidate.last_safe);
     }
-    else
-    {
-        candidate.player.y = ground;
-    }
+    // 合法脚点可能在棚台或桥面；保留输入高度，等待共享几何完成放置。
     if (content == 0)
     {
         if (generation >= std::numeric_limits<std::uint64_t>::max() - 1)
@@ -2560,6 +2830,7 @@ LoadStatus Game::restore_snapshot(std::string_view text)
     events_ = {};
     repair_flash = walk_phase = 0;
     clear_presentation();
+    placement_pending_ = true;
     cancel_collect();
     target = {};
     return content == 0 ? LoadStatus::Migrated : LoadStatus::Ok;

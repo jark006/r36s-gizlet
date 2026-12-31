@@ -19,6 +19,9 @@ test)
     python3 scripts/test_model_geometry.py
     python3 scripts/test_character_geometry.py
     python3 scripts/test_support.py
+    python3 scripts/test_dynamic_geometry.py
+    python3 scripts/test_geometry_transactions.py
+    python3 scripts/test_placement_saves.py
     python3 scripts/test_world_geometry.py
     python3 scripts/test_geometry_contract.py
     python3 scripts/test_environment.py

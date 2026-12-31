@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 from http.server import ThreadingHTTPServer
 import json
 import math
@@ -15,7 +16,7 @@ from test_controls import gamepad
 from test_slice_web import envelope, observe_console, require_panel, tap_action
 
 
-SEEDS = test.ROOT / 'build/device-camera/seeds'
+SEEDS = test.ROOT / 'build/camera-web/seeds'
 SAMPLES = ('core-default', 'core-close', 'core-side', 'core-crossing',
            'workshop-roof', 'workshop-crossing', 'shelter-diagonal', 'shelter-lookdown',
            'shelter-north', 'shelter-east', 'shelter-south', 'shelter-west')
@@ -379,6 +380,14 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
+    seed_generation = None
+    if args.seeds == SEEDS:
+        spec = importlib.util.spec_from_file_location('camera_seed_tool',
+                                                      Path(__file__).with_name('device-camera.py'))
+        assert spec is not None and spec.loader is not None
+        seed_tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(seed_tool)
+        seed_generation = seed_tool.generate_seeds(SEEDS)
     seeds = {name: (args.seeds / (name + '.save')).read_text() for name in SAMPLES}
     seeds['core-interaction'] = interaction_seed(seeds['core-close'])
     (output.parent / 'core-interaction-seed.save').write_text(seeds['core-interaction'])
@@ -388,6 +397,7 @@ def main():
               'script_sha256': sha256(Path(__file__).read_bytes()),
               'workshop_eim_sha256': workshop_hash,
               'recorded_utc': datetime.now(timezone.utc).isoformat(),
+              'seed_generation': seed_generation,
               'scope': '真实wasm／官方guest／12合法镜头及2.39米互动诊断输入；不代表实体按键、FN或G07品质验收',
               'cases': [], 'status': 'failed'}
     server = ThreadingHTTPServer(('127.0.0.1', 0), test.Handler)

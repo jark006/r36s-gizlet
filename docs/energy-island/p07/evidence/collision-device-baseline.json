@@ -1,0 +1,21 @@
+{
+  "boot_id": "e1f9bada-5062-46ee-9a49-96c7eb8e9e01",
+  "address": "192.168.43.201:8022",
+  "original": {
+    "island.previous": {
+      "sha256": "e77f923e9787382f15924ec54371ee9d72c3487c8f7daffdc03a315453045ce5",
+      "bytes": 1782,
+      "generation": 14,
+      "length_ok": true,
+      "fnv_ok": true
+    },
+    "island.save": {
+      "sha256": "f75ff4b65951abc2d1715bd7d5308e13b390db535d27810e2837a482018f212e",
+      "bytes": 1780,
+      "generation": 14,
+      "length_ok": true,
+      "fnv_ok": true
+    }
+  },
+  "note": "2026-12-31用户恢复设备后重新获取的普通存档基线；不能沿用旧9b520/73c2"
+}

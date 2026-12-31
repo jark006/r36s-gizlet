@@ -236,15 +236,17 @@ def main():
     source.write_text(SOURCE)
     binary = directory / 'hud-probe'
     sdk = Path(os.environ.get('GIZLET_SDK_DIR', ROOT / '../../sdk')).resolve()
-    paths = ('src/scene_hud.hpp', 'src/scene.cpp', 'src/game.hpp', 'src/game.cpp',
-             'src/content.hpp', 'src/content.cpp', 'scripts/test_hud.py')
+    paths = ('src/world_geometry.cpp', 'src/world_geometry.hpp', 'src/character_geometry.hpp',
+             'src/facility_pose.hpp', 'src/model_geometry.hpp', 'src/scene_hud.hpp', 'src/scene.cpp',
+             'src/game.hpp', 'src/game.cpp', 'src/content.hpp', 'src/content.cpp', 'scripts/test_hud.py')
     before = {name: sha256(ROOT / name) for name in paths}
     subprocess.run(shlex.split(os.environ.get('CXX', 'g++')) + [
         '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror',
         '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections',
         '-I', str(ROOT / 'src'), '-I', str(sdk / 'include'),
         '-isystem', str(sdk / 'third_party/raylib'),
-        str(source), str(ROOT / 'src/game.cpp'), str(ROOT / 'src/content.cpp'),
+        str(source), str(ROOT / 'src/game.cpp'), str(ROOT / 'src/world_geometry.cpp'),
+        str(ROOT / 'src/content.cpp'), str(sdk / 'src/math3d.cpp'),
         '-o', str(binary),
     ], check=True)
     result = json.loads(subprocess.check_output([str(binary)], cwd=ROOT, text=True))

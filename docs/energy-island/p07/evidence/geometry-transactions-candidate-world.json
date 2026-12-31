@@ -1,0 +1,11 @@
+{
+  "checks": 19,
+  "candidate_world": true,
+  "failures": 0,
+  "cpu_only": true,
+  "sources": {
+    "src/world_geometry.cpp": "73a859effe1cf19b233a63609c1100b118eadeffbaa791be0f3ef643d6c03d36",
+    "src/world_geometry.hpp": "88e591edf929e0cdf0b89e5bfc15101ea5d06ea4254a30d2df05a4088553f3b1",
+    "build/candidate-world-review/probe.cpp": "f7e8fdf1588ded2ca67a0375f0c604e35a3628f4c2a58bda4fd5dbe9e371bcfd"
+  }
+}

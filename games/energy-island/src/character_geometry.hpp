@@ -40,6 +40,21 @@ struct CapsuleMove
     gizlet::Vec3 position{};
     std::size_t contacts{};
     bool converged{true};
+    std::array<gizlet::Vec3, 10> path{};
+    std::size_t path_count{};
+};
+
+struct CharacterVolume
+{
+    std::size_t first{}, count{};
+    gizlet::Vec3 minimum{}, maximum{};
+};
+
+struct CapsuleProximity
+{
+    float distance{std::numeric_limits<float>::infinity()};
+    gizlet::Vec3 point{}, normal{};
+    std::size_t triangle{};
 };
 
 namespace character_detail
@@ -68,8 +83,7 @@ inline Vector vector(gizlet::Vec3 value)
 
 inline gizlet::Vec3 vec3(Vector value)
 {
-    return {static_cast<float>(value.x), static_cast<float>(value.y),
-            static_cast<float>(value.z)};
+    return {static_cast<float>(value.x), static_cast<float>(value.y), static_cast<float>(value.z)};
 }
 
 inline double dot(Vector a, Vector b)
@@ -274,7 +288,7 @@ inline Vector maximum(Vector a, Vector b)
 class CharacterGeometry
 {
   public:
-    bool build(std::vector<CharacterTriangle> triangles)
+    bool build(std::vector<CharacterTriangle> triangles, std::vector<CharacterVolume> volumes = {})
     {
         for (const auto &triangle : triangles)
         {
@@ -286,6 +300,33 @@ class CharacterGeometry
         }
         CharacterGeometry candidate;
         candidate.triangles_ = std::move(triangles);
+        for (auto &volume : volumes)
+        {
+            if (volume.count == 0 || volume.first > candidate.triangles_.size() ||
+                volume.count > candidate.triangles_.size() - volume.first)
+            {
+                return false;
+            }
+            volume.minimum = volume.maximum = candidate.triangles_[volume.first].a;
+            for (std::size_t i = volume.first; i < volume.first + volume.count; ++i)
+            {
+                const auto &triangle = candidate.triangles_[i];
+                for (const auto point : {triangle.a, triangle.b, triangle.c})
+                {
+                    volume.minimum = character_detail::vec3(character_detail::minimum(
+                        character_detail::vector(volume.minimum), character_detail::vector(point)));
+                    volume.maximum = character_detail::vec3(character_detail::maximum(
+                        character_detail::vector(volume.maximum), character_detail::vector(point)));
+                }
+            }
+        }
+        candidate.volumes_ = std::move(volumes);
+        candidate.volume_order_.resize(candidate.volumes_.size());
+        std::iota(candidate.volume_order_.begin(), candidate.volume_order_.end(), std::size_t{0});
+        if (!candidate.volumes_.empty())
+        {
+            candidate.make_volume_node(0, candidate.volumes_.size());
+        }
         candidate.order_.resize(candidate.triangles_.size());
         std::iota(candidate.order_.begin(), candidate.order_.end(), std::size_t{0});
         if (!candidate.triangles_.empty())
@@ -296,8 +337,86 @@ class CharacterGeometry
         return true;
     }
 
+    // 两个中心线端点可任意朝向；刚体逆变换不能把胶囊重新假定为局部竖直。
+    CapsuleProximity proximity(gizlet::Vec3 lower, gizlet::Vec3 upper, float maximum_distance,
+                               CapsuleSweepStats &stats) const
+    {
+        CapsuleProximity result;
+        if (!character_detail::finite(lower) || !character_detail::finite(upper) ||
+            !std::isfinite(maximum_distance) || maximum_distance < 0)
+        {
+            result.distance = -std::numeric_limits<float>::infinity();
+            return result;
+        }
+        if (!nodes_.empty())
+        {
+            nearest(0, lower, upper, maximum_distance, result, stats);
+        }
+        if (!volume_nodes_.empty())
+        {
+            inside_volumes(0, lower, upper, result, stats);
+        }
+        return result;
+    }
+
+    // sampler 返回真实运动路径上的两个端点。distance 对端点最大速度为1-Lipschitz，
+    // 每次推进不超过间隙/速度上界；未收敛必须由调用者停止或安全调位。
+    template <typename Sampler>
+    CapsuleContact sweep_motion(Sampler sampler, float radius, float speed_bound,
+                                CapsuleSweepStats &stats) const
+    {
+        CapsuleContact result;
+        if (!std::isfinite(radius) || radius <= 0 || !std::isfinite(speed_bound) || speed_bound < 0)
+        {
+            result.hit = true;
+            result.converged = false;
+            result.fraction = 0;
+            return result;
+        }
+        float fraction = 0;
+        for (int iteration = 0; iteration < 32; ++iteration)
+        {
+            const auto [lower, upper] = sampler(fraction);
+            const auto closest = proximity(lower, upper, radius + speed_bound + 0.001f, stats);
+            ++stats.advances;
+            if (!character_detail::finite(lower) || !character_detail::finite(upper) ||
+                std::isnan(closest.distance) ||
+                closest.distance == -std::numeric_limits<float>::infinity())
+            {
+                result.hit = true;
+                result.converged = false;
+                result.fraction = fraction;
+                return result;
+            }
+            if (closest.distance <= radius + 0.00001f)
+            {
+                result.hit = true;
+                result.fraction = fraction;
+                result.point = closest.point;
+                result.normal = closest.normal;
+                result.triangle = closest.triangle;
+                return result;
+            }
+            if (fraction == 1 || speed_bound == 0 || !std::isfinite(closest.distance))
+            {
+                return result;
+            }
+            const float step = (closest.distance - radius) / speed_bound;
+            if (step > 1 - fraction)
+            {
+                return result;
+            }
+            // 向下留数值余量，保持步长不越过真实首交。
+            fraction = std::min(1.0f, fraction + step * 0.99f);
+        }
+        result.hit = true;
+        result.converged = false;
+        result.fraction = fraction;
+        return result;
+    }
+
     CapsuleContact sweep(gizlet::Vec3 begin, gizlet::Vec3 end, float radius, float height,
-                         CapsuleSweepStats &stats) const
+                         CapsuleSweepStats &stats, bool ignore_departing = false) const
     {
         CapsuleContact result;
         if (!valid_capsule(begin, end, radius, height))
@@ -319,14 +438,13 @@ class CharacterGeometry
         const auto last = character_detail::vector(begin) + character_detail::Vector{0, upper, 0};
         const auto first_end = first + movement, last_end = last + movement;
         const character_detail::Vector minimum = character_detail::minimum(
-            character_detail::minimum(first, last),
-            character_detail::minimum(first_end, last_end));
+            character_detail::minimum(first, last), character_detail::minimum(first_end, last_end));
         const character_detail::Vector maximum = character_detail::maximum(
-            character_detail::maximum(first, last),
-            character_detail::maximum(first_end, last_end));
+            character_detail::maximum(first, last), character_detail::maximum(first_end, last_end));
         const auto bounds_min = minimum - character_detail::Vector{radius, radius, radius};
         const auto bounds_max = maximum + character_detail::Vector{radius, radius, radius};
-        visit(0, bounds_min, bounds_max, begin, movement, radius, height, length, result, stats);
+        visit(0, bounds_min, bounds_max, begin, movement, radius, height, length, result, stats,
+              ignore_departing);
         return result;
     }
 
@@ -334,6 +452,13 @@ class CharacterGeometry
                      CapsuleSweepStats &stats, int max_contacts = 4) const
     {
         CapsuleMove result{begin};
+        const auto record = [&]()
+        {
+            if (result.path_count < result.path.size())
+            {
+                result.path[result.path_count++] = result.position;
+            }
+        };
         gizlet::Vec3 remaining = displacement;
         const float initial_length = gizlet::length(displacement);
         if (!std::isfinite(initial_length) || initial_length == 0)
@@ -342,8 +467,8 @@ class CharacterGeometry
         }
         for (int contact = 0; contact < max_contacts; ++contact)
         {
-            const auto candidate = sweep(result.position, result.position + remaining, radius,
-                                         height, stats);
+            const auto candidate =
+                sweep(result.position, result.position + remaining, radius, height, stats);
             if (!candidate.converged)
             {
                 result.converged = false;
@@ -352,6 +477,7 @@ class CharacterGeometry
             if (!candidate.hit)
             {
                 result.position += remaining;
+                record();
                 return result;
             }
             const auto normal = candidate.normal;
@@ -361,12 +487,14 @@ class CharacterGeometry
                 // 从切向起点稍微离开表面，再继续完整查询，避免墙边／角点被零时刻
                 // 接触吞掉。该余量是瞬态查询偏移，不会写入脚点或存档。
                 result.position += normal * 0.0001f;
+                record();
                 continue;
             }
             const float remaining_length = gizlet::length(remaining);
-            const float advance = std::max(0.0f, candidate.fraction -
-                                                     0.015f / std::max(remaining_length, 0.001f));
+            const float advance =
+                std::max(0.0f, candidate.fraction - 0.015f / std::max(remaining_length, 0.001f));
             result.position += remaining * advance;
+            record();
             remaining = remaining * (1.0f - advance);
             if (inward < 0)
             {
@@ -399,11 +527,171 @@ class CharacterGeometry
         std::size_t begin{}, count{}, left{}, right{};
     };
 
+    void make_volume_node(std::size_t begin, std::size_t count)
+    {
+        Node node;
+        node.minimum = volumes_[volume_order_[begin]].minimum;
+        node.maximum = volumes_[volume_order_[begin]].maximum;
+        for (std::size_t i = begin; i < begin + count; ++i)
+        {
+            const auto &volume = volumes_[volume_order_[i]];
+            node.minimum = character_detail::vec3(character_detail::minimum(
+                character_detail::vector(node.minimum), character_detail::vector(volume.minimum)));
+            node.maximum = character_detail::vec3(character_detail::maximum(
+                character_detail::vector(node.maximum), character_detail::vector(volume.maximum)));
+        }
+        const auto index = volume_nodes_.size();
+        volume_nodes_.push_back(node);
+        if (count <= 4)
+        {
+            volume_nodes_[index].begin = begin;
+            volume_nodes_[index].count = count;
+            return;
+        }
+        const auto extent = node.maximum - node.minimum;
+        const int axis = extent.x >= extent.y && extent.x >= extent.z ? 0
+                         : extent.y >= extent.z                       ? 1
+                                                                      : 2;
+        std::sort(
+            volume_order_.begin() + static_cast<std::ptrdiff_t>(begin),
+            volume_order_.begin() + static_cast<std::ptrdiff_t>(begin + count),
+            [&](std::size_t a, std::size_t b)
+            {
+                return character_detail::component(
+                           character_detail::vector(volumes_[a].minimum + volumes_[a].maximum),
+                           axis) <
+                       character_detail::component(
+                           character_detail::vector(volumes_[b].minimum + volumes_[b].maximum),
+                           axis);
+            });
+        volume_nodes_[index].left = volume_nodes_.size();
+        make_volume_node(begin, count / 2);
+        volume_nodes_[index].right = volume_nodes_.size();
+        make_volume_node(begin + count / 2, count - count / 2);
+    }
+
+    static bool contains(gizlet::Vec3 p, gizlet::Vec3 minimum, gizlet::Vec3 maximum)
+    {
+        return p.x >= minimum.x && p.x <= maximum.x && p.y >= minimum.y && p.y <= maximum.y &&
+               p.z >= minimum.z && p.z <= maximum.z;
+    }
+
+    void inside_volumes(std::size_t index, gizlet::Vec3 lower, gizlet::Vec3 upper,
+                        CapsuleProximity &result, CapsuleSweepStats &stats) const
+    {
+        const auto &node = volume_nodes_[index];
+        ++stats.nodes;
+        if (!contains(lower, node.minimum, node.maximum) &&
+            !contains(upper, node.minimum, node.maximum))
+        {
+            return;
+        }
+        if (node.count == 0)
+        {
+            inside_volumes(node.left, lower, upper, result, stats);
+            inside_volumes(node.right, lower, upper, result, stats);
+            return;
+        }
+        for (std::size_t v = node.begin; v < node.begin + node.count; ++v)
+        {
+            const auto &volume = volumes_[volume_order_[v]];
+            for (const auto endpoint : {lower, upper})
+            {
+                if (!contains(endpoint, volume.minimum, volume.maximum))
+                {
+                    continue;
+                }
+                double angle = 0;
+                character_detail::Closest closest;
+                std::size_t identity{};
+                for (std::size_t i = volume.first; i < volume.first + volume.count; ++i)
+                {
+                    ++stats.triangles;
+                    const auto &t = triangles_[i];
+                    const auto p = character_detail::vector(endpoint);
+                    const auto a = character_detail::vector(t.a) - p;
+                    const auto b = character_detail::vector(t.b) - p;
+                    const auto c = character_detail::vector(t.c) - p;
+                    const double la = std::sqrt(character_detail::length_squared(a));
+                    const double lb = std::sqrt(character_detail::length_squared(b));
+                    const double lc = std::sqrt(character_detail::length_squared(c));
+                    angle += 2 * std::atan2(character_detail::dot(a, character_detail::cross(b, c)),
+                                            la * lb * lc + character_detail::dot(a, b) * lc +
+                                                character_detail::dot(b, c) * la +
+                                                character_detail::dot(c, a) * lb);
+                    const auto candidate = character_detail::point_triangle(
+                        p, character_detail::vector(t.a), character_detail::vector(t.b),
+                        character_detail::vector(t.c));
+                    if (candidate.squared < closest.squared)
+                    {
+                        closest = candidate;
+                        identity = t.id;
+                    }
+                }
+                // 闭合且定向的独立原件内，绕点立体角为正负4π；外部空洞为0。
+                const float distance = static_cast<float>(std::sqrt(closest.squared));
+                if (std::abs(angle) > 6.283185307179586 && distance > 0.000001f &&
+                    -distance < result.distance)
+                {
+                    result.distance = -distance;
+                    result.point = character_detail::vec3(closest.second);
+                    result.normal = gizlet::normalized(result.point - endpoint);
+                    result.triangle = identity;
+                }
+            }
+        }
+    }
+
+    void nearest(std::size_t index, gizlet::Vec3 lower, gizlet::Vec3 upper, float maximum_distance,
+                 CapsuleProximity &result, CapsuleSweepStats &stats) const
+    {
+        const auto &node = nodes_[index];
+        ++stats.nodes;
+        const float limit = std::min(maximum_distance, std::abs(result.distance));
+        for (int axis = 0; axis < 3; ++axis)
+        {
+            const double a = character_detail::component(character_detail::vector(lower), axis);
+            const double b = character_detail::component(character_detail::vector(upper), axis);
+            if (std::max(a, b) + limit <
+                    character_detail::component(character_detail::vector(node.minimum), axis) ||
+                std::min(a, b) - limit >
+                    character_detail::component(character_detail::vector(node.maximum), axis))
+            {
+                return;
+            }
+        }
+        if (node.count == 0)
+        {
+            nearest(node.left, lower, upper, maximum_distance, result, stats);
+            nearest(node.right, lower, upper, maximum_distance, result, stats);
+            return;
+        }
+        for (std::size_t i = node.begin; i < node.begin + node.count; ++i)
+        {
+            ++stats.triangles;
+            const auto &t = triangles_[order_[i]];
+            const auto closest = character_detail::segment_triangle(
+                character_detail::vector(lower), character_detail::vector(upper),
+                character_detail::vector(t.a), character_detail::vector(t.b),
+                character_detail::vector(t.c));
+            const float distance = static_cast<float>(std::sqrt(closest.squared));
+            if (distance <= maximum_distance && distance < result.distance)
+            {
+                result.distance = distance;
+                result.point = character_detail::vec3(closest.second);
+                result.normal =
+                    distance > 0.000001f
+                        ? character_detail::vec3((closest.first - closest.second) * (1 / distance))
+                        : gizlet::normalized(gizlet::cross(t.b - t.a, t.c - t.a));
+                result.triangle = t.id;
+            }
+        }
+    }
+
     static bool valid_capsule(gizlet::Vec3 begin, gizlet::Vec3 end, float radius, float height)
     {
         return character_detail::finite(begin) && character_detail::finite(end) &&
-               std::isfinite(radius) && std::isfinite(height) && radius > 0 &&
-               height >= radius * 2;
+               std::isfinite(radius) && std::isfinite(height) && radius > 0 && height >= radius * 2;
     }
 
     void make_node(std::size_t begin, std::size_t count)
@@ -451,7 +739,8 @@ class CharacterGeometry
         };
         std::sort(order_.begin() + static_cast<std::ptrdiff_t>(begin),
                   order_.begin() + static_cast<std::ptrdiff_t>(begin + count),
-                  [&](std::size_t left, std::size_t right) { return center(left) < center(right); });
+                  [&](std::size_t left, std::size_t right)
+                  { return center(left) < center(right); });
         const std::size_t middle = count / 2;
         nodes_[index].left = nodes_.size();
         make_node(begin, middle);
@@ -461,8 +750,9 @@ class CharacterGeometry
 
     void visit(std::size_t index, character_detail::Vector minimum,
                character_detail::Vector maximum, gizlet::Vec3 begin,
-               character_detail::Vector movement, float radius, float height, double movement_length,
-               CapsuleContact &result, CapsuleSweepStats &stats) const
+               character_detail::Vector movement, float radius, float height,
+               double movement_length, CapsuleContact &result, CapsuleSweepStats &stats,
+               bool ignore_departing) const
     {
         ++stats.nodes;
         const auto &node = nodes_[index];
@@ -481,11 +771,28 @@ class CharacterGeometry
             for (std::size_t i = node.begin; i < node.begin + node.count; ++i)
             {
                 ++stats.triangles;
-                const auto candidate = sweep_triangle(begin, movement, radius, height,
-                                                      triangles_[order_[i]], movement_length, stats);
-                if (candidate.hit &&
-                    (!result.hit || candidate.fraction < result.fraction ||
-                     (candidate.fraction == result.fraction && candidate.triangle < result.triangle)))
+                const auto candidate = sweep_triangle(
+                    begin, movement, radius, height, triangles_[order_[i]], movement_length, stats);
+                if (ignore_departing && candidate.hit && candidate.fraction == 0 &&
+                    character_detail::dot(movement, character_detail::vector(candidate.normal)) >=
+                        -1e-9)
+                {
+                    const auto &t = triangles_[order_[i]];
+                    const auto closest = character_detail::segment_triangle(
+                        character_detail::vector(begin) + character_detail::Vector{0, radius, 0},
+                        character_detail::vector(begin) +
+                            character_detail::Vector{0, height - radius, 0},
+                        character_detail::vector(t.a), character_detail::vector(t.b),
+                        character_detail::vector(t.c));
+                    if (closest.squared >=
+                        static_cast<double>(radius - 0.00001f) * (radius - 0.00001f))
+                    {
+                        continue;
+                    }
+                }
+                if (candidate.hit && (!result.hit || candidate.fraction < result.fraction ||
+                                      (candidate.fraction == result.fraction &&
+                                       candidate.triangle < result.triangle)))
                 {
                     result = candidate;
                 }
@@ -493,9 +800,9 @@ class CharacterGeometry
             return;
         }
         visit(node.left, minimum, maximum, begin, movement, radius, height, movement_length, result,
-              stats);
-        visit(node.right, minimum, maximum, begin, movement, radius, height, movement_length, result,
-              stats);
+              stats, ignore_departing);
+        visit(node.right, minimum, maximum, begin, movement, radius, height, movement_length,
+              result, stats, ignore_departing);
     }
 
     static CapsuleContact sweep_triangle(gizlet::Vec3 begin, character_detail::Vector movement,
@@ -512,9 +819,9 @@ class CharacterGeometry
         const auto distance_at = [&](double fraction)
         {
             const auto offset = movement * fraction;
-            return character_detail::segment_triangle(origin + offset + character_detail::Vector{0, lower, 0},
-                                                      origin + offset + character_detail::Vector{0, upper, 0},
-                                                      a, b, c);
+            return character_detail::segment_triangle(
+                origin + offset + character_detail::Vector{0, lower, 0},
+                origin + offset + character_detail::Vector{0, upper, 0}, a, b, c);
         };
         auto closest = distance_at(0);
         const double radius_squared = static_cast<double>(radius) * radius;
@@ -573,6 +880,9 @@ class CharacterGeometry
     std::vector<CharacterTriangle> triangles_;
     std::vector<std::size_t> order_;
     std::vector<Node> nodes_;
+    std::vector<CharacterVolume> volumes_;
+    std::vector<std::size_t> volume_order_;
+    std::vector<Node> volume_nodes_;
 };
 
 } // namespace energy_island

@@ -1,6 +1,8 @@
 // 用真实Game状态导出镜头诊断种子；材料、前置与取景不当作玩家取得。
 #include "game.hpp"
+#include "world_geometry.hpp"
 
+#include <array>
 #include <filesystem>
 #include <fstream>
 #include <numbers>
@@ -46,6 +48,40 @@ void repair(Game &game, int last)
 
 void write(const std::filesystem::path &directory, std::string_view name, Game &game)
 {
+    if (name.starts_with("shelter-"))
+    {
+        std::array<ModelGeometry, 5> models;
+        std::array<const ModelGeometry *, 5> references{};
+        const std::array<const char *, 5> names{
+            "workshop", "sun-garden", "windmill", "tide-gate", "island-core"};
+        for (std::size_t index = 0; index < models.size(); ++index)
+        {
+            if (!models[index].load(std::string("assets/models/") + names[index] + ".eim"))
+            {
+                throw std::runtime_error("棚屋镜头诊断的同源Bob模型读取失败");
+            }
+            references[index] = &models[index];
+        }
+        WorldGeometry world;
+        if (!world.build(game) || !world.attach_models(game, references))
+        {
+            throw std::runtime_error("棚屋镜头诊断的真实世界几何构建失败");
+        }
+        auto position = game.state.player;
+        const auto support = world.support(position, position.y, 0.30f, 0.30f);
+        if (!support.hit)
+        {
+            throw std::runtime_error("棚屋镜头诊断没有合法支撑面");
+        }
+        position.y = support.height;
+        CapsuleSweepStats stats{};
+        if (!world.clear_character(game, position, facility_phase(game), stats))
+        {
+            throw std::runtime_error("棚屋镜头诊断的完整角色胶囊与实体重叠");
+        }
+        // 取最高合法支撑面，仅校正脚点高度；保留原取景、水平位置和经济事实。
+        game.state.player.y = position.y;
+    }
     const auto text = game.encode_snapshot();
     Game restored;
     if (!game.valid_state(game.state) || restored.restore_snapshot(text) != LoadStatus::Ok)

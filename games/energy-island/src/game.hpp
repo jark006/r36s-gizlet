@@ -14,6 +14,14 @@ namespace energy_island
 class CharacterGeometry;
 class WorldGeometry;
 
+struct CharacterFrameStats
+{
+    std::size_t queries{}, nodes{}, triangles{}, advances{}, contacts{}, escapes{};
+    float escape_distance{};
+    double query_us{};
+    bool fallback{}, blocked{};
+};
+
 struct PlaceState
 {
     bool discovered{}, repaired{}, export_enabled{};
@@ -117,6 +125,7 @@ class Game
     gizlet::Vec3 facing_direction() const;
     float ground_height(float x, float z) const;
     gizlet::Vec3 safe_position(int index) const;
+    bool find_safe_position(int index, gizlet::Vec3 &position) const;
     std::string objective() const;
     std::string interaction_label() const;
     std::vector<std::string> companion_lines() const;
@@ -132,6 +141,10 @@ class Game
     {
         return repair_pending_;
     }
+    float repair_start_seconds() const
+    {
+        return repair_start_seconds_;
+    }
     void set_character_geometry(const CharacterGeometry *geometry)
     {
         character_geometry_ = geometry;
@@ -141,9 +154,19 @@ class Game
         world_geometry_ = geometry;
     }
     void reconcile_player_position();
+    bool placement_pending() const
+    {
+        return placement_pending_;
+    }
+    bool placement_blocked() const
+    {
+        return placement_blocked_ || !geometry_ready_;
+    }
+    void set_geometry_ready(bool ready);
 
     State state;
     MotionState motion;
+    CharacterFrameStats character_stats;
     bool chinese{true}, has_save{}, save_requested{}, quit_requested{};
     Panel panel{Panel::Title};
     int selection{}, tab{}, page{}, text_scroll{};
@@ -167,16 +190,22 @@ class Game
     std::string companion_place_line(int index) const;
     bool can_craft() const;
     bool close_to_place(int index) const;
+    bool legal_character_position(gizlet::Vec3 &position) const;
     Events events_;
     float hurt_cooldown_{}, peaceful_seconds_{}, repeat_time_{}, step_time_{};
     int held_direction_{};
     bool sprint_locked_{};
     const CharacterGeometry *character_geometry_{};
     const WorldGeometry *world_geometry_{};
+    gizlet::Vec3 last_legal_position_{};
+    bool last_legal_valid_{}, placement_blocked_{};
+    bool geometry_ready_{true};
+    bool placement_pending_{};
     std::uint64_t preview_generation_{};
     int preview_quantity_{-1};
     Target collecting_;
     bool repair_pending_{};
+    float repair_start_seconds_{};
     float ambient_time_{2.5f};
     std::array<int, 2> warning_cycles_{-1, -1};
 };

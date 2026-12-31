@@ -401,9 +401,11 @@ bool WorldGeometry::build(const Game &game)
         return false;
     }
     std::vector<CharacterTriangle> character_triangles;
+    std::vector<CharacterVolume> character_volumes;
     std::vector<SupportTriangle> support_triangles;
     for (const auto &part : builder.parts)
     {
+        const auto character_begin = character_triangles.size();
         const std::size_t first = part.first_triangle * 3;
         const std::size_t end = first + part.triangle_count * 3;
         for (std::size_t i = first; i < end; i += 3)
@@ -424,6 +426,11 @@ bool WorldGeometry::build(const Game &game)
                     support_triangles.push_back({a, b, c});
                 }
             }
+        }
+        if ((part.semantic_mask & kGeometryVolume) != 0 && part.closed)
+        {
+            character_volumes.push_back(
+                {character_begin, character_triangles.size() - character_begin, {}, {}});
         }
     }
     constexpr float kMinimumX = -90, kMinimumZ = -68, kCellSize = 2;
@@ -455,7 +462,7 @@ bool WorldGeometry::build(const Game &game)
         }
     }
     CharacterGeometry character_geometry;
-    if (!character_geometry.build(std::move(character_triangles)))
+    if (!character_geometry.build(character_triangles, character_volumes))
     {
         return false;
     }
@@ -468,6 +475,11 @@ bool WorldGeometry::build(const Game &game)
     parts_ = std::move(builder.parts);
     decor_ = std::move(decor);
     character_geometry_ = std::move(character_geometry);
+    character_triangles_ = std::move(character_triangles);
+    character_volumes_ = std::move(character_volumes);
+    moving_components_.clear();
+    model_sources_ = {};
+    models_attached_ = false;
     support_triangles_ = std::move(support_triangles);
     support_cells_ = std::move(support_cells);
     digest_ = digest;
@@ -475,6 +487,363 @@ bool WorldGeometry::build(const Game &game)
     decor_end_ = decor_end;
     revision_ = revision(game.state);
     return true;
+}
+
+bool WorldGeometry::attach_models(const Game &game,
+                                  const std::array<const ModelGeometry *, 5> &models)
+{
+    auto triangles = character_triangles_;
+    auto volumes = character_volumes_;
+    std::vector<MovingComponent> moving;
+    for (int place = 0; place < kPlaceCount; ++place)
+    {
+        const auto *model = models[place < 2 ? 0 : place - 1];
+        if (model == nullptr)
+        {
+            continue;
+        }
+        for (const auto &component : model->components())
+        {
+            if ((component.semantic_mask & kGeometryCharacter) == 0)
+            {
+                continue;
+            }
+            const auto &part = model->parts()[component.group];
+            const bool dynamic = part.name == "rotor" || part.name == "gate";
+            std::vector<CharacterTriangle> local;
+            const auto matrix = facility_part_transform(game, place, part.name);
+            const std::size_t first = triangles.size();
+            for (const auto index : component.triangle_indices)
+            {
+                const auto point = [&](std::size_t corner)
+                {
+                    const auto &v = part.vertices[static_cast<std::size_t>(index) * 3 + corner];
+                    const Vec3 p{v.x, v.y, v.z};
+                    return dynamic ? p : transformed_point(matrix, p);
+                };
+                // 身份绑定模型原三角及地点；动态分件还由组件下标区分。
+                const std::size_t id = 1000000 + static_cast<std::size_t>(place) * 6400000 +
+                                       component.group * 200000 + index;
+                (dynamic ? local : triangles).push_back({point(0), point(1), point(2), id});
+            }
+            if (dynamic)
+            {
+                MovingComponent obstacle;
+                obstacle.place = place;
+                obstacle.part = part.name;
+                std::vector<CharacterVolume> closed;
+                if (component.closed)
+                {
+                    closed.push_back({0, local.size(), {}, {}});
+                }
+                if (!obstacle.geometry.build(std::move(local), std::move(closed)))
+                {
+                    return false;
+                }
+                moving.push_back(std::move(obstacle));
+            }
+            else if (component.closed)
+            {
+                volumes.push_back({first, triangles.size() - first, {}, {}});
+            }
+        }
+    }
+    CharacterGeometry geometry;
+    if (!geometry.build(std::move(triangles), std::move(volumes)))
+    {
+        return false;
+    }
+    character_geometry_ = std::move(geometry);
+    moving_components_ = std::move(moving);
+    model_sources_ = models;
+    models_attached_ = true;
+    return true;
+}
+
+bool WorldGeometry::build_candidate(const Game &game, WorldGeometry &candidate) const
+{
+    WorldGeometry next;
+    if (!next.build(game) || (models_attached_ && !next.attach_models(game, model_sources_)))
+    {
+        return false;
+    }
+    // 完整CPU几何就绪后一次交付；失败保留原世界和调用方已有候选。
+    candidate = std::move(next);
+    return true;
+}
+
+namespace
+{
+constexpr float kRadius = 0.28f, kHeight = 1.72f;
+
+std::pair<Vec3, Vec3> capsule_segment(Vec3 position)
+{
+    return {position + Vec3{0, kRadius, 0}, position + Vec3{0, kHeight - kRadius, 0}};
+}
+
+float phase_speed(const FacilityPhase &begin, const FacilityPhase &end, int place,
+                  const std::string &part, Vec3 lower, Vec3 upper, Vec3 movement)
+{
+    const float seconds = std::abs(end.seconds - begin.seconds);
+    const float elapsed = std::abs(end.elapsed[place] - begin.elapsed[place]);
+    float translation = part == "gate" ? 1.25f * elapsed : 0;
+    float angle = 0;
+    if (part == "rotor" && begin.repaired[place])
+    {
+        // smoothstep的导数至多1.5，归位时长1.2秒；风轮偏移至多π，
+        // 其余转件目标幅度0.12、坏位-0.45，正常角速度至多0.036。
+        angle = place == 3 ? 0.21f * seconds + 1.25f * elapsed * kPi
+                           : 0.036f * seconds + 1.25f * elapsed * 0.57f;
+    }
+    const Vec3 pivot = place == 3   ? Vec3{0, 4.6f, -0.25f}
+                       : place == 2 ? Vec3{0, 2.1f, 1.1f}
+                                    : Vec3{0, 3, 0};
+    const float reach = std::max(gizlet::length(lower - pivot), gizlet::length(upper - pivot)) +
+                        gizlet::length(movement) + translation;
+    return gizlet::length(movement) + translation + angle * reach + 0.0002f;
+}
+} // namespace
+
+bool WorldGeometry::clear_character(const Game &game, Vec3 position, const FacilityPhase &phase,
+                                    CapsuleSweepStats &stats, float margin) const
+{
+    const auto [lower, upper] = capsule_segment(position);
+    if (character_geometry_.proximity(lower, upper, kRadius + margin + 0.001f, stats).distance <
+        kRadius + margin - 0.00001f)
+    {
+        return false;
+    }
+    for (const auto &component : moving_components_)
+    {
+        const auto matrix = facility_part_transform(game, phase, component.place, component.part);
+        if (component.geometry
+                .proximity(inverse_rigid_point(matrix, lower), inverse_rigid_point(matrix, upper),
+                           kRadius + margin + 0.001f, stats)
+                .distance < kRadius + margin - 0.00001f)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool WorldGeometry::escape_character(const Game &game, Vec3 &position, const FacilityPhase &phase,
+                                     CharacterDynamicsStats &stats) const
+{
+    const auto deepest = [&](Vec3 p)
+    {
+        const auto [lower, upper] = capsule_segment(p);
+        auto result = character_geometry_.proximity(lower, upper, kRadius + 0.02f, stats.sweep);
+        for (const auto &component : moving_components_)
+        {
+            const auto matrix =
+                facility_part_transform(game, phase, component.place, component.part);
+            auto candidate = component.geometry.proximity(inverse_rigid_point(matrix, lower),
+                                                          inverse_rigid_point(matrix, upper),
+                                                          kRadius + 0.02f, stats.sweep);
+            if (candidate.distance < result.distance)
+            {
+                candidate.normal = transformed_direction(matrix, candidate.normal);
+                result = candidate;
+            }
+        }
+        return result;
+    };
+    Vec3 candidate = position;
+    for (int attempt = 0; attempt < 8; ++attempt)
+    {
+        const auto contact = deepest(candidate);
+        if (contact.distance >= kRadius - 0.00001f)
+        {
+            position = candidate;
+            return true;
+        }
+        const float distance = kRadius - contact.distance + 0.015f;
+        if (!std::isfinite(distance) || stats.escape_distance + distance > 0.5f ||
+            stats.escapes >= 8 || gizlet::length(contact.normal) < 0.5f)
+        {
+            return false;
+        }
+        const auto next = candidate + contact.normal * distance;
+        if (deepest(next).distance <= contact.distance + 0.00001f)
+        {
+            return false;
+        }
+        candidate = next;
+        ++stats.escapes;
+        stats.escape_distance += distance;
+    }
+    if (clear_character(game, candidate, phase, stats.sweep))
+    {
+        position = candidate;
+        return true;
+    }
+    return false;
+}
+
+CapsuleMove WorldGeometry::move_dynamic(const Game &game, const FacilityPhase &begin_phase,
+                                        Vec3 begin, Vec3 end, CharacterDynamicsStats &stats,
+                                        std::span<const Vec3> path) const
+{
+    const auto end_phase = facility_phase(game);
+    if (path.empty())
+    {
+        return move_dynamic_segment(game, begin_phase, end_phase, begin, end, stats);
+    }
+    float length = 0;
+    Vec3 previous = begin;
+    for (const auto point : path)
+    {
+        length += gizlet::length(point - previous);
+        previous = point;
+    }
+    if (length <= 0.00001f)
+    {
+        return move_dynamic_segment(game, begin_phase, end_phase, begin, end, stats);
+    }
+    float travelled = 0;
+    previous = begin;
+    CapsuleMove result{begin};
+    for (const auto point : path)
+    {
+        const float distance = gizlet::length(point - previous);
+        if (distance > 0)
+        {
+            const auto phase0 = interpolate_phase(begin_phase, end_phase, travelled / length);
+            travelled += distance;
+            const auto phase1 = interpolate_phase(begin_phase, end_phase, travelled / length);
+            result = move_dynamic_segment(game, phase0, phase1, result.position, point, stats);
+            if (!result.converged)
+            {
+                return result;
+            }
+        }
+        previous = point;
+    }
+    return result;
+}
+
+CapsuleMove WorldGeometry::move_dynamic_segment(const Game &game, const FacilityPhase &begin_phase,
+                                                const FacilityPhase &end_phase, Vec3 begin,
+                                                Vec3 end, CharacterDynamicsStats &stats) const
+{
+    CapsuleMove result{begin};
+    if (!escape_character(game, result.position, begin_phase, stats))
+    {
+        result.converged = false;
+        return result;
+    }
+    float time = 0;
+    Vec3 destination = end + (result.position - begin);
+    for (int attempt = 0; attempt < 4; ++attempt)
+    {
+        CapsuleContact closest;
+        const MovingComponent *obstacle = nullptr;
+        const auto start_phase = interpolate_phase(begin_phase, end_phase, time);
+        const Vec3 movement = destination - result.position;
+        if (gizlet::length(movement) > 0.000001f)
+        {
+            const auto static_hit = character_geometry_.sweep(result.position, destination, kRadius,
+                                                              kHeight, stats.sweep, true);
+            if (static_hit.hit || !static_hit.converged)
+            {
+                result.converged = false;
+                return result;
+            }
+        }
+        for (const auto &component : moving_components_)
+        {
+            const auto matrix =
+                facility_part_transform(game, start_phase, component.place, component.part);
+            const auto [lower, upper] = capsule_segment(result.position);
+            const float bound = phase_speed(start_phase, end_phase, component.place, component.part,
+                                            inverse_rigid_point(matrix, lower),
+                                            inverse_rigid_point(matrix, upper), movement);
+            const auto sampler = [&](float fraction)
+            {
+                const auto phase = interpolate_phase(start_phase, end_phase, fraction);
+                const auto pose =
+                    facility_part_transform(game, phase, component.place, component.part);
+                const auto [a, b] = capsule_segment(result.position + movement * fraction);
+                return std::pair{inverse_rigid_point(pose, a), inverse_rigid_point(pose, b)};
+            };
+            ++stats.queries;
+            const auto hit = component.geometry.sweep_motion(sampler, kRadius, bound, stats.sweep);
+            if (hit.hit && (hit.fraction < closest.fraction || !closest.hit))
+            {
+                closest = hit;
+                obstacle = &component;
+            }
+        }
+        if (!closest.hit)
+        {
+            result.position = destination;
+            result.converged = clear_character(game, result.position, end_phase, stats.sweep);
+            return result;
+        }
+        if (!closest.converged || obstacle == nullptr)
+        {
+            result.converged = false;
+            return result;
+        }
+        time = std::lerp(time, 1.0f, closest.fraction);
+        result.position += movement * closest.fraction;
+        const auto pose = facility_part_transform(
+            game, interpolate_phase(begin_phase, end_phase, time), obstacle->place, obstacle->part);
+        const Vec3 normal = gizlet::normalized(transformed_direction(pose, closest.normal));
+        const Vec3 remaining = movement * (1 - closest.fraction);
+        const auto [lower, upper] = capsule_segment(result.position);
+        const auto contact_phase = interpolate_phase(begin_phase, end_phase, time);
+        const float allowance =
+            phase_speed(contact_phase, end_phase, obstacle->place, obstacle->part,
+                        inverse_rigid_point(pose, lower), inverse_rigid_point(pose, upper), {}) +
+            0.015f;
+        if (stats.push_distance + allowance > 0.5f || stats.contacts >= 4)
+        {
+            result.converged = false;
+            return result;
+        }
+        // 先在首交时相让出数值余量，再连续查询到最终时相，不能只检查帧末。
+        const auto offset = character_geometry_.move(result.position, normal * allowance, kRadius,
+                                                     kHeight, stats.sweep);
+        if (!offset.converged)
+        {
+            result.converged = false;
+            return result;
+        }
+        if (gizlet::length(offset.position - result.position) + 0.0001f < allowance)
+        {
+            result.converged = false;
+            return result;
+        }
+        for (const auto &component : moving_components_)
+        {
+            const auto matrix =
+                facility_part_transform(game, contact_phase, component.place, component.part);
+            const auto sampler = [&](float fraction)
+            {
+                const auto p =
+                    result.position + normal * (0.0001f + (allowance - 0.0001f) * fraction);
+                const auto [a, b] = capsule_segment(p);
+                return std::pair{inverse_rigid_point(matrix, a), inverse_rigid_point(matrix, b)};
+            };
+            ++stats.queries;
+            const auto hit =
+                component.geometry.sweep_motion(sampler, kRadius, allowance, stats.sweep);
+            if (hit.hit || !hit.converged)
+            {
+                result.converged = false;
+                return result;
+            }
+        }
+        destination = offset.position + remaining - normal * gizlet::dot(remaining, normal);
+        result.position = offset.position;
+        ++stats.contacts;
+        stats.push_distance += allowance;
+        ++result.contacts;
+    }
+    result.converged = false;
+    return result;
 }
 
 } // namespace energy_island

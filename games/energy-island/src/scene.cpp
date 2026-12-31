@@ -286,11 +286,13 @@ void Scene::sync_geometry(Game &game)
     }
     if (world_revision_ != requested_revision)
     {
+        game.set_geometry_ready(false);
         return;
     }
+    game.set_geometry_ready(true);
     game.set_character_geometry(&world_geometry_.character_geometry());
     game.set_world_geometry(&world_geometry_);
-    if (bound_collision_revision_ != requested_revision)
+    if (bound_collision_revision_ != requested_revision || game.placement_pending())
     {
         bound_collision_revision_ = requested_revision;
         game.reconcile_player_position();
@@ -318,6 +320,13 @@ void Scene::rebuild_world(const Game &game)
     if (!candidate.build(game))
     {
         std::fprintf(stderr, "能源岛：CPU世界生成失败\n");
+        return;
+    }
+    if (!candidate.attach_models(game, {&workshop_.geometry(), &facilities_[0].geometry(),
+                                        &facilities_[1].geometry(), &facilities_[2].geometry(),
+                                        &facilities_[3].geometry()}))
+    {
+        std::fprintf(stderr, "能源岛：角色设施几何生成失败\n");
         return;
     }
     const auto upload_vertices = [](const std::vector<ModelVertex> &source)
@@ -1020,8 +1029,18 @@ void Scene::draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input,
     {
         rebuild_world(game);
     }
-    game.set_character_geometry(&world_geometry_.character_geometry());
-    game.set_world_geometry(&world_geometry_);
+    const bool geometry_ready = world_revision_ == WorldGeometry::revision(game.state);
+    game.set_geometry_ready(geometry_ready);
+    if (geometry_ready)
+    {
+        game.set_character_geometry(&world_geometry_.character_geometry());
+        game.set_world_geometry(&world_geometry_);
+        if (bound_collision_revision_ != world_revision_ || game.placement_pending())
+        {
+            bound_collision_revision_ = world_revision_;
+            game.reconcile_player_position();
+        }
+    }
     const Vec3 shoulder = game.state.player + Vec3{0, 1.1f, 0};
     const auto view = resolve_camera(game);
     const Vec3 eye = view.eye, target = view.target;

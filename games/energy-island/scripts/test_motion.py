@@ -209,16 +209,18 @@ def main():
     source = work / 'probe.cpp'
     source.write_text(SOURCE)
     sdk = Path(os.environ.get('GIZLET_SDK_DIR', str(ROOT / '../../sdk'))).resolve()
-    paths = [ROOT / 'src/game.cpp', ROOT / 'src/game.hpp', ROOT / 'src/scene_pose.hpp',
-             ROOT / 'src/content.cpp', ROOT / 'src/content.hpp', ROOT / 'src/facility_pose.hpp',
-             sdk / 'src/math3d.cpp']
+    paths = [ROOT / 'src' / name for name in (
+        'world_geometry.cpp', 'world_geometry.hpp', 'character_geometry.hpp', 'model_geometry.hpp',
+        'game.cpp', 'game.hpp', 'scene_pose.hpp', 'content.cpp', 'content.hpp', 'facility_pose.hpp')]
+    paths.append(sdk / 'src/math3d.cpp')
     before = {str(path): sha256(path) for path in paths}
     binary = work / 'probe'
     subprocess.run(shlex.split(os.environ.get('CXX', 'g++')) + [
         '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror',
         '-I', str(ROOT / 'src'), '-I', str(sdk / 'include'),
         '-isystem', str(sdk / 'third_party/raylib'), str(source),
-        str(ROOT / 'src/game.cpp'), str(ROOT / 'src/content.cpp'), str(sdk / 'src/math3d.cpp'),
+        str(ROOT / 'src/game.cpp'), str(ROOT / 'src/world_geometry.cpp'),
+        str(ROOT / 'src/content.cpp'), str(sdk / 'src/math3d.cpp'),
         '-o', str(binary)], check=True)
     rules = json.loads(subprocess.check_output([str(binary)], cwd=ROOT, text=True))
     if any(sha256(Path(path)) != digest for path, digest in before.items()):

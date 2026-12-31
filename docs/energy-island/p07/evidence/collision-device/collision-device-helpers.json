@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    {
+      "name": "input",
+      "local": "/home/jark006/r36s-gizlet/games/energy-island/build/collision-device/qa-input",
+      "remote": "/tmp/energy-island-collision-input",
+      "sha256": "a24dacf1c9311e5d58490bb0477123f9fa8a186f1c8202bd9e50704be3c3ee4e"
+    },
+    {
+      "name": "awake",
+      "local": "/home/jark006/r36s-gizlet/games/energy-island/build/collision-device/qa-awake",
+      "remote": "/tmp/energy-island-collision-awake",
+      "sha256": "62b1463163d846b2b973e29c9cbcc9473b8af849068f0c0d58b0350f983fbcae"
+    }
+  ],
+  "start_input": "#!/bin/sh\nset -eu\nchmod 755 /tmp/energy-island-collision-input\ntest ! -e /tmp/energy-island-collision-input.sock\nnohup sh -c '/tmp/energy-island-collision-input; printf \"%s\\n\" \"$?\" > /tmp/energy-island-collision-input.status' > /tmp/energy-island-collision-input.log 2>&1 < /dev/null &\necho \"$!\"\ncount=0\nwhile test ! -f /tmp/energy-island-collision-input.ready; do\n    count=$((count+1)); test \"$count\" -le 30; sleep 0.1\ndone\ncat /tmp/energy-island-collision-input.ready\n",
+  "original_input_source_sha256": "8605c6d0d51e2b2ee5ff78b44e926ee11113a79b87b84869461ff4a4afc257fb",
+  "derived_input_source_sha256": "a19675822fae928889dab2639b8644e496451f70053a0197551d6db6cbf0b1f3",
+  "input_socket": "/tmp/energy-island-collision-input.sock",
+  "input_ready": "/tmp/energy-island-collision-input.ready",
+  "scope": "仅本机构建；主Agent上传并启动input，已有awake租约时不启动第二份"
+}

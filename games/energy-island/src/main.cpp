@@ -89,7 +89,7 @@ class Saves
                 const auto status = game.restore_snapshot(*backup);
                 if (status == LoadStatus::Ok || status == LoadStatus::Migrated)
                 {
-                    last_ = game.encode_snapshot();
+                    last_ = *backup;
                     game.notice = game.chinese ? "已从上一完整存档恢复"
                                                : "Restored the previous complete save.";
                     game.notice_time = 8;
@@ -119,7 +119,7 @@ class Saves
         const auto status = game.restore_snapshot(*current);
         if (status == LoadStatus::Ok || status == LoadStatus::Migrated)
         {
-            last_ = game.encode_snapshot();
+            last_ = *current;
             game.save_requested = status == LoadStatus::Migrated;
             return;
         }
@@ -130,7 +130,7 @@ class Saves
                 const auto backup_status = game.restore_snapshot(*backup);
                 if (backup_status == LoadStatus::Ok || backup_status == LoadStatus::Migrated)
                 {
-                    last_ = game.encode_snapshot();
+                    last_ = *backup;
                     game.notice =
                         game.chinese
                             ? "当前存档损坏，已恢复上一完整状态"
@@ -165,6 +165,12 @@ class Saves
 
     bool save_impl(Game &game, bool notify)
     {
+        if (game.placement_blocked() || game.placement_pending())
+        {
+            game.save_requested = false;
+            // 允许退出，但不把无法放置的内存状态覆盖到current或previous。
+            return true;
+        }
         if (!enabled_)
         {
             game.save_requested = false;
@@ -534,13 +540,13 @@ class App
         const bool active = display.focused() && !display.hidden();
 #endif
         auto controls = input.input();
+        scene.sync_geometry(game);
         if (replay_enabled)
         {
             controls = replay.next(game);
         }
         const Panel previous_panel = game.panel;
         const bool protected_before_start = saves.protected_save();
-        scene.sync_geometry(game);
         Events events;
         if (active || replay_enabled)
         {
@@ -637,7 +643,8 @@ class App
         const bool periodic = game.panel == Panel::None && clock.elapsed() - last_save > 10;
         const bool explicit_save = previous_panel == Panel::Pause && game.selection == 1 &&
                                    controls.pressed(gizlet::Button::A);
-        if ((game.save_requested || periodic) &&
+        if (!game.placement_blocked() && !game.placement_pending() &&
+            (game.save_requested || periodic) &&
             (clock.elapsed() - last_attempt > 1 || quit || return_title || explicit_save))
         {
             bool attempted = true;
@@ -722,6 +729,14 @@ class App
         camera_nodes_peak = std::max(camera_nodes_peak, camera_stats.nodes);
         camera_triangles_peak = std::max(camera_triangles_peak, camera_stats.triangles);
         camera_query_us_peak = std::max(camera_query_us_peak, camera_stats.query_us);
+        const auto &character = game.character_stats;
+        character_queries += character.queries;
+        character_nodes_peak = std::max(character_nodes_peak, character.nodes);
+        character_triangles_peak = std::max(character_triangles_peak, character.triangles);
+        character_query_us_peak = std::max(character_query_us_peak, character.query_us);
+        character_contacts += character.contacts;
+        character_escapes += character.escapes;
+        character_fallbacks += character.fallback;
         ++frame_count;
         if (quit)
         {
@@ -981,6 +996,10 @@ class App
             event_totals[0], event_totals[1], event_totals[2], event_totals[3]);
         const auto view = scene.camera_view();
         std::printf(
+            "{\"event\":\"character_totals\",\"scope\":\"dynamic_movement\",\"queries\":%zu,\"nodes_peak\":%zu,\"triangles_peak\":%zu,\"query_us_peak\":%.3f,\"contacts\":%zu,\"escapes\":%zu,\"fallbacks\":%zu}\n",
+            character_queries, character_nodes_peak, character_triangles_peak,
+            character_query_us_peak, character_contacts, character_escapes, character_fallbacks);
+        std::printf(
             "{\"event\":\"camera_totals\",\"queries\":%zu,\"frame_queries_peak\":%zu,\"nodes_peak\":%zu,\"triangles_peak\":%zu,\"query_us_peak\":%.3f,\"eye\":[%.6f,%.6f,%.6f],\"target\":[%.6f,%.6f,%.6f],\"framed\":%s,\"blocked\":%s}\n",
             camera_queries, camera_frame_queries_peak, camera_nodes_peak, camera_triangles_peak,
             camera_query_us_peak, view.eye.x, view.eye.y, view.eye.z, view.target.x, view.target.y,
@@ -1014,6 +1033,9 @@ class App
     std::size_t camera_queries{}, camera_frame_queries_peak{}, camera_nodes_peak{},
         camera_triangles_peak{};
     double camera_query_us_peak{};
+    std::size_t character_queries{}, character_nodes_peak{}, character_triangles_peak{};
+    std::size_t character_contacts{}, character_escapes{}, character_fallbacks{};
+    double character_query_us_peak{};
     float crossfade{};
     double startup_ms{}, last_save{}, last_attempt{-2}, maximum_frame_ms{};
     std::array<std::uint64_t, 10001> frame_histogram{};
