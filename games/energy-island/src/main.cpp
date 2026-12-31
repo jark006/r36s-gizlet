@@ -1,4 +1,5 @@
 #include "game.hpp"
+#include "replay.hpp"
 #include "scene.hpp"
 #include "gizlet/gizlet.hpp"
 
@@ -262,144 +263,6 @@ class Saves
     std::string last_;
 };
 
-class Replay
-{
-  public:
-    gizlet::Input next(Game &game)
-    {
-        gizlet::Input input;
-        game.panel = Panel::None;
-        if (stage_ < 6)
-        {
-            const int place = stage_ < 2 ? 0 : stage_;
-            const bool finished = stage_ == 0   ? game.state.shelter
-                                  : stage_ == 1 ? game.state.press
-                                                : game.state.places[place].repaired;
-            if (finished)
-            {
-                ++stage_;
-                waypoint_key_ = -999;
-                return input;
-            }
-            Inventory cost = stage_ == 0   ? Inventory{6, 4, 0, 0, 0}
-                             : stage_ == 1 ? Inventory{0, 4, 0, 2, 2}
-                                           : places()[place].cost;
-            const int braces = std::max(0, cost[3] - game.state.inventory[3]);
-            const int wires = std::max(0, cost[4] - game.state.inventory[4]);
-            const int batch = game.crafted_quantity();
-            cost[0] += ((braces + batch - 1) / batch) * 2;
-            cost[1] += (braces + batch - 1) / batch;
-            cost[2] += ((wires + batch - 1) / batch) * 2;
-            for (int item = 0; item < 3; ++item)
-            {
-                if (game.state.inventory[item] >= cost[item])
-                {
-                    continue;
-                }
-                int best = -1;
-                float distance = 10000;
-                for (std::size_t i = 0; i < nodes().size(); ++i)
-                {
-                    if (static_cast<int>(nodes()[i].item) != item ||
-                        game.state.node_progress[i] < 90)
-                    {
-                        continue;
-                    }
-                    const float d = distance_xz(game.state.player, nodes()[i].position) +
-                                    (nodes()[i].bootstrap ? 8 : 0);
-                    if (d < distance &&
-                        game.ground_height(nodes()[i].position.x, nodes()[i].position.z) > 0)
-                    {
-                        best = static_cast<int>(i);
-                        distance = d;
-                    }
-                }
-                if (best >= 0)
-                {
-                    if (navigate(game, nodes()[best].position, 100 + best, input))
-                    {
-                        input.held_mask = gizlet::button_bit(gizlet::Button::A);
-                        if (game.collect_progress == 0)
-                        {
-                            input.pressed_mask = input.held_mask;
-                        }
-                    }
-                }
-                return input;
-            }
-            if (braces > 0 || wires > 0)
-            {
-                if (navigate(game, places()[0].position, 0, input))
-                {
-                    game.perform({CommandType::Craft, braces > 0 ? 0 : 1});
-                }
-                return input;
-            }
-            if (navigate(game, places()[place].position, place, input))
-            {
-                game.perform({stage_ == 0   ? CommandType::Shelter
-                              : stage_ == 1 ? CommandType::Press
-                                            : CommandType::Repair,
-                              place});
-            }
-        }
-        else if (stage_ < 10)
-        {
-            const int record = stage_ - 6;
-            if ((game.state.read_records & (1u << record)) != 0)
-            {
-                ++stage_;
-                waypoint_key_ = -999;
-            }
-            else if (navigate(game, records()[record].position, 500 + record, input))
-            {
-                game.perform({CommandType::ReadRecord, record});
-            }
-        }
-        else
-        {
-            if (navigate(game, places()[5].position, 5, input))
-            {
-                game.perform({CommandType::Ending, 0});
-                complete_ = game.state.ending_seen;
-            }
-        }
-        return input;
-    }
-    bool complete() const
-    {
-        return complete_;
-    }
-
-  private:
-    bool navigate(const Game &game, gizlet::Vec3 destination, int key, gizlet::Input &input)
-    {
-        if (waypoint_key_ != key)
-        {
-            waypoint_key_ = key;
-            via_meadow_ = distance_xz(game.state.player, places()[1].position) > 7 &&
-                          distance_xz(destination, places()[1].position) > 7;
-        }
-        if (via_meadow_ && distance_xz(game.state.player, places()[1].position) < 1)
-        {
-            via_meadow_ = false;
-        }
-        const auto point = via_meadow_ ? places()[1].position : destination;
-        const float dx = point.x - game.state.player.x, dz = point.z - game.state.player.z;
-        const float distance = std::hypot(dx, dz);
-        if (distance < (via_meadow_ ? 1.0f : 0.8f))
-        {
-            return !via_meadow_;
-        }
-        const float yaw = game.state.camera_yaw;
-        input.move_x = (dx * std::cos(yaw) - dz * std::sin(yaw)) / distance;
-        input.move_y = (dx * std::sin(yaw) + dz * std::cos(yaw)) / distance;
-        input.held_mask = gizlet::button_bit(gizlet::Button::B);
-        return false;
-    }
-    int stage_{}, waypoint_key_{-999};
-    bool via_meadow_{}, complete_{};
-};
 
 class App
 {
@@ -544,6 +407,8 @@ class App
         if (replay_enabled)
         {
             controls = replay.next(game);
+            // 诊断事务可在next中改变永久几何，移动前须绑定同代世界。
+            scene.sync_geometry(game);
         }
         const Panel previous_panel = game.panel;
         const bool protected_before_start = saves.protected_save();

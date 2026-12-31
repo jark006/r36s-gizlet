@@ -1,6 +1,7 @@
 #pragma once
 
 #include "character_geometry.hpp"
+#include "camera_geometry.hpp"
 #include "game.hpp"
 #include "model_geometry.hpp"
 #include "facility_pose.hpp"
@@ -37,6 +38,7 @@ struct SupportHit
     float height{};
     gizlet::Vec3 normal{};
     std::size_t candidates{};
+    bool solid{};
 };
 
 struct CharacterDynamicsStats
@@ -46,6 +48,14 @@ struct CharacterDynamicsStats
     float escape_distance{};
     float push_distance{};
     bool fallback{};
+};
+
+struct InteractionMount
+{
+    bool valid{};
+    gizlet::Vec3 point{};
+    std::size_t component_id{};
+    std::string component_name;
 };
 
 // 世界顶点、原件范围与近景来自同一次CPU生成；不读取显示或GPU状态。
@@ -62,6 +72,12 @@ class WorldGeometry
                          CapsuleSweepStats &stats, float margin = 0) const;
     bool escape_character(const Game &game, gizlet::Vec3 &position, const FacilityPhase &phase,
                           CharacterDynamicsStats &stats) const;
+    bool safe_character(const Game &game, gizlet::Vec3 position, CapsuleSweepStats &stats) const;
+    InteractionMount interaction_mount(const Game &game, Target target) const;
+    bool interaction_visible(const Game &game, Target target, gizlet::Vec3 position,
+                             CapsuleSweepStats &stats) const;
+    bool walk_segment(const Game &game, gizlet::Vec3 from, gizlet::Vec3 &to,
+                      CapsuleSweepStats &stats) const;
     static int revision(const State &state);
     const std::vector<ModelVertex> &vertices() const
     {
@@ -141,6 +157,7 @@ class WorldGeometry
                 result.hit = true;
                 result.height = height;
                 result.normal = gizlet::normalized(normal);
+                result.solid = triangle.solid;
             }
         }
         return result;
@@ -163,6 +180,8 @@ class WorldGeometry
     }
 
   private:
+    bool clear_dynamic_envelope(const Game &game, gizlet::Vec3 lower, gizlet::Vec3 upper,
+                                float radius, CapsuleSweepStats &stats, bool shoulder = false) const;
     CapsuleMove move_dynamic_segment(const Game &game, const FacilityPhase &begin_phase,
                                      const FacilityPhase &end_phase, gizlet::Vec3 begin,
                                      gizlet::Vec3 end, CharacterDynamicsStats &stats) const;
@@ -172,6 +191,19 @@ class WorldGeometry
     CharacterGeometry character_geometry_;
     std::vector<CharacterTriangle> character_triangles_;
     std::vector<CharacterVolume> character_volumes_;
+    CharacterGeometry shoulder_geometry_;
+    std::vector<CharacterTriangle> shoulder_base_triangles_;
+    std::vector<CharacterVolume> shoulder_base_volumes_;
+    CharacterGeometry interaction_geometry_;
+    CameraGeometry interaction_rays_;
+    std::vector<CharacterTriangle> interaction_base_triangles_;
+    struct InteractionIdentity
+    {
+        std::size_t triangle{}, component{};
+    };
+    std::vector<InteractionIdentity> interaction_identities_;
+    std::vector<InteractionIdentity> interaction_base_identities_;
+    std::array<InteractionMount, kPlaceCount> interaction_mounts_{};
     // 模型由Scene或CPU探针持有，须覆盖世界及事务候选的使用期；这里只借用同源输入。
     std::array<const ModelGeometry *, 5> model_sources_{};
     bool models_attached_{};
@@ -180,11 +212,23 @@ class WorldGeometry
         int place{};
         std::string part;
         CharacterGeometry geometry;
+        gizlet::Vec3 minimum{}, maximum{};
+        bool bounded{};
     };
     std::vector<MovingComponent> moving_components_;
+    std::vector<MovingComponent> moving_shoulder_components_;
+    struct MovingInteraction
+    {
+        int place{};
+        std::string part;
+        CharacterGeometry geometry;
+        CameraGeometry rays;
+    };
+    std::vector<MovingInteraction> moving_interactions_;
     struct SupportTriangle
     {
         gizlet::Vec3 a, b, c;
+        bool solid{};
     };
     std::vector<SupportTriangle> support_triangles_;
     std::vector<std::vector<std::size_t>> support_cells_;

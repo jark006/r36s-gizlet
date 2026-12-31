@@ -366,19 +366,12 @@ bool Game::legal_character_position(gizlet::Vec3 &position) const
         }
         candidate.y = support.height;
         CapsuleSweepStats stats{};
-        auto phase = facility_phase(*this);
-        if (!world_geometry_->clear_character(*this, candidate, phase, stats, 0.015f))
-        {
-            return false;
-        }
-        // 清理反馈时机械件立即归位；落点必须在当前与最终姿态都合法。
-        phase.elapsed.fill(1.2f);
-        if (!world_geometry_->clear_character(*this, candidate, phase, stats, 0.015f))
+        if (!world_geometry_->safe_character(*this, candidate, stats))
         {
             return false;
         }
     }
-    if (character_geometry_ != nullptr)
+    if (world_geometry_ == nullptr && character_geometry_ != nullptr)
     {
         CapsuleSweepStats stats{};
         if (character_geometry_->sweep(candidate, candidate, kCharacterRadius, kCharacterHeight,
@@ -387,8 +380,130 @@ bool Game::legal_character_position(gizlet::Vec3 &position) const
             return false;
         }
     }
+    for (const auto &hazard : hazards())
+    {
+        if (distance_xz(candidate, hazard.position) <= hazard.radius + kCharacterRadius)
+        {
+            return false;
+        }
+    }
     position = candidate;
     return true;
+}
+
+bool Game::can_interact(Target candidate) const
+{
+    return can_interact(candidate, state.player);
+}
+
+bool Game::can_interact(Target candidate, gizlet::Vec3 position) const
+{
+    gizlet::Vec3 center;
+    switch (candidate.kind)
+    {
+    case TargetKind::Place:
+        if (candidate.index < 0 || candidate.index >= kPlaceCount)
+        {
+            return false;
+        }
+        center = places()[candidate.index].position;
+        break;
+    case TargetKind::Node:
+        if (candidate.index < 0 || candidate.index >= static_cast<int>(nodes().size()))
+        {
+            return false;
+        }
+        center = nodes()[candidate.index].position;
+        break;
+    case TargetKind::Record:
+        if (candidate.index < 0 || candidate.index >= static_cast<int>(records().size()))
+        {
+            return false;
+        }
+        center = records()[candidate.index].position;
+        break;
+    default:
+        return false;
+    }
+    if (!geometry_ready_ || !std::isfinite(position.x) || !std::isfinite(position.y) ||
+        !std::isfinite(position.z) || distance_xz(position, center) > 2.4f)
+    {
+        return false;
+    }
+    if (world_geometry_ == nullptr)
+    {
+        return true;
+    }
+    if (world_geometry_->revision() != WorldGeometry::revision(state))
+    {
+        return false;
+    }
+    CapsuleSweepStats stats{};
+    return world_geometry_->interaction_visible(*this, candidate, position, stats);
+}
+
+bool Game::find_interaction_position(Target candidate, gizlet::Vec3 &position) const
+{
+    const auto positions = interaction_positions(candidate);
+    if (positions.empty())
+    {
+        return false;
+    }
+    position = positions.front();
+    return true;
+}
+
+std::vector<gizlet::Vec3> Game::interaction_positions(Target candidate) const
+{
+    std::vector<gizlet::Vec3> positions;
+    gizlet::Vec3 center;
+    if (candidate.kind == TargetKind::Place && candidate.index >= 0 &&
+        candidate.index < kPlaceCount)
+    {
+        center = places()[candidate.index].position;
+    }
+    else if (candidate.kind == TargetKind::Node && candidate.index >= 0 &&
+             candidate.index < static_cast<int>(nodes().size()))
+    {
+        center = nodes()[candidate.index].position;
+    }
+    else if (candidate.kind == TargetKind::Record && candidate.index >= 0 &&
+             candidate.index < static_cast<int>(records().size()))
+    {
+        center = records()[candidate.index].position;
+    }
+    else
+    {
+        return positions;
+    }
+    const float near_radius = candidate.kind == TargetKind::Place ? 2.0f : 0.75f;
+    const float far_radius = candidate.kind == TargetKind::Place ? 2.3f : 1.6f;
+    for (int sample = 0; sample < 33; ++sample)
+    {
+        const float angle = sample == 0 ? kPi * 0.5f
+                                       : 2 * kPi * static_cast<float>((sample - 1) % 16) / 16;
+        const float radius = sample <= 16 ? near_radius : far_radius;
+        auto point = center + gizlet::Vec3{std::cos(angle) * radius, 0, std::sin(angle) * radius};
+        point.y = ground_height(point.x, point.z);
+        if (!on_island(point.x, point.z) || point.y < -0.1f)
+        {
+            continue;
+        }
+        if (world_geometry_ != nullptr)
+        {
+            const auto support = world_geometry_->support(point, point.y, 0.3f, 0.3f);
+            if (!support.hit)
+            {
+                continue;
+            }
+            point.y = support.height;
+        }
+        if (can_interact(candidate, point))
+        {
+            positions.push_back(point);
+        }
+    }
+    return positions;
 }
 
 bool Game::find_safe_position(int index, gizlet::Vec3 &position) const
@@ -413,7 +528,8 @@ bool Game::find_safe_position(int index, gizlet::Vec3 &position) const
     }();
     for (auto candidate : candidates)
     {
-        if (legal_character_position(candidate))
+        if (legal_character_position(candidate) &&
+            (world_geometry_ == nullptr || can_interact({TargetKind::Place, index}, candidate)))
         {
             position = candidate;
             return true;
@@ -449,7 +565,7 @@ void Game::reconcile_player_position()
     const float ground = ground_height(state.player.x, state.player.z);
     const bool dynamic_overlap =
         world_geometry_ != nullptr &&
-        !world_geometry_->clear_character(*this, state.player, facility_phase(*this), stats);
+        !world_geometry_->safe_character(*this, state.player, stats);
     auto placed = state.player;
     const auto support = world_geometry_ != nullptr
                              ? world_geometry_->support(placed, placed.y, 0.03f, 100)
@@ -459,7 +575,7 @@ void Game::reconcile_player_position()
     const bool landing_overlap =
         world_geometry_ != nullptr &&
         (!support.hit ||
-         !world_geometry_->clear_character(*this, placed, facility_phase(*this), stats));
+         !world_geometry_->safe_character(*this, placed, stats));
     const auto landing_contact = character_geometry_->proximity(
         placed + gizlet::Vec3{0, kCharacterRadius, 0},
         placed + gizlet::Vec3{0, kCharacterHeight - kCharacterRadius, 0},
@@ -498,8 +614,29 @@ void Game::reconcile_player_position()
 
 bool Game::close_to_place(int index) const
 {
-    return index >= 0 && index < kPlaceCount &&
-           distance_xz(state.player, places()[index].position) <= 2.4f;
+    return can_interact({TargetKind::Place, index});
+}
+
+bool Game::checkpoint_reachable(int index) const
+{
+    if (world_geometry_ == nullptr)
+    {
+        return close_to_place(index);
+    }
+    if (!close_to_place(index))
+    {
+        return false;
+    }
+    gizlet::Vec3 landing;
+    if (!find_safe_position(index, landing))
+    {
+        return false;
+    }
+    auto midpoint = (state.player + landing) * 0.5f;
+    auto destination = landing;
+    CapsuleSweepStats stats{};
+    return world_geometry_->walk_segment(*this, state.player, midpoint, stats) &&
+           world_geometry_->walk_segment(*this, midpoint, destination, stats);
 }
 
 bool Game::can_craft() const
@@ -658,9 +795,9 @@ bool Game::perform(Command command)
             return fail("采集目标无效", "Invalid resource target.");
         }
         const auto &node = nodes()[index];
-        if (distance_xz(state.player, node.position) > 2.4f)
+        if (!can_interact({TargetKind::Node, index}))
         {
-            return fail("请靠近采集点", "Move closer to the resource.");
+            return fail("请靠近并看清采集点", "Move closer with a clear view of the resource.");
         }
         if (!node.bootstrap && state.node_progress[index] < 90)
         {
@@ -707,7 +844,7 @@ bool Game::perform(Command command)
     case CommandType::Repair:
         if (index < 2 || index >= kPlaceCount || !close_to_place(index))
         {
-            return fail("请靠近待修设施", "Move closer to the facility.");
+            return fail("请从检修面靠近设施", "Approach the facility's service panel.");
         }
         if (candidate.places[index].repaired)
         {
@@ -805,7 +942,7 @@ bool Game::perform(Command command)
         break;
     }
     case CommandType::Rest:
-        if (!close_to_place(index))
+        if (!checkpoint_reachable(index))
         {
             return fail("请靠近安全检查点休息", "Rest near a safe checkpoint.");
         }
@@ -854,9 +991,9 @@ bool Game::perform(Command command)
         {
             return fail("记录已保存在笔记中", "This record is already in your journal.");
         }
-        if (distance_xz(state.player, records()[index].position) > 2.4f)
+        if (!can_interact({TargetKind::Record, index}))
         {
-            return fail("请到记录附近阅读", "Read this record at its location.");
+            return fail("请靠近并看清记录", "Move closer with a clear view of this record.");
         }
         candidate.read_records |= 1u << index;
         success = localized(*this, "记录已加入笔记", "Record added to your journal.");
@@ -870,6 +1007,10 @@ bool Game::perform(Command command)
         {
             return fail("回应可随时重看，岛仍向你敞开",
                         "Revisit the reply anytime. The island remains open.");
+        }
+        if (world_geometry_ != nullptr && !close_to_place(5))
+        {
+            return fail("请到中枢的检修面确认通信", "Confirm communication at the core's service panel.");
         }
         candidate.ending_seen = true;
         success =
@@ -1060,7 +1201,7 @@ void Game::update_target()
     const auto consider = [&](Target candidate, gizlet::Vec3 position)
     {
         const float distance = distance_xz(state.player, position);
-        if (distance > 2.4f)
+        if (!can_interact(candidate))
         {
             return;
         }
@@ -1275,16 +1416,37 @@ Events Game::update(const gizlet::Input &input, float delta)
         gizlet::Vec3 resolved = state.player + requested;
         const float horizontal_distance = std::hypot(requested.x, requested.z);
         const float probe_distance = horizontal_distance > 0 ? kCharacterRadius + 0.02f : 0;
-        const float destination_ground =
-            support_at(state.player.x + requested.x + vx * probe_distance,
-                       state.player.z + requested.z + vz * probe_distance, state.player.y, 0.18f,
+        float destination_ground =
+            support_at(state.player.x + requested.x,
+                       state.player.z + requested.z, state.player.y, 0.18f,
                        grounded ? 0.18f : 100.0f);
+        bool platform_step = false;
+        bool destination_supported = true;
+        if (world_geometry_ != nullptr)
+        {
+            const auto center = world_geometry_->support(
+                state.player + requested, state.player.y, 0.18f, grounded ? 0.18f : 100.0f);
+            const auto front = world_geometry_->support(
+                state.player + requested + gizlet::Vec3{vx * probe_distance, 0, vz * probe_distance},
+                state.player.y, 0.18f, grounded ? 0.18f : 100.0f);
+            destination_supported = center.hit;
+            destination_ground = center.hit ? center.height : old_ground;
+            platform_step = front.hit && front.solid &&
+                            front.height > destination_ground + 0.001f &&
+                            front.height - state.player.y <= 0.1801f;
+            if (platform_step)
+            {
+                destination_ground = front.height;
+            }
+        }
         constexpr float kStepClearance = 0.02f;
         const bool continuing_step = state.player.y > destination_ground + 0.001f &&
                                      state.player.y <= destination_ground + kStepClearance + 0.003f;
-        const bool acceptable_step =
-            !grounded ||
-            destination_ground - old_ground <= std::min(0.18f, horizontal_distance * 0.8f + 0.02f);
+        // 连续坡面按实际位移与38度坡限；前缘只用于实体平台的0.18米低台阶。
+        const bool acceptable_step = !grounded ||
+            (destination_supported &&
+             destination_ground - old_ground <=
+                 (platform_step ? 0.1801f : horizontal_distance * 0.781286f + 0.002f));
         if (grounded && !acceptable_step)
         {
             resolved = state.player;
@@ -1342,7 +1504,8 @@ Events Game::update(const gizlet::Input &input, float delta)
         }
         const float x = resolved.x, z = resolved.z;
         const float rise = support_at(x, z, state.player.y, 0.03f, 0.18f) - old_ground;
-        if (!grounded || rise <= std::hypot(x - state.player.x, z - state.player.z) * 0.8f + 0.02f)
+        if (!grounded || stepped_up ||
+            rise <= std::hypot(x - state.player.x, z - state.player.z) * 0.781286f + 0.002f)
         {
             const float actual_x = x - state.player.x, actual_z = z - state.player.z;
             const float actual_distance = std::hypot(actual_x, actual_z);
@@ -1446,8 +1609,7 @@ Events Game::update(const gizlet::Input &input, float delta)
             gizlet::Vec3 position;
             CapsuleSweepStats check{};
             bool found =
-                cached && world_geometry_->clear_character(*this, cached_position,
-                                                           facility_phase(*this), check, 0.015f);
+                cached && world_geometry_->safe_character(*this, cached_position, check);
             if (found)
             {
                 position = cached_position;
@@ -1499,9 +1661,11 @@ Events Game::update(const gizlet::Input &input, float delta)
         const auto support = world_geometry_->support(state.player, state.player.y, 0.03f, 100);
         ground = support.hit ? support.height : ground_height(state.player.x, state.player.z);
         CapsuleSweepStats check{};
-        if (on_island(state.player.x, state.player.z) && ground >= -0.1f &&
-            world_geometry_->clear_character(*this, state.player, facility_phase(*this), check,
-                                             0.01f))
+        const bool away_from_hazards = std::none_of(
+            hazards().begin(), hazards().end(), [&](const auto &hazard)
+            { return distance_xz(state.player, hazard.position) <= hazard.radius + kCharacterRadius; });
+        if (on_island(state.player.x, state.player.z) && ground >= -0.1f && away_from_hazards &&
+            world_geometry_->safe_character(*this, state.player, check))
         {
             last_legal_position_ = state.player;
             last_legal_valid_ = true;
@@ -1556,8 +1720,13 @@ Events Game::update(const gizlet::Input &input, float delta)
         const bool discovered = state.places[nearest].discovered;
         State candidate = state;
         candidate.places[nearest].discovered = true;
-        candidate.last_safe = nearest;
-        if (commit_state(*this, std::move(candidate)))
+        const bool checkpoint = world_geometry_ == nullptr || checkpoint_reachable(nearest);
+        if (checkpoint)
+        {
+            candidate.last_safe = nearest;
+        }
+        if ((!discovered || (checkpoint && state.last_safe != nearest)) &&
+            commit_state(*this, std::move(candidate)))
         {
             events_.changed = true;
             if (!discovered)

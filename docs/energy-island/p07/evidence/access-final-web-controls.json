@@ -1,0 +1,214 @@
+{
+  "artifact": "dist/web/game.wasm",
+  "wasm_sha256": "4e1dddaa449d466bd28c6c068cb32b5a60bdbad13ef8032e5f963c1647e19a4c",
+  "script_sha256": "9a12dffd806f67945d06fe30d108892721c3b349fbf83b4cef1ab5f8d9cc5830",
+  "scope": "真实wasm及官方输入，标准Gamepad模拟；实体手感与掌机生命周期待测",
+  "cases": [
+    {
+      "name": "standalone",
+      "look": [
+        {
+          "axis": 2,
+          "input": 1,
+          "change": -0.662580013
+        },
+        {
+          "axis": 2,
+          "input": -1,
+          "change": 0.663300022208
+        },
+        {
+          "axis": 3,
+          "input": 1,
+          "change": -0.06499999699999998
+        },
+        {
+          "axis": 3,
+          "input": -1,
+          "change": 0.429960012
+        }
+      ],
+      "movement": [
+        {
+          "axes": [
+            1,
+            0
+          ],
+          "dx": 0.8559999000000005,
+          "dz": -0.000618000000002894,
+          "facing_error": 1.2684219165448596e-05
+        },
+        {
+          "axes": [
+            -1,
+            0
+          ],
+          "dx": -0.8646402000000002,
+          "dz": 0.0006218000000046686,
+          "facing_error": 3.2497318236401895e-06
+        },
+        {
+          "axes": [
+            0,
+            1
+          ],
+          "dx": 0.0006132000000000914,
+          "dz": 0.8499184,
+          "facing_error": 1.3126880937797125e-06
+        },
+        {
+          "axes": [
+            0,
+            -1
+          ],
+          "dx": -0.0006161000000002304,
+          "dz": -0.8559990000000042,
+          "facing_error": 1.4762471934933602e-06
+        }
+      ],
+      "combination_does_not_quit": true,
+      "menu_exit_report": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 217,
+        "startup_ms": 258.4,
+        "p50_ms": 8.0,
+        "p95_ms": 13.4,
+        "p99_ms": 18.5,
+        "max_ms": 27.8,
+        "max_rss_kib": 0,
+        "peak_draw_calls": 65,
+        "triangles": 18804,
+        "peak_submitted_triangles": 59532,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "08a10d3e9485dfb3",
+        "audio_ok": false,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final_sha256": "1090362577bbb030027a2840bc61006bd3d8dbe7f1a8064cb6a3db4be8ad1b2d",
+      "saved_equals_final": true,
+      "pageerrors": []
+    },
+    {
+      "name": "hosted",
+      "look": [
+        {
+          "axis": 2,
+          "input": 1,
+          "change": -0.65861994
+        },
+        {
+          "axis": 2,
+          "input": -1,
+          "change": 0.6573600095700001
+        },
+        {
+          "axis": 3,
+          "input": 1,
+          "change": -0.06499999699999998
+        },
+        {
+          "axis": 3,
+          "input": -1,
+          "change": 0.43116003199999997
+        }
+      ],
+      "movement": [
+        {
+          "axes": [
+            1,
+            0
+          ],
+          "dx": 0.8595199999999998,
+          "dz": 0.0010795999999970718,
+          "facing_error": 2.9960226632930187e-06
+        },
+        {
+          "axes": [
+            -1,
+            0
+          ],
+          "dx": -0.8425598999999995,
+          "dz": -0.0010604999999941356,
+          "facing_error": 9.51676121063727e-06
+        },
+        {
+          "axes": [
+            0,
+            1
+          ],
+          "dx": -0.001074700000000206,
+          "dz": 0.8531150999999966,
+          "facing_error": 4.0380259664907214e-06
+        },
+        {
+          "axes": [
+            0,
+            -1
+          ],
+          "dx": 0.0011185999999998586,
+          "dz": -0.8873558000000017,
+          "facing_error": 1.5335608105641798e-06
+        }
+      ],
+      "combination_does_not_quit": true,
+      "menu_exit_report": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 207,
+        "startup_ms": 230.3,
+        "p50_ms": 14.9,
+        "p95_ms": 19.4,
+        "p99_ms": 21.8,
+        "max_ms": 32.1,
+        "max_rss_kib": 0,
+        "peak_draw_calls": 65,
+        "triangles": 18804,
+        "peak_submitted_triangles": 59532,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "08a10d3e9485dfb3",
+        "audio_ok": false,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "final_sha256": "a56903825688b444a2129971c3cff99d3100a5228fcf8969d62198839fbe4292",
+      "saved_equals_final": true,
+      "pageerrors": []
+    },
+    {
+      "name": "title-menu-exit",
+      "report": {
+        "version": "0.1.0",
+        "target_fps": 30,
+        "fixed_delta_ms": 0,
+        "frames": 28,
+        "startup_ms": 237.3,
+        "p50_ms": 1.4,
+        "p95_ms": 12.5,
+        "p99_ms": 27.8,
+        "max_ms": 27.8,
+        "max_rss_kib": 0,
+        "peak_draw_calls": 33,
+        "triangles": 18804,
+        "peak_submitted_triangles": 43066,
+        "model_distance": 34,
+        "resource_distance": 28,
+        "world_digest": "08a10d3e9485dfb3",
+        "audio_ok": false,
+        "generation": 0,
+        "replay_complete": false,
+        "screenshot_ok": true
+      },
+      "no_new_save": true,
+      "pageerrors": []
+    }
+  ],
+  "status": "passed"
+}

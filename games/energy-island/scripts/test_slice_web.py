@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib.util
 from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -10,6 +11,8 @@ from threading import Thread
 import time
 
 import test_web as test
+
+SEEDS = test.ROOT / 'build/slice-web-seeds/seeds'
 
 
 def digest(text):
@@ -31,9 +34,10 @@ def diagnostic_seed(original, all_discovered=False):
     for line in body.splitlines():
         fields = line.split()
         if fields[0] == 'player':
-            # 共享WorldGeometry与真实Bob原件的find_safe_position(2)输出；
-            # 旧南侧起点会与未修泵轮重叠，保留独立可达的2米候选。
-            line = 'player -36.7653656 1.77805519 -13.8477592 0 0 0.379999995 7 100 100 0 sun_garden -'
+            # 同一源码工具从完整CPU世界选择安全检修站位，保留精确快照断言。
+            generated = (SEEDS / 'garden.save').read_text()
+            player = test.fields(generated)['player']
+            line = ' '.join(['player', *player])
         elif fields[0] == 'inventory':
             line = 'inventory ' + ' '.join(f'{item} 100' for item in fields[1::2])
         elif fields[0] == 'place':
@@ -303,6 +307,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=test.ROOT / 'build/web-test/slice-results.json')
     args = parser.parse_args()
+    spec = importlib.util.spec_from_file_location('slice_seed_tool',
+                                                  Path(__file__).with_name('device-camera.py'))
+    assert spec is not None and spec.loader is not None
+    seed_tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(seed_tool)
+    seed_tool.generate_seeds(SEEDS)
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     wasm = test.ROOT / 'dist/web/game.wasm'

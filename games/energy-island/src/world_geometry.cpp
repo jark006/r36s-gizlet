@@ -402,10 +402,16 @@ bool WorldGeometry::build(const Game &game)
     }
     std::vector<CharacterTriangle> character_triangles;
     std::vector<CharacterVolume> character_volumes;
+    std::vector<CharacterTriangle> shoulder_triangles;
+    std::vector<CharacterVolume> shoulder_volumes;
     std::vector<SupportTriangle> support_triangles;
+    std::vector<CharacterTriangle> interaction_triangles;
+    std::vector<InteractionIdentity> interaction_identities;
+    std::array<InteractionMount, kPlaceCount> mounts{};
     for (const auto &part : builder.parts)
     {
         const auto character_begin = character_triangles.size();
+        const auto shoulder_begin = shoulder_triangles.size();
         const std::size_t first = part.first_triangle * 3;
         const std::size_t end = first + part.triangle_count * 3;
         for (std::size_t i = first; i < end; i += 3)
@@ -413,6 +419,26 @@ bool WorldGeometry::build(const Game &game)
             const auto point = [&](std::size_t index)
             { return Vec3{vertices[index].x, vertices[index].y, vertices[index].z}; };
             const auto a = point(i), b = point(i + 1), c = point(i + 2);
+            if ((part.semantic_mask & kGeometryCamera) != 0)
+            {
+                shoulder_triangles.push_back({a, b, c, i / 3});
+            }
+            if ((part.semantic_mask & kGeometryInteraction) != 0)
+            {
+                interaction_triangles.push_back({a, b, c, i / 3});
+                interaction_identities.push_back({i / 3, part.first_triangle + 1});
+                const auto normal = gizlet::normalized(gizlet::cross(b - a, c - a));
+                for (int place : {0, 1})
+                {
+                    if (!mounts[place].valid &&
+                        part.id == "camp_" + std::to_string(place) + "_table_0" &&
+                        normal.y > 0.999f)
+                    {
+                        mounts[place] = {true, (a + b + c) * (1.0f / 3), part.first_triangle + 1,
+                                         part.id};
+                    }
+                }
+            }
             if ((part.semantic_mask & kGeometryVolume) != 0)
             {
                 character_triangles.push_back({a, b, c, i / 3});
@@ -423,7 +449,8 @@ bool WorldGeometry::build(const Game &game)
                 const float normal_length = gizlet::length(normal);
                 if (normal_length > 0.000001f && normal.y / normal_length >= 0.7880108f)
                 {
-                    support_triangles.push_back({a, b, c});
+                    support_triangles.push_back({a, b, c,
+                                                 (part.semantic_mask & kGeometryVolume) != 0});
                 }
             }
         }
@@ -431,6 +458,11 @@ bool WorldGeometry::build(const Game &game)
         {
             character_volumes.push_back(
                 {character_begin, character_triangles.size() - character_begin, {}, {}});
+        }
+        if ((part.semantic_mask & kGeometryCamera) != 0 && part.closed)
+        {
+            shoulder_volumes.push_back(
+                {shoulder_begin, shoulder_triangles.size() - shoulder_begin, {}, {}});
         }
     }
     constexpr float kMinimumX = -90, kMinimumZ = -68, kCellSize = 2;
@@ -462,7 +494,25 @@ bool WorldGeometry::build(const Game &game)
         }
     }
     CharacterGeometry character_geometry;
-    if (!character_geometry.build(character_triangles, character_volumes))
+    CharacterGeometry shoulder_geometry;
+    if (!character_geometry.build(character_triangles, character_volumes) ||
+        !shoulder_geometry.build(shoulder_triangles, shoulder_volumes))
+    {
+        return false;
+    }
+    CharacterGeometry interaction_geometry;
+    if (!interaction_geometry.build(interaction_triangles))
+    {
+        return false;
+    }
+    std::vector<CameraTriangle> interaction_ray_triangles;
+    interaction_ray_triangles.reserve(interaction_triangles.size());
+    for (const auto &triangle : interaction_triangles)
+    {
+        interaction_ray_triangles.push_back({triangle.a, triangle.b, triangle.c});
+    }
+    CameraGeometry interaction_rays;
+    if (!interaction_rays.build(std::move(interaction_ray_triangles)))
     {
         return false;
     }
@@ -477,7 +527,18 @@ bool WorldGeometry::build(const Game &game)
     character_geometry_ = std::move(character_geometry);
     character_triangles_ = std::move(character_triangles);
     character_volumes_ = std::move(character_volumes);
+    shoulder_geometry_ = std::move(shoulder_geometry);
+    shoulder_base_triangles_ = std::move(shoulder_triangles);
+    shoulder_base_volumes_ = std::move(shoulder_volumes);
+    interaction_base_triangles_ = std::move(interaction_triangles);
+    interaction_geometry_ = std::move(interaction_geometry);
+    interaction_rays_ = std::move(interaction_rays);
+    interaction_identities_ = interaction_identities;
+    interaction_base_identities_ = std::move(interaction_identities);
+    interaction_mounts_ = std::move(mounts);
+    moving_interactions_.clear();
     moving_components_.clear();
+    moving_shoulder_components_.clear();
     model_sources_ = {};
     models_attached_ = false;
     support_triangles_ = std::move(support_triangles);
@@ -494,13 +555,172 @@ bool WorldGeometry::attach_models(const Game &game,
 {
     auto triangles = character_triangles_;
     auto volumes = character_volumes_;
+    auto shoulder_triangles = shoulder_base_triangles_;
+    auto shoulder_volumes = shoulder_base_volumes_;
     std::vector<MovingComponent> moving;
+    std::vector<MovingComponent> moving_shoulder;
+    auto interaction_triangles = interaction_base_triangles_;
+    auto interaction_identities = interaction_base_identities_;
+    std::vector<MovingInteraction> moving_interactions;
+    auto mounts = interaction_mounts_;
+    for (int place = 2; place < kPlaceCount; ++place)
+    {
+        mounts[place] = {};
+    }
+    // 固定检修原件来自Bob侧车，不把设施中心或活动转件当作挂点。
+    constexpr std::array<const char *, kPlaceCount> kMountNames{
+        "core__bench_top", "core__bench_top", "core__instrument_dial",
+        "core__service_face", "core__pump_gauge_face", "core__service_handle"};
     for (int place = 0; place < kPlaceCount; ++place)
     {
         const auto *model = models[place < 2 ? 0 : place - 1];
         if (model == nullptr)
         {
             continue;
+        }
+        if (model->components().size() >= 1000000)
+        {
+            return false;
+        }
+        for (const auto &component : model->components())
+        {
+            if ((component.semantic_mask & kGeometryCamera) == 0)
+            {
+                continue;
+            }
+            const auto &part = model->parts()[component.group];
+            const bool dynamic = part.name == "rotor" || part.name == "gate";
+            std::vector<CharacterTriangle> local;
+            const auto matrix = facility_part_transform(game, place, part.name);
+            const std::size_t first = shoulder_triangles.size();
+            for (const auto index : component.triangle_indices)
+            {
+                const auto point = [&](std::size_t corner)
+                {
+                    const auto &v = part.vertices[static_cast<std::size_t>(index) * 3 + corner];
+                    const Vec3 p{v.x, v.y, v.z};
+                    return dynamic ? p : transformed_point(matrix, p);
+                };
+                const std::size_t id = 1000000 + static_cast<std::size_t>(place) * 6400000 +
+                                       component.group * 200000 + index;
+                (dynamic ? local : shoulder_triangles).push_back({point(0), point(1), point(2), id});
+            }
+            if (dynamic)
+            {
+                MovingComponent obstacle;
+                obstacle.place = place;
+                obstacle.part = part.name;
+                if (!local.empty())
+                {
+                    obstacle.minimum = obstacle.maximum = local[0].a;
+                    for (const auto &triangle : local)
+                    {
+                        for (const auto point : {triangle.a, triangle.b, triangle.c})
+                        {
+                            obstacle.minimum = character_detail::vec3(character_detail::minimum(
+                                character_detail::vector(obstacle.minimum),
+                                character_detail::vector(point)));
+                            obstacle.maximum = character_detail::vec3(character_detail::maximum(
+                                character_detail::vector(obstacle.maximum),
+                                character_detail::vector(point)));
+                        }
+                    }
+                    obstacle.bounded = true;
+                }
+                std::vector<CharacterVolume> closed;
+                if (component.closed)
+                {
+                    closed.push_back({0, local.size(), {}, {}});
+                }
+                if (!obstacle.geometry.build(std::move(local), std::move(closed)))
+                {
+                    return false;
+                }
+                moving_shoulder.push_back(std::move(obstacle));
+            }
+            else if (component.closed)
+            {
+                shoulder_volumes.push_back({first, shoulder_triangles.size() - first, {}, {}});
+            }
+        }
+        for (std::size_t ordinal = 0; ordinal < model->components().size(); ++ordinal)
+        {
+            const auto &component = model->components()[ordinal];
+            if ((component.semantic_mask & kGeometryInteraction) == 0)
+            {
+                continue;
+            }
+            const auto &part = model->parts()[component.group];
+            const bool dynamic = part.name == "rotor" || part.name == "gate";
+            const auto matrix = facility_part_transform(game, place, part.name);
+            // 全组件列表顺序区分同一节点的primitive／闭合分量，也可完整表示于Wasm32。
+            const std::size_t component_id = 10000000 + static_cast<std::size_t>(place) * 1000000 +
+                                            ordinal;
+            std::vector<CharacterTriangle> local;
+            float best_alignment = -2, best_area = -1;
+            for (const auto index : component.triangle_indices)
+            {
+                const auto local_point = [&](std::size_t corner)
+                {
+                    const auto &v = part.vertices[static_cast<std::size_t>(index) * 3 + corner];
+                    return Vec3{v.x, v.y, v.z};
+                };
+                const auto a = local_point(0), b = local_point(1), c = local_point(2);
+                const std::size_t id = 1000000 + static_cast<std::size_t>(place) * 6400000 +
+                                       component.group * 200000 + index;
+                if (dynamic)
+                {
+                    local.push_back({a, b, c, id});
+                }
+                else
+                {
+                    interaction_triangles.push_back({transformed_point(matrix, a),
+                                                     transformed_point(matrix, b),
+                                                     transformed_point(matrix, c), id});
+                    interaction_identities.push_back({id, component_id});
+                }
+                if (!dynamic && place >= 2 && component.node_name == kMountNames[place])
+                {
+                    Vec3 normal{};
+                    for (std::size_t corner = 0; corner < 3; ++corner)
+                    {
+                        const auto &v = part.vertices[static_cast<std::size_t>(index) * 3 + corner];
+                        normal += Vec3{v.nx, v.ny, v.nz};
+                    }
+                    const Vec3 desired = place < 2 ? Vec3{0, 1, 0} : Vec3{0, 0, -1};
+                    const float alignment = gizlet::dot(gizlet::normalized(normal), desired);
+                    const float area = gizlet::length(gizlet::cross(b - a, c - a));
+                    if (alignment > best_alignment + 0.0001f ||
+                        (std::abs(alignment - best_alignment) <= 0.0001f && area > best_area))
+                    {
+                        best_alignment = alignment;
+                        best_area = area;
+                        mounts[place] = {true, transformed_point(matrix, (a + b + c) * (1.0f / 3)),
+                                         component_id, component.node_name};
+                    }
+                }
+            }
+            if (dynamic)
+            {
+                MovingInteraction obstacle;
+                obstacle.place = place;
+                obstacle.part = part.name;
+                std::vector<CameraTriangle> ray_triangles;
+                ray_triangles.reserve(local.size());
+                for (const auto &triangle : local)
+                {
+                    ray_triangles.push_back({triangle.a, triangle.b, triangle.c});
+                }
+                if (!obstacle.rays.build(std::move(ray_triangles)))
+                {
+                    return false;
+                }
+                if (!obstacle.geometry.build(std::move(local)))
+                {
+                    return false;
+                }
+                moving_interactions.push_back(std::move(obstacle));
+            }
         }
         for (const auto &component : model->components())
         {
@@ -531,6 +751,23 @@ bool WorldGeometry::attach_models(const Game &game,
                 MovingComponent obstacle;
                 obstacle.place = place;
                 obstacle.part = part.name;
+                if (!local.empty())
+                {
+                    obstacle.minimum = obstacle.maximum = local[0].a;
+                    for (const auto &triangle : local)
+                    {
+                        for (const auto point : {triangle.a, triangle.b, triangle.c})
+                        {
+                            obstacle.minimum = character_detail::vec3(character_detail::minimum(
+                                character_detail::vector(obstacle.minimum),
+                                character_detail::vector(point)));
+                            obstacle.maximum = character_detail::vec3(character_detail::maximum(
+                                character_detail::vector(obstacle.maximum),
+                                character_detail::vector(point)));
+                        }
+                    }
+                    obstacle.bounded = true;
+                }
                 std::vector<CharacterVolume> closed;
                 if (component.closed)
                 {
@@ -549,12 +786,36 @@ bool WorldGeometry::attach_models(const Game &game,
         }
     }
     CharacterGeometry geometry;
-    if (!geometry.build(std::move(triangles), std::move(volumes)))
+    CharacterGeometry shoulder_geometry;
+    if (!geometry.build(std::move(triangles), std::move(volumes)) ||
+        !shoulder_geometry.build(std::move(shoulder_triangles), std::move(shoulder_volumes)))
     {
         return false;
     }
+    CharacterGeometry interaction_geometry;
+    std::vector<CameraTriangle> ray_triangles;
+    ray_triangles.reserve(interaction_triangles.size());
+    for (const auto &triangle : interaction_triangles)
+    {
+        ray_triangles.push_back({triangle.a, triangle.b, triangle.c});
+    }
+    CameraGeometry interaction_rays;
+    if (!interaction_rays.build(std::move(ray_triangles)) ||
+        !interaction_geometry.build(std::move(interaction_triangles)))
+    {
+        return false;
+    }
+    std::sort(interaction_identities.begin(), interaction_identities.end(),
+              [](const auto &a, const auto &b) { return a.triangle < b.triangle; });
     character_geometry_ = std::move(geometry);
+    shoulder_geometry_ = std::move(shoulder_geometry);
     moving_components_ = std::move(moving);
+    moving_shoulder_components_ = std::move(moving_shoulder);
+    interaction_geometry_ = std::move(interaction_geometry);
+    interaction_rays_ = std::move(interaction_rays);
+    interaction_identities_ = std::move(interaction_identities);
+    moving_interactions_ = std::move(moving_interactions);
+    interaction_mounts_ = std::move(mounts);
     model_sources_ = models;
     models_attached_ = true;
     return true;
@@ -624,6 +885,310 @@ bool WorldGeometry::clear_character(const Game &game, Vec3 position, const Facil
             return false;
         }
     }
+    return true;
+}
+
+bool WorldGeometry::safe_character(const Game &game, Vec3 position,
+                                    CapsuleSweepStats &stats) const
+{
+    if (revision_ != revision(game.state) || !character_detail::finite(position) ||
+        !clear_character(game, position, facility_phase(game), stats))
+    {
+        return false;
+    }
+    const auto shoulder = position + Vec3{0, 1.1f, 0};
+    if (shoulder_geometry_.proximity(shoulder, shoulder, 0.251f, stats).distance < 0.24999f)
+    {
+        return false;
+    }
+    const auto [lower, upper] = capsule_segment(position);
+    return clear_dynamic_envelope(game, lower, upper, kRadius, stats) &&
+           clear_dynamic_envelope(game, shoulder, shoulder, 0.25f, stats, true);
+}
+
+bool WorldGeometry::clear_dynamic_envelope(const Game &game, Vec3 lower, Vec3 upper,
+                                           float radius, CapsuleSweepStats &stats,
+                                           bool shoulder) const
+{
+    const auto &components = shoulder ? moving_shoulder_components_ : moving_components_;
+    for (const auto &component : components)
+    {
+        if (!game.state.places[component.place].repaired)
+        {
+            // 未修活动分件保持坏位，但仍属于当前实体／镜头障碍。
+            const auto transform = facility_part_transform(game, facility_phase(game),
+                                                           component.place, component.part);
+            if (component.geometry
+                    .proximity(inverse_rigid_point(transform, lower),
+                               inverse_rigid_point(transform, upper), radius + 0.001f, stats)
+                    .distance < radius - 0.00001f)
+            {
+                return false;
+            }
+            continue;
+        }
+        if (component.bounded)
+        {
+            Vec3 center{}, pivot{};
+            float reach = 0;
+            if (component.part == "gate")
+            {
+                center = (component.minimum + component.maximum) * 0.5f + Vec3{0, 0.5f, 0};
+                reach = gizlet::length(component.maximum - component.minimum) * 0.5f + 0.5f;
+            }
+            else
+            {
+                pivot = component.place == 3   ? Vec3{0, 4.6f, -0.25f}
+                        : component.place == 2 ? Vec3{0, 2.1f, 1.1f}
+                                               : Vec3{0, 3, 0};
+                center = pivot;
+                for (const float x : {component.minimum.x, component.maximum.x})
+                {
+                    for (const float y : {component.minimum.y, component.maximum.y})
+                    {
+                        for (const float z : {component.minimum.z, component.maximum.z})
+                        {
+                            reach = std::max(reach, gizlet::length(Vec3{x, y, z} - pivot));
+                        }
+                    }
+                }
+            }
+            // 包络球只快速排除远处原件；与球相交仍必须查询真实三角运动。
+            const auto root = facility_part_transform(game, component.place, "core");
+            center = transformed_point(root, center);
+            const auto line = upper - lower;
+            const float squared = gizlet::dot(line, line);
+            const float along = squared > 0 ? std::clamp(gizlet::dot(center - lower, line) / squared,
+                                                        0.0f, 1.0f)
+                                           : 0;
+            if (gizlet::length(center - lower - line * along) > reach + radius + 0.001f)
+            {
+                continue;
+            }
+        }
+        auto begin = facility_phase(game), end = begin;
+        // 风轮稳定运行覆盖整圈，其余转件覆盖坏位至最大正角的连续区间。
+        // 闸板同样覆盖完整0～1米行程。每次扫掠只使用该独立原件的真实局部树。
+        if (component.part == "rotor" && component.place == 3)
+        {
+            begin.elapsed.fill(1.2f);
+            end = begin;
+            begin.seconds = 0;
+            end.seconds = 2 * kPi / 0.21f;
+        }
+        else
+        {
+            begin.seconds = kPi / 0.6f;
+            begin.elapsed[component.place] = 0;
+            end = begin;
+            end.elapsed[component.place] = 1.2f;
+        }
+        const auto initial = facility_part_transform(game, begin, component.place, component.part);
+        const float bound = phase_speed(begin, end, component.place, component.part,
+                                        inverse_rigid_point(initial, lower),
+                                        inverse_rigid_point(initial, upper), {});
+        const auto sampler = [&](float fraction)
+        {
+            const auto phase = interpolate_phase(begin, end, fraction);
+            const auto transform = facility_part_transform(game, phase, component.place,
+                                                           component.part);
+            return std::pair{inverse_rigid_point(transform, lower),
+                             inverse_rigid_point(transform, upper)};
+        };
+        const auto hit = component.geometry.sweep_motion(sampler, radius, bound, stats);
+        if (hit.hit || !hit.converged)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+InteractionMount WorldGeometry::interaction_mount(const Game &game, Target target) const
+{
+    if (revision_ != revision(game.state))
+    {
+        return {};
+    }
+    if (target.kind == TargetKind::Place && target.index >= 0 && target.index < kPlaceCount)
+    {
+        if (models_attached_)
+        {
+            return interaction_mounts_[target.index];
+        }
+        if (interaction_mounts_[target.index].valid)
+        {
+            return interaction_mounts_[target.index];
+        }
+        auto point = places()[target.index].position;
+        point.y = game.ground_height(point.x, point.z) + 1.1f;
+        return {true, point, 0, "content_place"};
+    }
+    if (target.kind == TargetKind::Node && target.index >= 0 &&
+        target.index < static_cast<int>(nodes().size()))
+    {
+        auto point = nodes()[target.index].position;
+        point.y = game.ground_height(point.x, point.z) + 0.65f;
+        return {true, point, 0, "content_node"};
+    }
+    if (target.kind == TargetKind::Record && target.index >= 0 &&
+        target.index < static_cast<int>(records().size()))
+    {
+        auto point = records()[target.index].position;
+        point.y = game.ground_height(point.x, point.z) + 0.85f;
+        return {true, point, 0, "content_record"};
+    }
+    return {};
+}
+
+bool WorldGeometry::interaction_visible(const Game &game, Target target, Vec3 position,
+                                         CapsuleSweepStats &stats) const
+{
+    const auto mount = interaction_mount(game, target);
+    if (!mount.valid || !character_detail::finite(position) ||
+        !clear_character(game, position, facility_phase(game), stats))
+    {
+        return false;
+    }
+    const auto shoulder = position + Vec3{0, 1.1f, 0};
+    const auto movement = mount.point - shoulder;
+    const float distance = gizlet::length(movement);
+    if (!std::isfinite(distance))
+    {
+        return false;
+    }
+    CameraSweepStats ray_stats{};
+    // 精确双面线段扫保留近水平检修面的交点；不用全局推进逼近掠射终点。
+    const float fraction = interaction_rays_.sweep(shoulder, mount.point, 0, ray_stats);
+    stats.nodes += ray_stats.nodes;
+    stats.triangles += ray_stats.triangles;
+    if (fraction < 1)
+    {
+        const auto point = shoulder + movement * fraction;
+        const auto nearest = interaction_geometry_.proximity(point, point, 0.0002f, stats);
+        const auto identity = std::lower_bound(
+            interaction_identities_.begin(), interaction_identities_.end(), nearest.triangle,
+            [](const auto &value, std::size_t id) { return value.triangle < id; });
+        // 只允许最后2厘米内触碰正确检修原件，柜背与同设施其它原件仍遮挡。
+        if (mount.component_id == 0 || identity == interaction_identities_.end() ||
+            identity->triangle != nearest.triangle || identity->component != mount.component_id ||
+            distance * (1 - fraction) > 0.02f)
+        {
+            return false;
+        }
+    }
+    const auto phase = facility_phase(game);
+    for (const auto &component : moving_interactions_)
+    {
+        const auto transform = facility_part_transform(game, phase, component.place,
+                                                       component.part);
+        CameraSweepStats moving_stats{};
+        const float obstruction = component.rays.sweep(inverse_rigid_point(transform, shoulder),
+                                                        inverse_rigid_point(transform, mount.point),
+                                                        0, moving_stats);
+        stats.nodes += moving_stats.nodes;
+        stats.triangles += moving_stats.triangles;
+        if (obstruction < 1)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool WorldGeometry::walk_segment(const Game &game, Vec3 from, Vec3 &to,
+                                  CapsuleSweepStats &stats) const
+{
+    if (revision_ != revision(game.state) || !character_detail::finite(from) ||
+        !character_detail::finite(to))
+    {
+        return false;
+    }
+    const float distance = distance_xz(from, to);
+    if (distance > 3.0001f || !safe_character(game, from, stats))
+    {
+        return false;
+    }
+    const Vec3 horizontal{to.x - from.x, 0, to.z - from.z};
+    const float horizontal_squared = gizlet::dot(horizontal, horizontal);
+    for (const auto &hazard : hazards())
+    {
+        const Vec3 offset{hazard.position.x - from.x, 0, hazard.position.z - from.z};
+        const float fraction = horizontal_squared > 0
+                                   ? std::clamp(gizlet::dot(offset, horizontal) / horizontal_squared,
+                                                0.0f, 1.0f)
+                                   : 0;
+        if (gizlet::length(offset - horizontal * fraction) <= hazard.radius + kRadius)
+        {
+            return false;
+        }
+    }
+    const int steps = std::max(1, static_cast<int>(std::ceil(distance / 0.25f)));
+    Vec3 previous = from;
+    const auto clear_segment = [&](Vec3 a, Vec3 b)
+    {
+        const auto hit = character_geometry_.sweep(a, b, kRadius, kHeight, stats, true);
+        if (!hit.converged || hit.hit)
+        {
+            return false;
+        }
+        // r=.25、总高=.5的退化胶囊即肩点球，连续覆盖两次支撑采样间的静态细件。
+        const auto shoulder_hit = shoulder_geometry_.sweep(a + Vec3{0, 0.85f, 0},
+                                                           b + Vec3{0, 0.85f, 0}, 0.25f, 0.5f,
+                                                           stats, true);
+        if (!shoulder_hit.converged || shoulder_hit.hit)
+        {
+            return false;
+        }
+        // 中点胶囊按半段位移膨胀，包住该直线段上每一个真实胶囊位置。
+        // 再扫完整机械周期，因此离散支撑采样不会漏过路径中的活动薄件。
+        const auto middle = (a + b) * 0.5f;
+        const auto [lower, upper] = capsule_segment(middle);
+        const auto shoulder = middle + Vec3{0, 1.1f, 0};
+        if (!clear_dynamic_envelope(game, shoulder, shoulder,
+                                    0.25f + gizlet::length(b - a) * 0.5f, stats, true))
+        {
+            return false;
+        }
+        return clear_dynamic_envelope(game, lower, upper,
+                                      kRadius + gizlet::length(b - a) * 0.5f, stats);
+    };
+    for (int step = 1; step <= steps; ++step)
+    {
+        const float fraction = static_cast<float>(step) / static_cast<float>(steps);
+        Vec3 candidate = from + (to - from) * fraction;
+        const auto landing = support(candidate, previous.y, 0.18f, 0.3f);
+        if (!landing.hit || landing.height < -0.1f ||
+            !on_island(candidate.x, candidate.z) ||
+            game.ground_height(candidate.x, candidate.z) < -0.1f)
+        {
+            return false;
+        }
+        candidate.y = landing.height;
+        const float horizontal = distance_xz(candidate, previous);
+        const float rise = candidate.y - previous.y;
+        if (rise > horizontal * 0.781286f + 0.002f)
+        {
+            const auto raised = previous + Vec3{0, rise + 0.015f, 0};
+            const auto across = candidate + Vec3{0, 0.015f, 0};
+            if (rise > 0.1801f || !clear_segment(previous, raised) ||
+                !clear_segment(raised, across) || !clear_segment(across, candidate))
+            {
+                return false;
+            }
+        }
+        else if (rise < -horizontal * 0.781286f - 0.002f ||
+                 !clear_segment(previous, candidate))
+        {
+            return false;
+        }
+        if (!safe_character(game, candidate, stats))
+        {
+            return false;
+        }
+        previous = candidate;
+    }
+    to = previous;
     return true;
 }
 

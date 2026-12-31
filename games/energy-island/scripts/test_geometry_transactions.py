@@ -167,17 +167,23 @@ void overlapped_transaction(const Models &models)
     expect(!world.clear_character(game, game.state.player, facility_phase(game), stats),
            "故障种子确实穿入真实 Bob 固定主体");
     const auto before = game.state;
-    expect(game.perform({CommandType::Repair, 2}), "旧穿入位置与修复允许同代安全調位");
-    expect(!same_position(game.state.player, before.player) &&
-               game.state.generation == before.generation + 1 && game.state.places[2].repaired,
-           "位置与永久修复一次提交，未先单独保存调位");
+    const auto original = game.encode_snapshot();
+    expect(!game.perform({CommandType::Repair, 2}) && game.encode_snapshot() == original,
+           "穿入实体的直接修复不能绕过统一站位与视线检查");
+    game.reconcile_player_position();
+    expect(!game.placement_blocked() && !same_position(game.state.player, before.player) &&
+               game.state.inventory == before.inventory && game.state.generation == before.generation,
+           "旧档穿入先完成内存安全放置，不扣料、不回退经济成果");
+    expect(game.perform({CommandType::Repair, 2}), "合法检修站位再提交修复");
+    expect(game.state.generation == before.generation + 1 && game.state.places[2].repaired,
+           "实际修复一次提交永久事实和材料");
     for (int item = 0; item < kItemCount; ++item)
     {
         expect(game.state.inventory[item] == before.inventory[item] - places()[2].cost[item],
-               "调位和修复保持一次精确扣料");
+               "重放置后的修复仍保持一次精确扣料");
     }
     expect(game.state.stamina == before.stamina && game.state.stability == before.stability,
-           "修复调位不回血");
+           "重放置和修复不回血");
     rebuild(game, world, models);
     check_landing(game, world);
 }

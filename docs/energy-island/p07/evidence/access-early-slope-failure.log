@@ -1,0 +1,43 @@
+frame=0 player=-12.000,2.300,37.750 inv=0,0,0,0,0 repairs=0000 upgrades=00 notice=
+frame=1000 player=-12.530,2.356,40.530 inv=4,5,0,0,0 repairs=0000 upgrades=10 notice=石料 +1
+frame=2000 player=-12.306,2.300,32.596 inv=6,4,2,0,0 repairs=0000 upgrades=11 notice=潮晶 +2
+frame=3000 player=10.566,2.605,9.434 inv=4,5,0,1,3 repairs=1000 upgrades=11 notice=导线 +2
+frame=4000 player=21.380,2.150,26.000 inv=3,6,0,2,3 repairs=1100 upgrades=11 notice=导线 +2
+frame=5000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=6000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=7000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=8000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=9000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=10000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=11000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=12000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=13000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=14000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=15000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=16000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=17000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=18000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=19000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=20000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=21000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=22000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=23000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=24000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=25000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=26000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=27000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=28000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+frame=29000 player=-12.000,3.915,-19.660 inv=1,6,0,3,3 repairs=1110 upgrades=11 notice=导线 +2
+导航探针第16项失败：真实移动诊断路线完成主线、营地及记录
+
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_navigation.py", line 142, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_navigation.py", line 132, in main
+    result.check_returncode()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/subprocess.py", line 509, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['/home/jark006/r36s-gizlet/games/energy-island/build/navigation-review/probe', '/home/jark006/r36s-gizlet/games/energy-island/build/navigation-review']' returned non-zero exit status 1.

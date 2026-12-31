@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_navigation.py", line 152, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_navigation.py", line 143, in main
+    assert before == hashes(), '验证期间源码变更，不属于冻结候选'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: 验证期间源码变更，不属于冻结候选

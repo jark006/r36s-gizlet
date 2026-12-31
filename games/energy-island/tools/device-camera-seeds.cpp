@@ -48,7 +48,9 @@ void repair(Game &game, int last)
 
 void write(const std::filesystem::path &directory, std::string_view name, Game &game)
 {
-    if (name.starts_with("shelter-"))
+    const int repair_target = name == "garden" ? 2 : name == "wind" ? 3 : name == "tide" ? 4
+                                                              : name == "core" ? 5 : -1;
+    if (name.starts_with("shelter-") || repair_target >= 0)
     {
         std::array<ModelGeometry, 5> models;
         std::array<const ModelGeometry *, 5> references{};
@@ -67,20 +69,38 @@ void write(const std::filesystem::path &directory, std::string_view name, Game &
         {
             throw std::runtime_error("棚屋镜头诊断的真实世界几何构建失败");
         }
-        auto position = game.state.player;
-        const auto support = world.support(position, position.y, 0.30f, 0.30f);
-        if (!support.hit)
+        if (repair_target >= 0)
         {
-            throw std::runtime_error("棚屋镜头诊断没有合法支撑面");
+            game.set_world_geometry(&world);
+            game.set_character_geometry(&world.character_geometry());
+            gizlet::Vec3 position;
+            if (!game.find_safe_position(repair_target, position))
+            {
+                throw std::runtime_error("修复诊断没有完整安全检修站位");
+            }
+            game.state.player = position;
+            const auto direction = places()[repair_target].position - position;
+            game.state.facing = std::atan2(direction.x, -direction.z);
+            game.set_world_geometry(nullptr);
+            game.set_character_geometry(nullptr);
         }
-        position.y = support.height;
-        CapsuleSweepStats stats{};
-        if (!world.clear_character(game, position, facility_phase(game), stats))
+        else
         {
-            throw std::runtime_error("棚屋镜头诊断的完整角色胶囊与实体重叠");
+            auto position = game.state.player;
+            const auto support = world.support(position, position.y, 0.30f, 0.30f);
+            if (!support.hit)
+            {
+                throw std::runtime_error("棚屋镜头诊断没有合法支撑面");
+            }
+            position.y = support.height;
+            CapsuleSweepStats stats{};
+            if (!world.clear_character(game, position, facility_phase(game), stats))
+            {
+                throw std::runtime_error("棚屋镜头诊断的完整角色胶囊与实体重叠");
+            }
+            // 取最高合法支撑面，仅校正脚点高度；保留原取景、水平位置和经济事实。
+            game.state.player.y = position.y;
         }
-        // 取最高合法支撑面，仅校正脚点高度；保留原取景、水平位置和经济事实。
-        game.state.player.y = position.y;
     }
     const auto text = game.encode_snapshot();
     Game restored;

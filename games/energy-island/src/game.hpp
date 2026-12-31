@@ -126,6 +126,14 @@ class Game
     float ground_height(float x, float z) const;
     gizlet::Vec3 safe_position(int index) const;
     bool find_safe_position(int index, gizlet::Vec3 &position) const;
+    bool can_interact(Target candidate) const;
+    bool can_interact(Target candidate, gizlet::Vec3 position) const;
+    bool find_interaction_position(Target candidate, gizlet::Vec3 &position) const;
+    std::vector<gizlet::Vec3> interaction_positions(Target candidate) const;
+    const WorldGeometry *world_geometry() const
+    {
+        return world_geometry_;
+    }
     std::string objective() const;
     std::string interaction_label() const;
     std::vector<std::string> companion_lines() const;
@@ -190,6 +198,7 @@ class Game
     std::string companion_place_line(int index) const;
     bool can_craft() const;
     bool close_to_place(int index) const;
+    bool checkpoint_reachable(int index) const;
     bool legal_character_position(gizlet::Vec3 &position) const;
     Events events_;
     float hurt_cooldown_{}, peaceful_seconds_{}, repeat_time_{}, step_time_{};
