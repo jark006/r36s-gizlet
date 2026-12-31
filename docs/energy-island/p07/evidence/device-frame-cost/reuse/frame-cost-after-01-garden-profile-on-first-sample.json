@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "2026-12-31T18:07:50Z\n 286372  286366 20022 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-286366/bin/energy-island\nTracerPid:\t0\nVmHWM:\t   63916 kB\nVmRSS:\t   63916 kB\nThreads:\t2\nNoNewPrivs:\t1\n91a26eefc5eb31a73d969c6a27ad4113c425d3799aaa0b6b2de28731fd4f9e7c  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-286366/bin/energy-island\nMemTotal:         975636 kB\nMemFree:          386076 kB\nMemAvailable:     805256 kB\nBuffers:           14772 kB\n200000000\nWARNING: GetCurrentMonitor() not implemented on target platform\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nCOLLISION_NATIVE_ALIVE\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:07:46Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-garden.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-garden.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/286372/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+  ],
+  "duration_seconds": 0.17059020700253313
+}

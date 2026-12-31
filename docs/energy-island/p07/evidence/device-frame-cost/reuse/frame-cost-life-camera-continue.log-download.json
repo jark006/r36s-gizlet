@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-reuse-camera-continue.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-frame-cost/reuse/frame-cost-life-camera-continue.log",
+  "exit_code": 0,
+  "bytes": 1286,
+  "sha256": "a0681d23fea1065cf490be586c935f0638b0936e66377252d74522c4188dfcd4",
+  "duration_seconds": 0.1302830489948974,
+  "stderr": ""
+}

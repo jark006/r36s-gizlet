@@ -1,0 +1,12 @@
+{
+  "exit_code": 127,
+  "stdout": "",
+  "stderr": "bash: line 1: python3: command not found\n",
+  "utc": "2026-12-31T18:06:11Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "python3 -c 'import os,shutil\np='\"'\"'/run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation'\"'\"'\nif os.path.islink(p): os.unlink(p)\nelif os.path.isdir(p): shutil.rmtree(p)\nassert not os.path.lexists(p)\n'"
+  ],
+  "duration_seconds": 0.03998971400142182
+}

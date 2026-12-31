@@ -31,7 +31,7 @@ class Scene
 {
   public:
     bool init();
-    void prepare(const Game &game, int screen_width);
+    void prepare(Game &game, int screen_width);
     void sync_geometry(Game &game);
     void draw(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &input, int screen_width,
               int screen_height, float fps, bool debug);
@@ -66,7 +66,7 @@ class Scene
     }
 
   private:
-    void rebuild_world(const Game &game);
+    void rebuild_world(Game &game);
     bool rebuild_camera_geometry(const Game &game, const std::vector<gizlet::Vertex3d> &vertices);
     float sweep_camera(const Game &game, gizlet::Vec3 begin, gizlet::Vec3 end, float radius);
     CameraView resolve_camera(const Game &game);

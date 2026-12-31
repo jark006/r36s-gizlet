@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "stdout": "2026-12-31T17:58:41Z\n 281774  281768 20022 /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.36.0.eMbOsG/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-281768/bin/energy-island\nTracerPid:\t0\nVmHWM:\t   20220 kB\nVmRSS:\t   20220 kB\nThreads:\t1\nNoNewPrivs:\t1\n27226a5ffc91198218b11d4f557d7b7c3ccc8f948c866fb38a960514b0305f55  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-281768/bin/energy-island\nMemTotal:         975636 kB\nMemFree:          392856 kB\nMemAvailable:     810316 kB\nBuffers:           14168 kB\n200000000\n",
+  "stderr": "",
+  "utc": "2026-12-31T17:58:38Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-baseline-core.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-baseline-core.save; then echo COLLISION_SCENE_FINISHED; fi\n"
+  ],
+  "duration_seconds": 0.22883699600060936,
+  "app_pid": 281774,
+  "supervisor_pid": 281768
+}

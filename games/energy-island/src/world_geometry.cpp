@@ -1,4 +1,5 @@
 #include "world_geometry.hpp"
+#include "performance.hpp"
 
 #include "gizlet/color.hpp"
 
@@ -831,13 +832,22 @@ bool WorldGeometry::attach_models(const Game &game,
 
 bool WorldGeometry::build_candidate(const Game &game, WorldGeometry &candidate) const
 {
+    OperationProfile profile{"transaction_world"};
     WorldGeometry next;
-    if (!next.build(game) || (models_attached_ && !next.attach_models(game, model_sources_)))
+    if (!next.build(game))
     {
         return false;
     }
+    profile.step("cpu_world_build");
+    if (models_attached_ && !next.attach_models(game, model_sources_))
+    {
+        return false;
+    }
+    profile.step("cpu_models_attach");
     // 完整CPU几何就绪后一次交付；失败保留原世界和调用方已有候选。
     candidate = std::move(next);
+    profile.step("publish_candidate");
+    profile.finish(-1, candidate.revision());
     return true;
 }
 

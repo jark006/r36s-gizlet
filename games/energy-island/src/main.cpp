@@ -1,6 +1,7 @@
 #include "game.hpp"
 #include "replay.hpp"
 #include "scene.hpp"
+#include "performance.hpp"
 #include "gizlet/gizlet.hpp"
 
 #if defined(__EMSCRIPTEN__)
@@ -276,6 +277,7 @@ class App
     bool init()
     {
         const auto began = Steady::now();
+        OperationProfile profile{"startup"};
         game.chinese = gizlet::prefer_chinese();
         debug = options.debug_state != nullptr || replay_enabled;
         if (!debug || web_build())
@@ -324,11 +326,13 @@ class App
         config.height = options.window_height;
         target_fps = gizlet::env_int("ENERGY_ISLAND_TARGET_FPS", 30, 1, 1000);
         config.target_fps = target_fps;
+        profile.step("state_and_save_load");
         if (!display.open(config))
         {
             std::fprintf(stderr, "能源岛：无法打开显示\n");
             return false;
         }
+        profile.step("display_open");
         std::string font = gizlet::asset_path("assets/fonts/fallback.otf");
         gizlet::GfxConfig gfx_config;
         gfx_config.base_font_size = 24;
@@ -340,11 +344,18 @@ class App
             gfx_config.font_regular = font.c_str();
             gfx_config.font_bold = font.c_str();
         }
-        if (!gfx.init(gfx_config) || !scene.init())
+        if (!gfx.init(gfx_config))
         {
             std::fprintf(stderr, "能源岛：字体或3D初始化失败\n");
             return false;
         }
+        profile.step("font_init");
+        if (!scene.init())
+        {
+            std::fprintf(stderr, "能源岛：字体或3D初始化失败\n");
+            return false;
+        }
+        profile.step("scene_init");
         scene.prepare(game, display.width());
         if (!scene.ready())
         {
@@ -352,6 +363,7 @@ class App
             return false;
         }
         scene.sync_geometry(game);
+        profile.step("world_prepare");
         gfx.preload_text(
             "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz · /+-()：，。已保存提交失败返回确认修复木料石潮晶支架导线缺少尚未完成余量",
             1);
@@ -376,24 +388,31 @@ class App
                 gfx.preload_text(line);
             }
         }
+        profile.step("text_preload");
 #if !defined(__EMSCRIPTEN__)
         init_audio();
 #endif
+        profile.step("audio_init");
         // 首次 GPU 绘制属于加载过程，完成后才开放输入与游戏时钟。
         display.begin_frame();
         scene.draw(game, gfx, input, display.width(), display.height(), 0, false);
+        profile.step("first_draw");
         display.end_frame();
+        profile.step("first_present");
         clock.reset();
         startup_ms = std::chrono::duration<double, std::milli>(Steady::now() - began).count();
+        profile.finish(-1, WorldGeometry::revision(game.state));
         return true;
     }
 
     bool frame()
     {
         const auto began = Steady::now();
+        OperationProfile profile{"frame", 50};
 #if !defined(__EMSCRIPTEN__)
         complete_save(false);
 #endif
+        profile.step("completed_save");
         display.begin_frame();
         const float delta = std::min(0.05f, gizlet::run_delta(options, clock));
         input.poll(clock.elapsed());
@@ -403,13 +422,16 @@ class App
         const bool active = display.focused() && !display.hidden();
 #endif
         auto controls = input.input();
+        profile.step("input");
         scene.sync_geometry(game);
+        profile.step("world_sync");
         if (replay_enabled)
         {
             controls = replay.next(game);
             // 诊断事务可在next中改变永久几何，移动前须绑定同代世界。
             scene.sync_geometry(game);
         }
+        profile.step("replay");
         const Panel previous_panel = game.panel;
         const bool protected_before_start = saves.protected_save();
         Events events;
@@ -428,6 +450,7 @@ class App
             game.suspend_input();
         }
         was_inactive = !active;
+        profile.step("game_update");
         event_totals[0] += events.repair_started ? 1 : 0;
         event_totals[1] += events.warning ? 1 : 0;
         event_totals[2] += events.ambient_place >= 0 ? 1 : 0;
@@ -572,20 +595,26 @@ class App
                 last_attempt = clock.elapsed();
             }
         }
+        profile.step("save_and_lifecycle");
         run_audio(events, active && game.panel != Panel::Pause, delta);
+        profile.step("audio_update");
         scene.draw(game, gfx, input, display.width(), display.height(),
                    static_cast<float>(clock.fps()), gizlet::env_flag("GIZLET_SDK_FPS"));
+        profile.step("scene_draw");
         if (quit && options.screenshot)
         {
             screenshot_ok = display.screenshot(options.screenshot);
         }
+        profile.step("screenshot");
         display.end_frame();
+        profile.step("present");
         const double frame_ms =
             std::chrono::duration<double, std::milli>(Steady::now() - began).count();
         const auto bucket =
             static_cast<std::size_t>(std::clamp(std::ceil(frame_ms * 10), 0.0, 10000.0));
         ++frame_histogram[bucket];
         maximum_frame_ms = std::max(maximum_frame_ms, frame_ms);
+        profile.finish(frame_count, WorldGeometry::revision(game.state));
         peak_calls = std::max(peak_calls, scene.draw_calls());
         peak_submitted_triangles = std::max(peak_submitted_triangles, scene.submitted_triangles());
         const auto camera_stats = scene.camera_stats();

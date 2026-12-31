@@ -1,0 +1,22 @@
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: SetWindowPosition() not available on target platform
+WARNING: SYSTEM: Failed to open input device: /dev/input/event5
+WARNING: SYSTEM: Failed to open input device: /dev/input/event3
+WARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":4,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":4,"panel_after":4,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":4,"panel_after":4,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"feedback","frame":236,"game_seconds":4.540,"repair_started":true,"repair_place":2,"repair_flash":1.200,"warning":false,"ambient_place":-1}
+{"event":"input","buttons":32,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":4,"panel_after":0,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"feedback","frame":237,"game_seconds":4.573,"repair_started":false,"repair_place":2,"repair_flash":1.167,"warning":false,"ambient_place":2}
+{"event":"input","buttons":8192,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":0,"panel_after":2,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"input","buttons":2,"move_x":0.000,"move_y":1.000,"active":true,"panel_before":2,"panel_after":2,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"input","buttons":2,"move_x":0.000,"move_y":1.000,"active":true,"panel_before":2,"panel_after":2,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"input","buttons":2,"move_x":0.000,"move_y":1.000,"active":true,"panel_before":2,"panel_after":2,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"input","buttons":2,"move_x":0.000,"move_y":1.000,"active":true,"panel_before":2,"panel_after":2,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"input","buttons":16,"move_x":0.000,"move_y":0.000,"active":true,"panel_before":2,"panel_after":2,"x":-36.765,"z":-13.848,"target_kind":2,"target_index":2}
+{"event":"feedback_totals","repair_started":1,"warning":0,"ambient":1,"ending":0}
+{"event":"character_totals","scope":"dynamic_movement","queries":11001,"nodes_peak":264,"triangles_peak":0,"query_us_peak":2422.097,"contacts":0,"escapes":0,"fallbacks":0}
+{"event":"camera_totals","queries":1014,"frame_queries_peak":3,"nodes_peak":353,"triangles_peak":238,"query_us_peak":1736.652,"eye":[-36.765366,3.861314,-11.385998],"target":[-36.765366,2.878055,-13.847759],"framed":false,"blocked":false}
+{"version":"0.1.0","target_fps":30,"fixed_delta_ms":0,"frames":338,"startup_ms":2749.457,"p50_ms":33.400,"p95_ms":33.400,"p99_ms":39.200,"max_ms":798.719,"max_rss_kib":198196,"peak_draw_calls":102,"triangles":19068,"peak_submitted_triangles":89884,"model_distance":34,"resource_distance":28,"world_digest":"cb40b5d139ef2b2b","audio_ok":true,"generation":1,"replay_complete":false,"screenshot_ok":true}

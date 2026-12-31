@@ -1,0 +1,9 @@
+{
+  "source": "/run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.previous",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-frame-cost/baseline/frame-cost-before-02-wind-profile-off-previous.save",
+  "exit_code": 0,
+  "bytes": 1734,
+  "sha256": "a393b0893cf46d685ef6aa9c28eef67336a1e12d106ae3c4795d4760b0ab23ab",
+  "duration_seconds": 0.05075818199838977,
+  "stderr": ""
+}

@@ -1,0 +1,8 @@
+{
+  "source": "本会话tools.exec_command的首次编译诊断摘录，原始工具stdout未写入文件；不是重跑结果",
+  "observed_exit": "编译失败，C++探针未运行",
+  "failure": "测试直接读取Mesh3d私有mesh_成员；生产类保持封装，观察器改经Render3d::draw_mesh记录实际句柄",
+  "compiler_excerpt": "/home/jark006/r36s-gizlet/games/energy-island/build/geometry-reuse-review/probe.cpp: In function ‘void scene_transfer(energy_island::Game&, energy_island::Scene&, bool)’:\n/home/jark006/r36s-gizlet/games/energy-island/build/geometry-reuse-review/probe.cpp:157:44: error: ‘Mesh gizlet::Mesh3d::mesh_’ is private within this context\n  157 |     const auto old_world_id = scene.world_.mesh_.vaoId;\n      |                                            ^~~~~\nIn file included from /home/jark006/r36s-gizlet/games/energy-island/build/geometry-reuse-review/probe.cpp:13:\n/home/jark006/r36s-gizlet/sdk/include/gizlet/render3d.hpp:48:10: note: declared private here\n   48 |     Mesh mesh_{};\n      |          ^~~~~",
+  "historical_probe_source_sha256": null,
+  "limitation": "初次脚本尚未冻结，没有历史探针源码SHA；该摘录仅说明测试实现错误，不作为最终候选证据"
+}

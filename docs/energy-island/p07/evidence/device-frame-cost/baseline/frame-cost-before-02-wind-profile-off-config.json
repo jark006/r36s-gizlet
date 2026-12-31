@@ -1,0 +1,8 @@
+{
+  "case": "wind",
+  "profile": false,
+  "app": "io.github.jark006.energy-island-frame-cost-validation",
+  "candidate_sha256": "eb2943ef3e5606d3a2b42f4e7bec12afe5b41993aaffd81c536c19d2ebeb8430",
+  "elf_sha256": "27226a5ffc91198218b11d4f557d7b7c3ccc8f948c866fb38a960514b0305f55",
+  "scope": "同源实际Launcher与虚拟手柄；诊断库存／前置，不代替玩家完整闭环"
+}

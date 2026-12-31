@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "utc": "2026-12-31T18:17:35Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nrm -rf -- /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation\ntest ! -e /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation\ntest ! -L /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation"
+  ],
+  "duration_seconds": 0.0512690579998889
+}

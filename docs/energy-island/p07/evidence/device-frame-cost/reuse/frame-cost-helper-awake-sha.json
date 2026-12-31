@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "62b1463163d846b2b973e29c9cbcc9473b8af849068f0c0d58b0350f983fbcae  /tmp/energy-island-frame-cost-reuse-awake\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:07:20Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /tmp/energy-island-frame-cost-reuse-awake\nchmod 755 /tmp/energy-island-frame-cost-reuse-awake"
+  ],
+  "duration_seconds": 0.0731487249940983
+}

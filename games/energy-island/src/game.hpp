@@ -4,6 +4,7 @@
 #include "gizlet/input.hpp"
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -13,6 +14,7 @@ namespace energy_island
 
 class CharacterGeometry;
 class WorldGeometry;
+class ModelGeometry;
 
 struct CharacterFrameStats
 {
@@ -135,6 +137,10 @@ class Game
     {
         return world_geometry_;
     }
+    const WorldGeometry *prepared_world(
+        const WorldGeometry &source, const std::array<const ModelGeometry *, 5> &models) const;
+    bool take_prepared_world(WorldGeometry &destination,
+                             const std::array<const ModelGeometry *, 5> &models);
     std::string objective() const;
     std::string interaction_label() const;
     std::vector<std::string> companion_lines() const;
@@ -207,6 +213,27 @@ class Game
     bool sprint_locked_{};
     const CharacterGeometry *character_geometry_{};
     const WorldGeometry *world_geometry_{};
+    // 候选只属于发起事务的Game；保存副本与探针副本不保留或消费该大对象。
+    struct PreparedWorld
+    {
+        std::shared_ptr<WorldGeometry> value;
+        const WorldGeometry *source{};
+        std::uint64_t epoch{};
+        PreparedWorld() = default;
+        PreparedWorld(const PreparedWorld &)
+        {
+        }
+        PreparedWorld &operator=(const PreparedWorld &)
+        {
+            value.reset();
+            source = nullptr;
+            epoch = 0;
+            return *this;
+        }
+        PreparedWorld(PreparedWorld &&) = default;
+        PreparedWorld &operator=(PreparedWorld &&) = default;
+    };
+    PreparedWorld prepared_world_;
     gizlet::Vec3 last_legal_position_{};
     bool last_legal_valid_{}, placement_blocked_{};
     bool geometry_ready_{true};

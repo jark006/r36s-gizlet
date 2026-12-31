@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "installed io.github.jark006.energy-island-frame-cost-validation 0.1.0 (Energy Island Collision Validation) in /media/tf1/apps/io.github.jark006.energy-island-frame-cost-validation\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:07:19Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "gizlet install /tmp/energy-island-frame-cost-reuse-bundle.gzl"
+  ],
+  "duration_seconds": 7.22979170599865
+}

@@ -1,0 +1,298 @@
+[
+  {
+    "event": "operation_profile",
+    "operation": "scene_world",
+    "frame": -1,
+    "revision": 28,
+    "total_ms": 801.115472,
+    "stages": [
+      {
+        "name": "cpu_world_build",
+        "ms": 261.434886
+      },
+      {
+        "name": "cpu_models_attach",
+        "ms": 400.029379
+      },
+      {
+        "name": "vertex_conversion",
+        "ms": 8.54277
+      },
+      {
+        "name": "mesh_upload_submit",
+        "ms": 22.716845
+      },
+      {
+        "name": "camera_build",
+        "ms": 108.367675
+      },
+      {
+        "name": "publish_world",
+        "ms": 0.023042
+      }
+    ]
+  },
+  {
+    "event": "operation_profile",
+    "operation": "startup",
+    "frame": -1,
+    "revision": 28,
+    "total_ms": 2768.019324,
+    "stages": [
+      {
+        "name": "state_and_save_load",
+        "ms": 4.310906
+      },
+      {
+        "name": "display_open",
+        "ms": 644.197255
+      },
+      {
+        "name": "font_init",
+        "ms": 161.109478
+      },
+      {
+        "name": "scene_init",
+        "ms": 330.188009
+      },
+      {
+        "name": "world_prepare",
+        "ms": 806.31481
+      },
+      {
+        "name": "text_preload",
+        "ms": 304.171505
+      },
+      {
+        "name": "audio_init",
+        "ms": 423.590629
+      },
+      {
+        "name": "first_draw",
+        "ms": 74.123098
+      },
+      {
+        "name": "first_present",
+        "ms": 20.007509
+      }
+    ]
+  },
+  {
+    "event": "operation_profile",
+    "operation": "frame",
+    "frame": 110,
+    "revision": 28,
+    "total_ms": 75.186257,
+    "stages": [
+      {
+        "name": "completed_save",
+        "ms": 0.001458
+      },
+      {
+        "name": "input",
+        "ms": 0.065626
+      },
+      {
+        "name": "world_sync",
+        "ms": 0.002625
+      },
+      {
+        "name": "replay",
+        "ms": 0.000875
+      },
+      {
+        "name": "game_update",
+        "ms": 2.593837
+      },
+      {
+        "name": "save_and_lifecycle",
+        "ms": 0.072626
+      },
+      {
+        "name": "audio_update",
+        "ms": 0.01225
+      },
+      {
+        "name": "scene_draw",
+        "ms": 70.833349
+      },
+      {
+        "name": "screenshot",
+        "ms": 0.0035
+      },
+      {
+        "name": "present",
+        "ms": 1.595153
+      }
+    ]
+  },
+  {
+    "event": "operation_profile",
+    "operation": "transaction_world",
+    "frame": -1,
+    "revision": 60,
+    "total_ms": 663.685577,
+    "stages": [
+      {
+        "name": "cpu_world_build",
+        "ms": 277.804185
+      },
+      {
+        "name": "cpu_models_attach",
+        "ms": 385.87235
+      },
+      {
+        "name": "publish_candidate",
+        "ms": 0.007875
+      }
+    ]
+  },
+  {
+    "event": "operation_profile",
+    "operation": "transaction_geometry",
+    "frame": -1,
+    "revision": 60,
+    "total_ms": 665.015308,
+    "stages": [
+      {
+        "name": "candidate_build",
+        "ms": 663.792912
+      },
+      {
+        "name": "placement_validation",
+        "ms": 1.219479
+      }
+    ]
+  },
+  {
+    "event": "operation_profile",
+    "operation": "scene_world",
+    "frame": -1,
+    "revision": 60,
+    "total_ms": 790.906994,
+    "stages": [
+      {
+        "name": "cpu_world_build",
+        "ms": 263.803084
+      },
+      {
+        "name": "cpu_models_attach",
+        "ms": 386.117377
+      },
+      {
+        "name": "vertex_conversion",
+        "ms": 6.618615
+      },
+      {
+        "name": "mesh_upload_submit",
+        "ms": 25.63007
+      },
+      {
+        "name": "camera_build",
+        "ms": 105.340747
+      },
+      {
+        "name": "publish_world",
+        "ms": 3.395059
+      }
+    ]
+  },
+  {
+    "event": "operation_profile",
+    "operation": "frame",
+    "frame": 121,
+    "revision": 60,
+    "total_ms": 1502.789867,
+    "stages": [
+      {
+        "name": "completed_save",
+        "ms": 0.001458
+      },
+      {
+        "name": "input",
+        "ms": 0.077877
+      },
+      {
+        "name": "world_sync",
+        "ms": 0.002916
+      },
+      {
+        "name": "replay",
+        "ms": 0.001167
+      },
+      {
+        "name": "game_update",
+        "ms": 669.439969
+      },
+      {
+        "name": "save_and_lifecycle",
+        "ms": 0.267171
+      },
+      {
+        "name": "audio_update",
+        "ms": 16.504537
+      },
+      {
+        "name": "scene_draw",
+        "ms": 815.086581
+      },
+      {
+        "name": "screenshot",
+        "ms": 0.002917
+      },
+      {
+        "name": "present",
+        "ms": 1.400899
+      }
+    ]
+  },
+  {
+    "event": "operation_profile",
+    "operation": "frame",
+    "frame": 290,
+    "revision": 60,
+    "total_ms": 279.796425,
+    "stages": [
+      {
+        "name": "completed_save",
+        "ms": 0.001459
+      },
+      {
+        "name": "input",
+        "ms": 0.078168
+      },
+      {
+        "name": "world_sync",
+        "ms": 0.002916
+      },
+      {
+        "name": "replay",
+        "ms": 0.001167
+      },
+      {
+        "name": "game_update",
+        "ms": 0.004375
+      },
+      {
+        "name": "save_and_lifecycle",
+        "ms": 30.766421
+      },
+      {
+        "name": "audio_update",
+        "ms": 0.004375
+      },
+      {
+        "name": "scene_draw",
+        "ms": 1.321857
+      },
+      {
+        "name": "screenshot",
+        "ms": 246.660462
+      },
+      {
+        "name": "present",
+        "ms": 0.950267
+      }
+    ]
+  }
+]

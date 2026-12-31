@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-baseline-core.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-frame-cost/baseline/frame-cost-before-02-core-profile-off.log",
+  "exit_code": 0,
+  "bytes": 3077,
+  "sha256": "7d24e87ad6f376503c32877a4d4853d1126bf337980637a1b388ed7ec618c69f",
+  "duration_seconds": 0.050254763998964336,
+  "stderr": ""
+}

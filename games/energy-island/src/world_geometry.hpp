@@ -66,6 +66,10 @@ class WorldGeometry
     bool build(const Game &game);
     bool attach_models(const Game &game, const std::array<const ModelGeometry *, 5> &models);
     bool build_candidate(const Game &game, WorldGeometry &candidate) const;
+    bool matches_models(const std::array<const ModelGeometry *, 5> &models) const
+    {
+        return models_attached_ && model_sources_ == models;
+    }
     CapsuleMove move_dynamic(const Game &game, const FacilityPhase &begin_phase, gizlet::Vec3 begin,
                              gizlet::Vec3 end, CharacterDynamicsStats &stats,
                              std::span<const gizlet::Vec3> path = {}) const;

@@ -1,0 +1,16 @@
+{
+  "events": "1 305 1 100\n1 305 0 800\n",
+  "result": {
+    "exit_code": 0,
+    "stdout": "OK\nSIGTERM process_and_supervisor_exit_ms=861\n",
+    "stderr": "",
+    "utc": "2026-12-31T18:10:52Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "set -eu\n/tmp/energy-island-frame-cost-reuse-input '1 305 1 100\n1 305 0 800\n'\nstarted_ns=$(date +%s%N)\nkill -TERM 289199\ncount=0\nwhile kill -0 289199 2>/dev/null || kill -0 289191 2>/dev/null; do\ncount=$((count+1)); test \"$count\" -le 100; sleep 0.05\ndone\nprintf \"SIGTERM process_and_supervisor_exit_ms=%s\\n\" \"$((($(date +%s%N)-started_ns)/1000000))\"\n"
+    ],
+    "duration_seconds": 1.8473578069970245
+  },
+  "terminated_after_input": true
+}

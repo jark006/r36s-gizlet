@@ -3,6 +3,7 @@
 #include "scene_pose.hpp"
 #include "world_geometry.hpp"
 #include "facility_pose.hpp"
+#include "performance.hpp"
 
 #include "gizlet/color.hpp"
 #include "gizlet/env.hpp"
@@ -268,7 +269,7 @@ bool Scene::init()
            renderer_.upload_mesh(make_arrow(), arrow_) && renderer_.upload_mesh(ocean, sea_);
 }
 
-void Scene::prepare(const Game &game, int screen_width)
+void Scene::prepare(Game &game, int screen_width)
 {
     camera_cached_ = false;
     target_width_ = std::clamp(screen_width, 320, 1280);
@@ -314,21 +315,28 @@ void Scene::model(const gizlet::Mesh3d &mesh, Vec3 position, Vec3 size, Color co
                                                   : 14;
 }
 
-void Scene::rebuild_world(const Game &game)
+void Scene::rebuild_world(Game &game)
 {
-    WorldGeometry candidate;
-    if (!candidate.build(game))
+    OperationProfile profile{"scene_world"};
+    const std::array<const ModelGeometry *, 5> models{
+        &workshop_.geometry(), &facilities_[0].geometry(), &facilities_[1].geometry(),
+        &facilities_[2].geometry(), &facilities_[3].geometry()};
+    const auto *prepared = game.prepared_world(world_geometry_, models);
+    profile.step(prepared == nullptr ? "candidate_miss" : "candidate_reuse");
+    WorldGeometry generated;
+    if (prepared == nullptr && !generated.build(game))
     {
         std::fprintf(stderr, "能源岛：CPU世界生成失败\n");
         return;
     }
-    if (!candidate.attach_models(game, {&workshop_.geometry(), &facilities_[0].geometry(),
-                                        &facilities_[1].geometry(), &facilities_[2].geometry(),
-                                        &facilities_[3].geometry()}))
+    profile.step("cpu_world_build");
+    if (prepared == nullptr && !generated.attach_models(game, models))
     {
         std::fprintf(stderr, "能源岛：角色设施几何生成失败\n");
         return;
     }
+    profile.step("cpu_models_attach");
+    const auto &candidate = prepared == nullptr ? generated : *prepared;
     const auto upload_vertices = [](const std::vector<ModelVertex> &source)
     {
         Vertices result;
@@ -341,6 +349,7 @@ void Scene::rebuild_world(const Game &game)
     };
     const auto vertices = upload_vertices(candidate.vertices());
     const auto near_vertices = upload_vertices(candidate.near_vertices());
+    profile.step("vertex_conversion");
     gizlet::Mesh3d world, near_world;
     if (!renderer_.upload_mesh(vertices, world) ||
         !renderer_.upload_mesh(near_vertices, near_world))
@@ -348,11 +357,13 @@ void Scene::rebuild_world(const Game &game)
         std::fprintf(stderr, "能源岛：模型上传失败\n");
         return;
     }
+    profile.step("mesh_upload_submit");
     if (!rebuild_camera_geometry(game, near_vertices))
     {
         std::fprintf(stderr, "能源岛：相机几何生成失败\n");
         return;
     }
+    profile.step("camera_build");
     world_ = std::move(world);
     near_world_ = std::move(near_world);
     triangles_ = static_cast<int>(vertices.size() / 3);
@@ -360,8 +371,18 @@ void Scene::rebuild_world(const Game &game)
     near_triangles_ = static_cast<int>(near_vertices.size() / 3);
     decor_ = candidate.decor();
     world_revision_ = candidate.revision();
-    world_geometry_ = std::move(candidate);
+    if (prepared != nullptr)
+    {
+        // 上传与镜头全部成功后才消费候选；失败路径保留它以便同代重试。
+        game.take_prepared_world(world_geometry_, models);
+    }
+    else
+    {
+        world_geometry_ = std::move(generated);
+    }
     bound_collision_revision_ = -1;
+    profile.step("publish_world");
+    profile.finish(-1, world_revision_);
 }
 
 bool Scene::rebuild_camera_geometry(const Game &game, const Vertices &vertices)

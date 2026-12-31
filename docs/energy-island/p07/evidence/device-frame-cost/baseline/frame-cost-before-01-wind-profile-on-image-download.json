@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-baseline-wind.png",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-frame-cost/baseline/frame-cost-before-01-wind-profile-on.png",
+  "exit_code": 0,
+  "bytes": 71512,
+  "sha256": "dff88499715fcf8f2cb67c66a480a1dc89f652be23272317b889c6bfd7b272e6",
+  "duration_seconds": 0.07591609399969457,
+  "stderr": ""
+}

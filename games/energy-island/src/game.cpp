@@ -2,6 +2,7 @@
 
 #include "character_geometry.hpp"
 #include "world_geometry.hpp"
+#include "performance.hpp"
 
 #include <algorithm>
 #include <charconv>
@@ -174,6 +175,7 @@ void Game::new_game()
 
 void Game::clear_presentation()
 {
+    prepared_world_ = {};
     last_legal_valid_ = false;
     ++presentation_epoch_;
     motion = {};
@@ -338,6 +340,30 @@ void Game::set_geometry_ready(bool ready)
         }
     }
     geometry_ready_ = ready;
+}
+
+const WorldGeometry *Game::prepared_world(
+    const WorldGeometry &source, const std::array<const ModelGeometry *, 5> &models) const
+{
+    const auto &candidate = prepared_world_.value;
+    return candidate && world_geometry_ == &source && prepared_world_.source == &source &&
+                   prepared_world_.epoch == presentation_epoch_ &&
+                   candidate->revision() == WorldGeometry::revision(state) &&
+                   candidate->matches_models(models)
+               ? candidate.get()
+               : nullptr;
+}
+
+bool Game::take_prepared_world(WorldGeometry &destination,
+                               const std::array<const ModelGeometry *, 5> &models)
+{
+    if (prepared_world(destination, models) == nullptr)
+    {
+        return false;
+    }
+    destination = std::move(*prepared_world_.value);
+    prepared_world_ = {};
+    return true;
 }
 
 bool Game::legal_character_position(gizlet::Vec3 &position) const
@@ -1043,23 +1069,26 @@ bool Game::perform(Command command)
         candidate.inventory[item] -= cost[item];
     }
     bool relocated = false;
+    std::shared_ptr<WorldGeometry> prepared;
     if (world_geometry_ != nullptr &&
         WorldGeometry::revision(candidate) != WorldGeometry::revision(state))
     {
+        OperationProfile profile{"transaction_geometry"};
         // 先在独立CPU世界证明新事实与角色可以一起提交；失败不触碰原世界。
         Game candidate_game = *this;
         candidate_game.state = candidate;
         candidate_game.repair_place = command.type == CommandType::Repair ? index : 0;
         candidate_game.repair_flash = 0;
         candidate_game.repair_pending_ = true;
-        WorldGeometry candidate_world;
-        if (!world_geometry_->build_candidate(candidate_game, candidate_world))
+        prepared = std::make_shared<WorldGeometry>();
+        if (!world_geometry_->build_candidate(candidate_game, *prepared))
         {
             return fail("新场景几何未就绪，本次未扣料",
                         "Updated scene geometry is not ready. Nothing spent.");
         }
-        candidate_game.set_world_geometry(&candidate_world);
-        candidate_game.set_character_geometry(&candidate_world.character_geometry());
+        profile.step("candidate_build");
+        candidate_game.set_world_geometry(prepared.get());
+        candidate_game.set_character_geometry(&prepared->character_geometry());
         auto position = candidate.player;
         if (!candidate_game.legal_character_position(position))
         {
@@ -1072,6 +1101,8 @@ bool Game::perform(Command command)
         }
         relocated = gizlet::length(position - candidate.player) > 0.00001f;
         candidate.player = position;
+        profile.step("placement_validation");
+        profile.finish(-1, WorldGeometry::revision(candidate));
     }
     if (!commit_state(*this, std::move(candidate)))
     {
@@ -1128,6 +1159,12 @@ bool Game::perform(Command command)
         show_companion(
             localized(*this, "远方终于回答了。我们给每一处留下的余量，会等他们回来。",
                       "At last, a reply. The reserves we left will welcome everyone home."));
+    }
+    if (prepared)
+    {
+        prepared_world_.value = std::move(prepared);
+        prepared_world_.source = world_geometry_;
+        prepared_world_.epoch = presentation_epoch_;
     }
     notice = std::move(success);
     notice_time = 3.5f;

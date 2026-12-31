@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-baseline-core.save",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-frame-cost/baseline/frame-cost-before-02-core-profile-off-final.save",
+  "exit_code": 0,
+  "bytes": 1733,
+  "sha256": "4a88ee937fa9554a834aacf07044bd6616526fa1e47096dfc95a746e1bbb3955",
+  "duration_seconds": 0.05391487800079631,
+  "stderr": ""
+}
