@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "e99d31fc3ef3398076a4abd8bfde3befa104c1d8f2b06229058fd45fab12a990  /tmp/energy-island-frame-cost-baseline-start-input.sh\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:40:31Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /tmp/energy-island-frame-cost-baseline-start-input.sh"
+  ],
+  "duration_seconds": 0.08827040799951646
+}

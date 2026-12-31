@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-baseline-garden.png",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-build-cost/baseline/frame-cost-before-02-garden-profile-off.png",
+  "exit_code": 0,
+  "bytes": 62705,
+  "sha256": "90307cd0aa2656ec9ed2f0d350d3b7f625d97b5888ba7a18dec4bdffb0b73827",
+  "duration_seconds": 0.1237818369991146,
+  "stderr": ""
+}

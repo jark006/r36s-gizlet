@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "2026-12-31T19:28:12Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  214352 kB\nVmRSS:\t  214352 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           44228 kB\nMemAvailable:     582976 kB\nBuffers:           12512 kB\n300000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":1.268,\"z\":16.383,\"target_kind\":1,\"target_index\":5}\n{\"event\":\"feedback\",\"frame\":6772,\"game_seconds\":338.641,\"repair_started\":true,\"repair_place\":5,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":-1}\n{\"event\":\"feedback\",\"frame\":7149,\"game_seconds\":357.486,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"feedback\",\"frame\":7200,\"game_seconds\":360.036,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\nCOLLISION_NATIVE_ALIVE\n",
+  "stderr": "",
+  "utc": "2026-12-31T19:28:08Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+  ],
+  "duration_seconds": 0.18146599100145977
+}

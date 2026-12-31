@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "34e8d0bf225b6706a8eed240a045dacc330ea83ad8ab3abf25b4ba3f1865fee9  /tmp/energy-island-frame-cost-baseline-terrain-probe\n{\"target\":\"aarch64\",\"samples\":300000,\"grid_samples\":129864,\"boundary_samples\":810,\"special_samples\":324,\"nonfinite_inputs\":180,\"negative_zero_inputs\":35,\"strict_float_bits\":true,\"failures\":0,\"point_failures\":0,\"benchmark_failures\":0,\"query_digest\":\"79c75a648a8971b1\",\"reference_digest\":\"33d51d8cefe792bc\",\"current_digest\":\"33d51d8cefe792bc\",\"first_current_query_ms\":0.010209,\"differences\":[],\"benchmark\":{\"enabled\":true,\"queries_per_repeat\":524288,\"repeats\":3,\"reference_ms\":[1044.460238,1042.717485,1043.610880],\"current_ms\":[420.512002,421.192768,420.899343],\"reference_median_ms\":1043.610880,\"current_median_ms\":420.899343,\"digest\":\"19323adb1f5399ff\"}}\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:54:34Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nsha256sum /tmp/energy-island-frame-cost-baseline-terrain-probe\nchmod 755 /tmp/energy-island-frame-cost-baseline-terrain-probe\n/tmp/energy-island-frame-cost-baseline-terrain-probe"
+  ],
+  "duration_seconds": 5.402133443996718
+}

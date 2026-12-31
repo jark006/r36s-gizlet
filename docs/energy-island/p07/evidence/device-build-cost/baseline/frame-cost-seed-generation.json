@@ -1,0 +1,15 @@
+{
+  "count": 26,
+  "source_sha256": {
+    "tools/device-camera-seeds.cpp": "65851a60e3cc7788b2a2f45de5587bb0d490b7a53ecc572b0877bcb98ea34984",
+    "src/game.cpp": "8cfc9fc42bbcbba0cc7b6d3e7ebd90a987f9d3904c207d72f4fd9a8c2aab57e1",
+    "src/game.hpp": "fea58cf35a8785199714497b502ed75c4587cabb67a842bb855180a9f6df1a50",
+    "src/content.cpp": "da706e684f6fc57ad37093f91e753e6402a08f98c0940b6a4d8cf7777f7e5da7",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "src/world_geometry.cpp": "dcde71e0cb05a56f2a190b49253143e8e2d6462817c76e098d06f11fcd371bda",
+    "src/world_geometry.hpp": "1a38a71a2dbb1dcf695b1b86571cb49f3fb1741cbb34a18fbc4332f4bf46b869",
+    "src/model_geometry.cpp": "586494604f4b58d504e42e78236583d942aa631258d426f4f3b170f5283fff63",
+    "src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712",
+    "src/facility_pose.hpp": "25ea9eb40c2fffb5035bb93f2215d2177648707641a26f646a1bdfb507468503"
+  }
+}

@@ -48,12 +48,27 @@ float segment_distance(float x, float z, gizlet::Vec3 a, gizlet::Vec3 b)
 float base_height(float x, float z)
 {
     float height = natural_height(x, z);
-    for (const auto &place : places())
+    // 仅缓存六个固定地点的自然高度，保留原来的顺序与全部乘加。
+    static const std::array<float, kPlaceCount> place_heights = []
     {
+        std::array<float, kPlaceCount> values{};
+        for (std::size_t i = 0; i < values.size(); ++i)
+        {
+            const auto &position = places()[i].position;
+            // Web编译期数学折叠可能与运行库差一位；只在首次缓存时强制运行时计算。
+            volatile float place_x = position.x;
+            volatile float place_z = position.z;
+            values[i] = natural_height(place_x, place_z);
+        }
+        return values;
+    }();
+    for (std::size_t i = 0; i < places().size(); ++i)
+    {
+        const auto &place = places()[i];
         const float distance = std::hypot(x - place.position.x, z - place.position.z);
         const float weight = std::clamp((7.0f - distance) / 3.0f, 0.0f, 1.0f);
         height =
-            height * (1.0f - weight) + natural_height(place.position.x, place.position.z) * weight;
+            height * (1.0f - weight) + place_heights[i] * weight;
     }
     const float radius = std::sqrt(x * x / (88 * 88) + z * z / (65 * 65));
     const float coast = std::clamp((radius - 0.78f) / 0.24f, 0.0f, 1.0f);

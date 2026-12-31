@@ -1,0 +1,99 @@
+{
+  "status": "failed",
+  "stdout": [
+    "{\"target\":\"web\",\"samples\":300000,\"grid_samples\":129864,\"boundary_samples\":810,\"special_samples\":324,\"nonfinite_inputs\":180,\"negative_zero_inputs\":35,\"strict_float_bits\":true,\"failures\":780,\"query_digest\":\"79c75a648a8971b1\",\"reference_digest\":\"a7bb612dba9ef23e\",\"current_digest\":\"8332d986c158b9be\",\"first_current_query_ms\":0.000000,\"differences\":[{\"index\":4297,\"x_bits\":\"42080000\",\"z_bits\":\"c1f00000\",\"reference_bits\":\"40c01af9\",\"current_bits\":\"40c01af8\"},{\"index\":4298,\"x_bits\":\"42080000\",\"z_bits\":\"c1e00000\",\"reference_bits\":\"40abfca3\",\"current_bits\":\"40abfca2\"},{\"index\":4299,\"x_bits\":\"42080000\",\"z_bits\":\"c1d00000\",\"reference_bits\":\"40a7a7dc\",\"current_bits\":\"40a7a7db\"},{\"index\":4300,\"x_bits\":\"42080000\",\"z_bits\":\"c1c00000\",\"reference_bits\":\"40a6a3b7\",\"current_bits\":\"40a6a3b6\"},{\"index\":4301,\"x_bits\":\"42080000\",\"z_bits\":\"c1b00000\",\"reference_bits\":\"409baa34\",\"current_bits\":\"409baa33\"},{\"index\":4366,\"x_bits\":\"42100000\",\"z_bits\":\"c1f00000\",\"reference_bits\":\"40ada4aa\",\"current_bits\":\"40ada4a9\"},{\"index\":4367,\"x_bits\":\"42100000\",\"z_bits\":\"c1e00000\",\"reference_bits\":\"40a7a7dc\",\"current_bits\":\"40a7a7db\"},{\"index\":4368,\"x_bits\":\"42100000\",\"z_bits\":\"c1d00000\",\"reference_bits\":\"40a7a7dc\",\"current_bits\":\"40a7a7db\"}],\"benchmark\":{\"enabled\":true,\"queries_per_repeat\":524288,\"repeats\":3,\"reference_ms\":[71.700000,70.300000,70.100000],\"current_ms\":[33.100000,33.100000,32.800000],\"reference_median_ms\":70.300000,\"current_median_ms\":33.100000,\"digest\":\"c33234ed73cf27a2\"}}"
+  ],
+  "stderr": [],
+  "result": {
+    "target": "web",
+    "samples": 300000,
+    "grid_samples": 129864,
+    "boundary_samples": 810,
+    "special_samples": 324,
+    "nonfinite_inputs": 180,
+    "negative_zero_inputs": 35,
+    "strict_float_bits": true,
+    "failures": 780,
+    "query_digest": "79c75a648a8971b1",
+    "reference_digest": "a7bb612dba9ef23e",
+    "current_digest": "8332d986c158b9be",
+    "first_current_query_ms": 0,
+    "differences": [
+      {
+        "index": 4297,
+        "x_bits": "42080000",
+        "z_bits": "c1f00000",
+        "reference_bits": "40c01af9",
+        "current_bits": "40c01af8"
+      },
+      {
+        "index": 4298,
+        "x_bits": "42080000",
+        "z_bits": "c1e00000",
+        "reference_bits": "40abfca3",
+        "current_bits": "40abfca2"
+      },
+      {
+        "index": 4299,
+        "x_bits": "42080000",
+        "z_bits": "c1d00000",
+        "reference_bits": "40a7a7dc",
+        "current_bits": "40a7a7db"
+      },
+      {
+        "index": 4300,
+        "x_bits": "42080000",
+        "z_bits": "c1c00000",
+        "reference_bits": "40a6a3b7",
+        "current_bits": "40a6a3b6"
+      },
+      {
+        "index": 4301,
+        "x_bits": "42080000",
+        "z_bits": "c1b00000",
+        "reference_bits": "409baa34",
+        "current_bits": "409baa33"
+      },
+      {
+        "index": 4366,
+        "x_bits": "42100000",
+        "z_bits": "c1f00000",
+        "reference_bits": "40ada4aa",
+        "current_bits": "40ada4a9"
+      },
+      {
+        "index": 4367,
+        "x_bits": "42100000",
+        "z_bits": "c1e00000",
+        "reference_bits": "40a7a7dc",
+        "current_bits": "40a7a7db"
+      },
+      {
+        "index": 4368,
+        "x_bits": "42100000",
+        "z_bits": "c1d00000",
+        "reference_bits": "40a7a7dc",
+        "current_bits": "40a7a7db"
+      }
+    ],
+    "benchmark": {
+      "enabled": true,
+      "queries_per_repeat": 524288,
+      "repeats": 3,
+      "reference_ms": [
+        71.7,
+        70.3,
+        70.1
+      ],
+      "current_ms": [
+        33.1,
+        33.1,
+        32.8
+      ],
+      "reference_median_ms": 70.3,
+      "current_median_ms": 33.1,
+      "digest": "c33234ed73cf27a2"
+    }
+  },
+  "exit_code": 0
+}

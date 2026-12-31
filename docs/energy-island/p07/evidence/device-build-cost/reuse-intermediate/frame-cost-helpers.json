@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    {
+      "name": "input",
+      "local": "/home/jark006/r36s-gizlet/games/energy-island/build/build-cost-device/reuse/qa-input",
+      "remote": "/tmp/energy-island-frame-cost-reuse-input",
+      "sha256": "11e0e48784809f279b119f8c5a5efc3681d656d0afff2eef4be40abc255d26bb"
+    },
+    {
+      "name": "awake",
+      "local": "/home/jark006/r36s-gizlet/games/energy-island/build/build-cost-device/reuse/qa-awake",
+      "remote": "/tmp/energy-island-frame-cost-reuse-awake",
+      "sha256": "62b1463163d846b2b973e29c9cbcc9473b8af849068f0c0d58b0350f983fbcae"
+    }
+  ],
+  "start_input": "#!/bin/sh\nset -eu\nchmod 755 /tmp/energy-island-frame-cost-reuse-input\ntest ! -e /tmp/energy-island-frame-cost-reuse-input.sock\nnohup sh -c '/tmp/energy-island-frame-cost-reuse-input; printf \"%s\\n\" \"$?\" > /tmp/energy-island-frame-cost-reuse-input.status' > /tmp/energy-island-frame-cost-reuse-input.log 2>&1 < /dev/null &\necho \"$!\"\ncount=0\nwhile test ! -f /tmp/energy-island-frame-cost-reuse-input.ready; do\n    count=$((count+1)); test \"$count\" -le 30; sleep 0.1\ndone\ncat /tmp/energy-island-frame-cost-reuse-input.ready\n",
+  "original_input_source_sha256": "8605c6d0d51e2b2ee5ff78b44e926ee11113a79b87b84869461ff4a4afc257fb",
+  "derived_input_source_sha256": "3c652200aec47dc275b3fd3a1d52ac4f6c6d4d7375caf858e54bc89941af013b",
+  "input_socket": "/tmp/energy-island-frame-cost-reuse-input.sock",
+  "input_ready": "/tmp/energy-island-frame-cost-reuse-input.ready",
+  "scope": "仅本机构建；主Agent上传并启动input，已有awake租约时不启动第二份"
+}

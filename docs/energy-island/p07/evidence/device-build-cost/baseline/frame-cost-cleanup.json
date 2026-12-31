@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "removed io.github.jark006.energy-island-frame-cost-validation; each profile keeps its files\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:58:32Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ntest -z \"$(ps -eo args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print}')\"\nfor name in input awake; do\nhelper_pid=$(ps -eo pid,args | awk -v target=\"/tmp/energy-island-frame-cost-baseline-$name\" '$2 == target {print $1}')\nif test -n \"$helper_pid\"; then kill -TERM $helper_pid; fi\ndone\nsleep 1\ntest ! -S /tmp/energy-island-frame-cost-baseline-input.sock\ntest ! -f /tmp/energy-island-frame-cost-baseline-input.ready\ngizlet uninstall io.github.jark006.energy-island-frame-cost-validation\nrm -f /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.previous\n"
+  ],
+  "duration_seconds": 1.5653887029984617
+}

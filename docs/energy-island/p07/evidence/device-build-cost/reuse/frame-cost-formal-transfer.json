@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "utc": "2026-12-31T19:32:25Z",
+  "transport": "scp",
+  "arguments": [
+    "-l",
+    "4096",
+    "dist/io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl",
+    "root@192.168.43.201:/tmp/energy-island-frame-cost-reuse-formal.gzl"
+  ],
+  "duration_seconds": 14.611892367996916
+}

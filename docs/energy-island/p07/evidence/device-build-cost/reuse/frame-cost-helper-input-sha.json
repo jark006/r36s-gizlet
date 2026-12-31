@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "11e0e48784809f279b119f8c5a5efc3681d656d0afff2eef4be40abc255d26bb  /tmp/energy-island-frame-cost-reuse-input\n",
+  "stderr": "",
+  "utc": "2026-12-31T19:19:09Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /tmp/energy-island-frame-cost-reuse-input\nchmod 755 /tmp/energy-island-frame-cost-reuse-input"
+  ],
+  "duration_seconds": 0.08588814300310332
+}

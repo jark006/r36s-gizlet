@@ -1,0 +1,16 @@
+{
+  "events": "0 0 0 1000\n1 315 1 100\n1 315 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 400\n",
+  "result": {
+    "exit_code": 0,
+    "stdout": "OK\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:24:00Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "set -eu\n/tmp/energy-island-frame-cost-reuse-input '0 0 0 1000\n1 315 1 100\n1 315 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 545 1 100\n1 545 0 180\n1 305 1 100\n1 305 0 400\n'"
+    ],
+    "duration_seconds": 3.0385239889947115
+  },
+  "terminated_after_input": false
+}

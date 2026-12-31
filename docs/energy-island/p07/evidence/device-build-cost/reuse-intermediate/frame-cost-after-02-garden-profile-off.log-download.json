@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-reuse-garden.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-build-cost/reuse/frame-cost-after-02-garden-profile-off.log",
+  "exit_code": 0,
+  "bytes": 3238,
+  "sha256": "5bbcfacab0ca8b8056547090652365d733ae3451e87e4933f691ef3e0ec28c97",
+  "duration_seconds": 0.09211533600318944,
+  "stderr": ""
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "CHECKSUMS",
+    "before_bytes": 9882,
+    "after_bytes": 9882
+  },
+  {
+    "path": "assets/fonts/characters.txt",
+    "before_bytes": 2439,
+    "after_bytes": 2460
+  },
+  {
+    "path": "assets/fonts/fallback.otf",
+    "before_bytes": 326508,
+    "after_bytes": 328944
+  },
+  {
+    "path": "assets/fonts/font-report.json",
+    "before_bytes": 524,
+    "after_bytes": 524
+  },
+  {
+    "path": "bin/energy-island",
+    "before_bytes": 1907336,
+    "after_bytes": 1907336
+  }
+]

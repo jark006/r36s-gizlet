@@ -1,0 +1,33 @@
+{
+  "benchmark": {
+    "triangles": 24576,
+    "samples": 5,
+    "character_before_ms": 10.938495,
+    "character_after_ms": 4.706505,
+    "camera_before_ms": 9.709092,
+    "camera_after_ms": 4.411825
+  },
+  "checks": 105161,
+  "cases": 16,
+  "queries": 538,
+  "rejected": 30,
+  "inside_queries": 5,
+  "failures": 0,
+  "sources": {
+    "/home/jark006/r36s-gizlet/games/energy-island/src/character_geometry.hpp": "03ac2e8360b8116b05fda3ae97eac3352889185eca8daa43850c1fbd15dc1619",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/camera_geometry.hpp": "bb091fa0474c5ad5c340245a8b6df6372b0ed5c313f1bef04070e3cef8412123",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/triangle_build.hpp": "2855db327301d9df2e925d3d31e77e090784a56881c3c00881037edc0ea8089f",
+    "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_triangle_build.py": "e15d3d1670f34124f7cc11f7530fb34e0a8d8b7ee2a7f674769e758371000638",
+    "/home/jark006/r36s-gizlet/sdk/src/math3d.cpp": "9cdd1d9d793676f653d475fc16fc54a98c154df5b24fdc4f29f95c74155ce5be",
+    "/home/jark006/r36s-gizlet/sdk/include/gizlet/math3d.hpp": "2834a957426ea7553d9c79795b1a8a41d17914cdcf3a4876ae93eb56ef11bcb2"
+  },
+  "reference_commit": "365850d",
+  "reference_headers": {
+    "character_geometry.hpp": "37cd4d341b487f991ed943b42680900ead68924541de12bdbdf38b9a4097a069",
+    "camera_geometry.hpp": "fbb4aa9e907a22b5b75871ea87d1e59de83f73dffb7ae3a50e0b857c192e58c7"
+  },
+  "reference_change": "仅替换namespace，原始Git源码不改",
+  "cpu_only": true,
+  "physical_device": false,
+  "scope": "独立旧查询树逐bit等价及5次主机建树中位成本，不证明真机性能或实体品质"
+}

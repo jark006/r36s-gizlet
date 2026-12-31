@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "6bcb72e08524b8173624f4a59bc9dad27223fbce6dcfb9d08a76335effa28cc8  /tmp/energy-island-frame-cost-reuse-bundle.gzl\n",
+  "stderr": "",
+  "utc": "2026-12-31T19:18:59Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /tmp/energy-island-frame-cost-reuse-bundle.gzl"
+  ],
+  "duration_seconds": 0.09848305599734886
+}

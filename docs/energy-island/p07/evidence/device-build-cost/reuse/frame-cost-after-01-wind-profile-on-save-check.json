@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "1a474b9c58b7ba2b0732f2076329a5d9bfbd0ed3c539faafab485d661b759eee  /tmp/energy-island-frame-cost-reuse-wind.save\n1a474b9c58b7ba2b0732f2076329a5d9bfbd0ed3c539faafab485d661b759eee  /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.save\n",
+  "stderr": "",
+  "utc": "2026-12-31T19:20:26Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ncmp /tmp/energy-island-frame-cost-reuse-wind.save /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.save\nsha256sum /tmp/energy-island-frame-cost-reuse-wind.save /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.save"
+  ],
+  "duration_seconds": 0.07535552100307541
+}

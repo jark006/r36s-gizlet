@@ -1,0 +1,8 @@
+{
+  "case": "garden",
+  "profile": true,
+  "app": "io.github.jark006.energy-island-frame-cost-validation",
+  "candidate_sha256": "6bcb72e08524b8173624f4a59bc9dad27223fbce6dcfb9d08a76335effa28cc8",
+  "elf_sha256": "e52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4",
+  "scope": "同源实际Launcher与虚拟手柄；诊断库存／前置，不代替玩家完整闭环"
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:24:08Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  145456 kB\nVmRSS:\t  145456 kB\nThreads:\t3\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:          155384 kB\nMemAvailable:     684752 kB\nBuffers:           10604 kB\n200000000\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:24:05Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.1690671569958795
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:24:18Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  181628 kB\nVmRSS:\t  181628 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           90052 kB\nMemAvailable:     624224 kB\nBuffers:           10728 kB\n480000000\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.660,\"z\":27.258,\"target_kind\":1,\"target_index\":12}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-4.354,\"z\":23.843,\"target_kind\":1,\"target_index\":9}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.935,\"z\":14.753,\"target_kind\":1,\"target_index\":6}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:24:15Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.17852693399618147
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:24:28Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  199532 kB\nVmRSS:\t  199532 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           70772 kB\nMemAvailable:     605712 kB\nBuffers:           10856 kB\n300000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.339,\"z\":10.283,\"target_kind\":1,\"target_index\":4}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-2.653,\"z\":17.907,\"target_kind\":1,\"target_index\":7}\n{\"event\":\"feedback\",\"frame\":498,\"game_seconds\":24.950,\"repair_started\":true,\"repair_place\":0,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":-1}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-14.361,\"z\":34.978,\"target_kind\":1,\"target_index\":0}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:24:25Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.17401225399953546
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:24:38Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  203636 kB\nVmRSS:\t  203636 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           62336 kB\nMemAvailable:     597420 kB\nBuffers:           10984 kB\n480000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-14.361,\"z\":34.978,\"target_kind\":1,\"target_index\":0}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-14.361,\"z\":34.978,\"target_kind\":1,\"target_index\":0}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-14.361,\"z\":34.978,\"target_kind\":1,\"target_index\":0}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.292,\"z\":22.648,\"target_kind\":1,\"target_index\":10}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:24:35Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.1851114230012172
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:24:48Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  203636 kB\nVmRSS:\t  203636 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           68432 kB\nMemAvailable:     603612 kB\nBuffers:           11080 kB\n300000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.292,\"z\":22.648,\"target_kind\":1,\"target_index\":10}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":5.697,\"z\":12.389,\"target_kind\":1,\"target_index\":34}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":10.649,\"z\":1.440,\"target_kind\":1,\"target_index\":24}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":11.820,\"z\":4.005,\"target_kind\":1,\"target_index\":35}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:24:45Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.17926694299967494
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:24:58Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  203640 kB\nVmRSS:\t  203640 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           69032 kB\nMemAvailable:     604272 kB\nBuffers:           11140 kB\n300000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":5.697,\"z\":12.389,\"target_kind\":1,\"target_index\":34}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":10.649,\"z\":1.440,\"target_kind\":1,\"target_index\":24}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":11.820,\"z\":4.005,\"target_kind\":1,\"target_index\":35}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":7.192,\"z\":5.090,\"target_kind\":1,\"target_index\":33}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:24:55Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.18275066000205697
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:25:08Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  204748 kB\nVmRSS:\t  204748 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           68972 kB\nMemAvailable:     604340 kB\nBuffers:           11268 kB\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":11.820,\"z\":4.005,\"target_kind\":1,\"target_index\":35}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":7.192,\"z\":5.090,\"target_kind\":1,\"target_index\":33}\n{\"event\":\"feedback\",\"frame\":1467,\"game_seconds\":73.400,\"repair_started\":true,\"repair_place\":0,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":-1}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":0.974,\"z\":10.559,\"target_kind\":1,\"target_index\":3}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:25:05Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.18487589900178136
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:25:18Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  204756 kB\nVmRSS:\t  204756 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           67680 kB\nMemAvailable:     603180 kB\nBuffers:           11380 kB\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.330,\"z\":4.101,\"target_kind\":1,\"target_index\":15}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.115,\"z\":-2.345,\"target_kind\":1,\"target_index\":14}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.664,\"z\":-5.193,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":7.494,\"z\":-7.563,\"target_kind\":1,\"target_index\":25}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:25:15Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.1794391169969458
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:25:28Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  204760 kB\nVmRSS:\t  204760 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           68236 kB\nMemAvailable:     603768 kB\nBuffers:           11412 kB\n300000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.330,\"z\":4.101,\"target_kind\":1,\"target_index\":15}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.115,\"z\":-2.345,\"target_kind\":1,\"target_index\":14}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.664,\"z\":-5.193,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":7.494,\"z\":-7.563,\"target_kind\":1,\"target_index\":25}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:25:25Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.18308893799985526
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:25:38Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  204888 kB\nVmRSS:\t  204888 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           66924 kB\nMemAvailable:     602540 kB\nBuffers:           11496 kB\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.330,\"z\":4.101,\"target_kind\":1,\"target_index\":15}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.115,\"z\":-2.345,\"target_kind\":1,\"target_index\":14}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.664,\"z\":-5.193,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":7.494,\"z\":-7.563,\"target_kind\":1,\"target_index\":25}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:25:35Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.19451248399855103
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:25:48Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  204892 kB\nVmRSS:\t  204892 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           67244 kB\nMemAvailable:     602880 kB\nBuffers:           11516 kB\n480000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-11.330,\"z\":4.101,\"target_kind\":1,\"target_index\":15}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-6.115,\"z\":-2.345,\"target_kind\":1,\"target_index\":14}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":3.664,\"z\":-5.193,\"target_kind\":1,\"target_index\":44}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":7.494,\"z\":-7.563,\"target_kind\":1,\"target_index\":25}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:25:45Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.18492837699886877
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:25:58Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  206344 kB\nVmRSS:\t  206344 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           59480 kB\nMemAvailable:     596032 kB\nBuffers:           11656 kB\n480000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-26.902,\"z\":-2.202,\"target_kind\":1,\"target_index\":21}\n{\"event\":\"feedback\",\"frame\":3146,\"game_seconds\":157.355,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"feedback\",\"frame\":3197,\"game_seconds\":159.905,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-20.700,\"z\":-8.794,\"target_kind\":1,\"target_index\":20}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:25:55Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.17303774900210556
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:26:08Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  206348 kB\nVmRSS:\t  206348 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           59588 kB\nMemAvailable:     597356 kB\nBuffers:           11716 kB\n480000000\n{\"event\":\"feedback\",\"frame\":3197,\"game_seconds\":159.905,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-20.700,\"z\":-8.794,\"target_kind\":1,\"target_index\":20}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-4.305,\"z\":-14.159,\"target_kind\":1,\"target_index\":47}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-5.610,\"z\":-10.370,\"target_kind\":1,\"target_index\":45}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:26:05Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.19699466200108873
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:26:18Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  206352 kB\nVmRSS:\t  206352 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           59188 kB\nMemAvailable:     597152 kB\nBuffers:           11764 kB\n200000000\n{\"event\":\"feedback\",\"frame\":3197,\"game_seconds\":159.905,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-20.700,\"z\":-8.794,\"target_kind\":1,\"target_index\":20}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-4.305,\"z\":-14.159,\"target_kind\":1,\"target_index\":47}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-5.610,\"z\":-10.370,\"target_kind\":1,\"target_index\":45}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:26:15Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.19452919000468682
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:26:28Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  206352 kB\nVmRSS:\t  206352 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           59996 kB\nMemAvailable:     597992 kB\nBuffers:           11796 kB\n300000000\n{\"event\":\"feedback\",\"frame\":3197,\"game_seconds\":159.905,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-20.700,\"z\":-8.794,\"target_kind\":1,\"target_index\":20}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-4.305,\"z\":-14.159,\"target_kind\":1,\"target_index\":47}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-5.610,\"z\":-10.370,\"target_kind\":1,\"target_index\":45}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:26:25Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.19284238899854245
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:26:38Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  210372 kB\nVmRSS:\t  210372 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           49904 kB\nMemAvailable:     587972 kB\nBuffers:           11884 kB\n200000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-4.305,\"z\":-14.159,\"target_kind\":1,\"target_index\":47}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":-5.610,\"z\":-10.370,\"target_kind\":1,\"target_index\":45}\n{\"event\":\"feedback\",\"frame\":4255,\"game_seconds\":212.808,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":true,\"ambient_place\":-1}\n{\"event\":\"feedback\",\"frame\":4372,\"game_seconds\":218.659,\"repair_started\":true,\"repair_place\":3,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":3}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:26:35Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.18841006099683
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:26:48Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  210372 kB\nVmRSS:\t  210372 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           55180 kB\nMemAvailable:     593332 kB\nBuffers:           11964 kB\n200000000\n{\"event\":\"feedback\",\"frame\":4474,\"game_seconds\":223.759,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":3}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":20.305,\"z\":-14.562,\"target_kind\":1,\"target_index\":29}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":24.734,\"z\":-10.776,\"target_kind\":1,\"target_index\":30}\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":14.797,\"z\":-11.422,\"target_kind\":1,\"target_index\":27}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:26:45Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.19022603100165725
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:28:12Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  214352 kB\nVmRSS:\t  214352 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           44228 kB\nMemAvailable:     582976 kB\nBuffers:           12512 kB\n300000000\n{\"event\":\"input\",\"buttons\":16,\"move_x\":0.000,\"move_y\":0.000,\"active\":true,\"panel_before\":0,\"panel_after\":0,\"x\":1.268,\"z\":16.383,\"target_kind\":1,\"target_index\":5}\n{\"event\":\"feedback\",\"frame\":6772,\"game_seconds\":338.641,\"repair_started\":true,\"repair_place\":5,\"repair_flash\":1.200,\"warning\":false,\"ambient_place\":-1}\n{\"event\":\"feedback\",\"frame\":7149,\"game_seconds\":357.486,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\n{\"event\":\"feedback\",\"frame\":7200,\"game_seconds\":360.036,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":2}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:28:08Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.18146599100145977
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:29:20Z\n  22143   22131 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  214356 kB\nVmRSS:\t  214356 kB\nThreads:\t6\nNoNewPrivs:\t1\ne52e730e44600864ea230fdb87d1b74f2bf2e6f711487f291984fb8de952cda4  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-22131/bin/energy-island\nMemTotal:         975572 kB\nMemFree:           47760 kB\nMemAvailable:     586716 kB\nBuffers:           12728 kB\n200000000\n{\"event\":\"feedback\",\"frame\":8301,\"game_seconds\":415.072,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":8340,\"game_seconds\":417.022,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":true,\"ambient_place\":-1}\n{\"event\":\"feedback\",\"frame\":8352,\"game_seconds\":417.622,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\n{\"event\":\"feedback\",\"frame\":8403,\"game_seconds\":420.171,\"repair_started\":false,\"repair_place\":-1,\"repair_flash\":0.000,\"warning\":false,\"ambient_place\":4}\nCOLLISION_NATIVE_ALIVE\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:29:17Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.16662172799988184
+  },
+  {
+    "exit_code": 0,
+    "stdout": "2026-12-31T19:29:30Z\nMemTotal:         975572 kB\nMemFree:          124544 kB\nMemAvailable:     651196 kB\nBuffers:           12692 kB\n200000000\n{\"event\":\"feedback_totals\",\"repair_started\":6,\"warning\":6,\"ambient\":30,\"ending\":0}\n{\"event\":\"character_totals\",\"scope\":\"dynamic_movement\",\"queries\":1056609,\"nodes_peak\":1149,\"triangles_peak\":184,\"query_us_peak\":3958.741,\"contacts\":0,\"escapes\":0,\"fallbacks\":0}\n{\"event\":\"camera_totals\",\"queries\":28914,\"frame_queries_peak\":18,\"nodes_peak\":846,\"triangles_peak\":695,\"query_us_peak\":2522.767,\"eye\":[-1.498146,12.400178,-41.924343],\"target\":[-1.498146,11.815369,-43.388653],\"framed\":false,\"blocked\":false}\n{\"version\":\"0.1.0\",\"target_fps\":30,\"fixed_delta_ms\":50,\"frames\":9368,\"startup_ms\":2361.541,\"p50_ms\":33.400,\"p95_ms\":33.400,\"p99_ms\":33.500,\"max_ms\":421.655,\"max_rss_kib\":213884,\"peak_draw_calls\":120,\"triangles\":20208,\"peak_submitted_triangles\":95320,\"model_distance\":34,\"resource_distance\":28,\"world_digest\":\"8de0df4b850510f3\",\"audio_ok\":true,\"generation\":70,\"replay_complete\":true,\"screenshot_ok\":true}\nCOLLISION_SCENE_FINISHED\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:29:27Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-replay.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-replay.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/22143/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+    ],
+    "duration_seconds": 0.12720547799835913
+  }
+]

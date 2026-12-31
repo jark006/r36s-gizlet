@@ -1,0 +1,61 @@
+INFO: FBO: [ID 10] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 8] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 9] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 7] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 6] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 5] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 11] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 4] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 1] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 2] Unloaded framebuffer from VRAM (GPU)
+INFO: FBO: [ID 3] Unloaded framebuffer from VRAM (GPU)
+INFO: DISPLAY: DRM: Framebuffer removed [45]
+INFO: DISPLAY: DRM: Framebuffer removed [43]
+INFO: DISPLAY: DRM: Framebuffer removed [44]
+INFO: Window closed successfully
+Leaving the launcher.
+Gizlet launcher: starting io.github.jark006.energy-island-frame-cost-validation
+Gizlet launcher: io.github.jark006.energy-island-frame-cost-validation finished with status 0
+Gizlet launcher v0.41.6
+INFO: Initializing raylib 6.0
+INFO: Platform backend: NATIVE DRM
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+INFO: DISPLAY: Default graphic device DRM opened successfully
+INFO: DISPLAY: Selected DRM connector mode 640x480 (640x480p@60)
+INFO: DISPLAY: Upscaling required: Screen size (0x0) smaller than display size (640x480)
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   Mesa
+INFO:     > Renderer: Mali-G31 MC1 (Panfrost)
+INFO:     > Version:  OpenGL ES 3.1 Mesa 26.3.2
+INFO:     > GLSL:     OpenGL ES GLSL ES 3.10
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: DISPLAY: Device initialized successfully 
+INFO:     > Display size: 640 x 480
+INFO:     > Screen size:  640 x 480
+INFO:     > Render size:  640 x 480
+INFO:     > Viewport offsets: 0, 0
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: GetCurrentMonitor() not implemented on target platform
+WARNING: SetWindowPosition() not available on target platform
+INFO: INPUT: Initialized input device /dev/input/event5 as gamepad
+INFO: INPUT: Initialized input device /dev/input/event4 as gamepad
+INFO: INPUT: Initialized input device /dev/input/event3 as gamepad
+WARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used
+INFO: DISPLAY: DRM: Added new buffer object [43]
+INFO: PLATFORM: DRM: Initialized successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: /var/lib/gizlet/device
+INFO: TIMER: Target time per frame: 16.667 milliseconds
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)

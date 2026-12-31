@@ -1,0 +1,5 @@
+{
+  "exit_code": 143,
+  "scope": "主机采样命令被终止；先只读核实际Native，不重启或重开场",
+  "device_result": "pending"
+}

@@ -324,18 +324,12 @@ void Scene::rebuild_world(Game &game)
     const auto *prepared = game.prepared_world(world_geometry_, models);
     profile.step(prepared == nullptr ? "candidate_miss" : "candidate_reuse");
     WorldGeometry generated;
-    if (prepared == nullptr && !generated.build(game))
+    if (prepared == nullptr && !generated.build_with_models(game, models))
     {
         std::fprintf(stderr, "能源岛：CPU世界生成失败\n");
         return;
     }
-    profile.step("cpu_world_build");
-    if (prepared == nullptr && !generated.attach_models(game, models))
-    {
-        std::fprintf(stderr, "能源岛：角色设施几何生成失败\n");
-        return;
-    }
-    profile.step("cpu_models_attach");
+    profile.step("cpu_world_and_models");
     const auto &candidate = prepared == nullptr ? generated : *prepared;
     const auto upload_vertices = [](const std::vector<ModelVertex> &source)
     {

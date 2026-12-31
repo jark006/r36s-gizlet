@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "utc": "2026-12-31T18:40:15Z",
+  "transport": "scp",
+  "arguments": [
+    "-l",
+    "4096",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/build-cost-device/baseline/bundle.gzl",
+    "root@192.168.43.201:/tmp/energy-island-frame-cost-baseline-bundle.gzl"
+  ],
+  "duration_seconds": 16.28821691500343
+}

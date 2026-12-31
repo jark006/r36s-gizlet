@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "utc": "2026-12-31T19:18:59Z",
+  "transport": "scp",
+  "arguments": [
+    "-l",
+    "4096",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/build-cost-device/reuse/bundle.gzl",
+    "root@192.168.43.201:/tmp/energy-island-frame-cost-reuse-bundle.gzl"
+  ],
+  "duration_seconds": 14.66318163699907
+}

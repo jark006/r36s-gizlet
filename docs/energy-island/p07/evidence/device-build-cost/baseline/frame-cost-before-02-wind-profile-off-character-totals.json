@@ -1,0 +1,11 @@
+{
+  "event": "character_totals",
+  "scope": "dynamic_movement",
+  "queries": 11058,
+  "nodes_peak": 322,
+  "triangles_peak": 58,
+  "query_us_peak": 2580.65,
+  "contacts": 0,
+  "escapes": 0,
+  "fallbacks": 0
+}

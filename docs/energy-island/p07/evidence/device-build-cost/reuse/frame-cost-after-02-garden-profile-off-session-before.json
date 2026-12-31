@@ -1,0 +1,16 @@
+{
+  "boot_id": "abfb9912-bd86-4d54-a102-efe933713029",
+  "offset": 51453,
+  "result": {
+    "exit_code": 0,
+    "stdout": "abfb9912-bd86-4d54-a102-efe933713029\n51453\n",
+    "stderr": "",
+    "utc": "2026-12-31T19:21:35Z",
+    "transport": "ssh",
+    "arguments": [
+      "root@192.168.43.201",
+      "set -eu\ncat /proc/sys/kernel/random/boot_id\nwc -c < /run/gizlet-session.log"
+    ],
+    "duration_seconds": 0.06213558300078148
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-reuse-wind.png",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-build-cost/reuse/frame-cost-after-02-wind-profile-off.png",
+  "exit_code": 0,
+  "bytes": 71704,
+  "sha256": "27de22be9a5251ecd7577ed1c1ca60e70e3ca9a31b45b52be29c41040bbc81d7",
+  "duration_seconds": 0.08810080400144216,
+  "stderr": ""
+}

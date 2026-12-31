@@ -1,0 +1,1 @@
+{"benchmark":{"triangles":24576,"samples":5,"character_before_ms":10.938495,"character_after_ms":4.706505,"camera_before_ms":9.709092,"camera_after_ms":4.411825},"checks":105161,"cases":16,"queries":538,"rejected":30,"inside_queries":5,"failures":0}

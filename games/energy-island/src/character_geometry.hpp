@@ -1,6 +1,7 @@
 #pragma once
 
 #include "gizlet/math3d.hpp"
+#include "triangle_build.hpp"
 
 #include <algorithm>
 #include <array>
@@ -8,6 +9,7 @@
 #include <cstddef>
 #include <limits>
 #include <numeric>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -331,7 +333,16 @@ class CharacterGeometry
         std::iota(candidate.order_.begin(), candidate.order_.end(), std::size_t{0});
         if (!candidate.triangles_.empty())
         {
-            candidate.make_node(0, candidate.triangles_.size());
+            std::vector<TriangleBuildData> data;
+            if (candidate.triangles_.size() > 8)
+            {
+                data.reserve(candidate.triangles_.size());
+                for (const auto &triangle : candidate.triangles_)
+                {
+                    data.push_back(triangle_build_data(triangle.a, triangle.b, triangle.c));
+                }
+            }
+            candidate.make_node(0, candidate.triangles_.size(), data);
         }
         *this = std::move(candidate);
         return true;
@@ -694,28 +705,51 @@ class CharacterGeometry
                std::isfinite(radius) && std::isfinite(height) && radius > 0 && height >= radius * 2;
     }
 
-    void make_node(std::size_t begin, std::size_t count)
+    void make_node(std::size_t begin, std::size_t count,
+                   std::span<const TriangleBuildData> data = {})
     {
         Node node;
         bool first = true;
         for (std::size_t i = begin; i < begin + count; ++i)
         {
-            const auto &triangle = triangles_[order_[i]];
-            for (const auto value : {triangle.a, triangle.b, triangle.c})
+            if (!data.empty())
             {
+                const auto &bounds = data[order_[i]];
                 if (first)
                 {
-                    node.minimum = node.maximum = value;
+                    node.minimum = bounds.minimum;
+                    node.maximum = bounds.maximum;
                     first = false;
                 }
                 else
                 {
-                    node.minimum = {std::min(node.minimum.x, value.x),
-                                    std::min(node.minimum.y, value.y),
-                                    std::min(node.minimum.z, value.z)};
-                    node.maximum = {std::max(node.maximum.x, value.x),
-                                    std::max(node.maximum.y, value.y),
-                                    std::max(node.maximum.z, value.z)};
+                    node.minimum = {std::min(node.minimum.x, bounds.minimum.x),
+                                    std::min(node.minimum.y, bounds.minimum.y),
+                                    std::min(node.minimum.z, bounds.minimum.z)};
+                    node.maximum = {std::max(node.maximum.x, bounds.maximum.x),
+                                    std::max(node.maximum.y, bounds.maximum.y),
+                                    std::max(node.maximum.z, bounds.maximum.z)};
+                }
+            }
+            else
+            {
+                const auto &triangle = triangles_[order_[i]];
+                for (const auto value : {triangle.a, triangle.b, triangle.c})
+                {
+                    if (first)
+                    {
+                        node.minimum = node.maximum = value;
+                        first = false;
+                    }
+                    else
+                    {
+                        node.minimum = {std::min(node.minimum.x, value.x),
+                                        std::min(node.minimum.y, value.y),
+                                        std::min(node.minimum.z, value.z)};
+                        node.maximum = {std::max(node.maximum.x, value.x),
+                                        std::max(node.maximum.y, value.y),
+                                        std::max(node.maximum.z, value.z)};
+                    }
                 }
             }
         }
@@ -731,6 +765,10 @@ class CharacterGeometry
         int axis = extent.x >= extent.y && extent.x >= extent.z ? 0 : extent.y >= extent.z ? 1 : 2;
         const auto center = [&](std::size_t order)
         {
+            if (!data.empty())
+            {
+                return data[order].center[axis];
+            }
             const auto &triangle = triangles_[order];
             return (character_detail::component(character_detail::vector(triangle.a), axis) +
                     character_detail::component(character_detail::vector(triangle.b), axis) +
@@ -747,9 +785,9 @@ class CharacterGeometry
                          });
         const std::size_t middle = count / 2;
         nodes_[index].left = nodes_.size();
-        make_node(begin, middle);
+        make_node(begin, middle, data);
         nodes_[index].right = nodes_.size();
-        make_node(begin + middle, count - middle);
+        make_node(begin + middle, count - middle, data);
     }
 
     void visit(std::size_t index, character_detail::Vector minimum,

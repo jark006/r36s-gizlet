@@ -1,0 +1,10 @@
+In file included from /home/jark006/r36s-gizlet/games/energy-island/build/triangle-build-review/probe.cpp:18:
+/home/jark006/r36s-gizlet/sdk/include/gizlet/math3d.hpp:3:10: fatal error: raylib.h: No such file or directory
+    3 | #include <raylib.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+In file included from /home/jark006/r36s-gizlet/sdk/src/math3d.cpp:1:
+/home/jark006/r36s-gizlet/sdk/include/gizlet/math3d.hpp:3:10: fatal error: raylib.h: No such file or directory
+    3 | #include <raylib.h>
+      |          ^~~~~~~~~~
+compilation terminated.

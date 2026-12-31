@@ -159,6 +159,34 @@ int WorldGeometry::revision(const State &state)
 
 bool WorldGeometry::build(const Game &game)
 {
+    return build_base(game, true);
+}
+
+bool WorldGeometry::build_with_models(const Game &game,
+                                     const std::array<const ModelGeometry *, 5> &models)
+{
+    OperationProfile profile{"combined_world"};
+    WorldGeometry next;
+    // 中间世界仅在局部使用；附加模型后才建立最终查询树并交付。
+    if (!next.build_base(game, false))
+    {
+        return false;
+    }
+    profile.step("base_geometry");
+    if (!next.attach_models(game, models))
+    {
+        return false;
+    }
+    profile.step("models_and_queries");
+    *this = std::move(next);
+    profile.step("publish_world");
+    profile.finish(-1, revision_);
+    return true;
+}
+
+bool WorldGeometry::build_base(const Game &game, bool finalize_queries)
+{
+    OperationProfile profile{"world_base"};
     Builder builder;
     auto &vertices = builder.vertices;
     vertices.reserve(100000);
@@ -200,6 +228,7 @@ bool WorldGeometry::build(const Game &game)
         }
     }
     const auto terrain_end = vertices.size();
+    profile.step("terrain_vertices");
     std::vector<WorldDecor> decor;
     builder.tag("decor", 0);
     std::uint32_t seed = 0x71deca23u;
@@ -249,6 +278,7 @@ bool WorldGeometry::build(const Game &game)
         }
     }
     const auto decor_end = vertices.size();
+    profile.step("decor_vertices");
     builder.tag("evacuation_rope", kGeometryCamera);
     // 撤离蓝绳沿归家路标接到旧渡口，让工具与自举入口保持开放。
     const Vec3 home_direction = gizlet::normalized(places()[0].position - records()[3].position);
@@ -362,6 +392,7 @@ bool WorldGeometry::build(const Game &game)
         builder.tag("sun_water", kGeometryCamera);
         builder.box(sun + Vec3{-3, 0.18f, 6.1f}, {7, 0.06f, 0.4f}, gizlet::rgb(0x46a4a2));
     }
+    profile.step("facilities_vertices");
     std::uint64_t digest = 14695981039346656037ull;
     for (const auto &vertex : vertices)
     {
@@ -401,6 +432,7 @@ bool WorldGeometry::build(const Game &game)
     {
         return false;
     }
+    profile.step("vertex_validation");
     std::vector<CharacterTriangle> character_triangles;
     std::vector<CharacterVolume> character_volumes;
     std::vector<CharacterTriangle> shoulder_triangles;
@@ -466,6 +498,7 @@ bool WorldGeometry::build(const Game &game)
                 {shoulder_begin, shoulder_triangles.size() - shoulder_begin, {}, {}});
         }
     }
+    profile.step("triangle_classification");
     constexpr float kMinimumX = -90, kMinimumZ = -68, kCellSize = 2;
     constexpr int kColumns = 90, kRows = 68;
     std::vector<std::vector<std::size_t>> support_cells(kColumns * kRows);
@@ -494,29 +527,31 @@ bool WorldGeometry::build(const Game &game)
             }
         }
     }
+    profile.step("support_index");
     CharacterGeometry character_geometry;
     CharacterGeometry shoulder_geometry;
-    if (!character_geometry.build(character_triangles, character_volumes) ||
-        !shoulder_geometry.build(shoulder_triangles, shoulder_volumes))
-    {
-        return false;
-    }
     CharacterGeometry interaction_geometry;
-    if (!interaction_geometry.build(interaction_triangles))
-    {
-        return false;
-    }
-    std::vector<CameraTriangle> interaction_ray_triangles;
-    interaction_ray_triangles.reserve(interaction_triangles.size());
-    for (const auto &triangle : interaction_triangles)
-    {
-        interaction_ray_triangles.push_back({triangle.a, triangle.b, triangle.c});
-    }
     CameraGeometry interaction_rays;
-    if (!interaction_rays.build(std::move(interaction_ray_triangles)))
+    if (finalize_queries)
     {
-        return false;
+        if (!character_geometry.build(character_triangles, character_volumes) ||
+            !shoulder_geometry.build(shoulder_triangles, shoulder_volumes) ||
+            !interaction_geometry.build(interaction_triangles))
+        {
+            return false;
+        }
+        std::vector<CameraTriangle> interaction_ray_triangles;
+        interaction_ray_triangles.reserve(interaction_triangles.size());
+        for (const auto &triangle : interaction_triangles)
+        {
+            interaction_ray_triangles.push_back({triangle.a, triangle.b, triangle.c});
+        }
+        if (!interaction_rays.build(std::move(interaction_ray_triangles)))
+        {
+            return false;
+        }
     }
+    profile.step(finalize_queries ? "query_trees" : "query_trees_skipped");
     Vertices near_vertices(vertices.begin(),
                            vertices.begin() + static_cast<std::ptrdiff_t>(terrain_end));
     near_vertices.insert(near_vertices.end(),
@@ -548,12 +583,15 @@ bool WorldGeometry::build(const Game &game)
     terrain_end_ = terrain_end;
     decor_end_ = decor_end;
     revision_ = revision(game.state);
+    profile.step("publish_base");
+    profile.finish(-1, revision_);
     return true;
 }
 
 bool WorldGeometry::attach_models(const Game &game,
                                   const std::array<const ModelGeometry *, 5> &models)
 {
+    OperationProfile profile{"world_models"};
     auto triangles = character_triangles_;
     auto volumes = character_volumes_;
     auto shoulder_triangles = shoulder_base_triangles_;
@@ -794,6 +832,7 @@ bool WorldGeometry::attach_models(const Game &game,
             }
         }
     }
+    profile.step("model_geometry_and_dynamic_trees");
     CharacterGeometry geometry;
     CharacterGeometry shoulder_geometry;
     if (!geometry.build(std::move(triangles), std::move(volumes)) ||
@@ -814,6 +853,7 @@ bool WorldGeometry::attach_models(const Game &game,
     {
         return false;
     }
+    profile.step("final_query_trees");
     std::sort(interaction_identities.begin(), interaction_identities.end(),
               [](const auto &a, const auto &b) { return a.triangle < b.triangle; });
     character_geometry_ = std::move(geometry);
@@ -827,6 +867,8 @@ bool WorldGeometry::attach_models(const Game &game,
     interaction_mounts_ = std::move(mounts);
     model_sources_ = models;
     models_attached_ = true;
+    profile.step("publish_models");
+    profile.finish(-1, revision_);
     return true;
 }
 
@@ -834,16 +876,22 @@ bool WorldGeometry::build_candidate(const Game &game, WorldGeometry &candidate) 
 {
     OperationProfile profile{"transaction_world"};
     WorldGeometry next;
-    if (!next.build(game))
+    if (models_attached_)
     {
-        return false;
+        if (!next.build_with_models(game, model_sources_))
+        {
+            return false;
+        }
+        profile.step("cpu_world_and_models");
     }
-    profile.step("cpu_world_build");
-    if (models_attached_ && !next.attach_models(game, model_sources_))
+    else
     {
-        return false;
+        if (!next.build(game))
+        {
+            return false;
+        }
+        profile.step("cpu_world_build");
     }
-    profile.step("cpu_models_attach");
     // 完整CPU几何就绪后一次交付；失败保留原世界和调用方已有候选。
     candidate = std::move(next);
     profile.step("publish_candidate");

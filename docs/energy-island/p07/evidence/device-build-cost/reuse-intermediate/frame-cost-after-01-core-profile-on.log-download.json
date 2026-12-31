@@ -1,0 +1,9 @@
+{
+  "source": "/tmp/energy-island-frame-cost-reuse-core.log",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-build-cost/reuse/frame-cost-after-01-core-profile-on.log",
+  "exit_code": 0,
+  "bytes": 8042,
+  "sha256": "14ec118bb27a6025d92843b615d38e36e0589a25ee0109a6f894191f46a560c6",
+  "duration_seconds": 0.05749598399415845,
+  "stderr": ""
+}

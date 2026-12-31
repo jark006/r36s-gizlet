@@ -1,6 +1,7 @@
 #pragma once
 
 #include "gizlet/math3d.hpp"
+#include "triangle_build.hpp"
 
 #include <algorithm>
 #include <array>
@@ -8,6 +9,7 @@
 #include <cstddef>
 #include <limits>
 #include <numeric>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -214,7 +216,16 @@ class CameraGeometry
         std::iota(candidate.order_.begin(), candidate.order_.end(), std::size_t{0});
         if (!candidate.triangles_.empty())
         {
-            candidate.make_node(0, candidate.triangles_.size());
+            std::vector<TriangleBuildData> data;
+            if (candidate.triangles_.size() > 8)
+            {
+                data.reserve(candidate.triangles_.size());
+                for (const auto &triangle : candidate.triangles_)
+                {
+                    data.push_back(triangle_build_data(triangle.a, triangle.b, triangle.c));
+                }
+            }
+            candidate.make_node(0, candidate.triangles_.size(), data);
         }
         *this = std::move(candidate);
         return true;
@@ -262,7 +273,8 @@ class CameraGeometry
     std::vector<std::size_t> order_;
     std::vector<Node> nodes_;
 
-    std::size_t make_node(std::size_t begin, std::size_t count)
+    std::size_t make_node(std::size_t begin, std::size_t count,
+                          std::span<const TriangleBuildData> data = {})
     {
         Node node;
         const auto limit = std::numeric_limits<float>::max();
@@ -272,15 +284,28 @@ class CameraGeometry
         node.count = count;
         for (std::size_t i = begin; i < begin + count; ++i)
         {
-            const auto &triangle = triangles_[order_[i]];
-            for (const auto point : {triangle.a, triangle.b, triangle.c})
+            if (!data.empty())
             {
-                node.minimum.x = std::min(node.minimum.x, point.x);
-                node.minimum.y = std::min(node.minimum.y, point.y);
-                node.minimum.z = std::min(node.minimum.z, point.z);
-                node.maximum.x = std::max(node.maximum.x, point.x);
-                node.maximum.y = std::max(node.maximum.y, point.y);
-                node.maximum.z = std::max(node.maximum.z, point.z);
+                const auto &bounds = data[order_[i]];
+                node.minimum.x = std::min(node.minimum.x, bounds.minimum.x);
+                node.minimum.y = std::min(node.minimum.y, bounds.minimum.y);
+                node.minimum.z = std::min(node.minimum.z, bounds.minimum.z);
+                node.maximum.x = std::max(node.maximum.x, bounds.maximum.x);
+                node.maximum.y = std::max(node.maximum.y, bounds.maximum.y);
+                node.maximum.z = std::max(node.maximum.z, bounds.maximum.z);
+            }
+            else
+            {
+                const auto &triangle = triangles_[order_[i]];
+                for (const auto point : {triangle.a, triangle.b, triangle.c})
+                {
+                    node.minimum.x = std::min(node.minimum.x, point.x);
+                    node.minimum.y = std::min(node.minimum.y, point.y);
+                    node.minimum.z = std::min(node.minimum.z, point.z);
+                    node.maximum.x = std::max(node.maximum.x, point.x);
+                    node.maximum.y = std::max(node.maximum.y, point.y);
+                    node.maximum.z = std::max(node.maximum.z, point.z);
+                }
             }
         }
         const std::size_t index = nodes_.size();
@@ -294,6 +319,10 @@ class CameraGeometry
             const std::size_t half = count / 2;
             const auto centroid = [&](std::size_t i)
             {
+                if (!data.empty())
+                {
+                    return data[i].center[axis];
+                }
                 const auto &triangle = triangles_[i];
                 return camera_detail::component(camera_detail::vector(triangle.a) +
                                                     camera_detail::vector(triangle.b) +
@@ -306,8 +335,8 @@ class CameraGeometry
                              order_.begin() + static_cast<std::ptrdiff_t>(begin + count),
                              [&](std::size_t a, std::size_t b)
                              { return centroid(a) < centroid(b); });
-            const auto left = make_node(begin, half);
-            const auto right = make_node(begin + half, count - half);
+            const auto left = make_node(begin, half, data);
+            const auto right = make_node(begin + half, count - half, data);
             nodes_[index].left = left;
             nodes_[index].right = right;
             nodes_[index].count = 0;

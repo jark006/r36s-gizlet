@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "9050\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:59:37Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\nnohup sh -c '/tmp/energy-island-frame-cost-reuse-awake 1800; printf \"%s\\n\" \"$?\" > /tmp/energy-island-frame-cost-reuse-awake.status' > /tmp/energy-island-frame-cost-reuse-awake.log 2>&1 < /dev/null &\necho \"$!\""
+  ],
+  "duration_seconds": 0.06476387300062925
+}

@@ -1,0 +1,86 @@
+{
+  "target": "host",
+  "samples": 300000,
+  "grid_samples": 129864,
+  "boundary_samples": 810,
+  "special_samples": 324,
+  "nonfinite_inputs": 180,
+  "negative_zero_inputs": 35,
+  "strict_float_bits": true,
+  "failures": 0,
+  "query_digest": "79c75a648a8971b1",
+  "reference_digest": "82254eafc53eb739",
+  "current_digest": "82254eafc53eb739",
+  "first_current_query_ms": 0.000661,
+  "differences": [],
+  "benchmark": {
+    "enabled": true,
+    "queries_per_repeat": 524288,
+    "repeats": 3,
+    "reference_ms": [
+      50.50444,
+      50.516021,
+      50.472219
+    ],
+    "current_ms": [
+      24.644857,
+      24.70524,
+      24.658142
+    ],
+    "reference_median_ms": 50.50444,
+    "current_median_ms": 24.658142,
+    "digest": "16e8144855b2297f"
+  },
+  "provenance": {
+    "baseline": "365850d",
+    "target": "host",
+    "compiler_command": [
+      "g++",
+      "-std=c++23",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I",
+      "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/host",
+      "-I",
+      "/home/jark006/r36s-gizlet/games/energy-island/src",
+      "-I",
+      "/home/jark006/r36s-gizlet/sdk/include",
+      "-isystem",
+      "/home/jark006/r36s-gizlet/sdk/third_party/raylib",
+      "-DENERGY_TERRAIN_TARGET=\"host\"",
+      "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/host/probe.cpp",
+      "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/host/reference_content.cpp",
+      "/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp",
+      "-o",
+      "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/host/terrain-probe",
+      "-Wl,--gc-sections"
+    ],
+    "reference_inputs": {
+      "content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+      "content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4"
+    },
+    "current_inputs": {
+      "/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp": "da706e684f6fc57ad37093f91e753e6402a08f98c0940b6a4d8cf7777f7e5da7",
+      "/home/jark006/r36s-gizlet/games/energy-island/src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+      "/home/jark006/r36s-gizlet/sdk/include/gizlet/math3d.hpp": "2834a957426ea7553d9c79795b1a8a41d17914cdcf3a4876ae93eb56ef11bcb2",
+      "/home/jark006/r36s-gizlet/sdk/third_party/raylib/raylib.h": "047e7255f93f8c34039cab906ad76136706b5c7b4c5b5b065d84141963ee9b6b",
+      "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_terrain_cache.py": "f5241953c3f72b63e3344e7ae586c8a1c62945d21393af4b079a738855a68115"
+    },
+    "artifacts": {
+      "probe.cpp": "b4b2aee21c8a97851baf87c34499dfb5df1ca79a557cb34c9b30f3c5cf09acac",
+      "reference_content.cpp": "beb998f73928ee46f24c8787603ba0b8f3d4be01ac2571fafb8aecb7cb7c0dfd",
+      "reference_content.hpp": "8ce64eb17482286d23580f7e3fc585b12417b341f7f458a0c57030298e6fb7ce",
+      "terrain-probe": "e5a4c98661499fa1af3b147ec4e914c9df0e7ead3b5762e6e4d2e46bc0dfc568"
+    },
+    "physical_device": false,
+    "scope": "完整真实旧/新content源码并存编译；host执行，aarch64/web仅生成待实跑探针"
+  },
+  "executed": true,
+  "exit_code": 0,
+  "measurement_note": "本次只启动单一已冻结主机探针，ARM/Web构建已结束；未独占整台WSL主机。"
+}

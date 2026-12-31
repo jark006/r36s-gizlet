@@ -1,0 +1,5 @@
+{
+  "previous_boot": "e1f9bada-5062-46ee-9a49-96c7eb8e9e01",
+  "current_boot": "abfb9912-bd86-4d54-a102-efe933713029",
+  "scope": "旧基线首场未启动；重启后普通18代两档不变，临时payload只读核91a，重新安装已知同源包装并恢复工具；旧安装0和断网证据在baseline-prior-boot保留"
+}

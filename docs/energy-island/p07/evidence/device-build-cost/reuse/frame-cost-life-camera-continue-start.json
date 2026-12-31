@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "the launcher hands the screen to io.github.jark006.energy-island-frame-cost-validation\n",
+  "stderr": "",
+  "utc": "2026-12-31T19:23:44Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ntest -z \"$(ps -eo args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print}')\"\ntest -S /tmp/energy-island-frame-cost-reuse-input.sock\nrm -f /tmp/energy-island-frame-cost-reuse-camera-continue.log /tmp/energy-island-frame-cost-reuse-camera-continue.save /tmp/energy-island-frame-cost-reuse-camera-continue.png\nprintf \"%s\\n\" camera-continue > /tmp/energy-island-frame-cost-reuse-case\nchmod 644 /tmp/energy-island-frame-cost-reuse-case\ngizlet start io.github.jark006.energy-island-frame-cost-validation"
+  ],
+  "duration_seconds": 0.1449830940036918
+}

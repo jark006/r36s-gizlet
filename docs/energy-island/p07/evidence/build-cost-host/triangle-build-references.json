@@ -1,0 +1,16 @@
+{
+  "character_geometry.hpp": {
+    "git_commit": "365850d",
+    "git_path": "games/energy-island/src/character_geometry.hpp",
+    "original_sha256": "37cd4d341b487f991ed943b42680900ead68924541de12bdbdf38b9a4097a069",
+    "compiled_reference_sha256": "604da6c456975c1e0cfe621b19be4136ec3da2a5592ec5251ddb47ce75e04142",
+    "change": "仅namespace替换，包括关闭注释"
+  },
+  "camera_geometry.hpp": {
+    "git_commit": "365850d",
+    "git_path": "games/energy-island/src/camera_geometry.hpp",
+    "original_sha256": "fbb4aa9e907a22b5b75871ea87d1e59de83f73dffb7ae3a50e0b857c192e58c7",
+    "compiled_reference_sha256": "34a2b91c5bcaab09e532c543b0c5b3d45d0167299c785afc4dd581b1dae841b9",
+    "change": "仅namespace替换，包括关闭注释"
+  }
+}

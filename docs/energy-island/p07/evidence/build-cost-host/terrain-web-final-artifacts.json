@@ -1,0 +1,58 @@
+{
+  "baseline": "365850d",
+  "target": "web",
+  "compiler_command": [
+    "/home/jark006/.cache/energy-island-tools/emsdk/upstream/emscripten/em++",
+    "-std=c++23",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/web",
+    "-I",
+    "/home/jark006/r36s-gizlet/games/energy-island/src",
+    "-I",
+    "/home/jark006/r36s-gizlet/sdk/include",
+    "-isystem",
+    "/home/jark006/r36s-gizlet/sdk/third_party/raylib",
+    "-DENERGY_TERRAIN_TARGET=\"web\"",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/web/probe.cpp",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/web/reference_content.cpp",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp",
+    "-o",
+    "/home/jark006/r36s-gizlet/games/energy-island/build/terrain-cache-review/web/terrain-probe.js",
+    "-sMODULARIZE=1",
+    "-sEXPORT_NAME=TerrainCacheProbe",
+    "-sINVOKE_RUN=0",
+    "-sEXPORTED_RUNTIME_METHODS=callMain",
+    "-sENVIRONMENT=web",
+    "-sEXIT_RUNTIME=1",
+    "-sALLOW_MEMORY_GROWTH=1",
+    "-sINITIAL_MEMORY=33554432"
+  ],
+  "reference_inputs": {
+    "content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4"
+  },
+  "current_inputs": {
+    "/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp": "a19f4449d568dd288717084614898d8842161c59718aa852ebe118fb7e9f6163",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "/home/jark006/r36s-gizlet/sdk/include/gizlet/math3d.hpp": "2834a957426ea7553d9c79795b1a8a41d17914cdcf3a4876ae93eb56ef11bcb2",
+    "/home/jark006/r36s-gizlet/sdk/third_party/raylib/raylib.h": "047e7255f93f8c34039cab906ad76136706b5c7b4c5b5b065d84141963ee9b6b",
+    "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_terrain_cache.py": "2b70dce70346764126a690c5c083e8bc3c1594cbaad1ba29a37f8fcce72b1826"
+  },
+  "artifacts": {
+    "index.html": "01a89ab2e77ce967260ab372bd474ba9037bf8c1aa59b5ef99de5ec559bcc424",
+    "probe.cpp": "bbf87af014a44b82c945877f764001810fed0af2b1c014ea35c46f763691c9c6",
+    "reference_content.cpp": "beb998f73928ee46f24c8787603ba0b8f3d4be01ac2571fafb8aecb7cb7c0dfd",
+    "reference_content.hpp": "8ce64eb17482286d23580f7e3fc585b12417b341f7f458a0c57030298e6fb7ce",
+    "terrain-probe.js": "75145117f30df741d300129b2180a3d53a4ecdf071cc23401f10d4094ecfe62a",
+    "terrain-probe.wasm": "dfdd643d4e0ce7eb7e3d730f1d45abea29fe43a8f95c23cc1588cec2368a78c2"
+  },
+  "physical_device": false,
+  "scope": "完整真实旧/新content源码并存编译；host执行，aarch64/web仅生成待实跑探针"
+}

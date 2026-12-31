@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "e43e1a90231f2f8345050396851b28592c865da7f4ede33792825a43d7751caa  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save\n9d6c77143fbcf50739096a64fb1cb539f79c626315a907cd940524abeb55c1d8  /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\nio.github.jark006.energy-island\t0.1.0\tEnergy Island: Returning Tides\nio.gizlet.rustcraft\t1.0.7\tRustcraft\nio.github.gizlet-ports.wiliwili\t0.1.5-dev.6\twiliwili\nio.gizlet.hw-info\t0.1.2\tHW Info\nio.github.jark006.scrap-storm\t0.2.0\tScrap Storm\nio.github.jark006.3d-bench\t0.2.0\t3D Bench\ndev.workbuddy.neon-rift-v2\t0.11.3-dev.1\tNeon Rift V2\nio.gizlet.exit-hunt\t0.7.2-dev.23\tBreaking the Siege\nI: Bus=0019 Vendor=0000 Product=0000 Version=0000\nN: Name=\"rk805 pwrkey\"\nP: Phys=rk805_pwrkey/input0\nS: Sysfs=/devices/platform/ff180000.i2c/i2c-0/0-0020/rk805-pwrkey.2.auto/input/input0\nU: Uniq=\nH: Handlers=kbd event0 \nB: PROP=0\nB: EV=3\nB: KEY=10000000000000 0\n\nI: Bus=0019 Vendor=0001 Product=0001 Version=0100\nN: Name=\"gpio-keys-vol\"\nP: Phys=adc-keys/input0\nS: Sysfs=/devices/platform/gpio-keys-vol/input/input1\nU: Uniq=\nH: Handlers=kbd event1 \nB: PROP=0\nB: EV=100003\nB: KEY=c000000000000 0\n\nI: Bus=0000 Vendor=0000 Product=0000 Version=0000\nN: Name=\"G80C Headphones\"\nP: Phys=ALSA\nS: Sysfs=/devices/platform/rk817-sound-simple/sound/card0/input2\nU: Uniq=\nH: Handlers=event2 \nB: PROP=0\nB: EV=21\nB: SW=4\n\nI: Bus=0019 Vendor=0001 Product=1188 Version=0188\nN: Name=\"r36s_Gamepad\"\nP: Phys=rocknix-singleadc-joypad/input0\nS: Sysfs=/devices/platform/joypad/input/input3\nU: Uniq=\nH: Handlers=event3 \nB: PROP=0\nB: EV=b\nB: KEY=f00000000 0 0 0 7fdb000000000000 0 0 0 0\nB: ABS=1b\n\nI: Bus=0003 Vendor=045e Product=028e Version=0110\nN: Name=\"Microsoft X-Box 360 pad\"\nP: Phys=gizlet-vpad/slot0\nS: Sysfs=/devices/virtual/input/input4\nU: Uniq=\nH: Handlers=event4 \nB: PROP=0\nB: EV=20000b\nB: KEY=7cdb000000000000 0 0 0 0\nB: ABS=3003f\nB: FF=10000 0\n\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:58:32Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "sha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\ngizlet list\ncat /proc/bus/input/devices"
+  ],
+  "duration_seconds": 0.10634161100460915
+}

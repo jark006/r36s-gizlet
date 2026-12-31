@@ -1,0 +1,9 @@
+{
+  "source": "/run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.save",
+  "destination": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-build-cost/reuse/frame-cost-after-01-core-profile-on-current.save",
+  "exit_code": 0,
+  "bytes": 1732,
+  "sha256": "b70d9d7b5fc060a79b2f63b471d567c072d93c07b923137c3834e3e507f49e53",
+  "duration_seconds": 0.055795102001866326,
+  "stderr": ""
+}

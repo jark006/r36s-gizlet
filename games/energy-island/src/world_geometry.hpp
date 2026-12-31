@@ -64,6 +64,8 @@ class WorldGeometry
 {
   public:
     bool build(const Game &game);
+    bool build_with_models(const Game &game,
+                           const std::array<const ModelGeometry *, 5> &models);
     bool attach_models(const Game &game, const std::array<const ModelGeometry *, 5> &models);
     bool build_candidate(const Game &game, WorldGeometry &candidate) const;
     bool matches_models(const std::array<const ModelGeometry *, 5> &models) const
@@ -185,6 +187,7 @@ class WorldGeometry
     }
 
   private:
+    bool build_base(const Game &game, bool finalize_queries);
     struct MovingComponent;
     bool clear_dynamic_envelope(const Game &game, gizlet::Vec3 lower, gizlet::Vec3 upper,
                                 float radius, CapsuleSweepStats &stats, bool shoulder = false) const;

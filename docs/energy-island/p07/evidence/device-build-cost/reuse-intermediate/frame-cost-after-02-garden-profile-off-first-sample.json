@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "2026-12-31T19:04:38Z\n  11615   11604 20022 /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib/ld-linux-aarch64.so.1 --library-path /var/lib/gizlet/device/ota/v0.41.6.Aj561V/root/lib /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-11604/bin/energy-island\nTracerPid:\t0\nVmHWM:\t  145456 kB\nVmRSS:\t  145456 kB\nThreads:\t3\nNoNewPrivs:\t1\nc7338467f4ef36b9e0329550d9bf42f3d1b1e13338ed4098eb61b2568ef1d3b6  /run/gizlet/mnt/native-io.github.jark006.energy-island-frame-cost-validation-11604/bin/energy-island\nMemTotal:         975572 kB\nMemFree:          186080 kB\nMemAvailable:     702248 kB\nBuffers:            8876 kB\n200000000\nWARNING: SetWindowPosition() not available on target platform\nWARNING: SYSTEM: Failed to open input device: /dev/input/event5\nWARNING: SYSTEM: Failed to open input device: /dev/input/event3\nWARNING: DRM: Failed to change keyboard mode, an SSH keyboard is probably used\nCOLLISION_NATIVE_ALIVE\n",
+  "stderr": "",
+  "utc": "2026-12-31T19:04:35Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "date -u +%FT%TZ\nps -eo pid,ppid,uid,args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print; p=$1; system(\"sed -n \\\"/VmRSS:/p; /VmHWM:/p; /Threads:/p; /NoNewPrivs:/p; /TracerPid:/p\\\" /proc/\"p\"/status\"); system(\"sha256sum \"$NF)}'\nhead -4 /proc/meminfo\nif test -r /sys/class/devfreq/ff400000.gpu/cur_freq; then cat /sys/class/devfreq/ff400000.gpu/cur_freq; fi\ntail -4 /tmp/energy-island-frame-cost-reuse-garden.log 2>/dev/null || true\nif test -f /tmp/energy-island-frame-cost-reuse-garden.save; then echo COLLISION_SCENE_FINISHED; fi\nif test -r /proc/11615/status; then echo COLLISION_NATIVE_ALIVE; fi\n"
+  ],
+  "duration_seconds": 0.16991699899517698
+}

@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "the launcher hands the screen to io.github.jark006.energy-island-frame-cost-validation\n",
+  "stderr": "",
+  "utc": "2026-12-31T18:55:28Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ntest -z \"$(ps -eo args | awk '$NF ~ /native-io.github.jark006.energy-island-frame-cost-validation-.*\\/bin\\/energy-island$/ {print}')\"\ntest -S /tmp/energy-island-frame-cost-baseline-input.sock\nrm -f /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island-frame-cost-validation/island.previous\nrm -f /tmp/energy-island-frame-cost-baseline-wind.log /tmp/energy-island-frame-cost-baseline-wind.save /tmp/energy-island-frame-cost-baseline-wind.png\nprintf \"%s\\n\" wind > /tmp/energy-island-frame-cost-baseline-case\nchmod 644 /tmp/energy-island-frame-cost-baseline-case\ngizlet start io.github.jark006.energy-island-frame-cost-validation"
+  ],
+  "duration_seconds": 0.28661685299448436
+}

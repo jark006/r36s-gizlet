@@ -1,0 +1,12 @@
+{
+  "exit_code": 255,
+  "stdout": "",
+  "stderr": "ssh: connect to host 192.168.43.201 port 22: Connection timed out\r\n",
+  "utc": "2026-12-31T18:42:11Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "set -eu\ncat /proc/sys/kernel/random/boot_id\nsha256sum /run/gizlet/profile/apps/io.github.jark006.energy-island/island.save /run/gizlet/profile/apps/io.github.jark006.energy-island/island.previous\ngizlet target\ngizlet input resolve --json\nps -eo pid,ppid,uid,args"
+  ],
+  "duration_seconds": 8.011065963000874
+}

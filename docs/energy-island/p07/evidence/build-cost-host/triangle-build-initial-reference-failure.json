@@ -1,0 +1,6 @@
+{
+  "status": "failed_precondition",
+  "scope": "工具输出摘录，原before来源未落盘；不是生产实现失败或最终验收",
+  "exception": "AssertionError: data.count(namespace energy_island) == 1",
+  "cause": "计数同时包含关闭命名空间注释，后改为精确声明计数"
+}

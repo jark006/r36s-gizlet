@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "utc": "2026-12-31T18:58:32Z",
+  "transport": "ssh",
+  "arguments": [
+    "root@192.168.43.201",
+    "rm -f -- /tmp/energy-island-frame-cost-baseline-profile /tmp/energy-island-frame-cost-baseline-wind.log /tmp/energy-island-frame-cost-baseline-wind.save /tmp/energy-island-frame-cost-baseline-wind.png /tmp/energy-island-frame-cost-baseline-core.log /tmp/energy-island-frame-cost-baseline-core.save /tmp/energy-island-frame-cost-baseline-core.png /tmp/energy-island-frame-cost-baseline-replay.log /tmp/energy-island-frame-cost-baseline-replay.save /tmp/energy-island-frame-cost-baseline-replay.png"
+  ],
+  "duration_seconds": 0.050307853998674545
+}
