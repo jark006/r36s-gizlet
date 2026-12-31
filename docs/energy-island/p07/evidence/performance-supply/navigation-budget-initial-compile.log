@@ -1,0 +1,23 @@
+/home/jark006/r36s-gizlet/games/energy-island/build/navigation-budget/probe.cpp: In function ‘int main()’:
+/home/jark006/r36s-gizlet/games/energy-island/build/navigation-budget/probe.cpp:112:21: error: ‘class energy_island::Game’ has no member named ‘decode_snapshot’; did you mean ‘encode_snapshot’?
+  112 |         expect(game.decode_snapshot(snapshot) == LoadStatus::Ok, "同版本快照有效恢复");
+      |                     ^~~~~~~~~~~~~~~
+      |                     encode_snapshot
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_navigation_budget.py", line 214, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_navigation_budget.py", line 193, in main
+    subprocess.run([os.environ.get('CXX', 'g++'), '-std=c++23', '-O2', '-Wall', '-Wextra',
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    '-Wpedantic', '-Werror', '-I', str(ROOT / 'src'), '-I', str(SDK / 'include'),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+                        'world_geometry.cpp', 'model_geometry.cpp')],
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    str(SDK / 'src/math3d.cpp'), '-o', str(binary)], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['g++', '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-I', '/home/jark006/r36s-gizlet/games/energy-island/src', '-I', '/home/jark006/r36s-gizlet/sdk/include', '-isystem', '/home/jark006/r36s-gizlet/sdk/third_party/raylib', '/home/jark006/r36s-gizlet/games/energy-island/build/navigation-budget/probe.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/game.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/world_geometry.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/model_geometry.cpp', '/home/jark006/r36s-gizlet/sdk/src/math3d.cpp', '-o', '/home/jark006/r36s-gizlet/games/energy-island/build/navigation-budget/probe']' returned non-zero exit status 1.

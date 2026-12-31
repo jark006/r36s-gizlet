@@ -626,6 +626,10 @@ bool WorldGeometry::attach_models(const Game &game,
                         }
                     }
                     obstacle.bounded = true;
+                    const auto [center, radius] = motion_bounds(game, obstacle);
+                    obstacle.motion_center = center;
+                    obstacle.motion_radius = radius;
+                    obstacle.motion_bounds_ready = true;
                 }
                 std::vector<CharacterVolume> closed;
                 if (component.closed)
@@ -767,6 +771,10 @@ bool WorldGeometry::attach_models(const Game &game,
                         }
                     }
                     obstacle.bounded = true;
+                    const auto [center, radius] = motion_bounds(game, obstacle);
+                    obstacle.motion_center = center;
+                    obstacle.motion_radius = radius;
+                    obstacle.motion_bounds_ready = true;
                 }
                 std::vector<CharacterVolume> closed;
                 if (component.closed)
@@ -833,6 +841,64 @@ bool WorldGeometry::build_candidate(const Game &game, WorldGeometry &candidate) 
     return true;
 }
 
+std::pair<Vec3, double> WorldGeometry::motion_bounds(const Game &game,
+                                                    const MovingComponent &component)
+{
+    Vec3 center{};
+    double reach = 0;
+    if (component.part == "gate")
+    {
+        center = (component.minimum + component.maximum) * 0.5f + Vec3{0, 0.5f, 0};
+        const auto extent = character_detail::vector(component.maximum) -
+                            character_detail::vector(component.minimum);
+        reach = std::sqrt(character_detail::dot(extent, extent)) * 0.5 + 0.5;
+    }
+    else
+    {
+        center = component.place == 3   ? Vec3{0, 4.6f, -0.25f}
+                 : component.place == 2 ? Vec3{0, 2.1f, 1.1f}
+                                        : Vec3{0, 3, 0};
+        for (const float x : {component.minimum.x, component.maximum.x})
+        {
+            for (const float y : {component.minimum.y, component.maximum.y})
+            {
+                for (const float z : {component.minimum.z, component.maximum.z})
+                {
+                    const auto offset = character_detail::vector(Vec3{x, y, z}) -
+                                        character_detail::vector(center);
+                    reach = std::max(reach, std::sqrt(character_detail::dot(offset, offset)));
+                }
+            }
+        }
+    }
+    const auto root = facility_part_transform(game, component.place, "core");
+    // 覆盖旋转整圈或闸板完整行程，包含未修坏位；保留浮点刚体变换的向外余量。
+    return {transformed_point(root, center), reach + reach * 0.000001 + 0.001};
+}
+
+bool WorldGeometry::outside_motion_bounds(const Game &game, const MovingComponent &component,
+                                          Vec3 lower, Vec3 upper, float radius) const
+{
+    if (!component.bounded || !character_detail::finite(lower) ||
+        !character_detail::finite(upper) || !std::isfinite(radius))
+    {
+        return false;
+    }
+    const auto [center, reach] = component.motion_bounds_ready && revision_ == revision(game.state)
+                                    ? std::pair{component.motion_center, component.motion_radius}
+                                    : motion_bounds(game, component);
+    const auto line = character_detail::vector(upper) - character_detail::vector(lower);
+    const auto offset = character_detail::vector(center) - character_detail::vector(lower);
+    const double squared = character_detail::dot(line, line);
+    const double along = squared > 0 ? std::clamp(character_detail::dot(offset, line) / squared,
+                                                 0.0, 1.0)
+                                     : 0;
+    const auto distance = offset - line * along;
+    const double limit = reach + static_cast<double>(radius) + 0.001;
+    // 包络只拒绝确定分离的远处原件；相交、无边界或非有限值都继续真实三角检查。
+    return character_detail::dot(distance, distance) > limit * limit;
+}
+
 namespace
 {
 constexpr float kRadius = 0.28f, kHeight = 1.72f;
@@ -876,6 +942,10 @@ bool WorldGeometry::clear_character(const Game &game, Vec3 position, const Facil
     }
     for (const auto &component : moving_components_)
     {
+        if (outside_motion_bounds(game, component, lower, upper, kRadius + margin + 0.001f))
+        {
+            continue;
+        }
         const auto matrix = facility_part_transform(game, phase, component.place, component.part);
         if (component.geometry
                 .proximity(inverse_rigid_point(matrix, lower), inverse_rigid_point(matrix, upper),
@@ -913,6 +983,10 @@ bool WorldGeometry::clear_dynamic_envelope(const Game &game, Vec3 lower, Vec3 up
     const auto &components = shoulder ? moving_shoulder_components_ : moving_components_;
     for (const auto &component : components)
     {
+        if (outside_motion_bounds(game, component, lower, upper, radius))
+        {
+            continue;
+        }
         if (!game.state.places[component.place].repaired)
         {
             // 未修活动分件保持坏位，但仍属于当前实体／镜头障碍。
@@ -926,45 +1000,6 @@ bool WorldGeometry::clear_dynamic_envelope(const Game &game, Vec3 lower, Vec3 up
                 return false;
             }
             continue;
-        }
-        if (component.bounded)
-        {
-            Vec3 center{}, pivot{};
-            float reach = 0;
-            if (component.part == "gate")
-            {
-                center = (component.minimum + component.maximum) * 0.5f + Vec3{0, 0.5f, 0};
-                reach = gizlet::length(component.maximum - component.minimum) * 0.5f + 0.5f;
-            }
-            else
-            {
-                pivot = component.place == 3   ? Vec3{0, 4.6f, -0.25f}
-                        : component.place == 2 ? Vec3{0, 2.1f, 1.1f}
-                                               : Vec3{0, 3, 0};
-                center = pivot;
-                for (const float x : {component.minimum.x, component.maximum.x})
-                {
-                    for (const float y : {component.minimum.y, component.maximum.y})
-                    {
-                        for (const float z : {component.minimum.z, component.maximum.z})
-                        {
-                            reach = std::max(reach, gizlet::length(Vec3{x, y, z} - pivot));
-                        }
-                    }
-                }
-            }
-            // 包络球只快速排除远处原件；与球相交仍必须查询真实三角运动。
-            const auto root = facility_part_transform(game, component.place, "core");
-            center = transformed_point(root, center);
-            const auto line = upper - lower;
-            const float squared = gizlet::dot(line, line);
-            const float along = squared > 0 ? std::clamp(gizlet::dot(center - lower, line) / squared,
-                                                        0.0f, 1.0f)
-                                           : 0;
-            if (gizlet::length(center - lower - line * along) > reach + radius + 0.001f)
-            {
-                continue;
-            }
         }
         auto begin = facility_phase(game), end = begin;
         // 风轮稳定运行覆盖整圈，其余转件覆盖坏位至最大正角的连续区间。

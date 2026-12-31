@@ -18,9 +18,10 @@ class Replay
             return input;
         }
         const int revision = WorldGeometry::revision(game.state);
-        if (revision != navigation_revision_)
+        if (revision != navigation_revision_ || navigation_epoch_ != game.presentation_epoch())
         {
             navigation_revision_ = revision;
+            navigation_epoch_ = game.presentation_epoch();
             waypoint_key_ = -999;
             excluded_nodes_.assign(nodes().size(), false);
         }
@@ -148,39 +149,66 @@ class Replay
     {
         return navigation_us_peak_;
     }
+    bool navigation_pending() const
+    {
+        return navigation_pending_;
+    }
+    std::size_t navigation_checks_peak() const
+    {
+        return navigation_checks_peak_;
+    }
+    std::size_t navigation_steps() const
+    {
+        return navigation_steps_;
+    }
 
   private:
     bool navigate(const Game &game, Target target, int key, gizlet::Input &input)
     {
+        const auto *world = game.world_geometry();
+        const auto began = std::chrono::steady_clock::now();
         if (waypoint_key_ != key)
         {
             waypoint_key_ = key;
             navigation_failed_ = false;
             route_.clear();
             cursor_ = 0;
-            const auto destinations = game.interaction_positions(target);
-            if (destinations.empty())
-            {
-                navigation_failed_ = true;
-                return false;
-            }
-            const auto *world = game.world_geometry();
             if (world != nullptr)
             {
-                const auto began = std::chrono::steady_clock::now();
-                const bool found = find_walking_route(game, *world, game.state.player, destinations, route_);
-                navigation_us_peak_ = std::max(navigation_us_peak_,
-                    std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now()-began).count());
-                if (!found)
+                search_.begin(game, *world, game.state.player, target);
+                navigation_pending_ = true;
+            }
+            else
+            {
+                navigation_pending_ = false;
+                const auto destinations = game.interaction_positions(target);
+                if (destinations.empty())
                 {
                     navigation_failed_ = true;
                     return false;
                 }
-            }
-            else
-            {
                 route_.push_back(destinations.front());
             }
+        }
+        if (world != nullptr && navigation_pending_)
+        {
+            if (!search_.current(game, *world))
+            {
+                search_.begin(game, *world, game.state.player, target);
+            }
+            const auto status = search_.advance(game, *world);
+            ++navigation_steps_;
+            navigation_checks_peak_ = std::max(navigation_checks_peak_, search_.checks_last_step());
+            navigation_us_peak_ = std::max(navigation_us_peak_,
+                std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now()-began).count());
+            if (status == WalkingRouteStatus::Searching)
+            {
+                // 搜索尚未结束时等待，不能把尚未检查的候选当作下一步移动目标。
+                return false;
+            }
+            navigation_pending_ = false;
+            navigation_failed_ = status == WalkingRouteStatus::Failed;
+            route_ = search_.route();
         }
         if (navigation_failed_ || route_.empty())
         {
@@ -216,10 +244,13 @@ class Replay
         return false;
     }
     int stage_{}, waypoint_key_{-999}, navigation_revision_{-1};
+    std::uint64_t navigation_epoch_{};
     std::size_t cursor_{};
     std::vector<gizlet::Vec3> route_;
     std::vector<bool> excluded_nodes_;
-    bool navigation_failed_{}, complete_{};
+    WalkingRouteSearch search_;
+    bool navigation_failed_{}, navigation_pending_{}, complete_{};
+    std::size_t navigation_checks_peak_{}, navigation_steps_{};
     double navigation_us_peak_{};
 };
 

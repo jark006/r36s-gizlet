@@ -453,9 +453,12 @@ bool Game::find_interaction_position(Target candidate, gizlet::Vec3 &position) c
     return true;
 }
 
-std::vector<gizlet::Vec3> Game::interaction_positions(Target candidate) const
+bool Game::interaction_position(Target candidate, int sample, gizlet::Vec3 &position) const
 {
-    std::vector<gizlet::Vec3> positions;
+    if (sample < 0 || sample >= 33)
+    {
+        return false;
+    }
     gizlet::Vec3 center;
     if (candidate.kind == TargetKind::Place && candidate.index >= 0 &&
         candidate.index < kPlaceCount)
@@ -474,31 +477,43 @@ std::vector<gizlet::Vec3> Game::interaction_positions(Target candidate) const
     }
     else
     {
-        return positions;
+        return false;
     }
     const float near_radius = candidate.kind == TargetKind::Place ? 2.0f : 0.75f;
     const float far_radius = candidate.kind == TargetKind::Place ? 2.3f : 1.6f;
+    const float angle = sample == 0 ? kPi * 0.5f
+                                   : 2 * kPi * static_cast<float>((sample - 1) % 16) / 16;
+    const float radius = sample <= 16 ? near_radius : far_radius;
+    auto point = center + gizlet::Vec3{std::cos(angle) * radius, 0, std::sin(angle) * radius};
+    point.y = ground_height(point.x, point.z);
+    if (!on_island(point.x, point.z) || point.y < -0.1f)
+    {
+        return false;
+    }
+    if (world_geometry_ != nullptr)
+    {
+        const auto support = world_geometry_->support(point, point.y, 0.3f, 0.3f);
+        if (!support.hit)
+        {
+            return false;
+        }
+        point.y = support.height;
+    }
+    if (!can_interact(candidate, point))
+    {
+        return false;
+    }
+    position = point;
+    return true;
+}
+
+std::vector<gizlet::Vec3> Game::interaction_positions(Target candidate) const
+{
+    std::vector<gizlet::Vec3> positions;
     for (int sample = 0; sample < 33; ++sample)
     {
-        const float angle = sample == 0 ? kPi * 0.5f
-                                       : 2 * kPi * static_cast<float>((sample - 1) % 16) / 16;
-        const float radius = sample <= 16 ? near_radius : far_radius;
-        auto point = center + gizlet::Vec3{std::cos(angle) * radius, 0, std::sin(angle) * radius};
-        point.y = ground_height(point.x, point.z);
-        if (!on_island(point.x, point.z) || point.y < -0.1f)
-        {
-            continue;
-        }
-        if (world_geometry_ != nullptr)
-        {
-            const auto support = world_geometry_->support(point, point.y, 0.3f, 0.3f);
-            if (!support.hit)
-            {
-                continue;
-            }
-            point.y = support.height;
-        }
-        if (can_interact(candidate, point))
+        gizlet::Vec3 point;
+        if (interaction_position(candidate, sample, point))
         {
             positions.push_back(point);
         }

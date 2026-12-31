@@ -23,6 +23,8 @@ test)
     python3 scripts/test_geometry_transactions.py
     python3 scripts/test_world_access.py
     python3 scripts/test_navigation.py
+    python3 scripts/test_navigation_budget.py
+    python3 scripts/test_supply.py
     python3 scripts/test_placement_saves.py
     python3 scripts/test_world_geometry.py
     python3 scripts/test_geometry_contract.py

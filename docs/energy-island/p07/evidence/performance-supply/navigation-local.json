@@ -1,0 +1,29 @@
+{
+  "checks": 24,
+  "frames": 8520,
+  "fallbacks": 0,
+  "navigation_us_peak": 6489.394,
+  "replay_next_us_peak": 65337.064,
+  "navigation_checks_peak": 4,
+  "navigation_steps": 2627,
+  "replay_complete": true,
+  "failures": 0,
+  "sources": {
+    "src/game.cpp": "91c3f70640d7ff5cdfdbd65b55602ebe35ab770c5c3c4faece1c4ffe8d07d022",
+    "src/game.hpp": "f176c82f6725dbe7dfc3e533a464ecf317d2562379b753022a072b3566a017ae",
+    "src/content.cpp": "4fc0383aac243dbcc404c7344f8bdbf30a34d97e68e346785ba52f872b92c3fa",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "src/world_geometry.cpp": "0c6b57486e151a238b2def749283d20b0d1ec0a0ec808f1ca71ee9a0d58bc065",
+    "src/world_geometry.hpp": "89d3f7b50534265c9dd519496f630b085061fc8199f92496a6013cd54ca15f7d",
+    "src/model_geometry.cpp": "586494604f4b58d504e42e78236583d942aa631258d426f4f3b170f5283fff63",
+    "src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712",
+    "src/character_geometry.hpp": "37cd4d341b487f991ed943b42680900ead68924541de12bdbdf38b9a4097a069",
+    "src/facility_pose.hpp": "25ea9eb40c2fffb5035bb93f2215d2177648707641a26f646a1bdfb507468503",
+    "src/navigation.hpp": "eba5137285189d7f0bd789afbad244a5c911f258b86e4d7a4c21203d1034922b",
+    "src/replay.hpp": "391d1dd763917de1d927e716256f6c15482be6d667cf18990be2c897740480ce",
+    "scripts/test_navigation.py": "a2773fecf81115fc0ecbf39d4184b13c29eb9d34edd3137cd293c01440854a79"
+  },
+  "cpu_only": true,
+  "physical_device": false,
+  "scope": "真实Game移动及事务，自动采集路线不是玩家闭环"
+}

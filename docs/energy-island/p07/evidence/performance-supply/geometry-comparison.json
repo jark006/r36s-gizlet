@@ -1,0 +1,33 @@
+{
+  "build_us": {
+    "before_us": 31456.258,
+    "after_us": 21970.932
+  },
+  "attach_us": {
+    "before_us": 68696.637,
+    "after_us": 39734.591
+  },
+  "safe3000_us": {
+    "before_us": 74857.223,
+    "after_us": 5977.124
+  },
+  "navigation_us": {
+    "before_us": 256993.926,
+    "after_us": 38795.982
+  },
+  "waypoints_before": [
+    42,
+    42,
+    42,
+    42,
+    42
+  ],
+  "waypoints_after": [
+    42,
+    42,
+    42,
+    42,
+    42
+  ],
+  "scope": "固定HEAD其余输入和旧同步寻路，只有三几何文件改变；CPU本机，非真机预算"
+}

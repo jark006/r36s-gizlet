@@ -552,17 +552,17 @@ class CharacterGeometry
         const int axis = extent.x >= extent.y && extent.x >= extent.z ? 0
                          : extent.y >= extent.z                       ? 1
                                                                       : 2;
-        std::sort(
+        std::nth_element(
             volume_order_.begin() + static_cast<std::ptrdiff_t>(begin),
+            volume_order_.begin() + static_cast<std::ptrdiff_t>(begin + count / 2),
             volume_order_.begin() + static_cast<std::ptrdiff_t>(begin + count),
             [&](std::size_t a, std::size_t b)
             {
-                return character_detail::component(
-                           character_detail::vector(volumes_[a].minimum + volumes_[a].maximum),
-                           axis) <
-                       character_detail::component(
-                           character_detail::vector(volumes_[b].minimum + volumes_[b].maximum),
-                           axis);
+                const auto first = character_detail::component(
+                    character_detail::vector(volumes_[a].minimum + volumes_[a].maximum), axis);
+                const auto second = character_detail::component(
+                    character_detail::vector(volumes_[b].minimum + volumes_[b].maximum), axis);
+                return first != second ? first < second : a < b;
             });
         volume_nodes_[index].left = volume_nodes_.size();
         make_volume_node(begin, count / 2);
@@ -737,10 +737,14 @@ class CharacterGeometry
                     character_detail::component(character_detail::vector(triangle.c), axis)) /
                    3.0;
         };
-        std::sort(order_.begin() + static_cast<std::ptrdiff_t>(begin),
-                  order_.begin() + static_cast<std::ptrdiff_t>(begin + count),
-                  [&](std::size_t left, std::size_t right)
-                  { return center(left) < center(right); });
+        std::nth_element(order_.begin() + static_cast<std::ptrdiff_t>(begin),
+                         order_.begin() + static_cast<std::ptrdiff_t>(begin + count / 2),
+                         order_.begin() + static_cast<std::ptrdiff_t>(begin + count),
+                         [&](std::size_t left, std::size_t right)
+                         {
+                             const auto first = center(left), second = center(right);
+                             return first != second ? first < second : left < right;
+                         });
         const std::size_t middle = count / 2;
         nodes_[index].left = nodes_.size();
         make_node(begin, middle);

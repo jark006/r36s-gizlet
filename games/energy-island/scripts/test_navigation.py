@@ -105,11 +105,14 @@ int main(int argc, char **argv)
                    [](const auto &place){return place.discovered;}),
                "代表性诊断路线通过实际移动发现六地点");
         expect(game.can_interact({TargetKind::Place, 5}), "终点为合法检修站位");
+        expect(fallback == 0, "完整诊断路线不依赖安全调位");
+        expect(replay.navigation_checks_peak() <= 4, "实际Replay每帧规划不超过四项检查");
         CapsuleSweepStats stats{};
         expect(world.clear_character(game, game.state.player, facility_phase(game), stats),
                "终点完整胶囊无实体重叠");
-        std::printf("{\"checks\":%d,\"frames\":%d,\"fallbacks\":%d,\"navigation_us_peak\":%.3f,\"replay_next_us_peak\":%.3f,\"replay_complete\":true,\"failures\":0}\n",
-                    checks, frames, fallback, replay.navigation_us_peak(), replay_next_us_peak);
+        std::printf("{\"checks\":%d,\"frames\":%d,\"fallbacks\":%d,\"navigation_us_peak\":%.3f,\"replay_next_us_peak\":%.3f,\"navigation_checks_peak\":%zu,\"navigation_steps\":%zu,\"replay_complete\":true,\"failures\":0}\n",
+                    checks, frames, fallback, replay.navigation_us_peak(), replay_next_us_peak,
+                    replay.navigation_checks_peak(), replay.navigation_steps());
     }
     catch (const std::exception &error)
     {

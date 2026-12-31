@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/tools/convert_models.py", line 257, in <module>
+    report = {path.stem: convert(path) for path in sorted((ROOT / 'assets/models').glob('*.glb'))}
+                         ~~~~~~~^^^^^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/tools/convert_models.py", line 241, in convert
+    os.replace(candidate, destination)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jark006/r36s-gizlet/games/energy-island/assets/models/crystal.eim.tmp' -> '/home/jark006/r36s-gizlet/games/energy-island/assets/models/crystal.eim'

@@ -12,6 +12,7 @@
 #include <limits>
 #include <string>
 #include <span>
+#include <utility>
 #include <vector>
 
 namespace energy_island
@@ -180,8 +181,13 @@ class WorldGeometry
     }
 
   private:
+    struct MovingComponent;
     bool clear_dynamic_envelope(const Game &game, gizlet::Vec3 lower, gizlet::Vec3 upper,
                                 float radius, CapsuleSweepStats &stats, bool shoulder = false) const;
+    static std::pair<gizlet::Vec3, double> motion_bounds(const Game &game,
+                                                       const MovingComponent &component);
+    bool outside_motion_bounds(const Game &game, const MovingComponent &component,
+                               gizlet::Vec3 lower, gizlet::Vec3 upper, float radius) const;
     CapsuleMove move_dynamic_segment(const Game &game, const FacilityPhase &begin_phase,
                                      const FacilityPhase &end_phase, gizlet::Vec3 begin,
                                      gizlet::Vec3 end, CharacterDynamicsStats &stats) const;
@@ -214,6 +220,9 @@ class WorldGeometry
         CharacterGeometry geometry;
         gizlet::Vec3 minimum{}, maximum{};
         bool bounded{};
+        gizlet::Vec3 motion_center{};
+        double motion_radius{};
+        bool motion_bounds_ready{};
     };
     std::vector<MovingComponent> moving_components_;
     std::vector<MovingComponent> moving_shoulder_components_;

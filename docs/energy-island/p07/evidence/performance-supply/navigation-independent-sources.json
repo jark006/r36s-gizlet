@@ -1,0 +1,10 @@
+{
+  "src/navigation.hpp": "f651b368e1d74a4eb4bd6ae1311d8dd1addfef858e99c86927970a4c369967c7",
+  "src/replay.hpp": "391d1dd763917de1d927e716256f6c15482be6d667cf18990be2c897740480ce",
+  "src/game.cpp": "91c3f70640d7ff5cdfdbd65b55602ebe35ab770c5c3c4faece1c4ffe8d07d022",
+  "src/game.hpp": "f176c82f6725dbe7dfc3e533a464ecf317d2562379b753022a072b3566a017ae",
+  "src/world_geometry.cpp": "0c6b57486e151a238b2def749283d20b0d1ec0a0ec808f1ca71ee9a0d58bc065",
+  "src/world_geometry.hpp": "89d3f7b50534265c9dd519496f630b085061fc8199f92496a6013cd54ca15f7d",
+  "src/character_geometry.hpp": "37cd4d341b487f991ed943b42680900ead68924541de12bdbdf38b9a4097a069",
+  "src/facility_pose.hpp": "25ea9eb40c2fffb5035bb93f2215d2177648707641a26f646a1bdfb507468503"
+}

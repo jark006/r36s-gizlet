@@ -129,6 +129,7 @@ class Game
     bool can_interact(Target candidate) const;
     bool can_interact(Target candidate, gizlet::Vec3 position) const;
     bool find_interaction_position(Target candidate, gizlet::Vec3 &position) const;
+    bool interaction_position(Target candidate, int sample, gizlet::Vec3 &position) const;
     std::vector<gizlet::Vec3> interaction_positions(Target candidate) const;
     const WorldGeometry *world_geometry() const
     {
