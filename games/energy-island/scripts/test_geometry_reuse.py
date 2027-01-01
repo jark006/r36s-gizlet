@@ -306,7 +306,7 @@ int main()
 
 def main():
     inputs = [ROOT / 'src' / name for name in (
-        'game.cpp', 'game.hpp', 'scene.cpp', 'scene.hpp', 'scene_pose.hpp', 'scene_hud.hpp',
+        'game.cpp', 'production_content.cpp', 'game.hpp', 'scene.cpp', 'scene.hpp', 'scene_pose.hpp', 'scene_hud.hpp',
         'bob_model.cpp', 'bob_model.hpp', 'model_geometry.cpp', 'model_geometry.hpp',
         'world_geometry.cpp', 'world_geometry.hpp', 'character_geometry.hpp',
         'camera_geometry.hpp', 'facility_pose.hpp', 'content.cpp', 'content.hpp', 'performance.hpp')]
@@ -324,7 +324,7 @@ def main():
         '-I', str(ROOT / 'src'), '-I', str(SDK / 'include'),
         '-isystem', str(SDK / 'third_party/raylib'), str(source),
         *[str(ROOT / 'src' / name) for name in ('scene.cpp', 'world_geometry.cpp',
-          'model_geometry.cpp', 'bob_model.cpp', 'game.cpp', 'content.cpp')],
+          'model_geometry.cpp', 'bob_model.cpp', 'game.cpp', 'production_content.cpp', 'content.cpp')],
         str(SDK / 'src/math3d.cpp'), '-o', str(binary)], check=True)
     completed = subprocess.run([str(binary)], cwd=ROOT, text=True, capture_output=True,
                                env={**os.environ, 'ENERGY_ISLAND_PROFILE': '0'})

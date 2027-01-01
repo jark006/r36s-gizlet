@@ -1,0 +1,1236 @@
+{
+  "memory-seed": {
+    "ok": true,
+    "elapsed_ms": 2.317,
+    "parts": {
+      "core__bottom": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0299,
+        "bbox_min": [
+          -0.425,
+          -0.32,
+          0
+        ],
+        "bbox_max": [
+          0.425,
+          0.32,
+          0.055
+        ],
+        "material": "wood_base"
+      },
+      "core__front_wall": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.005909,
+        "bbox_min": [
+          -0.425,
+          0.275,
+          0.055
+        ],
+        "bbox_max": [
+          0.425,
+          0.32,
+          0.21
+        ],
+        "material": "warm_wood"
+      },
+      "core__back_wall": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.005909,
+        "bbox_min": [
+          -0.425,
+          -0.32,
+          0.055
+        ],
+        "bbox_max": [
+          0.425,
+          -0.275,
+          0.21
+        ],
+        "material": "warm_wood"
+      },
+      "core__side_wall_0": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.003816,
+        "bbox_min": [
+          -0.425,
+          -0.275,
+          0.055
+        ],
+        "bbox_max": [
+          -0.38,
+          0.275,
+          0.21
+        ],
+        "material": "warm_wood"
+      },
+      "core__side_wall_1": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.003816,
+        "bbox_min": [
+          0.38,
+          -0.275,
+          0.055
+        ],
+        "bbox_max": [
+          0.425,
+          0.275,
+          0.21
+        ],
+        "material": "warm_wood"
+      },
+      "core__cloth": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.006086,
+        "bbox_min": [
+          -0.36,
+          -0.235,
+          0.059
+        ],
+        "bbox_max": [
+          0.36,
+          0.235,
+          0.077
+        ],
+        "material": "blue_cloth"
+      },
+      "core__divider_0": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0007607,
+        "bbox_min": [
+          -0.134,
+          -0.25,
+          0.077
+        ],
+        "bbox_max": [
+          -0.116,
+          0.25,
+          0.162
+        ],
+        "material": "divider"
+      },
+      "core__divider_1": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0007607,
+        "bbox_min": [
+          0.116,
+          -0.25,
+          0.077
+        ],
+        "bbox_max": [
+          0.134,
+          0.25,
+          0.162
+        ],
+        "material": "divider"
+      },
+      "core__seed_0": {
+        "faces": 80,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002024,
+        "bbox_min": [
+          -0.2838,
+          -0.157,
+          0.07222
+        ],
+        "bbox_max": [
+          -0.2162,
+          -0.063,
+          0.1418
+        ],
+        "material": "saved_seed"
+      },
+      "core__seed_1": {
+        "faces": 80,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002024,
+        "bbox_min": [
+          -0.2838,
+          -0.012,
+          0.07222
+        ],
+        "bbox_max": [
+          -0.2162,
+          0.082,
+          0.1418
+        ],
+        "material": "saved_seed"
+      },
+      "core__seed_2": {
+        "faces": 80,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002024,
+        "bbox_min": [
+          -0.03384,
+          -0.157,
+          0.07222
+        ],
+        "bbox_max": [
+          0.03384,
+          -0.063,
+          0.1418
+        ],
+        "material": "saved_seed"
+      },
+      "core__seed_3": {
+        "faces": 80,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002024,
+        "bbox_min": [
+          -0.03384,
+          -0.012,
+          0.07222
+        ],
+        "bbox_max": [
+          0.03384,
+          0.082,
+          0.1418
+        ],
+        "material": "saved_seed"
+      },
+      "core__seed_4": {
+        "faces": 80,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002024,
+        "bbox_min": [
+          0.2162,
+          -0.157,
+          0.07222
+        ],
+        "bbox_max": [
+          0.2838,
+          -0.063,
+          0.1418
+        ],
+        "material": "saved_seed"
+      },
+      "core__seed_5": {
+        "faces": 80,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002024,
+        "bbox_min": [
+          0.2162,
+          -0.012,
+          0.07222
+        ],
+        "bbox_max": [
+          0.2838,
+          0.082,
+          0.1418
+        ],
+        "material": "saved_seed"
+      },
+      "core__lid": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0146,
+        "bbox_min": [
+          -0.425,
+          -0.3481,
+          0.2026
+        ],
+        "bbox_max": [
+          0.425,
+          -0.2559,
+          0.6342
+        ],
+        "material": "lid"
+      },
+      "core__lid_brace": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0007963,
+        "bbox_min": [
+          -0.355,
+          -0.2901,
+          0.3981
+        ],
+        "bbox_max": [
+          0.355,
+          -0.2599,
+          0.4459
+        ],
+        "material": "lid_brace"
+      },
+      "core__hinge_0": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002444,
+        "bbox_min": [
+          -0.325,
+          -0.324,
+          0.181
+        ],
+        "bbox_max": [
+          -0.175,
+          -0.276,
+          0.229
+        ],
+        "material": "copper"
+      },
+      "core__hinge_1": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002444,
+        "bbox_min": [
+          0.175,
+          -0.324,
+          0.181
+        ],
+        "bbox_max": [
+          0.325,
+          -0.276,
+          0.229
+        ],
+        "material": "copper"
+      },
+      "core__label": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0004328,
+        "bbox_min": [
+          -0.145,
+          0.316,
+          0.09
+        ],
+        "bbox_max": [
+          0.145,
+          0.334,
+          0.175
+        ],
+        "material": "label"
+      },
+      "core__label_leaf": {
+        "faces": 6,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 2.112e-05,
+        "bbox_min": [
+          -0.032,
+          0.326,
+          0.105
+        ],
+        "bbox_max": [
+          0.032,
+          0.338,
+          0.16
+        ],
+        "material": "leaf_sign"
+      }
+    },
+    "lights": 1
+  },
+  "memory-chime": {
+    "ok": true,
+    "elapsed_ms": 2.482,
+    "parts": {
+      "core__foot": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.01132,
+        "bbox_min": [
+          -0.21,
+          -0.17,
+          0
+        ],
+        "bbox_max": [
+          0.21,
+          0.17,
+          0.08
+        ],
+        "material": "stone_foot"
+      },
+      "core__post": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0296,
+        "bbox_min": [
+          -0.06,
+          -0.065,
+          0.08
+        ],
+        "bbox_max": [
+          0.06,
+          0.065,
+          2.06
+        ],
+        "material": "wood_post"
+      },
+      "core__crossbar": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.01031,
+        "bbox_min": [
+          -0.12,
+          -0.065,
+          1.903
+        ],
+        "bbox_max": [
+          0.64,
+          0.065,
+          2.008
+        ],
+        "material": "warm_beam"
+      },
+      "core__brace": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.002929,
+        "bbox_min": [
+          -0.02006,
+          -0.0375,
+          1.491
+        ],
+        "bbox_max": [
+          0.4201,
+          0.0375,
+          1.969
+        ],
+        "material": "warm_beam"
+      },
+      "core__blue_knot": {
+        "faces": 40,
+        "watertight": true,
+        "components": 1,
+        "genus": 1,
+        "volume": 0.0003466,
+        "bbox_min": [
+          -0.109,
+          0.007,
+          1.686
+        ],
+        "bbox_max": [
+          0.109,
+          0.043,
+          1.894
+        ],
+        "material": "blue_rope"
+      },
+      "core__hook": {
+        "faces": 48,
+        "watertight": true,
+        "components": 1,
+        "genus": 1,
+        "volume": 0.0001294,
+        "bbox_min": [
+          0.431,
+          -0.014,
+          1.831
+        ],
+        "bbox_max": [
+          0.569,
+          0.014,
+          1.969
+        ],
+        "material": "copper"
+      },
+      "chime__suspension": {
+        "faces": 8,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 7.482e-05,
+        "bbox_min": [
+          0.488,
+          -0.01039,
+          1.69
+        ],
+        "bbox_max": [
+          0.512,
+          0.01039,
+          1.89
+        ],
+        "material": "cord"
+      },
+      "chime__head": {
+        "faces": 12,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.003009,
+        "bbox_min": [
+          0.34,
+          -0.1522,
+          1.65
+        ],
+        "bbox_max": [
+          0.66,
+          0.1522,
+          1.69
+        ],
+        "material": "cap"
+      },
+      "chime__cord_0": {
+        "faces": 8,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 1.829e-05,
+        "bbox_min": [
+          0.602,
+          -0.006928,
+          1.545
+        ],
+        "bbox_max": [
+          0.618,
+          0.006928,
+          1.655
+        ],
+        "material": "cord"
+      },
+      "chime__cord_1": {
+        "faces": 8,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 1.829e-05,
+        "bbox_min": [
+          0.437,
+          0.08833,
+          1.545
+        ],
+        "bbox_max": [
+          0.453,
+          0.1022,
+          1.655
+        ],
+        "material": "cord"
+      },
+      "chime__cord_2": {
+        "faces": 8,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 1.829e-05,
+        "bbox_min": [
+          0.437,
+          -0.1022,
+          1.545
+        ],
+        "bbox_max": [
+          0.453,
+          -0.08833,
+          1.655
+        ],
+        "material": "cord"
+      },
+      "chime__tube_0": {
+        "faces": 40,
+        "watertight": true,
+        "components": 1,
+        "genus": 1,
+        "volume": 0.0008711,
+        "bbox_min": [
+          0.575,
+          -0.03329,
+          1.155
+        ],
+        "bbox_max": [
+          0.645,
+          0.03329,
+          1.555
+        ],
+        "material": "copper_tube"
+      },
+      "chime__tube_1": {
+        "faces": 40,
+        "watertight": true,
+        "components": 1,
+        "genus": 1,
+        "volume": 0.0008711,
+        "bbox_min": [
+          0.41,
+          0.06198,
+          1.115
+        ],
+        "bbox_max": [
+          0.48,
+          0.1285,
+          1.515
+        ],
+        "material": "copper_tube"
+      },
+      "chime__tube_2": {
+        "faces": 40,
+        "watertight": true,
+        "components": 1,
+        "genus": 1,
+        "volume": 0.0008711,
+        "bbox_min": [
+          0.41,
+          -0.1285,
+          1.075
+        ],
+        "bbox_max": [
+          0.48,
+          -0.06198,
+          1.475
+        ],
+        "material": "copper_tube"
+      },
+      "chime__clapper": {
+        "faces": 80,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0007139,
+        "bbox_min": [
+          0.442,
+          -0.058,
+          1.282
+        ],
+        "bbox_max": [
+          0.558,
+          0.058,
+          1.398
+        ],
+        "material": "clapper"
+      },
+      "chime__tail_cord": {
+        "faces": 8,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 7.794e-05,
+        "bbox_min": [
+          0.49,
+          -0.00866,
+          1.025
+        ],
+        "bbox_max": [
+          0.51,
+          0.00866,
+          1.325
+        ],
+        "material": "cord"
+      },
+      "chime__blue_tail": {
+        "faces": 7,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0008525,
+        "bbox_min": [
+          0.4,
+          -0.01,
+          0.78
+        ],
+        "bbox_max": [
+          0.6,
+          0.01,
+          1.045
+        ],
+        "material": "blue_sail"
+      }
+    },
+    "lights": 1
+  },
+  "memory-tide": {
+    "ok": true,
+    "elapsed_ms": 1.753,
+    "parts": {
+      "core__foot": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.02483,
+        "bbox_min": [
+          -0.33,
+          -0.19,
+          0
+        ],
+        "bbox_max": [
+          0.33,
+          0.19,
+          0.1
+        ],
+        "material": "warm_stone"
+      },
+      "core__post_0": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.01722,
+        "bbox_min": [
+          -0.29,
+          -0.065,
+          0.1
+        ],
+        "bbox_max": [
+          -0.19,
+          0.065,
+          1.46
+        ],
+        "material": "blue_frame"
+      },
+      "core__post_1": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.01722,
+        "bbox_min": [
+          0.19,
+          -0.065,
+          0.1
+        ],
+        "bbox_max": [
+          0.29,
+          0.065,
+          1.46
+        ],
+        "material": "blue_frame"
+      },
+      "core__board": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.06473,
+        "bbox_min": [
+          -0.275,
+          -0.05,
+          0.22
+        ],
+        "bbox_max": [
+          0.275,
+          0.05,
+          1.42
+        ],
+        "material": "old_board"
+      },
+      "core__top_rim": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.00544,
+        "bbox_min": [
+          -0.31,
+          -0.08,
+          1.407
+        ],
+        "bbox_max": [
+          0.31,
+          0.08,
+          1.463
+        ],
+        "material": "copper_rim"
+      },
+      "core__waterlevel_mark_0": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001935,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.3825
+        ],
+        "bbox_max": [
+          0.09,
+          0.07,
+          0.4175
+        ],
+        "material": "level_line"
+      },
+      "core__waterlevel_mark_1": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001935,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.5425
+        ],
+        "bbox_max": [
+          0.09,
+          0.07,
+          0.5775
+        ],
+        "material": "level_line"
+      },
+      "core__waterlevel_mark_2": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001935,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.7025
+        ],
+        "bbox_max": [
+          0.09,
+          0.07,
+          0.7375
+        ],
+        "material": "level_line"
+      },
+      "core__waterlevel_mark_3": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001935,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.8625
+        ],
+        "bbox_max": [
+          0.09,
+          0.07,
+          0.8975
+        ],
+        "material": "level_line"
+      },
+      "core__waterlevel_mark_4": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001936,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          1.022
+        ],
+        "bbox_max": [
+          0.09,
+          0.07,
+          1.058
+        ],
+        "material": "level_line"
+      },
+      "core__half_level_0": {
+        "faces": 6,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 4.05e-05,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.4675
+        ],
+        "bbox_max": [
+          -0.13,
+          0.07,
+          0.4925
+        ],
+        "material": "level_line"
+      },
+      "core__half_level_1": {
+        "faces": 6,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 4.05e-05,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.6275
+        ],
+        "bbox_max": [
+          -0.13,
+          0.07,
+          0.6525
+        ],
+        "material": "level_line"
+      },
+      "core__half_level_2": {
+        "faces": 6,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 4.05e-05,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.7875
+        ],
+        "bbox_max": [
+          -0.13,
+          0.07,
+          0.8125
+        ],
+        "material": "level_line"
+      },
+      "core__half_level_3": {
+        "faces": 6,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 4.05e-05,
+        "bbox_min": [
+          -0.22,
+          0.052,
+          0.9475
+        ],
+        "bbox_max": [
+          -0.13,
+          0.07,
+          0.9725
+        ],
+        "material": "level_line"
+      },
+      "core__old_high_line": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0002928,
+        "bbox_min": [
+          -0.23,
+          0.054,
+          1.134
+        ],
+        "bbox_max": [
+          0.23,
+          0.074,
+          1.166
+        ],
+        "material": "old_high_line"
+      },
+      "core__paper": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.001075,
+        "bbox_min": [
+          0.043,
+          0.058,
+          0.515
+        ],
+        "bbox_max": [
+          0.233,
+          0.08,
+          0.785
+        ],
+        "material": "duty_note"
+      },
+      "core__paper_fold": {
+        "faces": 6,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 6.048e-05,
+        "bbox_min": [
+          0.1477,
+          0.0519,
+          0.742
+        ],
+        "bbox_max": [
+          0.2223,
+          0.0961,
+          0.774
+        ],
+        "material": "paper_fold"
+      },
+      "core__copper_clip": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001038,
+        "bbox_min": [
+          0.1055,
+          0.0725,
+          0.765
+        ],
+        "bbox_max": [
+          0.1705,
+          0.1075,
+          0.815
+        ],
+        "material": "copper"
+      },
+      "core__blue_tie": {
+        "faces": 40,
+        "watertight": true,
+        "components": 1,
+        "genus": 1,
+        "volume": 0.0001452,
+        "bbox_min": [
+          0.163,
+          0.011,
+          1.247
+        ],
+        "bbox_max": [
+          0.317,
+          0.039,
+          1.393
+        ],
+        "material": "blue_rope"
+      }
+    },
+    "lights": 1
+  },
+  "memory-home": {
+    "ok": true,
+    "elapsed_ms": 1.452,
+    "parts": {
+      "core__foot": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.01224,
+        "bbox_min": [
+          -0.215,
+          -0.18,
+          0
+        ],
+        "bbox_max": [
+          0.215,
+          0.18,
+          0.08
+        ],
+        "material": "warm_stone"
+      },
+      "core__post": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.02229,
+        "bbox_min": [
+          -0.065,
+          -0.07,
+          0.08
+        ],
+        "bbox_max": [
+          0.065,
+          0.07,
+          1.35
+        ],
+        "material": "wood_post"
+      },
+      "core__arrow": {
+        "faces": 16,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.01221,
+        "bbox_min": [
+          -0.3,
+          -0.035,
+          0.9144
+        ],
+        "bbox_max": [
+          0.6422,
+          0.035,
+          1.246
+        ],
+        "material": "warm_sign"
+      },
+      "core__front_mark": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.000367,
+        "bbox_min": [
+          -0.165,
+          0.034,
+          1.051
+        ],
+        "bbox_max": [
+          0.155,
+          0.054,
+          1.109
+        ],
+        "material": "blue_way"
+      },
+      "core__back_mark": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.000367,
+        "bbox_min": [
+          -0.165,
+          -0.054,
+          1.051
+        ],
+        "bbox_max": [
+          0.155,
+          -0.034,
+          1.109
+        ],
+        "material": "blue_way"
+      },
+      "core__roof_symbol": {
+        "faces": 8,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001459,
+        "bbox_min": [
+          0.175,
+          0.037,
+          1.065
+        ],
+        "bbox_max": [
+          0.375,
+          0.055,
+          1.18
+        ],
+        "material": "paper_symbol"
+      },
+      "core__blue_knot": {
+        "faces": 40,
+        "watertight": true,
+        "components": 1,
+        "genus": 1,
+        "volume": 0.0003314,
+        "bbox_min": [
+          -0.105,
+          0.007,
+          0.6801
+        ],
+        "bbox_max": [
+          0.105,
+          0.043,
+          0.8799
+        ],
+        "material": "blue_rope"
+      },
+      "core__rope_tail": {
+        "faces": 14,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0001747,
+        "bbox_min": [
+          0.05377,
+          0.031,
+          0.4593
+        ],
+        "bbox_max": [
+          0.1423,
+          0.059,
+          0.7946
+        ],
+        "material": "blue_rope"
+      },
+      "core__copper_stud_0": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 4.791e-05,
+        "bbox_min": [
+          -0.022,
+          -0.0725,
+          1.058
+        ],
+        "bbox_max": [
+          0.022,
+          -0.0375,
+          1.102
+        ],
+        "material": "copper"
+      },
+      "core__copper_stud_1": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 4.791e-05,
+        "bbox_min": [
+          -0.022,
+          0.0375,
+          1.058
+        ],
+        "bbox_max": [
+          0.022,
+          0.0725,
+          1.102
+        ],
+        "material": "copper"
+      },
+      "core__small_note": {
+        "faces": 10,
+        "watertight": true,
+        "components": 1,
+        "genus": 0,
+        "volume": 0.0005108,
+        "bbox_min": [
+          -0.072,
+          0.0745,
+          0.49
+        ],
+        "bbox_max": [
+          0.048,
+          0.0995,
+          0.67
+        ],
+        "material": "safety_note"
+      }
+    },
+    "lights": 1
+  }
+}

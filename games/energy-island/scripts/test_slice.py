@@ -406,14 +406,14 @@ def main():
     compiler = shlex.split(os.environ.get('CXX', 'g++'))
     compiled_paths = [ROOT / 'src' / name for name in (
         'world_geometry.cpp', 'world_geometry.hpp', 'character_geometry.hpp', 'facility_pose.hpp',
-        'model_geometry.hpp', 'game.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
+        'model_geometry.hpp', 'game.cpp', 'production_content.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
     compiled_paths.extend([sdk / 'src/math3d.cpp', sdk / 'include/gizlet/input.hpp'])
     before = {path: sha256(path) for path in compiled_paths}
     subprocess.run(compiler + [
         '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror',
         '-I', str(ROOT / 'src'), '-I', str(sdk / 'include'),
         '-isystem', str(sdk / 'third_party/raylib'), str(probe_source),
-        str(ROOT / 'src/game.cpp'), str(ROOT / 'src/world_geometry.cpp'),
+        str(ROOT / 'src/production_content.cpp'), str(ROOT / 'src/game.cpp'), str(ROOT / 'src/world_geometry.cpp'),
         str(ROOT / 'src/content.cpp'), str(sdk / 'src/math3d.cpp'),
         '-o', str(binary),
     ], check=True)
@@ -421,7 +421,7 @@ def main():
     if any(sha256(path) != digest for path, digest in before.items()):
         raise RuntimeError('实际编译输入在检查期间变化，请对稳定输入重新运行')
     paths = ['src/world_geometry.cpp', 'src/world_geometry.hpp', 'src/character_geometry.hpp',
-             'src/facility_pose.hpp', 'src/model_geometry.hpp', 'src/game.cpp', 'src/game.hpp',
+             'src/facility_pose.hpp', 'src/model_geometry.hpp', 'src/game.cpp', 'src/production_content.cpp', 'src/production_content.hpp', 'src/game.hpp',
              'src/content.cpp', 'src/content.hpp', 'src/main.cpp', 'scripts/test_slice.py']
     result = {'scope': '实际C++ Game/Content规则，不含Scene、真实音频或设备',
               'rules': rules, 'input_sha256': {path: sha256(ROOT / path) for path in paths},

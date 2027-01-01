@@ -262,6 +262,11 @@ bool Scene::init()
     {
         bob_ready_ &= load(facilities_[i], names[i]);
     }
+    const std::array memory_names{"memory-seed", "memory-chime", "memory-tide", "memory-home"};
+    for (std::size_t i = 0; i < memory_names.size(); ++i)
+    {
+        bob_ready_ &= load(memories_[i], memory_names[i]);
+    }
     return bob_ready_ && renderer_.upload_mesh(cube, cube_) &&
            renderer_.upload_mesh(conical, cone_) && renderer_.upload_mesh(make_stone(), stone_) &&
            renderer_.upload_mesh(make_cylinder(false), cylinder_) &&
@@ -712,42 +717,22 @@ void Scene::draw_places(const Game &game)
         }
         p.y = game.ground_height(p.x, p.z);
         const bool read = (game.state.read_records & (1u << i)) != 0;
-        const Color record_color = read ? gizlet::rgb(0xc4cbb1) : kGold;
-        if (i == 0)
+        const Color tint = read ? gizlet::rgb(0xd5dfcb) : WHITE;
+        const Vec3 direction = gizlet::normalized(places()[0].position - records()[i].position);
+        const float yaw = i == 3 ? std::atan2(-direction.z, direction.x) : 0;
+        for (const auto &part : memories_[i].parts())
         {
-            model(cube_, p + Vec3{0, 0.2f, 0}, {0.85f, 0.35f, 0.65f}, gizlet::rgb(0x9a714f));
-            model(cube_, p + Vec3{0, 0.4f, 0.25f}, {0.85f, 0.06f, 0.4f}, record_color, 0, 0, -0.6f);
-            for (float x : {-0.22f, 0.0f, 0.22f})
+            auto transform = gizlet::Mat4::translation(p) * gizlet::Mat4::rotation_y(yaw);
+            if (i == 1 && part.name == "chime")
             {
-                model(stone_, p + Vec3{x, 0.4f, -0.1f}, {0.12f, 0.16f, 0.12f},
-                      gizlet::rgb(0xa7be78));
+                // 固定上挂点，只让风铃本体随已修风轮轻摆。
+                constexpr Vec3 pivot{0.5f, 1.9f, 0};
+                const float sway = game.state.places[3].repaired ? std::sin(time * 1.4f) * 0.09f : 0;
+                transform = transform * gizlet::Mat4::translation(pivot) *
+                            gizlet::Mat4::rotation_z(sway) * gizlet::Mat4::translation(Vec3{} - pivot);
             }
-        }
-        else if (i == 1)
-        {
-            model(cube_, p + Vec3{0, 1.0f, 0}, {0.1f, 2.0f, 0.1f}, gizlet::rgb(0x9a714f));
-            model(cube_, p + Vec3{0.3f, 1.9f, 0}, {0.7f, 0.1f, 0.1f}, gizlet::rgb(0x9a714f));
-            const float sway = game.state.places[3].repaired ? std::sin(time * 1.4f) * 0.09f : 0;
-            const auto hanging = [&](float length)
-            { return p + Vec3{0.5f + std::sin(sway) * length, 1.9f - std::cos(sway) * length, 0}; };
-            model(ring_, hanging(0.3f), {0.5f, 0.5f, 0.5f}, record_color, 0, kPi * 0.5f + sway);
-            model(cylinder_, hanging(0.7f), {0.12f, 0.65f, 0.12f}, record_color, 0, sway);
-        }
-        else if (i == 2)
-        {
-            model(cube_, p + Vec3{0, 0.75f, 0}, {0.55f, 1.5f, 0.22f}, gizlet::rgb(0xdfded0));
-            for (int mark = 0; mark < 5; ++mark)
-            {
-                model(cube_, p + Vec3{0, 0.3f + mark * 0.23f, -0.13f}, {0.42f, 0.05f, 0.06f},
-                      record_color);
-            }
-        }
-        else
-        {
-            model(cube_, p + Vec3{0, 0.6f, 0}, {0.12f, 1.2f, 0.12f}, gizlet::rgb(0x9a714f));
-            const Vec3 direction = gizlet::normalized(places()[0].position - records()[i].position);
-            model(arrow_, p + Vec3{0, 1.0f, 0}, {1, 1, 1}, record_color,
-                  std::atan2(-direction.z, direction.x));
+            renderer_.draw_mesh(part.mesh, transform, tint);
+            submitted_triangles_ += static_cast<int>(part.vertices.size() / 3);
         }
     }
     for (const auto &hazard : hazards())
@@ -989,7 +974,12 @@ void Scene::draw_panel(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &
                            game.chinese ? "上下滚动阅读" : "Up/Down: scroll");
         }
     }
-    const std::string hint = game.panel == Panel::Companion
+    const std::string hint = game.panel == Panel::Task
+                                 ? std::string{input.button_label(gizlet::Button::A)} +
+                                       (game.chinese ? " 标记地点   " : " Pin destination   ") +
+                                       input.button_label(gizlet::Button::B) +
+                                       (game.chinese ? " 返回行程" : " Back to journey")
+                                 : game.panel == Panel::Companion
                                  ? std::string{input.button_label(gizlet::Button::B)} +
                                        (game.chinese ? " 返回笔记" : " Back to journal")
                                  : std::string{input.button_label(gizlet::Button::A)} +
@@ -1000,8 +990,8 @@ void Scene::draw_panel(Game &game, gizlet::Gfx &gfx, const gizlet::InputDevice &
     if (game.panel == Panel::Journal)
     {
         gfx.text(38, 104, 0.88f, gizlet::rgb(0xa5ceca),
-                 game.chinese ? "L1/R1  地图 · 笔记 · 背包 · 能源"
-                              : "L1/R1  Map · Notes · Pack · Energy");
+                 game.chinese ? "L1/R1  地图 · 笔记 · 背包 · 能源 · 行程"
+                              : "L1/R1  Map · Notes · Pack · Energy · Journey");
     }
 }
 

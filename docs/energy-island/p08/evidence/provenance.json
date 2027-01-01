@@ -1,0 +1,74 @@
+{
+  "git_input": "86e869d",
+  "official_skill": "e837a6ecd390a3723321183cec99298850c0bf34",
+  "sources": {
+    "src/replay.hpp": "391d1dd763917de1d927e716256f6c15482be6d667cf18990be2c897740480ce",
+    "src/scene.cpp": "22b514d6d63bdf8d146b756bb0eef85adb9381fcf892e5428b6a181d482ae001",
+    "src/production_content.cpp": "135a4d06e5f182bbbc475e185a9f845cec59cc061cdefc4ec96ea1a0f9d61b11",
+    "src/triangle_build.hpp": "2855db327301d9df2e925d3d31e77e090784a56881c3c00881037edc0ea8089f",
+    "src/game.cpp": "660a9f5310a621323dd4c10cab1788fb134797f1b488d29bc356d03a6a5edb20",
+    "src/performance.hpp": "64a49b321a20deebee2bd771a5849d2caeeafe44776b8cd48df2261556e55df0",
+    "src/facility_pose.hpp": "25ea9eb40c2fffb5035bb93f2215d2177648707641a26f646a1bdfb507468503",
+    "src/navigation.hpp": "f651b368e1d74a4eb4bd6ae1311d8dd1addfef858e99c86927970a4c369967c7",
+    "src/bob_model.cpp": "d64a2398e7cbd49056bbdd626e419a5c3afb78ccc10925086d3a85f43352356f",
+    "src/main.cpp": "63286b1662564479795c49973ef5927ca0bc346249e754a6a56da9ce278b0506",
+    "src/self_test.cpp": "eb261969cf77a2c55862328f96f3f9eb6417c10becbff72c868f058eaa9bf896",
+    "src/game.hpp": "801f9a37fb17951a6735603d81f1d05732461bf6561de3cfe4c96cb054f5c656",
+    "src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712",
+    "src/scene.hpp": "9fe6cbf74dace9520b9643e6e0689b7889caa0957d4bf747cc9ec86a5ee1b68d",
+    "src/scene_pose.hpp": "454f44e153b14ee849ef296bb6b7d9fe72753fb9021f3879f4be7b5daeb5d05c",
+    "src/world_geometry.hpp": "1a38a71a2dbb1dcf695b1b86571cb49f3fb1741cbb34a18fbc4332f4bf46b869",
+    "src/content.cpp": "a19f4449d568dd288717084614898d8842161c59718aa852ebe118fb7e9f6163",
+    "src/bob_model.hpp": "cbf707041e6e35a10d3c94dc57ed547c5bb79d38183b9fd1b115fd3f6806a6c7",
+    "src/platform_web.hpp": "478b9d59123964aad59df30048af0027878307425f038744f0b7a117e20bb144",
+    "src/platform_web.cpp": "1f9ff8a94ca0442009409a82a8595cb1a7c95a3f2a73bd50d17201a29d5ab7f8",
+    "src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "src/world_geometry.cpp": "dcde71e0cb05a56f2a190b49253143e8e2d6462817c76e098d06f11fcd371bda",
+    "src/camera_geometry.hpp": "bb091fa0474c5ad5c340245a8b6df6372b0ed5c313f1bef04070e3cef8412123",
+    "src/model_geometry.cpp": "586494604f4b58d504e42e78236583d942aa631258d426f4f3b170f5283fff63",
+    "src/scene_hud.hpp": "48658913e51c33fa2a6ead36f6c50fde043e24e2940bc054427e962b9a3957d0",
+    "src/production_content.hpp": "ea2307c50d48d7cd33be8c5aff4c69123a2cd11fc7cba7add03d66315750b404",
+    "src/character_geometry.hpp": "03ac2e8360b8116b05fda3ae97eac3352889185eca8daa43850c1fbd15dc1619",
+    "tools/capture_production.cpp": "cf7cf79e1ab8335b492c9a262bc14f0611b5f50ff06096282b3fa685b4336085",
+    "scripts/build.sh": "0e19302021b344195baee452808a6f3b9b7d005a67746270e38dfc5317b6faed",
+    "scripts/dev.sh": "c19885d53f55321abda16db243c1e3d1ccbc11f710be9cd30ed53083a0ef1c9f",
+    "scripts/test_production.py": "0e53564ef377d16f61711bec9ac66c6ef1fddd723bbc79af99a0c4cefb876d0b",
+    "scripts/test_production_web.py": "169d413405219157b55cf84df963a6216124a3a8fd67f519f6f06216e0af5d2c",
+    "scripts/test_memory_models.py": "1e7df4da3bd0f0c92434860172d31da8edc572337bf8fa60a747560faeda3acb",
+    "assets/models/report.json": "070299d9ad237c79bb076e7d01166b013872105444c0c57b9a5cf1469e4bf1b1",
+    "assets/fonts/fallback.otf": "0355066b51550da97d7755203dba7321a2458b17520600cf74cd6f34a3b53d49",
+    "assets/fonts/font-report.json": "709c9329d798c0a10542e6fd54f2b6156b98731c00880a88c3a40cae7d9615b5"
+  },
+  "packages": {
+    "io.github.jark006.energy-island-0.1.0-aarch64-unknown-linux-gnu-lite.gzl": {
+      "sha256": "1b4a835bc3f7d99950b17accac5d83343c3c5a0517d115e10d7f2087c674b81c",
+      "bytes": 7889361,
+      "entry_sha256": "876d348b6fd7bd648deb7f8ea51bac8f399dea5a5d454cc4b6c20bfc37fc5707",
+      "target": "aarch64-unknown-linux-gnu",
+      "version": "0.1.0"
+    },
+    "io.github.jark006.energy-island-0.1.0-wasm32-unknown-emscripten-full.gzl": {
+      "sha256": "6b666042a227547837daba9ab18940e7a24ccf8299ff63eb110558b9bf63bfca",
+      "bytes": 7616086,
+      "entry_sha256": "433694bde5b68f87418627808cf7f3448b17ac45b7451ae18b3d6cab558d3a1e",
+      "target": "wasm32-unknown-emscripten",
+      "version": "0.1.0"
+    }
+  },
+  "builds": {
+    "build/host/energy-island": {
+      "sha256": "d5b782c5de0ff1fb84a054922cd2de946e1c79c05720c24a0c21d0a683080ef3",
+      "bytes": 5292128
+    },
+    "build/aarch64/energy-island": {
+      "sha256": "876d348b6fd7bd648deb7f8ea51bac8f399dea5a5d454cc4b6c20bfc37fc5707",
+      "bytes": 1972904
+    },
+    "dist/web/game.wasm": {
+      "sha256": "b91f73f6e21f87dd4a774ad5efe7ff8de262bd93c4a74287f864c8b82d85678a",
+      "bytes": 14126564
+    }
+  },
+  "source_consistency": true,
+  "packaged_binary_consistency": true
+}

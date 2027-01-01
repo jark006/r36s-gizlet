@@ -3,6 +3,7 @@
 #include "character_geometry.hpp"
 #include "world_geometry.hpp"
 #include "performance.hpp"
+#include "production_content.hpp"
 
 #include <algorithm>
 #include <charconv>
@@ -1850,10 +1851,16 @@ void Game::update_panel(const gizlet::Input &input, float delta)
 {
     const auto back = [&]()
     {
-        const int return_selection = panel == Panel::Companion               ? 5
+        const int return_selection = panel == Panel::Task                    ? page
+                                     : panel == Panel::Companion               ? 5
                                      : panel == Panel::Record && page == 100 ? target.index + 1
                                                                              : 0;
-        if (panel == Panel::Help || panel == Panel::NewGame)
+        if (panel == Panel::Task)
+        {
+            panel = Panel::Journal;
+            tab = 4;
+        }
+        else if (panel == Panel::Help || panel == Panel::NewGame)
         {
             panel = Panel::Title;
         }
@@ -1914,7 +1921,7 @@ void Game::update_panel(const gizlet::Input &input, float delta)
     if (panel == Panel::Journal &&
         (input.pressed(gizlet::Button::L1) || input.pressed(gizlet::Button::R1)))
     {
-        tab = (tab + (input.pressed(gizlet::Button::R1) ? 1 : 3)) % 4;
+        tab = (tab + (input.pressed(gizlet::Button::R1) ? 1 : 4)) % 5;
         selection = 0;
         return;
     }
@@ -1933,7 +1940,7 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         count = 2;
         break;
     case Panel::Journal:
-        count = tab == 0 || tab == 1 ? 6 : tab == 2 ? 5 : 4;
+        count = tab == 0 || tab == 1 ? 6 : tab == 2 ? 5 : tab == 3 ? 4 : 8;
         break;
     case Panel::Facility:
         count = facility_place(*this) == 0 ? 4 : facility_place(*this) == 1 ? 2 : 3;
@@ -1947,7 +1954,7 @@ void Game::update_panel(const gizlet::Input &input, float delta)
     selection = std::clamp(selection, 0, count - 1);
     const bool text_only = panel == Panel::Intro || panel == Panel::Help ||
                            panel == Panel::Record || panel == Panel::Ending ||
-                           panel == Panel::Companion;
+                           panel == Panel::Companion || panel == Panel::Task;
     const auto move_focus = [&](int direction)
     {
         if (text_only)
@@ -2232,6 +2239,37 @@ void Game::update_panel(const gizlet::Input &input, float delta)
         {
             perform({CommandType::BoostToggle, selection});
         }
+        else if (tab == 4)
+        {
+            const auto tasks = story_tasks(*this);
+            page = selection;
+            target = {TargetKind::Place, tasks[selection].place};
+            panel = Panel::Task;
+            selection = 0;
+            text_scroll = 0;
+        }
+        break;
+    case Panel::Task:
+        if (page >= 0 && page < 8)
+        {
+            const int place = story_tasks(*this)[page].place;
+            if (place < 0 || place >= kPlaceCount)
+            {
+                notice = localized(*this, "岛仍向你敞开，请自由选择回访地点",
+                                   "The island remains open. Choose a place to revisit.");
+                notice_time = 3;
+                break;
+            }
+            State candidate = state;
+            candidate.pinned_place = state.pinned_place == place ? -1 : place;
+            if (commit_state(*this, std::move(candidate)))
+            {
+                events_.changed = true;
+                notice = localized(*this, state.pinned_place == place ? "地点已标记" : "已取消标记",
+                                   state.pinned_place == place ? "Destination pinned" : "Destination unpinned");
+                notice_time = 3;
+            }
+        }
         break;
     case Panel::Return:
         if (perform({CommandType::Return, return_targets(*this)[selection]}))
@@ -2339,7 +2377,7 @@ int Game::panel_action_count() const
     case Panel::Facility:
         return facility_place(*this) == 0 ? 4 : facility_place(*this) == 1 ? 2 : 3;
     case Panel::Journal:
-        return tab == 0 || tab == 1 ? 6 : tab == 2 ? 5 : 4;
+        return tab == 0 || tab == 1 ? 6 : tab == 2 ? 5 : tab == 3 ? 4 : 8;
     case Panel::Return:
         return static_cast<int>(return_targets(*this).size());
     default:
@@ -2388,6 +2426,8 @@ std::vector<std::string> Game::panel_lines() const
                        "Confirm interacts; Back sprints/cancels; X hops."),
                     tr("SELECT地图笔记；START暂停；Y安全返回",
                        "SELECT journal; START pause; Y safe return."),
+                    tr("笔记的回澜行程可查看任务步骤，并标记目的地",
+                       "Open Island journey in the journal to review tasks and pin a destination."),
                     tr("先采木料、石料、潮晶，在渡口制造零件",
                        "Gather wood, stone and crystal. Craft at the landing."),
                     tr("地方设施可任意顺序修复，之后修复中枢",
@@ -2395,18 +2435,7 @@ std::vector<std::string> Game::panel_lines() const
                     tr("失误不丢材料；能源余量只影响可选便利",
                        "Mistakes retain materials. Surplus powers optional comforts.")};
         case Panel::Intro:
-            return {
-                tr("渡口与砾", "The landing and Li"),
-                tr("你是维修员林舟。离岛学艺后，你收到家乡回澜岛的自动求援，回来确认导师云岚与岛民的情况。",
-                   "You are Lin Zhou, a repairer returning from training. An automatic call brought you home to check on Yun Lan and the islanders."),
-                tr("砾：我叫砾，是巡路机。灯不亮了，路还在。蓝绳通向救援船；我们留下工具，等回来的人。",
-                   "Li: I am Li, the trail guide. The lights are out, but the paths remain. Blue rope led to the rescue boat. We left tools for whoever came home."),
-                tr("自然的阳光、风和潮汐仍在。手动台可以制造支架与导线，普通采集不需要电力。",
-                   "Sunlight, wind and tides remain. The hand bench makes braces and wire. Basic gathering needs no electricity."),
-                tr("自行选择先修育苗场、风轮或潮闸，完成地方安全改造后再修中枢。失误保留材料与成果。",
-                   "Choose the garden, windmill or tide gate first. Make local sources safe, then restore the core. Mistakes keep materials and progress."),
-                tr("这份说明随时可在笔记重看；确认/返回立即开始探索。",
-                   "Revisit this introduction in your journal. Confirm/Back leaves you free to explore.")};
+            return opening_story(*this);
         case Panel::Companion:
             return companion_lines();
         case Panel::Craft:
@@ -2536,11 +2565,11 @@ std::vector<std::string> Game::panel_lines() const
         }
         case Panel::Journal:
         {
-            static constexpr std::array<std::string_view, 4> zh{"地图与目标", "岛的记录", "背包",
-                                                                "能源余量"};
-            static constexpr std::array<std::string_view, 4> en{
-                "Map and objectives", "Island records", "Inventory", "Energy surplus"};
-            const int current_tab = std::clamp(tab, 0, 3);
+            static constexpr std::array<std::string_view, 5> zh{"地图与目标", "岛的记录", "背包",
+                                                                "能源余量", "回澜行程"};
+            static constexpr std::array<std::string_view, 5> en{
+                "Map and objectives", "Island records", "Inventory", "Energy surplus", "Island journey"};
+            const int current_tab = std::clamp(tab, 0, 4);
             lines.emplace_back(chinese ? zh[current_tab] : en[current_tab]);
             if (current_tab == 0)
             {
@@ -2578,6 +2607,15 @@ std::vector<std::string> Game::panel_lines() const
                     lines.push_back(std::string(item_name(static_cast<Item>(i), chinese)) + " ×" +
                                     std::to_string(state.inventory[i]));
                 }
+            }
+            else if (current_tab == 4)
+            {
+                for (const auto &task : story_tasks(*this))
+                {
+                    lines.push_back(task.title + " · " + task.status);
+                }
+                lines.push_back(tr("确认查看任务与路线；地方修复可自由选择",
+                                   "Confirm opens a task. Choose local repairs freely."));
             }
             else
             {
@@ -2630,23 +2668,7 @@ std::vector<std::string> Game::panel_lines() const
         case Panel::Record:
             if (target.index >= 0 && target.index < 4)
             {
-                const auto &record = records()[target.index];
-                lines.emplace_back(chinese ? record.zh : record.en);
-                lines.emplace_back(chinese ? record.text_zh : record.text_en);
-                if (state.places[static_cast<int>(record.region)].repaired)
-                {
-                    lines.push_back(
-                        tr("你已经让这里恢复了功能，这份记录解释了它的过去。",
-                           "You have restored this place. The record explains its past."));
-                }
-                if (state.ending_seen)
-                {
-                    lines.push_back(tr(
-                        "云岚已经回应：岛民平安，返岛准备正在继续。",
-                        "Yun Lan has replied: everyone is safe, and preparations to return continue."));
-                }
-                lines.push_back(
-                    tr("确认记入笔记/关闭；返回键返回", "Confirm records/closes; Back returns"));
+                return record_story(*this, target.index);
             }
             else if (target.index == -2)
             {
@@ -2696,26 +2718,19 @@ std::vector<std::string> Game::panel_lines() const
                        "Surplus powers comforts. Local safety and communication have protected circuits.")};
             }
             break;
+        case Panel::Task:
+            if (page >= 0 && page < 8)
+            {
+                const auto tasks = story_tasks(*this);
+                const auto &task = tasks[page];
+                lines = {task.title, tr("进展：", "Status: ") + task.status};
+                lines.insert(lines.end(), task.lines.begin(), task.lines.end());
+                lines.push_back(tr("确认标记／取消目的地；返回回到行程",
+                                   "Confirm pins/unpins the destination. Back returns to the journey."));
+            }
+            break;
         case Panel::Ending:
-            return page == 0
-                       ? std::vector<
-                             std::
-                                 string>{tr("远方终于传来回应 · 1/2",
-                                            "A reply from beyond the island · 1/2"),
-                                         tr("云岚：林舟，我们都平安。是我断开的旧网络；我想让它撑住一切，却忘了给每一处留下余量。",
-                                            "Yun Lan: Lin Zhou, we are all safe. I disconnected the old network. I wanted it to carry everything, but forgot to leave each place a reserve."),
-                                         tr("你让地方先照顾好自己，再重新接住彼此。岛已经有了重新生活的条件。",
-                                            "You let each place care for itself, then reconnect. The island is ready for life to return."),
-                                         tr("确认继续；返回暂时离开，回应仍可重看",
-                                            "Confirm continues; Back leaves the reply available")}
-                       : std::vector<std::string>{
-                             tr("岛的灯会等你回来 · 2/2", "The lights will welcome you home · 2/2"),
-                             tr("云岚与岛民正在准备返岛。砾：这一次，灯会等我们回来。",
-                                "Yun Lan and the islanders are preparing to return. Li: this time, the lights will be waiting."),
-                             tr("故事在这里结束，岛仍向你敞开。可以继续探索、回访与建设营地。",
-                                "The story ends here, and the island remains open. Keep exploring, revisiting and improving your camp."),
-                             tr("确认看完；所有材料与修复成果保留",
-                                "Confirm completes the reply; materials and repairs remain")};
+            return ending_story(*this, page);
         default:
             break;
         }

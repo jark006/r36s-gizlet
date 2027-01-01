@@ -1,0 +1,6 @@
+首次独立规则运行摘录（不是冻结候选验收）
+命令：python3 games/energy-island/scripts/test_production.py --output docs/energy-island/p08/evidence/production-check-initial.json
+退出码：1
+实际失败输出：P08独立检查失败（第2319项）：任务确认只切换原有地点标记
+当时主Agent尚在补齐N70无单一目的地的A确认保护；该场不计通过。
+冻结后使用同一独立探针对实际源码重新编译、运行，最终结果另存production-check.json。

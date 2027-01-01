@@ -159,7 +159,8 @@ def main() -> None:
         os.environ.get("CXX", "g++"), "-std=c++23", "-O2", "-Wall", "-Wextra", "-Wpedantic",
         "-Werror", "-I", str(ROOT / "src"), "-I", str(SDK / "include"),
         "-isystem", str(SDK / "third_party/raylib"), str(source), str(ROOT / "src/world_geometry.cpp"),
-        str(ROOT / "src/game.cpp"), str(ROOT / "src/content.cpp"), str(SDK / "src/math3d.cpp"),
+        str(ROOT / "src/game.cpp"), str(ROOT / "src/content.cpp"),
+        str(ROOT / "src/production_content.cpp"), str(SDK / "src/math3d.cpp"),
         "-o", str(binary),
     ], check=True)
     subprocess.run([str(binary)], cwd=ROOT, check=True)

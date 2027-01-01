@@ -86,6 +86,7 @@ class Scene
     gizlet::Mesh3d cube_, cone_, stone_, cylinder_, ring_, arrow_, world_, near_world_, sea_;
     BobModel lin_, li_, pine_, rock_, wood_, crystal_, workshop_;
     std::array<BobModel, 4> facilities_;
+    std::array<BobModel, 4> memories_;
     using Decor = WorldDecor;
     std::vector<Decor> decor_;
     WorldGeometry world_geometry_;

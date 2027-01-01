@@ -193,7 +193,7 @@ def main():
     subprocess.run([os.environ.get('CXX', 'g++'), '-std=c++23', '-O2', '-Wall', '-Wextra',
                     '-Wpedantic', '-Werror', '-I', str(ROOT / 'src'), '-I', str(SDK / 'include'),
                     '-isystem', str(SDK / 'third_party/raylib'), str(source),
-                    *[str(ROOT / 'src' / name) for name in ('game.cpp', 'content.cpp',
+                    *[str(ROOT / 'src' / name) for name in ('game.cpp', 'production_content.cpp', 'content.cpp',
                         'world_geometry.cpp', 'model_geometry.cpp')],
                     str(SDK / 'src/math3d.cpp'), '-o', str(binary)], check=True)
     result = subprocess.run([str(binary)], cwd=ROOT, text=True, capture_output=True, timeout=240)

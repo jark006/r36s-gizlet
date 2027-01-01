@@ -197,6 +197,11 @@ int main()
     {
         load(scene.facilities_[index], facility_names[index]);
     }
+    const std::array memory_names{"memory-seed", "memory-chime", "memory-tide", "memory-home"};
+    for (std::size_t index = 0; index < memory_names.size(); ++index)
+    {
+        load(scene.memories_[index], memory_names[index]);
+    }
     float maximum_joint_error = 0;
     float maximum_forward_error = 0;
     const std::array<Vec3, 4> expected{{{0,0,-1},{1,0,0},{0,0,1},{-1,0,0}}};
@@ -768,8 +773,9 @@ def main():
     sdk = Path(os.environ.get('GIZLET_SDK_DIR', str(ROOT / '../../sdk'))).resolve()
     report = json.loads((ROOT / 'assets/models/report.json').read_text())
     expected_names = {'lin-zhou', 'li', 'pine', 'rock', 'wood-bundle', 'crystal', 'workshop',
-                      'sun-garden', 'windmill', 'tide-gate', 'island-core'}
-    require(set(report) == expected_names, '代表性资产清单不是约定的11模型')
+                      'sun-garden', 'windmill', 'tide-gate', 'island-core',
+                      'memory-seed', 'memory-chime', 'memory-tide', 'memory-home'}
+    require(set(report) == expected_names, '正式资产清单不是约定的15模型')
     expected_groups = {name: {'core'} for name in expected_names}
     expected_groups['lin-zhou'] = {'core', 'left_arm', 'right_arm', 'left_leg', 'right_leg'}
     expected_groups['li'] = {'core', 'left_leg', 'right_leg'}
@@ -777,6 +783,7 @@ def main():
         expected_groups[name] = {'core', 'rotor'}
     expected_groups['sun-garden'].add('water')
     expected_groups['tide-gate'] = {'core', 'gate'}
+    expected_groups['memory-chime'] = {'core', 'chime'}
     for name, expected in report.items():
         require(set(expected['groups']) == expected_groups[name], f'{name}: 动作分组不符合约定')
         require(expected['up_axis'] == 'Y' and expected['forward_axis'] == '-Z',
@@ -789,7 +796,7 @@ def main():
                              [ROOT / 'src/bob_model.cpp', ROOT / 'src/model_geometry.cpp'])
         scene = build_probe(work, sdk, 'scene-probe', SCENE_SOURCE, [ROOT / 'src/scene.cpp',
                             ROOT / 'src/bob_model.cpp', ROOT / 'src/model_geometry.cpp',
-                            ROOT / 'src/world_geometry.cpp', ROOT / 'src/game.cpp', ROOT / 'src/content.cpp',
+                            ROOT / 'src/world_geometry.cpp', ROOT / 'src/game.cpp', ROOT / 'src/content.cpp', ROOT / 'src/production_content.cpp',
                             sdk / 'src/math3d.cpp'])
         result = {'scope': '真实转换器和C++源码，CPU mock上传/绘制；不代表真实GPU、掌机或物理体验',
                   'loader': check_loader(work, loader, report), 'converter': check_converter(work, report),
@@ -803,7 +810,7 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     print(f'Bob回归通过：{len(result["loader"]["invalid_inputs"]) * 2}项坏EIM读取保护，'
-          f'{len(result["converter"]["invalid_inputs"])}项坏GLB保护，11模型重复导出／加载，'
+          f'{len(result["converter"]["invalid_inputs"])}项坏GLB保护，15模型重复导出／加载，'
           f'四向关节与短距边界，{result["scene"]["occlusion_checks"]}项装饰遮挡及'
           f'{result["scene"]["nursery_checks"]}项苗圃状态检查；CPU mock，不代表真机')
     print(args.output)

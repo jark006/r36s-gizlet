@@ -209,14 +209,14 @@ def main():
     source = directory / 'probe.cpp'
     source.write_text(SOURCE)
     inputs = [ROOT / 'src' / name for name in ('character_geometry.hpp', 'world_geometry.cpp', 'world_geometry.hpp',
-              'facility_pose.hpp', 'model_geometry.hpp', 'game.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
+              'facility_pose.hpp', 'model_geometry.hpp', 'game.cpp', 'production_content.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
     inputs.append(Path(__file__).resolve())
     before = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs}
     binary = directory / 'probe'
     subprocess.run([os.environ.get('CXX', 'g++'), '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic',
                     '-Werror', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections',
                     '-I', str(ROOT / 'src'), '-I', str(sdk / 'include'), '-isystem', str(sdk / 'third_party/raylib'),
-                    str(source), str(ROOT / 'src/world_geometry.cpp'), str(ROOT / 'src/game.cpp'),
+                    str(source), str(ROOT / 'src/world_geometry.cpp'), str(ROOT / 'src/production_content.cpp'), str(ROOT / 'src/game.cpp'),
                     str(ROOT / 'src/content.cpp'), str(sdk / 'src/math3d.cpp'), '-o', str(binary)], check=True)
     result = json.loads(subprocess.check_output([str(binary)], cwd=ROOT, text=True))
     if any(hashlib.sha256(path.read_bytes()).hexdigest() != before[str(path.relative_to(ROOT))] for path in inputs):

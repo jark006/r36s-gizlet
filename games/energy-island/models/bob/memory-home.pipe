@@ -1,0 +1,16 @@
+# 朝家的手作路标：本地箭头沿+X，世界由Scene转向真实渡口，底Z0。
+# 原创造型CC BY 4.0；PIPE生成代码MIT，作者JARK006。
+core__foot = box(0.43,0.36,0.08,z0=0) | bevel(vertical,0.030,segs=1) | mat("warm_stone",color=(0.67,0.57,0.45),roughness=0.95)
+core__post = box(0.13,0.14,1.27,z0=0.08) | bevel(vertical,0.018,segs=1) | mat("wood_post",color=(0.52,0.36,0.22),roughness=0.95)
+core__arrow = extrude2d([(-0.38,-0.095),(0.27,-0.095),(0.27,-0.17),(0.57,0),(0.27,0.17),(0.27,0.095),(-0.38,0.095)],z0=-0.035,z1=0.035) | bevel(vertical,0.009,segs=1) | rot(90,0,0) | move(0.08,0,1.08) | mat("warm_sign",color=(0.72,0.54,0.32),roughness=0.95)
+core__front_mark = box(0.32,0.020,0.058,at=(-0.005,0.044,1.08)) | bevel(vertical,0.006,segs=1) | mat("blue_way",color=(0.19,0.44,0.52),roughness=0.95)
+core__back_mark = box(0.32,0.020,0.058,at=(-0.005,-0.044,1.08)) | bevel(vertical,0.006,segs=1) | mat("blue_way",color=(0.19,0.44,0.52),roughness=0.95)
+core__roof_symbol = extrude2d([(-0.10,0),(0,0.10),(0.10,0),(0.064,-0.015),(0,0.053),(-0.064,-0.015)],z0=-0.009,z1=0.009) | rot(90,0,0) | move(0.275,0.046,1.08) | mat("paper_symbol",color=(0.91,0.87,0.75),roughness=0.95)
+core__blue_knot = torus(0.087,0.018,segs=10,rings=4) | rot(90,0,0) | move(0,0.025,0.78) | flat() | mat("blue_rope",color=(0.18,0.48,0.58),roughness=0.95)
+core__rope_tail = tube([(0.065,0.045,0.79),(0.13,0.045,0.63),(0.12,0.045,0.46)],r=0.014,segs=6) | mat("blue_rope",color=(0.18,0.48,0.58),roughness=0.95)
+_stud = cyl(0.022,0.035,segs=8,axis=y) | flat() | mat("copper",color=(0.75,0.44,0.22),metallic=0.12,roughness=0.76)
+inst(_stud,at=[(0,y,1.08) for y in (-0.055,0.055)],name="core__copper_stud")
+core__small_note = box(0.12,0.025,0.18,at=(-0.012,0.087,0.58)) | bevel(vertical,0.009,segs=1) | mat("safety_note",color=(0.91,0.87,0.75),roughness=0.95)
+light("sun",dir=(-0.6,-0.7,-1),power=2.5,color=(1,0.90,0.77))
+camera((1.8,3.2,2.1),(0.11,0,0.68),fov=32)
+render(size=(700,800),spp=24,ground=true,bloom=0)

@@ -235,7 +235,7 @@ def run_wall_contact(remote, batch):
                                         cwd=PROJECT, text=True)
     geometry = json.loads(reference)
     assert geometry['clear'] and geometry['static_ahead_hit'] and geometry['static_converged']
-    inputs = [PROJECT / 'src' / name for name in ('game.cpp', 'game.hpp', 'world_geometry.cpp',
+    inputs = [PROJECT / 'src' / name for name in ('game.cpp', 'production_content.cpp', 'game.hpp', 'world_geometry.cpp',
               'world_geometry.hpp', 'character_geometry.hpp', 'model_geometry.cpp',
               'model_geometry.hpp', 'content.cpp', 'content.hpp', 'facility_pose.hpp')]
     inputs += [PROJECT / 'tools/device-wall-probe.cpp']

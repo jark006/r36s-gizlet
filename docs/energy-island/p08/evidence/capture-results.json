@@ -1,0 +1,574 @@
+{
+  "scope": "真实Scene／字体与合成合法状态；不是玩家试玩或商店素材",
+  "views": {
+    "640x480": {
+      "images": 36,
+      "languages": 2,
+      "cases": 18,
+      "files": {
+        "en-chime-after.png": {
+          "sha256": "c4c0e465d44440542182e13980110401739fa064c33bb4acccf37b162967a6f5",
+          "width": 640,
+          "height": 480
+        },
+        "en-chime-before.png": {
+          "sha256": "5053b04c3415eec484e0a50d4b6a95615539c8e2bb4163ace6c3a45fac44d133",
+          "width": 640,
+          "height": 480
+        },
+        "en-core-blocked.png": {
+          "sha256": "d9175dbfc9b86a2c5d3d7e57141db73ddc8b1c0a15e83aa24806f1b28ec5a782",
+          "width": 640,
+          "height": 480
+        },
+        "en-home-after.png": {
+          "sha256": "40574438e9406ecccf3640be6afee9240fc77786e9174a542fb81fb36c7447c5",
+          "width": 640,
+          "height": 480
+        },
+        "en-home-before.png": {
+          "sha256": "e8436e71fb130851c2ae11598fe9733dd7989366746c625cfd5039dd02e1293f",
+          "width": 640,
+          "height": 480
+        },
+        "en-journey.png": {
+          "sha256": "96754b2b1caadfaa12f0c457f83861ba19d44c81cebfecd81d42aef7e0c1a0fa",
+          "width": 640,
+          "height": 480
+        },
+        "en-model-chime.png": {
+          "sha256": "97b5f3188f07ce5395620285afc42afece9927a82220944ac69dae6f0102f50e",
+          "width": 640,
+          "height": 480
+        },
+        "en-model-home.png": {
+          "sha256": "2af51bd1bf1418cffdd4c336c5265cc0b30274e7c47c3d50dc44785e5f6d6b32",
+          "width": 640,
+          "height": 480
+        },
+        "en-model-seed.png": {
+          "sha256": "fa78badca9389979579dfb473d274a1c3b47c30107d75f89b0b3eba10216a538",
+          "width": 640,
+          "height": 480
+        },
+        "en-model-tide.png": {
+          "sha256": "35a78215aaf1641e7c20d0f6cc8d0bc6c48b1f89999073614611d4b4a77b167f",
+          "width": 640,
+          "height": 480
+        },
+        "en-reply-complete.png": {
+          "sha256": "90b88a5e9083c9c6afae8b1e8b23948979bafedd1d0bd7942924f2ae8a3e16b1",
+          "width": 640,
+          "height": 480
+        },
+        "en-reply-ready.png": {
+          "sha256": "82d644fd2b9d5d07aeca23a1cb48faedbf0a04732d44df42e2856da5dc2ed75f",
+          "width": 640,
+          "height": 480
+        },
+        "en-seed-after.png": {
+          "sha256": "78b5078d0322878ee4885e1341f338bed2591ce18c9853ac893fd5b87ddd78e8",
+          "width": 640,
+          "height": 480
+        },
+        "en-seed-before.png": {
+          "sha256": "82709ab737b302ed9fad5947e2bdc790bfaf650256d255445c58cc7b48507486",
+          "width": 640,
+          "height": 480
+        },
+        "en-task-materials.png": {
+          "sha256": "144fe3f57817dcdffbbeb25d74d841a7a7cfd659259762488ac956e31e3f944d",
+          "width": 640,
+          "height": 480
+        },
+        "en-task-scroll.png": {
+          "sha256": "7cc346ac76249ed7258879e0ddf09093c4654e9065494f71857991b54fba6775",
+          "width": 640,
+          "height": 480
+        },
+        "en-tide-after.png": {
+          "sha256": "e83d5bca331e74e4f23e978db7894355a05d0ab82c1856ed672f799915bce7fe",
+          "width": 640,
+          "height": 480
+        },
+        "en-tide-before.png": {
+          "sha256": "92d612b03dd89332a4c680e40386a089e413c4c66625360de46cd67b7c4eb4ec",
+          "width": 640,
+          "height": 480
+        },
+        "zh-chime-after.png": {
+          "sha256": "586367acb082e67fa1d942eec9d80de71d1eb075664aa916493a9e486be8d1e9",
+          "width": 640,
+          "height": 480
+        },
+        "zh-chime-before.png": {
+          "sha256": "9e5ab60a9b8864435a6555f4c6a55e40b48a779f383f01242d4c893ce9b7f001",
+          "width": 640,
+          "height": 480
+        },
+        "zh-core-blocked.png": {
+          "sha256": "edc687ad82fd885957ada782f1fa0e2be32a21fdeaf367835f20c1104daad22d",
+          "width": 640,
+          "height": 480
+        },
+        "zh-home-after.png": {
+          "sha256": "bb8a154ca3e8242f6684686a653408560a92c3872a022a156d026005cabb4416",
+          "width": 640,
+          "height": 480
+        },
+        "zh-home-before.png": {
+          "sha256": "90bb8397838b93f9ac6e73b3866b32a97d81433c9ad200da0b96a853a3ad5684",
+          "width": 640,
+          "height": 480
+        },
+        "zh-journey.png": {
+          "sha256": "8c1c69e8dcda90ee55f5a9bca1b106af41ec6a8cfe9f8ffdcced116ed9c86ada",
+          "width": 640,
+          "height": 480
+        },
+        "zh-model-chime.png": {
+          "sha256": "06cfce60d1b7ffb0ffad6c51fe31d6e029ee61e802bd3b2b8ba14493c2ce7b9f",
+          "width": 640,
+          "height": 480
+        },
+        "zh-model-home.png": {
+          "sha256": "9f6465d301f45274438733d378a87524a83936851fbd50d8081050725e83286c",
+          "width": 640,
+          "height": 480
+        },
+        "zh-model-seed.png": {
+          "sha256": "10b1eb939cf2573d35f673a62e770dfae5391c71ca70d7b5341e9a24e3398266",
+          "width": 640,
+          "height": 480
+        },
+        "zh-model-tide.png": {
+          "sha256": "01aafad2c537ccd3b0a283121262efc9364771469ce8829c115518c27d8c236e",
+          "width": 640,
+          "height": 480
+        },
+        "zh-reply-complete.png": {
+          "sha256": "5a5a82ffea86f9944ac864444c23cf5b1c212cc0419e93f8d85e338d5af45589",
+          "width": 640,
+          "height": 480
+        },
+        "zh-reply-ready.png": {
+          "sha256": "8256b6563fce221a65fc9c60b5fc7589d702cb8073b82cea011bb24fa974ddaf",
+          "width": 640,
+          "height": 480
+        },
+        "zh-seed-after.png": {
+          "sha256": "3e313e2952e3870b1e3d33c935c13753f16e10cd95e0d68ec56890f122e6581b",
+          "width": 640,
+          "height": 480
+        },
+        "zh-seed-before.png": {
+          "sha256": "3bdbdac5640cf8aa1eb81b02e729526317aa1e823e012bc0af7b4aed59889d00",
+          "width": 640,
+          "height": 480
+        },
+        "zh-task-materials.png": {
+          "sha256": "a1dc29a930989a0431ae81efe330941c3af3158833903116d21cd128cd3f56a7",
+          "width": 640,
+          "height": 480
+        },
+        "zh-task-scroll.png": {
+          "sha256": "fa5110da7d4576327904c0b199c1fb145a89ec33372d285c590080e50af49047",
+          "width": 640,
+          "height": 480
+        },
+        "zh-tide-after.png": {
+          "sha256": "7165e480bd1ddd665e87809cfeaf54cc2e38b6a6e6c7ba128983d23cc9863404",
+          "width": 640,
+          "height": 480
+        },
+        "zh-tide-before.png": {
+          "sha256": "81583c76781ac143fe1ed289662f1d130f309fef3a42bde2dc7e63cbcc2413a0",
+          "width": 640,
+          "height": 480
+        }
+      }
+    },
+    "1024x768": {
+      "images": 36,
+      "languages": 2,
+      "cases": 18,
+      "files": {
+        "en-chime-after.png": {
+          "sha256": "766849f0d603bb99c57dcc04a937c8f0583078b5063d0c67ee43123ef41e8e2c",
+          "width": 1024,
+          "height": 768
+        },
+        "en-chime-before.png": {
+          "sha256": "26a803d03cece30dcca146db1d4e9af1134c7a62f6538b06e7b92da9967274ab",
+          "width": 1024,
+          "height": 768
+        },
+        "en-core-blocked.png": {
+          "sha256": "045358dc5506aeae41f596d7f486a45f9ea31225d99b18599c4ead83eeb92849",
+          "width": 1024,
+          "height": 768
+        },
+        "en-home-after.png": {
+          "sha256": "64e76a9246dc9cfc2fe1c18171e217ed37a6d81ca66557d1f36a94b39f971a78",
+          "width": 1024,
+          "height": 768
+        },
+        "en-home-before.png": {
+          "sha256": "c71cfb1bbe71e3a8223239c2fa116544440bb269ad44ae3fcea2b36c84196c8e",
+          "width": 1024,
+          "height": 768
+        },
+        "en-journey.png": {
+          "sha256": "e9f95e14013f386dd3cca5f69bb8346645169d79926714542bfa5ccbb9e5ed16",
+          "width": 1024,
+          "height": 768
+        },
+        "en-model-chime.png": {
+          "sha256": "16f2827e77cf03a451b93413cd0d6db5c7242a12eb4b273fd19125015ce0a0cb",
+          "width": 1024,
+          "height": 768
+        },
+        "en-model-home.png": {
+          "sha256": "9c3207ecde057d72db675dbf3c855f0c26e0b190398e7f1824003c065bf23b73",
+          "width": 1024,
+          "height": 768
+        },
+        "en-model-seed.png": {
+          "sha256": "45689c23bda94faa013b530375fd055fcdcb35e51b012fecf082ecc17f4f8139",
+          "width": 1024,
+          "height": 768
+        },
+        "en-model-tide.png": {
+          "sha256": "08944b4577e3df8636f6c1339aad37432458df49c397030f7a1e8d0c9d64400c",
+          "width": 1024,
+          "height": 768
+        },
+        "en-reply-complete.png": {
+          "sha256": "0897e7b6ab91c5af8343ba7bc135647c1d8012130169dce1a6165176628503c0",
+          "width": 1024,
+          "height": 768
+        },
+        "en-reply-ready.png": {
+          "sha256": "1673a9f4683751659ec38e6dd28aad42059a351674a6e5c5a7da87f40f032283",
+          "width": 1024,
+          "height": 768
+        },
+        "en-seed-after.png": {
+          "sha256": "d8eba5cfd652393d0e56488bafe34c6067a147cad9626374d82364005a10a942",
+          "width": 1024,
+          "height": 768
+        },
+        "en-seed-before.png": {
+          "sha256": "59f110f47e6823aa4f3b39eacfd3e9aeefdea83d68547847b300b91120658646",
+          "width": 1024,
+          "height": 768
+        },
+        "en-task-materials.png": {
+          "sha256": "1bb7993a3793aadd7606f92838e53037badc482616b1d99c34fb5895863d7d0b",
+          "width": 1024,
+          "height": 768
+        },
+        "en-task-scroll.png": {
+          "sha256": "6a89f404875bce39818026ff5e7692c52cfc5eeb3d3e73ed5d53e04fc1b653ea",
+          "width": 1024,
+          "height": 768
+        },
+        "en-tide-after.png": {
+          "sha256": "2ec9c7837d352630a41bac328611a90dec4842735d699b3bb1ab623636a798f5",
+          "width": 1024,
+          "height": 768
+        },
+        "en-tide-before.png": {
+          "sha256": "e2fdfafc446ab62a850147f84d0d8f7f85fcb3c5cfeab4144c4e903ea08f23a0",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-chime-after.png": {
+          "sha256": "7e3aa4ca9de215512481336ad661213c4667c27f9ac8da37ed6f0b5bd5fe71f8",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-chime-before.png": {
+          "sha256": "87cc962cc12964ed1e77218a79145c047e3aba881a568d2ca7849a211acaf529",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-core-blocked.png": {
+          "sha256": "3a11907447859e34f06bc6c810bb0c8f9e5729e0da7c2daa819df487ed3f5546",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-home-after.png": {
+          "sha256": "f5ed46dce7231513cef3e3c149a89b0c5a4e266748c445fddb9b426714d83e82",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-home-before.png": {
+          "sha256": "66436f04036e5c6125fb4e0655cd06ccd10f0239d05b2ccdfdb42240ebbb0f32",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-journey.png": {
+          "sha256": "d74b0aeeb5a7ba6ca8efe151f8238038e9b8c19177356f753b39619e5699b1c3",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-model-chime.png": {
+          "sha256": "db06eb146c1a0c9f3898a13cfbc014f83a2ca564167cae25adca501f6f52bf4a",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-model-home.png": {
+          "sha256": "2147c92db9a7fd3f01012d9752d5a82073164ed1f1f74a85d9bf167bc5a7d010",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-model-seed.png": {
+          "sha256": "795b942be5d5c78d0048fd8c5c843f54669660658db1e7a669ebb45c7248c4c0",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-model-tide.png": {
+          "sha256": "ef608cf5e6efd2d68c0ae0b3f1f45f9dcb5a578e309ee6a1b06aa290df1788f4",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-reply-complete.png": {
+          "sha256": "c8bb63973e4aca05ba186bd455bf6e9a486d696ea3a0d69f6575c091db2d56eb",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-reply-ready.png": {
+          "sha256": "9ec55ace74fca4909355907d42574d60dd1134c3c37e50c4c40d19bbc5181627",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-seed-after.png": {
+          "sha256": "020e66713e3d537685b74f1b7c956f65758077e97f12ad3642b308046a79b045",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-seed-before.png": {
+          "sha256": "0c3a80b97f5f3a536a59aff548f8c0f55375721a59373530530b0f02dca097a6",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-task-materials.png": {
+          "sha256": "305420c1b390d2e3515e209e25d66dd0670624405a9faaaa6a223accd40be479",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-task-scroll.png": {
+          "sha256": "3a09ad1b704a1fe3e0026f93aff69ba518c37cfc77652b91e24bdfd50284a375",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-tide-after.png": {
+          "sha256": "128a4091f5d73b9b8ecb93f49f8a53f4d74cf376f3803903c065fd712414f7f1",
+          "width": 1024,
+          "height": 768
+        },
+        "zh-tide-before.png": {
+          "sha256": "7dc5cefebc5c2aa5b8a2b5c73b5bf54cbed8e71af64ba9576b7ac2df4c7b39e5",
+          "width": 1024,
+          "height": 768
+        }
+      }
+    },
+    "720x720": {
+      "images": 36,
+      "languages": 2,
+      "cases": 18,
+      "files": {
+        "en-chime-after.png": {
+          "sha256": "d0e1a4723b22570d78d4291be9c4e4c98b908ef50c28859af8e367d47ffdc2c7",
+          "width": 720,
+          "height": 720
+        },
+        "en-chime-before.png": {
+          "sha256": "0b8b6acb5fbca6b4d0cdb85c3e194f4af53e6922b9b0e8cf9a2005c520e88f9d",
+          "width": 720,
+          "height": 720
+        },
+        "en-core-blocked.png": {
+          "sha256": "29c9a4fde43a47938bc371a98af6d6cb36d1716978e70a786d53d888349a3f93",
+          "width": 720,
+          "height": 720
+        },
+        "en-home-after.png": {
+          "sha256": "1cc44df312544f33a5f5aa2adefc611a6541138d7bcca24967b3223698afa335",
+          "width": 720,
+          "height": 720
+        },
+        "en-home-before.png": {
+          "sha256": "cf7b1940a8e9d379e0a9cc902ee83c4291f518158b0f310652ef586db6e9b79d",
+          "width": 720,
+          "height": 720
+        },
+        "en-journey.png": {
+          "sha256": "97146caab153d9cbc742014de09e918f441a1162a9733eb499130c1d7a1f40b7",
+          "width": 720,
+          "height": 720
+        },
+        "en-model-chime.png": {
+          "sha256": "b96a9ba332c9c8ef0782d07ddb3b0b3414f8de4a47c602d29748799227822089",
+          "width": 720,
+          "height": 720
+        },
+        "en-model-home.png": {
+          "sha256": "13dc73088b25ae137511970da474244d146d73abc425306b783e6feb662490cb",
+          "width": 720,
+          "height": 720
+        },
+        "en-model-seed.png": {
+          "sha256": "d3c5ef6a783f64f68894a10ac413121fcb2719e9546f5912c42ff616777ae68c",
+          "width": 720,
+          "height": 720
+        },
+        "en-model-tide.png": {
+          "sha256": "0d36130df2ef020743c2a342b72e47f5e136deba88ec63fbb956b56b516ceea9",
+          "width": 720,
+          "height": 720
+        },
+        "en-reply-complete.png": {
+          "sha256": "0ec0b05cee13295ca7e1ba57b64001b68ce5d98563fcefff6d51710fa30b6fb4",
+          "width": 720,
+          "height": 720
+        },
+        "en-reply-ready.png": {
+          "sha256": "25d527cf3ed711424ccc64653c196f5ee84c734b17a803724d43a6d501a8c45f",
+          "width": 720,
+          "height": 720
+        },
+        "en-seed-after.png": {
+          "sha256": "fe005b0e9501b0db50b4f2473fbdd3b2a35eb20413a57f5ce897d683d2014983",
+          "width": 720,
+          "height": 720
+        },
+        "en-seed-before.png": {
+          "sha256": "0637b62a258351798f71d411017db4ea98b31283595a0fd5b2c17f3f5eae17b8",
+          "width": 720,
+          "height": 720
+        },
+        "en-task-materials.png": {
+          "sha256": "512f0bd439b1abf2b748426dd18ced549d5bcb0dc6b90e1e3c6ccfbdbf9fdf75",
+          "width": 720,
+          "height": 720
+        },
+        "en-task-scroll.png": {
+          "sha256": "c3b6892b68eb3f04674dcada07255e13974eab36c442ad33a25bb2301907a09a",
+          "width": 720,
+          "height": 720
+        },
+        "en-tide-after.png": {
+          "sha256": "db95a0c6ec2df70155b3ea7d5bb7964d9bcf7d84f072179a3d3cdde8bc3bfa24",
+          "width": 720,
+          "height": 720
+        },
+        "en-tide-before.png": {
+          "sha256": "b2bb3871f71fbff02e95de0764b5a9fcf543f0f2e9bf0a2599108b7da71027ad",
+          "width": 720,
+          "height": 720
+        },
+        "zh-chime-after.png": {
+          "sha256": "5993f7ae117ce70fdff44266b400a636e19c287957350d60567a6080e47fa202",
+          "width": 720,
+          "height": 720
+        },
+        "zh-chime-before.png": {
+          "sha256": "3bba2e2d6693dfaa4b560522aed524b5b89a6c94a13180842ffa9f31ed3c11ca",
+          "width": 720,
+          "height": 720
+        },
+        "zh-core-blocked.png": {
+          "sha256": "bbb13a51dda7737a2e9f0c9a83c598727df2d6ff347d116a3039c942122d2510",
+          "width": 720,
+          "height": 720
+        },
+        "zh-home-after.png": {
+          "sha256": "1d4c2b808b36048ff177987d0d9a5df0422ee83abe6af502e98d7d41149fa32d",
+          "width": 720,
+          "height": 720
+        },
+        "zh-home-before.png": {
+          "sha256": "11685f504bb511397a11fda785702efa7fe6c99a2d7d4a53414cf22463b3bc37",
+          "width": 720,
+          "height": 720
+        },
+        "zh-journey.png": {
+          "sha256": "9afe2a0e995921cca0956be7672fa46ce66ac9d2cdfc77952b0c55334b941116",
+          "width": 720,
+          "height": 720
+        },
+        "zh-model-chime.png": {
+          "sha256": "e7045f5eb6b41498194fdb32410f931453386cb804c301d3cdcf06a65feb35c6",
+          "width": 720,
+          "height": 720
+        },
+        "zh-model-home.png": {
+          "sha256": "fe04a706386c3ae658117586692766209d5bc1b586587dc371212ec9a13df8b1",
+          "width": 720,
+          "height": 720
+        },
+        "zh-model-seed.png": {
+          "sha256": "39b39555355d8d5111d0d1d7c08eed28c117bd72fc51b3db050497467c898de9",
+          "width": 720,
+          "height": 720
+        },
+        "zh-model-tide.png": {
+          "sha256": "5b54b4ebc757a27425d0cc0b850b2be9cadac596dd1ad079f0863b3b50637911",
+          "width": 720,
+          "height": 720
+        },
+        "zh-reply-complete.png": {
+          "sha256": "cc52ab56703f583205666a35995ced5f1710d8e5a5d0acf3d2f4be9788769918",
+          "width": 720,
+          "height": 720
+        },
+        "zh-reply-ready.png": {
+          "sha256": "6ad789587d2a99eb59ad90ede1cb93d6334b68ba1add9daf14813bfbf9489c9c",
+          "width": 720,
+          "height": 720
+        },
+        "zh-seed-after.png": {
+          "sha256": "7a328693c1a1cb8f03a183fd6810f3341d46d2db4836057caf8bbc15b93eb295",
+          "width": 720,
+          "height": 720
+        },
+        "zh-seed-before.png": {
+          "sha256": "5eeafecfa86924102964389b206473bc26aaaaa97e44e63d5f0e74b897c79c31",
+          "width": 720,
+          "height": 720
+        },
+        "zh-task-materials.png": {
+          "sha256": "9d56efa6a0a554ae3caad31a511742a96fe63e3718002011463627201e896c54",
+          "width": 720,
+          "height": 720
+        },
+        "zh-task-scroll.png": {
+          "sha256": "7d87a0b90d4c69a379470c807f1f6b6b4e788b1104a0b5345793818b57267cd6",
+          "width": 720,
+          "height": 720
+        },
+        "zh-tide-after.png": {
+          "sha256": "58ccc678e5ed72c98741ddf263980048f9f7e2ee1948be51a060051e69f1f6f1",
+          "width": 720,
+          "height": 720
+        },
+        "zh-tide-before.png": {
+          "sha256": "3935e11bd50758c3c9973f53912138abf286739a0847d34b28545d48da2d11ef",
+          "width": 720,
+          "height": 720
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "tools/capture_production.cpp": "cf7cf79e1ab8335b492c9a262bc14f0611b5f50ff06096282b3fa685b4336085",
+    "src/game.cpp": "660a9f5310a621323dd4c10cab1788fb134797f1b488d29bc356d03a6a5edb20",
+    "src/production_content.cpp": "135a4d06e5f182bbbc475e185a9f845cec59cc061cdefc4ec96ea1a0f9d61b11",
+    "src/scene.cpp": "22b514d6d63bdf8d146b756bb0eef85adb9381fcf892e5428b6a181d482ae001",
+    "assets/models/report.json": "070299d9ad237c79bb076e7d01166b013872105444c0c57b9a5cf1469e4bf1b1",
+    "assets/fonts/fallback.otf": "0355066b51550da97d7755203dba7321a2458b17520600cf74cd6f34a3b53d49"
+  }
+}

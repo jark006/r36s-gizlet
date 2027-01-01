@@ -63,7 +63,8 @@ enum class Panel
     Settings,
     Help,
     Intro,
-    Companion
+    Companion,
+    Task
 };
 enum class TargetKind
 {

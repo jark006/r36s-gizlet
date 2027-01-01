@@ -431,7 +431,7 @@ int main()
 def main():
     inputs = [ROOT / "src" / name for name in (
         "world_geometry.cpp", "world_geometry.hpp", "character_geometry.hpp", "camera_geometry.hpp",
-        "game.cpp", "game.hpp", "model_geometry.cpp", "model_geometry.hpp", "facility_pose.hpp",
+        "game.cpp", "production_content.cpp", "game.hpp", "model_geometry.cpp", "model_geometry.hpp", "facility_pose.hpp",
         "content.cpp", "content.hpp", "performance.hpp")]
     inputs += [Path(__file__).resolve()]
     inputs += [file for file in sorted((ROOT / "assets/models").iterdir())
@@ -448,7 +448,7 @@ def main():
         "-std=c++23", "-O2", "-Wall", "-Wextra", "-Wpedantic", "-Werror",
         "-I", str(ROOT / "src"), "-I", str(SDK / "include"),
         "-isystem", str(SDK / "third_party/raylib"), str(source),
-        *[str(ROOT / "src" / name) for name in ("world_geometry.cpp", "model_geometry.cpp", "game.cpp", "content.cpp")],
+        *[str(ROOT / "src" / name) for name in ("world_geometry.cpp", "model_geometry.cpp", "game.cpp", "production_content.cpp", "content.cpp")],
         str(SDK / "src/math3d.cpp"), "-o", str(binary)], text=True, capture_output=True)
     (build / "compile.log").write_text(compile_result.stdout + compile_result.stderr)
     if compile_result.returncode:

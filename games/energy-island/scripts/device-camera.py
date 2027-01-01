@@ -191,7 +191,7 @@ def generate_seeds(output=None):
                     '-I', str(PROJECT / 'src'), '-I', str(sdk / 'include'),
                     '-isystem', str(sdk / 'third_party/raylib'),
                     str(PROJECT / 'tools/device-camera-seeds.cpp'),
-                    str(PROJECT / 'src/game.cpp'), str(PROJECT / 'src/content.cpp'),
+                    str(PROJECT / 'src/production_content.cpp'), str(PROJECT / 'src/game.cpp'), str(PROJECT / 'src/content.cpp'),
                     str(PROJECT / 'src/world_geometry.cpp'),
                     str(PROJECT / 'src/model_geometry.cpp'),
                     str(sdk / 'build/host/libgizlet-sdk.a'),

@@ -47,7 +47,7 @@ if [ "$target" = web ]; then
     # shellcheck disable=SC2086
     "$cxx" -std=c++23 $flags -I src -I "$sdk/include" -isystem "$sdk/third_party/raylib" \
         -DENERGY_ISLAND_VERSION="\"$version\"" \
-        src/main.cpp src/game.cpp src/content.cpp src/scene.cpp src/bob_model.cpp src/model_geometry.cpp src/world_geometry.cpp src/self_test.cpp src/platform_web.cpp \
+        src/main.cpp src/game.cpp src/content.cpp src/production_content.cpp src/scene.cpp src/bob_model.cpp src/model_geometry.cpp src/world_geometry.cpp src/self_test.cpp src/platform_web.cpp \
         "$lib" "$raylib" -sUSE_GLFW=3 -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2 \
         -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=33554432 -sEXIT_RUNTIME=0 \
         -sEXPORTED_RUNTIME_METHODS=UTF8ToString,ccall,cwrap -sASSERTIONS=1 \
@@ -70,7 +70,7 @@ else
     "$cxx" -std=c++23 $flags $define -I src -I "$sdk/include" -isystem "$sdk/third_party/raylib" \
         -DENERGY_ISLAND_VERSION="\"$version\"" -ffunction-sections -fdata-sections \
         -Wl,--gc-sections,--as-needed -o "build/$target/energy-island" \
-        src/main.cpp src/game.cpp src/content.cpp src/scene.cpp src/bob_model.cpp src/model_geometry.cpp src/world_geometry.cpp src/self_test.cpp \
+        src/main.cpp src/game.cpp src/content.cpp src/production_content.cpp src/scene.cpp src/bob_model.cpp src/model_geometry.cpp src/world_geometry.cpp src/self_test.cpp \
         "$lib" "$device_input" $link
     printf '%s\n' "$root/build/$target/energy-island"
 fi

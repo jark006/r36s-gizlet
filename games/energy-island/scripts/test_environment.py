@@ -117,9 +117,13 @@ gizlet::Mat4 chime_matrix(energy_island::Scene &scene, energy_island::Game &game
     assert(game.encode_snapshot() == snapshot);
     int count = 0;
     gizlet::Mat4 result;
+    const auto &parts = scene.memories_[1].parts();
+    const auto chime = std::find_if(parts.begin(), parts.end(),
+                                    [](const auto &part) { return part.name == "chime"; });
+    assert(chime != parts.end());
     for (const auto &draw : draws)
     {
-        if (draw.mesh == &scene.cylinder_)
+        if (draw.mesh == &chime->mesh)
         {
             result = draw.matrix;
             ++count;
@@ -234,7 +238,11 @@ int main()
     move_to(game, records()[3].position);
     draws.clear();
     scene.draw_places(game);
-    const auto unread_arrow = matrix_for(scene.arrow_);
+    const auto &home = scene.memories_[3].parts();
+    const auto arrow_part = std::find_if(home.begin(), home.end(),
+                                        [](const auto &part) { return part.name == "core"; });
+    assert(arrow_part != home.end());
+    const auto unread_arrow = matrix_for(arrow_part->mesh);
     const Vec3 expected = gizlet::normalized(places()[0].position - records()[3].position);
     const float direction_error = gizlet::length(point(unread_arrow, {1, 0, 0}, 0) - expected);
     assert(direction_error < 0.000001f);
@@ -242,12 +250,14 @@ int main()
     const auto read_snapshot = game.encode_snapshot();
     draws.clear();
     scene.draw_places(game);
-    assert(matrix_for(scene.arrow_).m == unread_arrow.m && game.encode_snapshot() == read_snapshot);
-    const auto &arrow = uploaded[&scene.arrow_];
-    assert(arrow.size() / 3 == 20);
+    assert(matrix_for(arrow_part->mesh).m == unread_arrow.m && game.encode_snapshot() == read_snapshot);
+    const auto &arrow = uploaded[&arrow_part->mesh];
+    assert(arrow.size() / 3 == 380);
     fingerprint(arrow);
-    assert(std::any_of(arrow.begin(), arrow.end(), [](const auto &v) { return v.nz > 0.9f; }));
-    assert(std::any_of(arrow.begin(), arrow.end(), [](const auto &v) { return v.nz < -0.9f; }));
+    const auto sign_face = [](const auto &v)
+    { return v.y > 0.91f && v.y < 1.25f && std::abs(std::abs(v.z) - 0.035f) < 0.00001f; };
+    assert(std::any_of(arrow.begin(), arrow.end(), [&](const auto &v) { return sign_face(v) && v.nz > 0.9f; }));
+    assert(std::any_of(arrow.begin(), arrow.end(), [&](const auto &v) { return sign_face(v) && v.nz < -0.9f; }));
 
     move_to(game, records()[1].position);
     game.state.game_seconds = 0;
@@ -357,7 +367,8 @@ def main():
         probe = build_probe(Path(temporary), sdk, 'environment', SOURCE, [
             ROOT / 'src/scene.cpp', ROOT / 'src/bob_model.cpp', ROOT / 'src/model_geometry.cpp',
             ROOT / 'src/world_geometry.cpp', ROOT / 'src/game.cpp',
-            ROOT / 'src/content.cpp', sdk / 'src/math3d.cpp', sdk / 'src/env.cpp',
+            ROOT / 'src/content.cpp', ROOT / 'src/production_content.cpp',
+            sdk / 'src/math3d.cpp', sdk / 'src/env.cpp',
         ])
         environment = dict(os.environ, GIZLET_APP_DIR=str(ROOT))
         result = {
@@ -367,6 +378,7 @@ def main():
             'input_sha256': {str(path.relative_to(ROOT)): sha256(path) for path in [
                 ROOT / 'src/scene.cpp', ROOT / 'src/scene.hpp', ROOT / 'src/game.cpp',
                 ROOT / 'src/game.hpp', ROOT / 'src/content.cpp', ROOT / 'src/content.hpp',
+                ROOT / 'src/production_content.cpp', ROOT / 'src/production_content.hpp',
                 ROOT / 'src/model_geometry.cpp', ROOT / 'src/model_geometry.hpp',
                 ROOT / 'src/world_geometry.cpp', ROOT / 'src/world_geometry.hpp',
                 ROOT / 'src/facility_pose.hpp',

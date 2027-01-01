@@ -1,0 +1,46 @@
+{
+  "input": "86e869d",
+  "full_host_test": {
+    "command": "./scripts/dev.sh test",
+    "exit_code": 0,
+    "game_checks": 1319,
+    "production_checks": 4764,
+    "models": 15,
+    "packages": 2
+  },
+  "full_web_test": {
+    "command": "./scripts/dev.sh test-web",
+    "exit_code": 0,
+    "functional": 13,
+    "controls": 3,
+    "slice": 3,
+    "camera": 26,
+    "audio": 2,
+    "production": 4,
+    "wasm_sha256": "b91f73f6e21f87dd4a774ad5efe7ff8de262bd93c4a74287f864c8b82d85678a"
+  },
+  "official_check": {
+    "revision": "e837a6ecd390a3723321183cec99298850c0bf34",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "render": {
+    "images": 108,
+    "archived": 18,
+    "viewports": [
+      "640x480",
+      "1024x768",
+      "720x720"
+    ],
+    "languages": 2,
+    "diagnostic_only": true
+  },
+  "device": {
+    "outcome": "not_sent",
+    "installed": false,
+    "launched": false
+  },
+  "G07": "延期",
+  "G08": "未通过"
+}

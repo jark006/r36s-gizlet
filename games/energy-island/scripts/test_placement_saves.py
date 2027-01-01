@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SDK = Path(os.environ.get("GIZLET_SDK_DIR", ROOT / "../../sdk")).resolve()
 INPUTS = (
-    "src/main.cpp", "src/game.cpp", "src/game.hpp", "src/content.cpp", "src/content.hpp",
+    "src/main.cpp", "src/game.cpp", "src/production_content.cpp", "src/production_content.hpp", "src/game.hpp", "src/content.cpp", "src/content.hpp",
     "src/world_geometry.cpp", "src/world_geometry.hpp", "src/model_geometry.cpp",
     "src/model_geometry.hpp", "src/character_geometry.hpp", "src/facility_pose.hpp",
     "src/scene.hpp", "src/bob_model.hpp", "src/camera_geometry.hpp",
@@ -267,7 +267,7 @@ def main() -> None:
         "-I", str(ROOT / "src"), "-I", str(SDK / "include"),
         "-isystem", str(SDK / "third_party/raylib"), str(source),
         *[str(ROOT / "src" / name) for name in
-          ("game.cpp", "content.cpp", "world_geometry.cpp", "model_geometry.cpp")],
+          ("game.cpp", "production_content.cpp", "content.cpp", "world_geometry.cpp", "model_geometry.cpp")],
         *[str(SDK / "src" / name) for name in ("math3d.cpp", "save.cpp", "env.cpp")],
         str(SDK / "build/host/libgizlet-sdk.a"),
         str(SDK / SDK_INPUTS[-2]), "-L", str(raylib_dir), "-l:libraylib.so.600",

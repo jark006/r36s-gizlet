@@ -1,0 +1,7 @@
+tools/capture_production.cpp: In function ‘int main(int, char**)’:
+tools/capture_production.cpp:111:21: error: ‘class gizlet::Gfx’ has no member named ‘begin_canvas’
+  111 |                 gfx.begin_canvas(display.width(), display.height(), 640, 480);
+      |                     ^~~~~~~~~~~~
+tools/capture_production.cpp:113:21: error: ‘class gizlet::Gfx’ has no member named ‘end_canvas’
+  113 |                 gfx.end_canvas();
+      |                     ^~~~~~~~~~

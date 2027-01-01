@@ -1,0 +1,34 @@
+能源岛自测：1319项检查，0失败；六种主线顺序、事务、供能、输入、恢复与快照。
+Bob回归通过：330项坏EIM读取保护，13项坏GLB保护，15模型重复导出／加载，四向关节与短距边界，27项装饰遮挡及2项苗圃状态检查；CPU mock，不代表真机
+/home/jark006/r36s-gizlet/games/energy-island/build/bob-current-review/results.json
+CPU模型通过：7种独立拓扑情境，202项坏侧车/缺失保护，15真实模型；不链接SDK/raylib
+/home/jark006/r36s-gizlet/games/energy-island/build/model-geometry-review/results.json
+{"checks":18,"triangles":2,"nodes":1,"advances":104,"failures":0}
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccfGQdZD.o: in function `energy_island::Game::update_panel(gizlet::Input const&, float)':
+game.cpp:(.text+0xc7fe): undefined reference to `energy_island::story_tasks(energy_island::Game const&)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: game.cpp:(.text+0xcad1): undefined reference to `energy_island::story_tasks(energy_island::Game const&)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /tmp/ccfGQdZD.o: in function `energy_island::Game::panel_lines[abi:cxx11]() const::{lambda()#1}::operator()() const':
+game.cpp:(.text+0x175e8): undefined reference to `energy_island::opening_story[abi:cxx11](energy_island::Game const&)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: game.cpp:(.text+0x176b5): undefined reference to `energy_island::ending_story[abi:cxx11](energy_island::Game const&, int)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: game.cpp:(.text+0x17db3): undefined reference to `energy_island::story_tasks(energy_island::Game const&)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: game.cpp:(.text+0x18014): undefined reference to `energy_island::record_story[abi:cxx11](energy_island::Game const&, int)'
+/usr/bin/x86_64-linux-gnu-ld.bfd: game.cpp:(.text+0x197e4): undefined reference to `energy_island::story_tasks(energy_island::Game const&)'
+collect2: error: ld returned 1 exit status
+Traceback (most recent call last):
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_support.py", line 169, in <module>
+    main()
+    ~~~~^^
+  File "/home/jark006/r36s-gizlet/games/energy-island/scripts/test_support.py", line 158, in main
+    subprocess.run([
+    ~~~~~~~~~~~~~~^^
+        os.environ.get("CXX", "g++"), "-std=c++23", "-O2", "-Wall", "-Wextra", "-Wpedantic",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        "-o", str(binary),
+        ^^^^^^^^^^^^^^^^^^
+    ], check=True)
+    ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['g++', '-std=c++23', '-O2', '-Wall', '-Wextra', '-Wpedantic', '-Werror', '-I', '/home/jark006/r36s-gizlet/games/energy-island/src', '-I', '/home/jark006/r36s-gizlet/sdk/include', '-isystem', '/home/jark006/r36s-gizlet/sdk/third_party/raylib', '/home/jark006/r36s-gizlet/games/energy-island/build/support-review/probe.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/world_geometry.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/game.cpp', '/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp', '/home/jark006/r36s-gizlet/sdk/src/math3d.cpp', '-o', '/home/jark006/r36s-gizlet/games/energy-island/build/support-review/probe']' returned non-zero exit status 1.

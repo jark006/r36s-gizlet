@@ -1,0 +1,139 @@
+{
+  "memory-seed": {
+    "bbox_min_y_up": [
+      -0.42500001192092896,
+      0.0,
+      -0.33799999952316284
+    ],
+    "bbox_max_y_up": [
+      0.42500001192092896,
+      0.6342347860336304,
+      0.34805282950401306
+    ],
+    "groups": {
+      "core": 856
+    },
+    "triangles": 856,
+    "preview_size": [
+      400,
+      325
+    ],
+    "files": {
+      ".glb": {
+        "bytes": 88824,
+        "sha256": "4d22ef154e51809c6d1da10e45fd7a1f010711e7de771de0a2e6b568e1b44861"
+      },
+      ".eim": {
+        "bytes": 92472,
+        "sha256": "252dbf68436b6d6327272aa3f796491bc4274e8776373f74022fb67dbbfa300a"
+      },
+      ".eim.geom": {
+        "bytes": 4582,
+        "sha256": "aa52f95fde72d1af13e421bd02281b7ace5db6345194208dec52e88dd80f3a8b"
+      }
+    }
+  },
+  "memory-chime": {
+    "bbox_min_y_up": [
+      -0.20999999344348907,
+      0.0,
+      -0.17000000178813934
+    ],
+    "bbox_max_y_up": [
+      0.6600000262260437,
+      2.059999942779541,
+      0.17000000178813934
+    ],
+    "groups": {
+      "chime": 472,
+      "core": 288
+    },
+    "triangles": 760,
+    "preview_size": [
+      400,
+      523
+    ],
+    "files": {
+      ".glb": {
+        "bytes": 78048,
+        "sha256": "c765f3f2fbd7c3c3125a3aac3b5de35b025150c0b8ffc79be3d5a32d12262659"
+      },
+      ".eim": {
+        "bytes": 82117,
+        "sha256": "3ae06e90631015c467570fadef9d821642034efb912298aae7b790955663036d"
+      },
+      ".eim.geom": {
+        "bytes": 4034,
+        "sha256": "eb17c1d549ad19240554219e7e6c42a4d67edcc908926728a049fb9b7b1a1bc7"
+      }
+    }
+  },
+  "memory-tide": {
+    "bbox_min_y_up": [
+      -0.33000001311302185,
+      0.0,
+      -0.1899999976158142
+    ],
+    "bbox_max_y_up": [
+      0.33000001311302185,
+      1.462499976158142,
+      0.1899999976158142
+    ],
+    "groups": {
+      "core": 504
+    },
+    "triangles": 504,
+    "preview_size": [
+      400,
+      523
+    ],
+    "files": {
+      ".glb": {
+        "bytes": 57988,
+        "sha256": "746244a59a0897ea2946ac55d085a70c5241e325699c2eaeace842fa19ed2aa5"
+      },
+      ".eim": {
+        "bytes": 54456,
+        "sha256": "090986146eb318417cceaed977bb2bfbe4153cc4aa8ea07d256a003805556739"
+      },
+      ".eim.geom": {
+        "bytes": 3189,
+        "sha256": "c67e23ee288533ba62664ca295ae0bfbf7fd266ed048cc5df9c0888490c3633c"
+      }
+    }
+  },
+  "memory-home": {
+    "bbox_min_y_up": [
+      -0.30000001192092896,
+      0.0,
+      -0.18000000715255737
+    ],
+    "bbox_max_y_up": [
+      0.6421697735786438,
+      1.350000023841858,
+      0.18000000715255737
+    ],
+    "groups": {
+      "core": 380
+    },
+    "triangles": 380,
+    "preview_size": [
+      400,
+      457
+    ],
+    "files": {
+      ".glb": {
+        "bytes": 41496,
+        "sha256": "02b83a162c88aaf78d9acb5f57f195ff394ee47537780cbd7458aca3e5da65f7"
+      },
+      ".eim": {
+        "bytes": 41064,
+        "sha256": "e745df52011ceef12e3e25a3fafad95d042f2144cdc930c7d8da82805a2cf9a4"
+      },
+      ".eim.geom": {
+        "bytes": 2214,
+        "sha256": "981fb11674f146de36a3eb416c2dc9bf7a7c1a68008f12c913fbed234c242063"
+      }
+    }
+  }
+}

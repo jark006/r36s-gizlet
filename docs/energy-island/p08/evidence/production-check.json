@@ -1,0 +1,36 @@
+{
+  "scope": "P08真实Game任务/居民记录/手柄面板/旧档规则，不含渲染、实体操作或真机",
+  "rules": {
+    "passed": true,
+    "checks": 4764,
+    "languages": 2,
+    "repair_orders": 6,
+    "tasks": 8,
+    "records": 4,
+    "legacy_device_snapshot": true,
+    "native_gamepad_semantics": true
+  },
+  "input_sha256": {
+    "/home/jark006/r36s-gizlet/games/energy-island/src/production_content.cpp": "135a4d06e5f182bbbc475e185a9f845cec59cc061cdefc4ec96ea1a0f9d61b11",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/production_content.hpp": "ea2307c50d48d7cd33be8c5aff4c69123a2cd11fc7cba7add03d66315750b404",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/game.cpp": "660a9f5310a621323dd4c10cab1788fb134797f1b488d29bc356d03a6a5edb20",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/game.hpp": "801f9a37fb17951a6735603d81f1d05732461bf6561de3cfe4c96cb054f5c656",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/content.cpp": "a19f4449d568dd288717084614898d8842161c59718aa852ebe118fb7e9f6163",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/content.hpp": "7c9a647abb9b2d7ea1d5f828c02a105d284d84e876078d8f92979874888a72d4",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/world_geometry.cpp": "dcde71e0cb05a56f2a190b49253143e8e2d6462817c76e098d06f11fcd371bda",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/world_geometry.hpp": "1a38a71a2dbb1dcf695b1b86571cb49f3fb1741cbb34a18fbc4332f4bf46b869",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/character_geometry.hpp": "03ac2e8360b8116b05fda3ae97eac3352889185eca8daa43850c1fbd15dc1619",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/model_geometry.hpp": "69c588b5f51cc6bac61052839513e4ea1b8bd269454717e7e01626d190a99712",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/facility_pose.hpp": "25ea9eb40c2fffb5035bb93f2215d2177648707641a26f646a1bdfb507468503",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/camera_geometry.hpp": "bb091fa0474c5ad5c340245a8b6df6372b0ed5c313f1bef04070e3cef8412123",
+    "/home/jark006/r36s-gizlet/games/energy-island/src/triangle_build.hpp": "2855db327301d9df2e925d3d31e77e090784a56881c3c00881037edc0ea8089f",
+    "/home/jark006/r36s-gizlet/sdk/src/math3d.cpp": "9cdd1d9d793676f653d475fc16fc54a98c154df5b24fdc4f29f95c74155ce5be",
+    "/home/jark006/r36s-gizlet/sdk/include/gizlet/input.hpp": "bdc71e01e34d2ee77af866aa1b446d68f664120c563fe05c0748ea216d8c8035",
+    "/home/jark006/r36s-gizlet/sdk/include/gizlet/math3d.hpp": "2834a957426ea7553d9c79795b1a8a41d17914cdcf3a4876ae93eb56ef11bcb2"
+  },
+  "legacy_snapshot": {
+    "path": "/home/jark006/r36s-gizlet/docs/energy-island/p07/evidence/device-build-cost/reuse/frame-cost-after-03-replay-profile-off-final.save",
+    "sha256": "87fc59563b04d938b8c0920bc1edc7041bce07c17f498c2128ac38e62a6993d7"
+  },
+  "probe_sha256": "e8af4b87542666847c2c5bc609f711a6e143de0cd5b67ec752b4895405bd9d95"
+}

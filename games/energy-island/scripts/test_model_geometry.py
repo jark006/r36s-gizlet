@@ -196,7 +196,7 @@ def main():
             results['real_models'][name] = actual
     output = destination / 'results.json'
     output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n')
-    print(f'CPU模型通过：{len(results["valid"])}种独立拓扑情境，{len(results["invalid"])}项坏侧车/缺失保护，11真实模型；不链接SDK/raylib')
+    print(f'CPU模型通过：{len(results["valid"])}种独立拓扑情境，{len(results["invalid"])}项坏侧车/缺失保护，15真实模型；不链接SDK/raylib')
     print(output)
 
 

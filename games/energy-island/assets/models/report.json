@@ -2572,6 +2572,1502 @@
       ]
     }
   },
+  "memory-chime": {
+    "source": "memory-chime.glb",
+    "source_sha256": "c765f3f2fbd7c3c3125a3aac3b5de35b025150c0b8ffc79be3d5a32d12262659",
+    "output": "memory-chime.eim",
+    "sha256": "3ae06e90631015c467570fadef9d821642034efb912298aae7b790955663036d",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 288,
+      "chime": 472
+    },
+    "triangles": 760,
+    "parts": [
+      {
+        "name": "core__foot",
+        "triangles": 28
+      },
+      {
+        "name": "core__post",
+        "triangles": 28
+      },
+      {
+        "name": "core__crossbar",
+        "triangles": 28
+      },
+      {
+        "name": "core__brace",
+        "triangles": 28
+      },
+      {
+        "name": "core__blue_knot",
+        "triangles": 80
+      },
+      {
+        "name": "core__hook",
+        "triangles": 96
+      },
+      {
+        "name": "chime__suspension",
+        "triangles": 20
+      },
+      {
+        "name": "chime__head",
+        "triangles": 36
+      },
+      {
+        "name": "chime__cord_0",
+        "triangles": 20
+      },
+      {
+        "name": "chime__cord_1",
+        "triangles": 20
+      },
+      {
+        "name": "chime__cord_2",
+        "triangles": 20
+      },
+      {
+        "name": "chime__tube_0",
+        "triangles": 80
+      },
+      {
+        "name": "chime__tube_1",
+        "triangles": 80
+      },
+      {
+        "name": "chime__tube_2",
+        "triangles": 80
+      },
+      {
+        "name": "chime__clapper",
+        "triangles": 80
+      },
+      {
+        "name": "chime__tail_cord",
+        "triangles": 20
+      },
+      {
+        "name": "chime__blue_tail",
+        "triangles": 16
+      }
+    ],
+    "geometry": {
+      "output": "memory-chime.eim.geom",
+      "sha256": "eb17c1d549ad19240554219e7e6c42a4d67edcc908926728a049fb9b7b1a1bc7",
+      "component_count": 17,
+      "closed_count": 17,
+      "components": [
+        {
+          "group": "core",
+          "node_index": 0,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__foot",
+          "primitive_first": 0,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 1,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__post",
+          "primitive_first": 28,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              28,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 2,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__crossbar",
+          "primitive_first": 56,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              56,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 3,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__brace",
+          "primitive_first": 84,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              84,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 4,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__blue_knot",
+          "primitive_first": 112,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              112,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 5,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__hook",
+          "primitive_first": 192,
+          "primitive_count": 96,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              192,
+              96
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 6,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__suspension",
+          "primitive_first": 0,
+          "primitive_count": 20,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              0,
+              20
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 7,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__head",
+          "primitive_first": 20,
+          "primitive_count": 36,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              20,
+              36
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 8,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__cord_0",
+          "primitive_first": 56,
+          "primitive_count": 20,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              56,
+              20
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 9,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__cord_1",
+          "primitive_first": 76,
+          "primitive_count": 20,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              76,
+              20
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 10,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__cord_2",
+          "primitive_first": 96,
+          "primitive_count": 20,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              96,
+              20
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 11,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__tube_0",
+          "primitive_first": 116,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              116,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 12,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__tube_1",
+          "primitive_first": 196,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              196,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 13,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__tube_2",
+          "primitive_first": 276,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              276,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 14,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__clapper",
+          "primitive_first": 356,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              356,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 15,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__tail_cord",
+          "primitive_first": 436,
+          "primitive_count": 20,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              436,
+              20
+            ]
+          ]
+        },
+        {
+          "group": "chime",
+          "node_index": 16,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "chime__blue_tail",
+          "primitive_first": 456,
+          "primitive_count": 16,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              456,
+              16
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "memory-home": {
+    "source": "memory-home.glb",
+    "source_sha256": "02b83a162c88aaf78d9acb5f57f195ff394ee47537780cbd7458aca3e5da65f7",
+    "output": "memory-home.eim",
+    "sha256": "e745df52011ceef12e3e25a3fafad95d042f2144cdc930c7d8da82805a2cf9a4",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 380
+    },
+    "triangles": 380,
+    "parts": [
+      {
+        "name": "core__foot",
+        "triangles": 28
+      },
+      {
+        "name": "core__post",
+        "triangles": 28
+      },
+      {
+        "name": "core__arrow",
+        "triangles": 52
+      },
+      {
+        "name": "core__front_mark",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_mark",
+        "triangles": 28
+      },
+      {
+        "name": "core__roof_symbol",
+        "triangles": 20
+      },
+      {
+        "name": "core__blue_knot",
+        "triangles": 80
+      },
+      {
+        "name": "core__rope_tail",
+        "triangles": 32
+      },
+      {
+        "name": "core__copper_stud_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__copper_stud_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__small_note",
+        "triangles": 28
+      }
+    ],
+    "geometry": {
+      "output": "memory-home.eim.geom",
+      "sha256": "981fb11674f146de36a3eb416c2dc9bf7a7c1a68008f12c913fbed234c242063",
+      "component_count": 11,
+      "closed_count": 11,
+      "components": [
+        {
+          "group": "core",
+          "node_index": 0,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__foot",
+          "primitive_first": 0,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 1,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__post",
+          "primitive_first": 28,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              28,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 2,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__arrow",
+          "primitive_first": 56,
+          "primitive_count": 52,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              56,
+              52
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 3,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__front_mark",
+          "primitive_first": 108,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              108,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 4,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__back_mark",
+          "primitive_first": 136,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              136,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 5,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__roof_symbol",
+          "primitive_first": 164,
+          "primitive_count": 20,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              164,
+              20
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 6,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__blue_knot",
+          "primitive_first": 184,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              184,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 7,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__rope_tail",
+          "primitive_first": 264,
+          "primitive_count": 32,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              264,
+              32
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 8,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__copper_stud_0",
+          "primitive_first": 296,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              296,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 9,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__copper_stud_1",
+          "primitive_first": 324,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              324,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 10,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__small_note",
+          "primitive_first": 352,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              352,
+              28
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "memory-seed": {
+    "source": "memory-seed.glb",
+    "source_sha256": "4d22ef154e51809c6d1da10e45fd7a1f010711e7de771de0a2e6b568e1b44861",
+    "output": "memory-seed.eim",
+    "sha256": "252dbf68436b6d6327272aa3f796491bc4274e8776373f74022fb67dbbfa300a",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 856
+    },
+    "triangles": 856,
+    "parts": [
+      {
+        "name": "core__bottom",
+        "triangles": 28
+      },
+      {
+        "name": "core__front_wall",
+        "triangles": 28
+      },
+      {
+        "name": "core__back_wall",
+        "triangles": 28
+      },
+      {
+        "name": "core__side_wall_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__side_wall_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__cloth",
+        "triangles": 28
+      },
+      {
+        "name": "core__divider_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__divider_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__seed_0",
+        "triangles": 80
+      },
+      {
+        "name": "core__seed_1",
+        "triangles": 80
+      },
+      {
+        "name": "core__seed_2",
+        "triangles": 80
+      },
+      {
+        "name": "core__seed_3",
+        "triangles": 80
+      },
+      {
+        "name": "core__seed_4",
+        "triangles": 80
+      },
+      {
+        "name": "core__seed_5",
+        "triangles": 80
+      },
+      {
+        "name": "core__lid",
+        "triangles": 28
+      },
+      {
+        "name": "core__lid_brace",
+        "triangles": 28
+      },
+      {
+        "name": "core__hinge_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__hinge_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__label",
+        "triangles": 28
+      },
+      {
+        "name": "core__label_leaf",
+        "triangles": 12
+      }
+    ],
+    "geometry": {
+      "output": "memory-seed.eim.geom",
+      "sha256": "aa52f95fde72d1af13e421bd02281b7ace5db6345194208dec52e88dd80f3a8b",
+      "component_count": 20,
+      "closed_count": 20,
+      "components": [
+        {
+          "group": "core",
+          "node_index": 0,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__bottom",
+          "primitive_first": 0,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 1,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__front_wall",
+          "primitive_first": 28,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              28,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 2,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__back_wall",
+          "primitive_first": 56,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              56,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 3,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__side_wall_0",
+          "primitive_first": 84,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              84,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 4,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__side_wall_1",
+          "primitive_first": 112,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              112,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 5,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__cloth",
+          "primitive_first": 140,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              140,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 6,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__divider_0",
+          "primitive_first": 168,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              168,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 7,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__divider_1",
+          "primitive_first": 196,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              196,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 8,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__seed_0",
+          "primitive_first": 224,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              224,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 9,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__seed_1",
+          "primitive_first": 304,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              304,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 10,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__seed_2",
+          "primitive_first": 384,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              384,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 11,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__seed_3",
+          "primitive_first": 464,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              464,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 12,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__seed_4",
+          "primitive_first": 544,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              544,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 13,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__seed_5",
+          "primitive_first": 624,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              624,
+              80
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 14,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__lid",
+          "primitive_first": 704,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              704,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 15,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__lid_brace",
+          "primitive_first": 732,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              732,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 16,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__hinge_0",
+          "primitive_first": 760,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              760,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 17,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__hinge_1",
+          "primitive_first": 788,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              788,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 18,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__label",
+          "primitive_first": 816,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              816,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 19,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__label_leaf",
+          "primitive_first": 844,
+          "primitive_count": 12,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              844,
+              12
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "memory-tide": {
+    "source": "memory-tide.glb",
+    "source_sha256": "746244a59a0897ea2946ac55d085a70c5241e325699c2eaeace842fa19ed2aa5",
+    "output": "memory-tide.eim",
+    "sha256": "090986146eb318417cceaed977bb2bfbe4153cc4aa8ea07d256a003805556739",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "groups": {
+      "core": 504
+    },
+    "triangles": 504,
+    "parts": [
+      {
+        "name": "core__foot",
+        "triangles": 28
+      },
+      {
+        "name": "core__post_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__post_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__board",
+        "triangles": 28
+      },
+      {
+        "name": "core__top_rim",
+        "triangles": 28
+      },
+      {
+        "name": "core__waterlevel_mark_0",
+        "triangles": 28
+      },
+      {
+        "name": "core__waterlevel_mark_1",
+        "triangles": 28
+      },
+      {
+        "name": "core__waterlevel_mark_2",
+        "triangles": 28
+      },
+      {
+        "name": "core__waterlevel_mark_3",
+        "triangles": 28
+      },
+      {
+        "name": "core__waterlevel_mark_4",
+        "triangles": 28
+      },
+      {
+        "name": "core__half_level_0",
+        "triangles": 12
+      },
+      {
+        "name": "core__half_level_1",
+        "triangles": 12
+      },
+      {
+        "name": "core__half_level_2",
+        "triangles": 12
+      },
+      {
+        "name": "core__half_level_3",
+        "triangles": 12
+      },
+      {
+        "name": "core__old_high_line",
+        "triangles": 28
+      },
+      {
+        "name": "core__paper",
+        "triangles": 28
+      },
+      {
+        "name": "core__paper_fold",
+        "triangles": 12
+      },
+      {
+        "name": "core__copper_clip",
+        "triangles": 28
+      },
+      {
+        "name": "core__blue_tie",
+        "triangles": 80
+      }
+    ],
+    "geometry": {
+      "output": "memory-tide.eim.geom",
+      "sha256": "c67e23ee288533ba62664ca295ae0bfbf7fd266ed048cc5df9c0888490c3633c",
+      "component_count": 19,
+      "closed_count": 19,
+      "components": [
+        {
+          "group": "core",
+          "node_index": 0,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__foot",
+          "primitive_first": 0,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              0,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 1,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__post_0",
+          "primitive_first": 28,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              28,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 2,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__post_1",
+          "primitive_first": 56,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              56,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 3,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__board",
+          "primitive_first": 84,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              84,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 4,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__top_rim",
+          "primitive_first": 112,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              112,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 5,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__waterlevel_mark_0",
+          "primitive_first": 140,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              140,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 6,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__waterlevel_mark_1",
+          "primitive_first": 168,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              168,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 7,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__waterlevel_mark_2",
+          "primitive_first": 196,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              196,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 8,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__waterlevel_mark_3",
+          "primitive_first": 224,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              224,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 9,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__waterlevel_mark_4",
+          "primitive_first": 252,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              252,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 10,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__half_level_0",
+          "primitive_first": 280,
+          "primitive_count": 12,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              280,
+              12
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 11,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__half_level_1",
+          "primitive_first": 292,
+          "primitive_count": 12,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              292,
+              12
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 12,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__half_level_2",
+          "primitive_first": 304,
+          "primitive_count": 12,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              304,
+              12
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 13,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__half_level_3",
+          "primitive_first": 316,
+          "primitive_count": 12,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              316,
+              12
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 14,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__old_high_line",
+          "primitive_first": 328,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              328,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 15,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__paper",
+          "primitive_first": 356,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              356,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 16,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__paper_fold",
+          "primitive_first": 384,
+          "primitive_count": 12,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              384,
+              12
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 17,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__copper_clip",
+          "primitive_first": 396,
+          "primitive_count": 28,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              396,
+              28
+            ]
+          ]
+        },
+        {
+          "group": "core",
+          "node_index": 18,
+          "primitive_index": 0,
+          "component_index": 0,
+          "node_name": "core__blue_tie",
+          "primitive_first": 424,
+          "primitive_count": 80,
+          "closed": true,
+          "semantic_mask": 0,
+          "triangle_ranges": [
+            [
+              424,
+              80
+            ]
+          ]
+        }
+      ]
+    }
+  },
   "pine": {
     "source": "pine.glb",
     "source_sha256": "3af7ecd27ea57b48523aded5e1078d8116332affff8e413d5b78346fe34f348c",

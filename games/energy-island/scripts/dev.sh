@@ -34,6 +34,8 @@ test)
     python3 scripts/test_geometry_contract.py
     python3 scripts/test_environment.py
     python3 scripts/test_slice.py
+    python3 scripts/test_production.py
+    python3 scripts/test_memory_models.py
     python3 scripts/test_motion.py
     python3 scripts/test_hud.py
     python3 scripts/test_camera.py
@@ -50,7 +52,8 @@ test-web)
     "$python" scripts/test_controls.py
     "$python" scripts/test_slice_web.py
     "$python" scripts/test_camera_web.py
-    exec "$python" scripts/test_hosted_audio.py
+    "$python" scripts/test_hosted_audio.py
+    exec "$python" scripts/test_production_web.py
     ;;
 *) echo "用法: scripts/dev.sh build|run|test|package|web|test-web" >&2; exit 2 ;;
 esac

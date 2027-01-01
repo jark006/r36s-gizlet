@@ -1,0 +1,50 @@
+{
+  "scope": "四真实Bob模型和实际Scene源码，CPU mock上传/绘制；不代表GPU或掌机体验",
+  "memory_models": {
+    "models": 4,
+    "total_triangles": 2500,
+    "group_submissions": [
+      1,
+      2,
+      1,
+      1
+    ],
+    "topology_checks": 67,
+    "position_checks": 240000,
+    "scenario_checks": 128,
+    "distance_boundary_checks": 12,
+    "max_position_error_m": 3.84438408e-06,
+    "max_pivot_error_m": 0,
+    "max_forward_error": 0,
+    "core_fixed": true,
+    "export_independent": true,
+    "read_only_snapshot": true,
+    "read_tint_preserves_transform": true,
+    "all_closed_single_component": true,
+    "all_semantic_masks_zero": true
+  },
+  "draw_places_sha256": "f14a99937c4af7123ca70cc9fa337fb2cda9e576776913aecda1109fee6d9cac",
+  "input_sha256": {
+    "src/scene.cpp": "22b514d6d63bdf8d146b756bb0eef85adb9381fcf892e5428b6a181d482ae001",
+    "src/bob_model.cpp": "d64a2398e7cbd49056bbdd626e419a5c3afb78ccc10925086d3a85f43352356f",
+    "src/model_geometry.cpp": "586494604f4b58d504e42e78236583d942aa631258d426f4f3b170f5283fff63",
+    "src/world_geometry.cpp": "dcde71e0cb05a56f2a190b49253143e8e2d6462817c76e098d06f11fcd371bda",
+    "src/game.cpp": "07e554778601a45e5eb5e00dce454d11d354a17c1a83694626c7c18d266ec53d",
+    "src/content.cpp": "a19f4449d568dd288717084614898d8842161c59718aa852ebe118fb7e9f6163",
+    "src/production_content.cpp": "dca9620b14d2ef4930e2ce54708865c0a7f56357dbbf32415a638a73780b4996",
+    "assets/models/memory-seed.glb": "4d22ef154e51809c6d1da10e45fd7a1f010711e7de771de0a2e6b568e1b44861",
+    "assets/models/memory-seed.eim": "252dbf68436b6d6327272aa3f796491bc4274e8776373f74022fb67dbbfa300a",
+    "assets/models/memory-seed.eim.geom": "aa52f95fde72d1af13e421bd02281b7ace5db6345194208dec52e88dd80f3a8b",
+    "assets/models/memory-chime.glb": "c765f3f2fbd7c3c3125a3aac3b5de35b025150c0b8ffc79be3d5a32d12262659",
+    "assets/models/memory-chime.eim": "3ae06e90631015c467570fadef9d821642034efb912298aae7b790955663036d",
+    "assets/models/memory-chime.eim.geom": "eb17c1d549ad19240554219e7e6c42a4d67edcc908926728a049fb9b7b1a1bc7",
+    "assets/models/memory-tide.glb": "746244a59a0897ea2946ac55d085a70c5241e325699c2eaeace842fa19ed2aa5",
+    "assets/models/memory-tide.eim": "090986146eb318417cceaed977bb2bfbe4153cc4aa8ea07d256a003805556739",
+    "assets/models/memory-tide.eim.geom": "c67e23ee288533ba62664ca295ae0bfbf7fd266ed048cc5df9c0888490c3633c",
+    "assets/models/memory-home.glb": "02b83a162c88aaf78d9acb5f57f195ff394ee47537780cbd7458aca3e5da65f7",
+    "assets/models/memory-home.eim": "e745df52011ceef12e3e25a3fafad95d042f2144cdc930c7d8da82805a2cf9a4",
+    "assets/models/memory-home.eim.geom": "981fb11674f146de36a3eb416c2dc9bf7a7c1a68008f12c913fbed234c242063",
+    "scripts/test_memory_models.py": "aaf3d96259d072978058066b04bdd29fb557619cf9429f9c343a9393247d6c95"
+  },
+  "superseded_reason": "初版CPU探针包含未发现已修和未修供能的非法诊断种子，虽然几何断言通过，128状态不能计为最终合法情境。最终探针加入valid_state与非空快照断言，只验证96合法状态。"
+}

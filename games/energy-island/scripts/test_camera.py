@@ -662,7 +662,7 @@ def main():
     directory.mkdir(parents=True, exist_ok=True)
     paths = [ROOT / 'src' / name for name in ('camera_geometry.hpp', 'scene.hpp', 'scene.cpp',
                                              'scene_hud.hpp', 'scene_pose.hpp', 'bob_model.cpp',
-                                             'bob_model.hpp', 'game.cpp', 'game.hpp',
+                                             'bob_model.hpp', 'game.cpp', 'production_content.cpp', 'game.hpp',
                                              'content.cpp', 'content.hpp', 'model_geometry.cpp', 'model_geometry.hpp',
                                              'world_geometry.cpp', 'world_geometry.hpp',
                                              'facility_pose.hpp')]
@@ -689,7 +689,7 @@ int main()
 '''
     binary = build_probe(directory, sdk, 'camera-probe', source,
                          [ROOT / 'src/scene.cpp', ROOT / 'src/bob_model.cpp',
-                          ROOT / 'src/game.cpp', ROOT / 'src/content.cpp',
+                          ROOT / 'src/game.cpp', ROOT / 'src/content.cpp', ROOT / 'src/production_content.cpp',
                           ROOT / 'src/model_geometry.cpp', ROOT / 'src/world_geometry.cpp',
                           sdk / 'src/math3d.cpp'])
     result = json.loads(subprocess.check_output([str(binary)], cwd=ROOT, text=True))

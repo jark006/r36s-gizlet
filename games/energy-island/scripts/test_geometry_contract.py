@@ -497,7 +497,7 @@ def world_contract(directory, baseline=None):
     subprocess.run(shlex.split(os.environ.get('CXX', 'g++')) + ['-std=c++23', '-O2', '-Wall', '-Wextra',
         '-Wpedantic', '-Werror', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections',
         '-I', str(ROOT / 'src'), '-I', str(sdk / 'include'), '-isystem', str(sdk / 'third_party/raylib'),
-        str(source), *[str(ROOT / 'src' / name) for name in ('scene.cpp', 'world_geometry.cpp', 'model_geometry.cpp', 'bob_model.cpp', 'game.cpp', 'content.cpp')],
+        str(source), *[str(ROOT / 'src' / name) for name in ('scene.cpp', 'world_geometry.cpp', 'model_geometry.cpp', 'bob_model.cpp', 'game.cpp', 'production_content.cpp', 'content.cpp')],
         str(sdk / 'src/math3d.cpp'), *legacy_inputs, '-o', str(binary)], check=True)
     result = json.loads(subprocess.check_output([str(binary)], cwd=ROOT, text=True, stderr=subprocess.DEVNULL))
     if baseline:
@@ -512,7 +512,7 @@ def main():
     args = parser.parse_args()
     sources = [ROOT / 'src' / name for name in ('character_geometry.hpp', 'model_geometry.cpp', 'model_geometry.hpp', 'world_geometry.cpp',
                'world_geometry.hpp', 'facility_pose.hpp', 'scene.cpp', 'scene.hpp', 'bob_model.cpp', 'bob_model.hpp',
-               'game.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
+               'game.cpp', 'production_content.cpp', 'game.hpp', 'content.cpp', 'content.hpp')]
     sources.extend(path for path in sorted(ASSETS.iterdir()) if path.suffix in ('.glb', '.eim', '.geom'))
     sources.append(Path(__file__).resolve())
     before = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}

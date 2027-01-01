@@ -1,0 +1,10 @@
+{
+  "address": "192.168.43.201:8022",
+  "action": "RemoteOps environment只读探测",
+  "connection": "Host is unreachable (os error 113)",
+  "outcome": "not_sent",
+  "request_started": false,
+  "native_installed": false,
+  "native_launched": false,
+  "next_action": "继续本机/Web与打包，设备恢复后验证新候选"
+}

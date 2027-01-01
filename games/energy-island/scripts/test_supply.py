@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 SDK = Path(os.environ.get("GIZLET_SDK_DIR", ROOT / "../../sdk")).resolve()
 INPUTS = (
-    "src/game.cpp", "src/game.hpp", "src/content.cpp", "src/content.hpp",
+    "src/game.cpp", "src/production_content.cpp", "src/production_content.hpp", "src/game.hpp", "src/content.cpp", "src/content.hpp",
     "src/world_geometry.cpp", "src/world_geometry.hpp", "src/model_geometry.cpp",
     "src/model_geometry.hpp", "src/character_geometry.hpp", "src/camera_geometry.hpp",
     "src/facility_pose.hpp", "scripts/test_supply.py",
@@ -523,7 +523,7 @@ def main():
         "-Wpedantic", "-Werror", "-I", str(ROOT / "src"), "-I", str(SDK / "include"),
         "-isystem", str(SDK / "third_party/raylib"), str(source),
         *[str(ROOT / "src" / name) for name in
-          ("game.cpp", "content.cpp", "world_geometry.cpp", "model_geometry.cpp")],
+          ("game.cpp", "production_content.cpp", "content.cpp", "world_geometry.cpp", "model_geometry.cpp")],
         str(SDK / "src/math3d.cpp"), "-o", str(binary),
     ], check=True)
     result = subprocess.run([str(binary)], cwd=ROOT, text=True, capture_output=True, timeout=240)
