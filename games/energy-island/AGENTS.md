@@ -1,5 +1,7 @@
 # 能源岛游戏工程协作指南
 
+2027-01-01 最新阶段指令（D034）：用户要求暂时搁置质量门槛，立即进入 P08 全量内容制作。G07 延期保留，旧文中的 G07 前置约束不再阻挡 P08；正式内容以 docs/energy-island/p08/baseline.md 为基线，延期品质承接 P10／P11。后续构建、事务／存档保护、许可与真实验证记录随批次执行。旧批说明仅保留历史，当前状态以 P08 入口为准。
+
 遵守仓库根目录与 [制作协作指南](../../docs/energy-island/AGENTS.md)，先读 [README](README.md)、`docs/gizlet.md`、P02–P05当前设计、[P06预制作报告](../../docs/energy-island/p06/preproduction.md)和 [P07切片入口](../../docs/energy-island/p07/README.md)。用户已将后续开发全权委托 Agent，并要求阶段成果分别提交推送，由主 Agent 统一执行。
 
 - C++23、4空格、中文注释，`energy_island` 命名空间；保持 `-Wall -Wextra -Wpedantic -Werror`。
